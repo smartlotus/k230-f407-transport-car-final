@@ -144,17 +144,6 @@ def library():
     return _LIB
 
 
-def radar_encode(version, node, msg_type, sequence, payload):
-    """Encode one radar wire frame through the real Radar_Encode."""
-    lib = library()
-    body = ctypes.create_string_buffer(bytes(payload), max(1, len(payload)))
-    wire = ctypes.create_string_buffer(300)
-    n = lib.Radar_Encode(version, node, msg_type, sequence, body, len(payload), wire, 300)
-    if not n:
-        raise RuntimeError("Radar_Encode failed")
-    return wire.raw[:n]
-
-
 def status():
     """Host_StatusLine parsed into a dict; numbers become int/float, lists stay lists."""
     lib = library()

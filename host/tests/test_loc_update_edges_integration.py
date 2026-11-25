@@ -168,12 +168,13 @@ class EdgeTelemetryTests(unittest.TestCase):
         self.assertIn("fix_edge", st)
         self.assertGreaterEqual(int(st["fix_edge"]), 0)
         # Encoder field order mirrors S_NAMES; fix_edge sits before the
-        # M3-3 picks/places/selfcheck, M3-4 launch and M3-2 qr_search tail.
-        self.assertEqual(tlm.S_NAMES[-6], "fix_edge")
-        self.assertEqual(tlm.S_NAMES[-1], "qr_search")
+        # M3-3 picks/places/selfcheck, M3-4 launch, M3-2 qr_search and
+        # M3-1 radar_scans/route_scan tail.
+        self.assertEqual(tlm.S_NAMES[-8], "fix_edge")
+        self.assertEqual(tlm.S_NAMES[-1], "route_scan")
         fields = tlm.ReferenceEncoder._s_fields({"fix_edge": 7})
         self.assertEqual(len(fields), len(tlm.S_NAMES))
-        self.assertEqual(int(fields[-6]), 7)
+        self.assertEqual(int(fields[-8]), 7)
 
 
 if __name__ == "__main__":

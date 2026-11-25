@@ -5,6 +5,8 @@
 > 2026-11-25 续接。后续统一在 `smartlotus/k230-f407-transport-car-final` 开发。M5-2 从旧仓库 `ops/m5-close-confirmation@c8d4d32` 验收快照迁入。两个起点、两套任务码的四轮都在 180 秒以内完整返程，三个故障对照按预期停车。七份遥测逐周期精确重放。[整轮复现步骤](../runbooks/RB-Blender-workcell.md#整轮闭环矩阵) · [验收记录](../../evidence/m5/blender-round.json)
 >
 > 仿真使用冻结的 R37、TopFace、K230 任务码追踪器和 F407 `Car_Step`。二维码侧视使用仿真假设，雷达回执和执行器回读使用主机夹具。以下各节保留 M4-3 交接快照，第 10 节为当前接续步骤。[仓库关系及资料索引](REPOSITORIES.md)
+>
+> 2026-11-25 M3-1 主机部分合入。核心雷达客户端改用 v6 真实协议，按下启动键时重扫并重建路线，出发后雷达不再影响任务。雷达作者的原始客户端原样在主机上编译作参照。设备怎样应答是反推的假设，实车步骤在 RB-H8，第一步只需要雷达板和一个 USB 转串口。M5-2 没有在这次改动后重跑；按键重扫会让出发多等一次扫描的时间，代价见修订第 17.1 节。[协议契约](../contracts/radar-v6.md) · [验收记录](../../evidence/m3/m3-1.json) · [RB-H8](../runbooks/RB-H8-radar.md) · [修订第 17 节](../plan/07-revisions.md)
 
 ## 1 仓库和当前状态
 
@@ -57,7 +59,7 @@ K230 CanMV + STM32F407ZGT6 搬运车，比赛流程：一键启动 → 扫码并
 | M2-4a、4b、4c | 带噪声的特征合成、蒙特卡洛、延迟标定工具、错接受的修正 | 运动学仿真部分完成；Blender 闭环未开始 | `evidence/m2/m2-4*.json` |
 | M2-6a | 灰道边缘观测（F407 和仿真） | 主机完成；K230 上的边缘检测算法未做 | `evidence/m2/m2-6a.json` |
 | M2-5、M2-7 | 关键点模型实拍评估、实车定位验收 | **未开始，要实车** | — |
-| M3-1 | 雷达实协议 | 已取得 v6 客户端头文件，可开始主机协议对接。H8 待实车抓包 | `docs/hardware/radar/README.md` |
+| M3-1 | 雷达实协议 | 主机完成：v6 客户端、按键重扫、原始客户端参照测试、抓包解码和台架工具。STM32 雷达串口未绑定；H8 未做 | `evidence/m3/m3-1.json`，`docs/contracts/radar-v6.md` |
 | M3-2 | 扫码搜索、原料区停靠偏移、转盘中心拟合 | 主机完成；原料区在线自校并入 M4-6 | `evidence/m3/m3-2.json` |
 | M3-3 | 抓放计数、自检原因、屏幕显示逻辑 | 主机完成；实屏未验证 | `evidence/m3/m3-3.json` |
 | M3-4 | 启动流程（展开、等第一次视觉修正） | 主机完成 | `evidence/m3/m3-4.json` |
@@ -100,7 +102,7 @@ K230 CanMV + STM32F407ZGT6 搬运车，比赛流程：一键启动 → 扫码并
 
 1. **硬件事实表**（`docs/runbooks/RB-1-hardware-facts.md`）：串口和引脚、电机回读方式、机构执行器类型、各工位的高度。用户说暂时给不了。
 2. **双板实线握手的抓包**（`docs/runbooks/RB-2-board-handshake.md`）：只要两块板和两根线。
-3. **雷达双向串口抓包和实车固件标识**。三个 v6 原始头文件已补齐，可用于 M3-1 的主机协议开发。[雷达资料与 H8 验证](../hardware/radar/README.md)
+3. **雷达实测（RB-H8）**。A 步只要雷达板、一个 USB 转串口和电脑：`radar_probe` 用车上那份客户端直接和真雷达对话，给出固件版本、两个区域位姿、扫描时长和方格结果。另要确认雷达接 F407 的哪一路串口，以及摆车方式是否和雷达标定一致。[雷达接续](../hardware/radar/README.md) · [RB-H8](../runbooks/RB-H8-radar.md)
 4. **一次带车的标定**：底盘（轮径、横移比例、漂移）和相机（内参、安装、延迟）。工具都已做好。
 5. **向裁判确认两件事**：“出发之后才可展开”指按下启动键之后还是驶出启停区之后（现在按前者做，见 `07-revisions.md` 第 13 节）；抓取分按 12 件还是 6 件算。
 
@@ -114,6 +116,8 @@ K230 CanMV + STM32F407ZGT6 搬运车，比赛流程：一键启动 → 扫码并
 - 容差模式的遥测重放、板级配置的重放只在主机记录上验证过。
 - Linux 容器测试和 ARM 构建的结果来自执行 agent 的报告，我审的是代码和证据，没有每次自己重跑容器。
 - 执行 agent 报告本机 `/usr/bin/cc` 因 Xcode 许可失效，测试时用了指向 CommandLineTools 的临时路径；我只确认过 `cc --version` 能运行。测试如果报许可错误，要重新接受 Xcode 许可。
+- 雷达设备的行为（契约 `radar-v6.md` 第 5 节的 11 条假设）没有一条经过实测。雷达障碍方格到车道的对应关系、雷达存的启停区位姿是否与本车的摆车方式一致，也没有核对过。
+- M5-2 的 Blender 整轮是在 M3-1 之前的提交上通过的，之后没有重跑。
 
 ## 8 怎么继续干
 
@@ -122,7 +126,7 @@ K230 CanMV + STM32F407ZGT6 搬运车，比赛流程：一键启动 → 扫码并
 - Python 3.11：本机在 `~/.local/share/uv/python/cpython-3.11-macos-aarch64-none/bin/python3.11`。系统自带的 `python3` 是 3.9，只用来跑 `.ops/tools/ops.py`。
 - 本机 Python 没有 numpy、OpenCV、onnxruntime；需要时用 `uv run --with numpy --with opencv-python-headless --with onnxruntime`。
 - 运行仿真脚本要 `PYTHONPATH=".:k230"`。
-- ARM 构建和 Linux 测试走 Docker（ARM 镜像名 `k230-f407-arm-build`；Linux 用 `python:3.11-slim-bookworm` 加 gcc）。
+- ARM 构建和 Linux 测试走 Docker（ARM 镜像名 `k230-f407-arm-build`；Linux 测试镜像 `k230-f407-host-gcc`，由 `tools/docker/host-gcc.Dockerfile` 构建，用法写在文件头）。本机的 Docker 是 OrbStack，没启动时先 `open -ga OrbStack`。
 
 **常用命令**（完整列表在 `AGENTS.md`）
 
@@ -184,4 +188,6 @@ python3.11 -B tools/run.py build arm
 
 - 先核对现有尺寸图、实车照片、车体与场地模型，回填实际串口、执行器回读、车轮与机构尺寸和单相机扫码姿态。镜头至夹持中心的竖直距离已确认 100 mm。[硬件事实表](../hardware/FACTS.md) · [RB-1](../runbooks/RB-1-hardware-facts.md)
 - 按顺序做双板握手和底盘标定，取得实车两路抓包、轮速回读和无明显打滑的运行速度，再配置板端。仿真的最小停车余量约 2.24 mm，最长一轮仅剩 1.75 秒，这两项需在实车复测。[RB-2](../runbooks/RB-2-board-handshake.md) · [RB-3](../runbooks/RB-3-chassis-calibration.md)
-- M3-1 可根据 v6 原始头文件实现并验证主机编解码。H8 雷达联调仍需核对实车固件、UART 接线和双向抓包。[雷达接续](../hardware/radar/README.md) 取得硬件基线后，按 M5-3 先空跑，再单批、双批，最后连续跑十轮并保存录像、遥测和计分记录。[工作计划](../plan/04-work-plan.md#m5-整轮)
+- 雷达：先做 RB-H8 的 A 步（不依赖 F407）。拿到扫描时长后决定 `launch.radar_rescan` 保留还是关掉；拿到串口后绑定 STM32 的雷达端口并做 B、C 步。[RB-H8](../runbooks/RB-H8-radar.md)
+- M5-2 的四轮 Blender 整轮要在当前 `main` 上重跑一次。雷达设备模型的扫描时长默认是 0，名义用时不变（六组运动学审计的用时与改动前逐位相同）；重跑时另加一组扫描时长 1.4 s 的对照。[整轮复现步骤](../runbooks/RB-Blender-workcell.md#整轮闭环矩阵)
+- 取得硬件基线后，按 M5-3 先空跑，再单批、双批，最后连续跑十轮并保存录像、遥测和计分记录。[工作计划](../plan/04-work-plan.md#m5-整轮)

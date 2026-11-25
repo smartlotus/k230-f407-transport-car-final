@@ -562,6 +562,18 @@
    "unit": "",
    "source": "ASSUMED",
    "note": "M3-4: 0 departs on timeout, 1 faults NO_FIX; camera invalid skips the wait"
+  },
+  "radar_rescan": {
+   "value": 1,
+   "unit": "",
+   "source": "ASSUMED",
+   "note": "M3-1: rescan when the start button is accepted; the power-on scan may predate the final field"
+  },
+  "radar_scan_timeout_ms": {
+   "value": 6000,
+   "unit": "ms",
+   "source": "ASSUMED",
+   "note": "M3-1: must exceed the real 14-turn scan; H8 measures it"
   }
  },
  "manip": {

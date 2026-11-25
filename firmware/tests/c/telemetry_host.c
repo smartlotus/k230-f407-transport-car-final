@@ -232,6 +232,8 @@ int main(int argc, char **argv)
         st.drill = (uint8_t)rd32();
         st.follow_state = (FollowState)rd32();
         st.follow_reached = (uint8_t)rd32();
+        st.radar_scans = (uint16_t)rd32();
+        st.route_scan = (uint16_t)rd32();
         const uint32_t port_accepted = rd32();
 
         uint16_t frames = 0;

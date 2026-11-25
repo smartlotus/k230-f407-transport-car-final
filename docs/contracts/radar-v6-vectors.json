@@ -1,0 +1,251 @@
+{
+ "protocol": "radar v6",
+ "source": "docs/hardware/radar/original/radar_v6.h, radar_v6.c",
+ "frame": "COBS('L' 'R' version node type seq16le len16le payload crc16le) 0x00",
+ "crc": "CRC-16/CCITT-FALSE over 'L' .. payload",
+ "vectors": [
+  {
+   "name": "car hello",
+   "node": 1,
+   "type": 1,
+   "type_name": "CMD_HELLO",
+   "sequence": 1,
+   "payload": "",
+   "wire": "074c5206010101010103198e00"
+  },
+  {
+   "name": "car hello, sequence with a zero byte",
+   "node": 1,
+   "type": 1,
+   "type_name": "CMD_HELLO",
+   "sequence": 256,
+   "payload": "",
+   "wire": "064c52060101020101039dcf00"
+  },
+  {
+   "name": "car hello, sequence 0xFFFF",
+   "node": 1,
+   "type": 1,
+   "type_name": "CMD_HELLO",
+   "sequence": 65535,
+   "payload": "",
+   "wire": "084c52060101ffff01036d7c00"
+  },
+  {
+   "name": "car hello, broadcast node",
+   "node": 0,
+   "type": 1,
+   "type_name": "CMD_HELLO",
+   "sequence": 7,
+   "payload": "",
+   "wire": "044c520603010701010320ec00"
+  },
+  {
+   "name": "car hello, node 254",
+   "node": 254,
+   "type": 1,
+   "type_name": "CMD_HELLO",
+   "sequence": 7,
+   "payload": "",
+   "wire": "074c5206fe01070101033ffd00"
+  },
+  {
+   "name": "car heartbeat",
+   "node": 1,
+   "type": 2,
+   "type_name": "CMD_HEARTBEAT",
+   "sequence": 2,
+   "payload": "",
+   "wire": "074c520601020201010317fb00"
+  },
+  {
+   "name": "car select zone 1",
+   "node": 1,
+   "type": 5,
+   "type_name": "CMD_SELECT_ZONE",
+   "sequence": 3,
+   "payload": "01",
+   "wire": "074c520601050302010401750c00"
+  },
+  {
+   "name": "car select zone 2",
+   "node": 1,
+   "type": 5,
+   "type_name": "CMD_SELECT_ZONE",
+   "sequence": 3,
+   "payload": "02",
+   "wire": "074c520601050302010402163c00"
+  },
+  {
+   "name": "car get persisted state",
+   "node": 1,
+   "type": 19,
+   "type_name": "CMD_GET_PERSISTED_STATE",
+   "sequence": 4,
+   "payload": "",
+   "wire": "074c5206011304010103857200"
+  },
+  {
+   "name": "car single measure",
+   "node": 1,
+   "type": 8,
+   "type_name": "CMD_SINGLE_MEASURE",
+   "sequence": 5,
+   "payload": "",
+   "wire": "074c520601080501010394ec00"
+  },
+  {
+   "name": "radar hello, no zone",
+   "node": 1,
+   "type": 129,
+   "type_name": "EVT_HELLO",
+   "sequence": 10,
+   "payload": "01000600000000000000005802",
+   "wire": "074c520601810a020d0201020601010101010101055802fd4e00"
+  },
+  {
+   "name": "radar hello, zone 1",
+   "node": 1,
+   "type": 129,
+   "type_name": "EVT_HELLO",
+   "sequence": 11,
+   "payload": "020306019600ca088016005802",
+   "wire": "074c520601810b020d06020306019605ca08801605580253db00"
+  },
+  {
+   "name": "radar hello, zone 2, negative x, running",
+   "node": 1,
+   "type": 129,
+   "type_name": "EVT_HELLO",
+   "sequence": 12,
+   "payload": "0100060288ff9600ff5901b004",
+   "wire": "074c520601810c020d020106060288ff9608ff5901b00490df00"
+  },
+  {
+   "name": "radar ack select ok",
+   "node": 1,
+   "type": 130,
+   "type_name": "EVT_ACK",
+   "sequence": 13,
+   "payload": "0500",
+   "wire": "074c520601820d02020205038ad100"
+  },
+  {
+   "name": "radar ack single measure refused",
+   "node": 1,
+   "type": 130,
+   "type_name": "EVT_ACK",
+   "sequence": 14,
+   "payload": "0803",
+   "wire": "074c520601820e0202050803555900"
+  },
+  {
+   "name": "radar status scanning",
+   "node": 1,
+   "type": 131,
+   "type_name": "EVT_STATUS",
+   "sequence": 15,
+   "payload": "0201010600",
+   "wire": "074c520601830f0205050201010603679a00"
+  },
+  {
+   "name": "radar status locked",
+   "node": 1,
+   "type": 131,
+   "type_name": "EVT_STATUS",
+   "sequence": 16,
+   "payload": "0401000e00",
+   "wire": "074c52060183100205030401020e03d12200"
+  },
+  {
+   "name": "radar status locked with overflow",
+   "node": 1,
+   "type": 131,
+   "type_name": "EVT_STATUS",
+   "sequence": 17,
+   "payload": "0401000e01",
+   "wire": "074c52060183110205030401050e01d3d900"
+  },
+  {
+   "name": "radar grid empty",
+   "node": 1,
+   "type": 141,
+   "type_name": "EVT_OBSTACLE_GRID",
+   "sequence": 18,
+   "payload": "6500000000",
+   "wire": "074c5206018d120205026501010103743b00"
+  },
+  {
+   "name": "radar grid 3",
+   "node": 1,
+   "type": 141,
+   "type_name": "EVT_OBSTACLE_GRID",
+   "sequence": 19,
+   "payload": "660000000103",
+   "wire": "074c5206018d13020602660101050103ba9900"
+  },
+  {
+   "name": "radar grid 3 7",
+   "node": 1,
+   "type": 141,
+   "type_name": "EVT_OBSTACLE_GRID",
+   "sequence": 20,
+   "payload": "04030201020307",
+   "wire": "074c5206018d1402070a04030201020307976c00"
+  },
+  {
+   "name": "radar grid all 25",
+   "node": 1,
+   "type": 141,
+   "type_name": "EVT_OBSTACLE_GRID",
+   "sequence": 21,
+   "payload": "6700000019000102030405060708090a0b0c0d0e0f101112131415161718",
+   "wire": "074c5206018d15021e0267010102191b0102030405060708090a0b0c0d0e0f101112131415161718d2a600"
+  },
+  {
+   "name": "radar persisted, no grid",
+   "node": 1,
+   "type": 142,
+   "type_name": "EVT_PERSISTED_STATE",
+   "sequence": 22,
+   "payload": "01000100000001000000009600ca08000000960096000000000000000000000000",
+   "wire": "074c5206018e1602210201020101010201010101029603ca080101029602960101010101010101010101036a5f00"
+  },
+  {
+   "name": "radar persisted, grids 3 7",
+   "node": 1,
+   "type": 142,
+   "type_name": "EVT_PERSISTED_STATE",
+   "sequence": 23,
+   "payload": "03000200010002000001028c00d408441600a0008c0080430000000000000000000307",
+   "wire": "074c5206018e1702230203020202010202010401028c05d408441602a0028c0380430101010101010101050307626700"
+  },
+  {
+   "name": "radar error need zone",
+   "node": 1,
+   "type": 138,
+   "type_name": "EVT_ERROR",
+   "sequence": 24,
+   "payload": "0a0800",
+   "wire": "074c5206018a180203030a0803930e00"
+  },
+  {
+   "name": "largest payload, no zero bytes",
+   "node": 1,
+   "type": 133,
+   "type_name": "EVT_SCAN_POINTS",
+   "sequence": 25,
+   "payload": "0102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9fa0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebfc0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedfe0",
+   "wire": "074c520601851902e0e30102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9fa0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebfc0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedfe0538000"
+  },
+  {
+   "name": "largest payload, all zero bytes",
+   "node": 1,
+   "type": 133,
+   "type_name": "EVT_SCAN_POINTS",
+   "sequence": 26,
+   "payload": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+   "wire": "074c520601851a02e0010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010103902d00"
+  }
+ ]
+}

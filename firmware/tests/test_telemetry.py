@@ -157,7 +157,8 @@ def pack_case(config, step, status, port_accepted=0xFFFFFFFF):
     w.append(len(tb))
     w += tb
     w += [status.get("drill", 0), status.get("follow_state", 0),
-          status.get("follow_reached", 0), port_accepted & 0xFFFFFFFF]
+          status.get("follow_reached", 0), status.get("radar_scans", 0),
+          status.get("route_scan", 0), port_accepted & 0xFFFFFFFF]
     return b"".join(U32(v) for v in w)
 
 
@@ -249,6 +250,8 @@ def _gen_status(rng, step_no):
         "drill": _pick(rng, [0, 0, 1, 6, 7]),
         "follow_state": _pick(rng, [0, 1, 2, 3, 4, 5]),
         "follow_reached": rng.randrange(0, 40),
+        "radar_scans": rng.randrange(0, 5),
+        "route_scan": rng.randrange(0, 5),
         "now_ms": step_no * 10,
     }
     return st

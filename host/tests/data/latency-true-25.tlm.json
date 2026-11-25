@@ -1,7 +1,7 @@
 {
-  "bytes": 2295411,
-  "commit": "0470899a2a789b3c7a70c03729ad79cba6d4ea6a",
-  "config_id": "E92C8439",
+  "bytes": 2320612,
+  "commit": "79473a04c4a872fdd9ad5e054996b57d42397960",
+  "config_id": "EE0B8356",
   "configure": {
     "camera.cx": 319.5,
     "camera.cy": 179.5,
@@ -22,7 +22,7 @@
     "telemetry_level": 2
   },
   "drill": 0,
-  "frames": 28035,
+  "frames": 27875,
   "parse_errors": 0,
   "scenario": {
     "fault": "",
@@ -32,13 +32,16 @@
     "imu": {},
     "max_ms": 400000,
     "plant": {},
+    "radar": {},
     "seed": 0,
+    "site": {},
     "start": [
       0.0,
       0.0,
       0.0
     ],
     "start_delay_ms": 0,
+    "stop_at_stage": null,
     "task": "521+231+125+312",
     "vision": {
       "enabled": true,
@@ -47,7 +50,7 @@
     },
     "zone": 1
   },
-  "sha256": "caf0cf1af82c9c7dfeac6cf9d683e350aff72f546c3bde35c89f29e23c934bdd",
+  "sha256": "36b95b814591f1e63302a3c9b5f06db9a834e5a7901682f807c71f7e488ce4c7",
   "source": "host",
   "telemetry_level": 2
 }

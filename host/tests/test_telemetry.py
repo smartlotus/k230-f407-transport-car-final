@@ -75,7 +75,7 @@ class DecodeTests(unittest.TestCase):
         self.assertEqual(len(d["s_fields"]), len(tlm.S_NAMES))
         self.assertIsNone(d["s_fields"][-1])
         self.assertEqual(d["s_fields"][-2], vals[-2])
-        self.assertNotIn("qr_search", tlm.decode_line(frames[0]))
+        self.assertNotIn("route_scan", tlm.decode_line(frames[0]))
         frames, errors = tlm.parse_stream(_mkline(["S", 1] + vals[:64]))
         self.assertEqual(errors, [])
         self.assertIsNone(tlm.frame_dict(frames[0])["s_fields"][-1])

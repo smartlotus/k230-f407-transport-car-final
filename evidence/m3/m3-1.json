@@ -1,0 +1,294 @@
+{
+ "task": "m3-1",
+ "note": "Core radar client speaks radar protocol v6 (docs/contracts/radar-v6.md): DISABLED -> HELLO -> SELECT -> READ -> SCAN -> READY -> FAULT over the COBS/CRC 'LR' wire format. Car integration: route rebuilt for every accepted scan (route_scan tracks which scan built it); a failed/unroutable scan in BOOT/READY re-arms CMD_SINGLE_MEASURE ~every 3 s; the start button arms a fresh rescan concurrent with launch phases 1-2 and launch phase 3 holds departure until the scan lands or launch.radar_scan_timeout_ms expires, committing only on a successful build so a failed rescan keeps the boot route; mission_started() parks the radar and in.radar_ready/fb.enabled stop consulting radar state once round_id is set. CarStatus/S frame/status line gain radar_scans and route_scan (both u16). self_check reports ROUTE ahead of BIAS for non-drill cars (a missing/unroutable scan must not point at the gyro; bias learning only starts at the first route's Loc_Reset) and applies the radar condition only before the round starts. New host/tools/radar_decode.py decodes --f407/--radar/--log/--tlm captures, R-side named checks hello_answered/protocol_6/zone_selected/persisted_read/scan_acked/grid_received/locked_status, n/a only without R data. Config adds radar_node=1, radar_baud=115200 (DATASHEET), launch.radar_rescan=1, launch.radar_scan_timeout_ms=6000 (ASSUMED); config_id c478259b -> ee0b8356 (182 -> 186 values, 21 UNKNOWN). Third round: bench tools for runbook RB-H8 (host/tools/radar_probe.py runs the same C client on a PC against a real radar, radar_sim.py plays the radar for an F407, radar_capture.py records both directions); the core-client harness moved from firmware/tests to firmware/host/radar_host.c and host/sim/kin/radar_client.py so tools can use it.",
+ "branch": "ops/m3-1",
+ "base_commit": "79473a0",
+ "commits_first_round": [
+  "aaab28b",
+  "0f27de7",
+  "bc4e0d1",
+  "a3d14b2",
+  "9b05129",
+  "be716e7"
+ ],
+ "commits_rework": [
+  "97b2634",
+  "ff42bf8",
+  "270f95e",
+  "3846c54"
+ ],
+ "lead_changes": {
+  "host/sim/kin/radar_peer.py": "the device model no longer stores an illegal grid list (id 25/0xFF) as its persisted record - it was the peer's bug that forced the relaxed valid_persisted(); strict ids<=24 restored, two cases added to test_illegal_persisted_events",
+  "firmware/tests/test_radar_v6.py": "two tests locate the FAULT retry on the wire instead of a sampled HELLO state; new test_zone_confirmation_before_the_select_command_is_sent_does_not_count",
+  "firmware/core/radar/Radar.c": "hello-defer removed (valid EVT_HELLO connects immediately, FAULT->HELLO is a plain advance(), private 'connected' field dropped); SELECT confirm hello counts only after link->sent",
+  "host/tools/radar_probe.py": "--scans counts the first scan (a default run makes the radar write its flash twice, not three times); the first scan is reported with its duration; serial open errors and a bad node exit with code 2"
+ },
+ "verification": [
+  {
+   "command": "python3.11 -B tools/run.py test --suite firmware",
+   "exit_code": 0,
+   "result": "Ran 333 tests, OK"
+  },
+  {
+   "command": "python3.11 -B tools/run.py test --suite host",
+   "exit_code": 0,
+   "result": "Ran 190 tests, OK (skipped=4)",
+   "note": "rerun by the lead on the final tree (full tools/run.py test, exit 0: firmware 333, firmware-legacy 12, k230 115 skipped 3, host 190 skipped 4)"
+  },
+  {
+   "command": "python3.11 -B tools/run.py test --suite k230",
+   "exit_code": 0,
+   "result": "Ran 115 tests, OK (skipped=3)"
+  },
+  {
+   "command": "python3.11 -B tools/run.py test --suite firmware-legacy",
+   "exit_code": 0,
+   "result": "ALL SUITES PASSED (12)"
+  },
+  {
+   "command": "python3.11 -B tools/run.py gen-config --check",
+   "exit_code": 0,
+   "result": "config_id ee0b8356, 186 values, 21 UNKNOWN"
+  },
+  {
+   "command": "python3.11 -B tools/import_legacy.py --verify",
+   "exit_code": 0,
+   "result": "errors []; 'Bidirectional radar UART capture and installed firmware identification' MISSING (per brief)"
+  },
+  {
+   "command": "python3.11 -B host/tools/lane_audit.py --check",
+   "exit_code": 0
+  },
+  {
+   "command": "python3.11 -B host/tools/edge_audit.py --check",
+   "exit_code": 0
+  },
+  {
+   "command": "python3.11 -B -m host.tools.gen_radar_vectors --check",
+   "exit_code": 0,
+   "result": "27 vectors up to date"
+  },
+  {
+   "command": "docker run --rm -v $PWD:/src -w /src k230-f407-host-gcc python -B tools/run.py test --suite firmware",
+   "exit_code": 0,
+   "result": "Ran 333 tests, OK, ALL SUITES PASSED",
+   "note": "run by the implementer at dccca05; firmware/ is unchanged after that commit"
+  },
+  {
+   "command": "docker run --rm -v $PWD:/src -w /src k230-f407-host-gcc python -B tools/run.py test --suite host",
+   "exit_code": 0,
+   "result": "Ran 190 tests, OK (skipped=4), ALL SUITES PASSED",
+   "note": "rerun by the lead on the final tree"
+  },
+  {
+   "command": "python3.11 -B tools/run.py build arm",
+   "exit_code": 0,
+   "result": "arm-none-eabi-gcc 13.2.1 via k230-f407-arm-build",
+   "note": "run by the implementer at dccca05; FLASH 112168 B, RAM 51056 B; firmware/ is unchanged after that commit"
+  }
+ ],
+ "arm_size": {
+  "before": {
+   "source": "evidence/m5/blender-round-traces/close-confirmation-build.json",
+   "commit": "721cdda",
+   "flash_text_and_data_bytes": 111112,
+   "ram_bytes": 48184
+  },
+  "after": {
+   "flash_text_and_data_bytes": 112168,
+   "ram_bytes": 51056,
+   "delta_flash": 1056,
+   "delta_ram": 2872
+  }
+ },
+ "nominal_audit_elapsed_ms": {
+  "note": "python3.11 -B tools/run.py sim audit --json /tmp/audit.json; all six equal to the main baseline",
+  "1-none": 70340,
+  "1-3": 76460,
+  "1-3-7": 86170,
+  "2-none": 70310,
+  "2-3": 70520,
+  "2-3-7": 75260
+ },
+ "mutations": [
+  {
+   "id": "M1",
+   "mutation": "HELLO retry interval x8",
+   "detected_by": "test_radar_v6 (3 failures)",
+   "reverted": true
+  },
+  {
+   "id": "M2",
+   "mutation": "overflow rescan retry limit +5",
+   "detected_by": "test_radar_v6 (1 failure)",
+   "reverted": true
+  },
+  {
+   "id": "M3",
+   "mutation": "persisted grid-id check skipped when the valid flag is set (p[9] != 0 || valid_grids)",
+   "detected_by": "test_radar_v6::test_illegal_persisted_events new cases (1 failure)",
+   "reverted": true
+  },
+  {
+   "id": "M4",
+   "mutation": "SELECT confirmation accepted before the command is sent (link->sent guard dropped)",
+   "detected_by": "INITIALLY ESCAPED - link->ack is sent-gated too, so the stale event could only pair with the real ACK invisibly; added test_select_ack_cannot_pair_with_a_hello_from_before_the_command which feeds an early hello then the real select ACK with no confirm hello (READ vs SELECT)",
+   "reverted": true
+  },
+  {
+   "id": "M5",
+   "mutation": "grid event id bound 24 -> 25",
+   "detected_by": "test_radar_v6 (3 failures)",
+   "reverted": true
+  },
+  {
+   "id": "M6",
+   "mutation": "sequence wrap ==0 -> >1",
+   "detected_by": "test_radar_v6 (2 failures)",
+   "reverted": true
+  },
+  {
+   "id": "M7",
+   "mutation": "Radar_Park call removed from launch_finish()",
+   "detected_by": "test_car_radar (car wrote radar frames after departure)",
+   "reverted": true
+  },
+  {
+   "id": "M8",
+   "mutation": "rescan arming at button accept skipped",
+   "detected_by": "test_car_radar (5 failures)",
+   "reverted": true
+  },
+  {
+   "id": "M9",
+   "mutation": "BOOT/READY rescan retry removed",
+   "detected_by": "test_car_radar::test_unroutable_boot_scan_retries (stuck BOOT)",
+   "reverted": true
+  },
+  {
+   "id": "M10",
+   "mutation": "commit_route returns false on success / commits scratch on failure",
+   "detected_by": "test_car_radar (9 failures)",
+   "reverted": true
+  },
+  {
+   "id": "M11",
+   "mutation": "self-check radar condition applied after the round started (round_id == 0 dropped)",
+   "detected_by": "test_car_radar::test_scan_timeout_falls_back_to_boot_route new assertNotIn('ROUTE', run_checks)",
+   "reverted": true
+  },
+  {
+   "id": "M12",
+   "mutation": "ROUTE/BIAS self-check order swapped back",
+   "detected_by": "test_car_core::test_silent_radar_never_leaves_boot + test_unroutable_boot_scan_retries (2 failures)",
+   "reverted": true
+  },
+  {
+   "id": "M13",
+   "mutation": "chunks_tlm takes step time from the last S field (route_scan)",
+   "detected_by": "test_radar_decode::test_tlm_scan_duration_and_timestamps (scan_ms == [1, 1])",
+   "reverted": true
+  },
+  {
+   "id": "M14",
+   "mutation": "zone_selected ignores the refused result byte",
+   "detected_by": "INITIALLY ESCAPED - the truncated capture had no z12 hello after the refused ACK; test rewritten with a boot_zone=1 peer and truncation extended to the post-refusal hello (zone_selected True vs False)",
+   "reverted": true
+  }
+ ],
+ "changed_expectations": [
+  {
+   "file": "firmware/tests/test_car_core.py::test_silent_radar_never_leaves_boot",
+   "old": "radar cycles HELLO<->FAULT; selfcheck BIAS",
+   "new": "radar is exactly HELLO on every tick (nothing fails while nobody answers); selfcheck exactly ROUTE; BOOT throughout",
+   "reason": "hello-defer removed (lead change) + ROUTE outranks BIAS (rework 1.5b)"
+  },
+  {
+   "file": "firmware/tests/test_car_core.py::test_radar_loss_after_ready_faults_link",
+   "old": "radar loss after READY faulted the mission link",
+   "new": "removed (first round); silent-after-departure case in test_car_radar.py asserts DONE + no car frames on the wire",
+   "reason": "radar parked at mission start"
+  },
+  {
+   "file": "host/tests/test_import_manifest.py",
+   "old": "'Radar peer headers ... or a wire capture' PARTIAL",
+   "new": "'Radar v6 client headers radar_v6.h, radar_startup.h, path_plan.h' IMPORTED and 'Bidirectional radar UART capture and installed firmware identification' MISSING",
+   "reason": "manifest entry renamed by the header import (per brief)"
+  },
+  {
+   "file": "firmware/tests/test_mission_status.py",
+   "old": "comment 'ROUTE sits after BIAS'; _assert_fault allowed {None, BIAS, name}",
+   "new": "order CONFIG,ESTOP,WHEEL,IMU,ROUTE,BIAS,VISION,ARM,TOOL; _assert_fault allows exactly the checks ordered before the target",
+   "reason": "ROUTE now outranks BIAS for non-drill cars"
+  },
+  {
+   "file": "S-frame tail (test_telemetry.py x2, test_loc_update_edges_integration.py, telemetry.md, telemetry_host.c, telemetry.py)",
+   "old": "...selfcheck,launch,qr_search",
+   "new": "...selfcheck,launch,qr_search,radar_scans,route_scan",
+   "reason": "two new status fields appended"
+  },
+  {
+   "file": "host/tests/data/*.tlm(+json) x4",
+   "old": "old radar dialect records",
+   "new": "re-recorded under v6; test_calib_latency holds tolerances",
+   "reason": "wire dialect changed"
+  },
+  {
+   "file": "host/tests/test_radar_decode.py::test_tlm_record_radar_direction_only",
+   "old": "scan_acked n/a for --tlm",
+   "new": "all seven checks decided from R frames alone, all pass",
+   "reason": "checks reworked to be R-side decidable per rework item 3.3"
+  }
+ ],
+ "deviations": [
+  "Two listed mutations initially escaped (M4 sent-guard, M14 refused-select result byte) and were made detectable only by strengthening the tests: M4 is load-bearing only against a stale-hello/real-ack pairing (link->ack is itself sent-gated), M14 only against a z12 hello following a refused ACK. The added cases are in test_radar_v6.py and test_radar_decode.py.",
+  "firmware suite count 333 vs main baseline 257: branch base carried the lead's radar suites and this round adds test_car_radar(9) + one select-ack case; host 181 vs 170: +11 decode tests net of merges.",
+  "k230/app/config_gen.py regenerated by gen-config (config_id ee0b8356), committed separately in the first round."
+ ],
+ "not_verified": [
+  "No real radar: every device behaviour in docs/contracts/radar-v6.md section 5 is an assumption taken from what the original client expects. Runbook RB-H8 replaces them.",
+  "The mapping from radar grid ids to lanes and the match between the radar's stored zone poses and this car's start pose were not checked against a field.",
+  "STM32 radar UART is not bound (board.radar_uart is UNKNOWN, so the board configuration keeps the radar disabled).",
+  "The M5-2 Blender rounds were not rerun on this change. The device model scans instantly by default, so nominal timing is unchanged in the kin rig; a real scan adds the times in lead_verification.rescan_cost_ms.",
+  "radar_probe, radar_sim and radar_capture were exercised with fake ports only; no serial port was opened (pyserial is not installed in the test interpreter).",
+  "Old telemetry records cannot be replayed byte-exactly on this firmware (radar traffic and two S-frame fields changed)."
+ ],
+ "commits_tools": [
+  "0a12e6e",
+  "6c5d88f",
+  "dccca05"
+ ],
+ "lead_verification": {
+  "reference": "The unmodified original client (docs/hardware/radar/original/radar_v6.c, radar_startup.c, path_plan.c) builds for the host behind a HAL shim with -Wall -Wextra -Werror on Apple clang 21 and GCC 12, and completes its startup against the device model in all 144 combinations of zone, device boot zone, grids, scan duration, event order and heartbeat answer.",
+  "silent_radar_probe": "25 s kin-rig run with a silent radar: the only (radar, selfcheck, state) triple observed was (HELLO, BIAS, BOOT) before the self-check reorder; after it the test pins (HELLO, ROUTE, BOOT) on every tick.",
+  "recover_after_mute": "radar muted at READY, unmuted at the BOOT drop: READY again 520 ms after the unmute (no second bias wait).",
+  "six_audit_elapsed_ms": "rerun by the lead on 5059c5e: 70340, 76460, 86170, 70310, 70520, 75260, all DONE and clean",
+  "rescan_cost_ms": {
+   "note": "kin rig, grids [3], extra round time against launch.radar_rescan = 0; the simulated arm expands instantly, so a real expand hides part of this",
+   "scan_0": {
+    "zone1": 0,
+    "zone2": 0,
+    "zone1_vision": 0,
+    "zone2_vision": 0
+   },
+   "scan_1400": {
+    "zone1": 1400,
+    "zone2": 1400,
+    "zone1_vision": 1210,
+    "zone2_vision": 0
+   },
+   "scan_2600": {
+    "zone1": 2600,
+    "zone2": 2600,
+    "zone1_vision": 2410,
+    "zone2_vision": 1100
+   },
+   "scan_4000": {
+    "zone1": 4000,
+    "zone2": 4000,
+    "zone1_vision": 3810,
+    "zone2_vision": 2500
+   }
+  }
+ }
+}

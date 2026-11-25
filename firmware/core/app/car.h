@@ -26,11 +26,15 @@ typedef struct { float ax_mm, ay_mm, bx_mm, by_mm, clearance_mm; } LaneSegment;
 typedef struct { LaneSegment v[CAR_LANE_MAX]; uint8_t count; } LaneTable;
 
 /* M3-4 launch: expand the arm to the drive view, then (when the camera is
- * valid) wait for one accepted visual update before Mission_Start. */
+ * valid) wait for one accepted visual update before Mission_Start.
+ * M3-1: a fresh grid scan may also run concurrently; the launch then waits in
+ * phase 3 until the result or radar_scan_timeout_ms arrives. */
 typedef struct {
     uint32_t expand_timeout_ms;
     uint32_t start_fix_timeout_ms;
     uint8_t start_fix_required;         /* 1 faults NO_FIX instead of departing */
+    uint8_t radar_rescan;               /* nonzero: rescan when the start button is accepted */
+    uint32_t radar_scan_timeout_ms;     /* launch keeps the old route past this */
 } LaunchConfig;
 
 typedef struct {
@@ -157,8 +161,10 @@ typedef struct {
     uint32_t fix_edge;                  /* accepted edge observations (M2-6a) */
     uint8_t picks, places;              /* display counters (M3-3, 02 section 5.9) */
     uint8_t selfcheck;                  /* first failed READY check, SELF_OK when clear */
-    uint8_t launch;                     /* 0 none, 1 expand, 2 wait-fix (M3-4) */
+    uint8_t launch;                     /* 0 none, 1 expand, 2 wait-fix (M3-4), 3 radar scan wait (M3-1) */
     uint8_t qr_search;                  /* 0 not searching, else QR offset index + 1 (M3-2) */
+    uint16_t radar_scans;               /* accepted grid scans since Radar_Begin (M3-1) */
+    uint16_t route_scan;                /* radar_scans value the current route was built from, 0 none */
 } CarStatus;
 
 void Car_Init(const CarConfig *config, const CarPorts *ports);

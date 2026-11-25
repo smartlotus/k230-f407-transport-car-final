@@ -25,6 +25,7 @@ DEFAULT = {
     "imu": {},
     "vision": {"enabled": False, "pixel_sigma": 0.0},
     "site": {},
+    "radar": {},
     "start": [0.0, 0.0, 0.0],
     "start_delay_ms": 0,
     "stop_at_stage": None,
@@ -74,6 +75,7 @@ VISION_KEYS = frozenset({
     "edge_false_rate", "edge_score"})
 SITE_KEYS = frozenset({"qr_dy_mm", "qr_view_half_mm", "raw_dx_mm",
                        "qr_board_y_mm"})
+RADAR_KEYS = frozenset({"scan_ms", "heartbeat_ack", "status_period_ms", "boot_zone"})
 
 _MASK = None
 _HALF_W = None
@@ -138,6 +140,12 @@ def _validate(spec):
     for key in (site_in or {}):
         if key not in SITE_KEYS:
             raise ValueError("unknown site key " + str(key))
+    radar_in = spec.get("radar")
+    if radar_in is not None and not isinstance(radar_in, dict):
+        raise ValueError("radar must be a mapping")
+    for key in (radar_in or {}):
+        if key not in RADAR_KEYS:
+            raise ValueError("unknown radar key " + str(key))
     if spec.get("stop_at_stage") is not None and (
             not isinstance(spec["stop_at_stage"], int)
             or not 1 <= spec["stop_at_stage"] <= 7):
@@ -213,7 +221,7 @@ def run_scenario(spec, record=None, *, feature_factory=None):
     rig = Rig(zone=zone, grids=grids, fault=str(full["fault"]),
               configure=configure, plant_kwargs=plant_kw,
               imu=imu, start_offset=tuple(float(v) for v in full["start"]),
-              task=str(full["task"]), site=full["site"])
+              task=str(full["task"]), site=full["site"], radar=full["radar"])
     if vision_on:
         factory = feature_factory or LandmarkFeatures
         rig.features = factory(rig, vision=vision_in, seed=seed)

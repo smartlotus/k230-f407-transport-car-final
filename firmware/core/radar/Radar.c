@@ -1,16 +1,23 @@
 #include "Radar.h"
 #include <string.h>
 
-#define STARTUP_TIMEOUT_MS 20000u
-#define RESPONSE_TIMEOUT_MS 8000u
-#define HEARTBEAT_MS 500u
-#define LINK_TIMEOUT_MS 5000u
-#define MAX_PAYLOAD 250u
-#define OVERHEAD 11u
+/* Radar protocol v6 client. Contract: docs/contracts/radar-v6.md.
+ * Frame envelope, COBS and counters count exactly like the original client's
+ * link_decoder_feed() / decode_message() (firmware/tests/c/radar_ref). */
 
 static uint16_t read16(const uint8_t *p)
 {
     return (uint16_t)p[0] | ((uint16_t)p[1] << 8);
+}
+
+static int16_t read16s(const uint8_t *p)
+{
+    return (int16_t)read16(p);
+}
+
+static uint32_t read32(const uint8_t *p)
+{
+    return (uint32_t)read16(p) | ((uint32_t)read16(p + 2) << 16);
 }
 
 static void write16(uint8_t *p, uint16_t v)
@@ -19,7 +26,6 @@ static void write16(uint8_t *p, uint16_t v)
     p[1] = (uint8_t)(v >> 8);
 }
 
-/* CRC-16/CCITT-FALSE and COBS envelope follow radar_v6.c. */
 static uint16_t crc16(const uint8_t *p, size_t bytes)
 {
     uint16_t crc = 0xffffu;
@@ -32,237 +38,448 @@ static uint16_t crc16(const uint8_t *p, size_t bytes)
     return crc;
 }
 
+/* ------------------------------------------------------------------ codec */
 size_t Radar_Encode(uint8_t version, uint8_t node, uint8_t type, uint16_t sequence,
-                    const uint8_t *payload, uint16_t bytes, uint8_t *wire, size_t capacity)
+                    const uint8_t *payload, uint16_t bytes, uint8_t *wire,
+                    size_t capacity)
 {
-    if (!wire || bytes > MAX_PAYLOAD || (bytes && !payload) || capacity < 3u) return 0;
-    uint8_t raw[MAX_PAYLOAD + OVERHEAD] = {'L', 'R', version, node, type};
+    if (!wire || bytes > RADAR_V6_MAX_PAYLOAD || node > RADAR_V6_MAX_NODE ||
+        (bytes && !payload)) {
+        return 0;
+    }
+    uint8_t raw[RADAR_V6_MAX_RAW] = {'L', 'R', version, node, type};
     write16(raw + 5, sequence);
     write16(raw + 7, bytes);
     if (bytes) memcpy(raw + 9, payload, bytes);
-    write16(raw + 9u + bytes, crc16(raw, 9u + bytes));
+    const size_t raw_len = 9u + bytes;
+    write16(raw + raw_len, crc16(raw, raw_len));
+    const size_t frame_len = raw_len + 2u;
 
-    size_t pos = 1u;
-    size_t code_pos = 0u;
-    uint8_t code = 1u;
-    for (size_t i = 0; i < (size_t)bytes + OVERHEAD; ++i) {
-        if (pos + 1u >= capacity) return 0;
+    /* Encoded size: every byte emits one output byte, plus one extra code byte
+     * per 254-byte run closure and the trailing delimiter. */
+    size_t extra = 0u;
+    uint8_t run = 1u;
+    for (size_t i = 0; i < frame_len; ++i) {
         if (raw[i] == 0u) {
-            wire[code_pos] = code;
-            code_pos = pos++;
+            run = 1u;
+        } else if (++run == 0xffu) {
+            ++extra;
+            run = 1u;
+        }
+    }
+    if (capacity < frame_len + extra + 2u) return 0;
+
+    size_t pos = 1u, code_at = 0u;
+    uint8_t code = 1u;
+    wire[0] = 0u;
+    for (size_t i = 0; i < frame_len; ++i) {
+        if (raw[i] == 0u) {
+            wire[code_at] = code;
+            code_at = pos++;
+            wire[code_at] = 0u;
             code = 1u;
         } else {
             wire[pos++] = raw[i];
-            if (++code == 255u) {
-                if (pos + 1u >= capacity) return 0;
-                wire[code_pos] = code;
-                code_pos = pos++;
+            if (++code == 0xffu) {
+                wire[code_at] = code;
+                code_at = pos++;
+                wire[code_at] = 0u;
                 code = 1u;
             }
         }
     }
-    wire[code_pos] = code;
-    wire[pos++] = 0;
+    wire[code_at] = code;
+    wire[pos++] = 0u;
     return pos;
 }
 
-static size_t decode(const uint8_t *input, size_t len, uint8_t *raw, size_t capacity)
+bool Radar_Decode(const uint8_t *block, size_t length, uint8_t *raw, size_t capacity,
+                  RadarFrame *out)
 {
-    size_t in = 0u, out = 0u;
-    while (in < len) {
-        const uint8_t code = input[in++];
+    size_t in = 0u, o = 0u;
+    while (in < length) {
+        const uint8_t code = block[in++];
         const size_t count = (size_t)code - 1u;
-        if (!code || count > len - in || count > capacity - out) return 0;
-        memcpy(raw + out, input + in, count);
-        out += count;
+        if (!code || count > length - in || count > capacity - o) return false;
+        memcpy(raw + o, block + in, count);
+        o += count;
         in += count;
-        if (code != 255u && in < len) {
-            if (out == capacity) return 0;
-            raw[out++] = 0u;
+        if (code != 0xffu && in < length) {
+            if (o >= capacity) return false;
+            raw[o++] = 0u;
         }
     }
-    return out;
-}
-
-static bool unique_ids(const uint8_t *ids, size_t count)
-{
-    for (size_t i = 0; i < count; ++i) {
-        for (size_t j = 0; j < i; ++j) {
-            if (ids[i] == ids[j]) return false;
-        }
+    if (o < 11u || raw[0] != 'L' || raw[1] != 'R' || raw[2] != RADAR_V6_VERSION ||
+        raw[3] > RADAR_V6_MAX_NODE) {
+        return false;
+    }
+    const uint16_t bytes = read16(raw + 7);
+    if (bytes > RADAR_V6_MAX_PAYLOAD || o != 11u + bytes) return false;
+    if (crc16(raw, 9u + bytes) != read16(raw + 9u + bytes)) return false;
+    if (out) {
+        out->node = raw[3];
+        out->type = raw[4];
+        out->sequence = read16(raw + 5);
+        out->bytes = bytes;
+        out->payload = raw + 9;
     }
     return true;
 }
 
-bool Radar_Begin(RadarStartup *link, const RadarProfile *profile, uint32_t now)
+/* ------------------------------------------------------------------ state */
+static bool connected(const RadarStartup *link)
 {
-    memset(link, 0, sizeof(*link));
-    if (!profile || !profile->confirmed || profile->node < 1u || profile->node > 254u ||
-        (profile->zone != 1u && profile->zone != 2u)) return false;
-    const uint8_t commands[] = {profile->hello_cmd, profile->select_cmd, profile->read_cmd,
-                                profile->scan_cmd, profile->heartbeat_cmd};
-    const uint8_t events[] = {profile->hello_evt, profile->ack_evt, profile->saved_evt,
-                              profile->grid_evt, profile->status_evt, profile->error_evt};
-    if (!unique_ids(commands, sizeof(commands)) || !unique_ids(events, sizeof(events))) return false;
-    link->profile = *profile;
-    link->state = RADAR_HELLO;
-    link->started_ms = now;
-    link->last_rx_ms = now;
-    link->next_sequence = 1u;
-    return true;
+    return link->state >= RADAR_SELECT && link->state <= RADAR_READY;
 }
 
-static uint8_t command(const RadarStartup *link)
+static uint8_t transaction_command(const RadarStartup *link)
 {
     switch (link->state) {
-    case RADAR_HELLO: return link->profile.hello_cmd;
-    case RADAR_SELECT: return link->profile.select_cmd;
-    case RADAR_READ: return link->profile.read_cmd;
-    case RADAR_SCAN: return link->profile.scan_cmd;
-    default: return link->profile.heartbeat_cmd;
+    case RADAR_SELECT: return RADAR_CMD_SELECT_ZONE;
+    case RADAR_READ: return RADAR_CMD_GET_PERSISTED_STATE;
+    default: return RADAR_CMD_SINGLE_MEASURE;
     }
 }
 
-size_t Radar_Prepare(RadarStartup *link, uint32_t now, uint8_t *wire, size_t capacity)
+static bool transaction_done(const RadarStartup *link)
 {
-    if (link->state == RADAR_DISABLED || link->state == RADAR_FAULT) return 0;
-    if ((link->state != RADAR_READY && now - link->started_ms >= STARTUP_TIMEOUT_MS) ||
-        (link->state == RADAR_READY && now - link->last_rx_ms >= LINK_TIMEOUT_MS) ||
-        (link->sent && link->state >= RADAR_SELECT && link->state <= RADAR_SCAN &&
-         now - link->tx_ms >= RESPONSE_TIMEOUT_MS)) {
-        Radar_TransportLoss(link);
-        return 0;
-    }
-    if (link->state == RADAR_READY && now - link->heartbeat_ms < HEARTBEAT_MS) return 0;
-    if (link->state == RADAR_HELLO && link->sent && now - link->tx_ms < 200u) return 0;
-    if (link->state >= RADAR_SELECT && link->state <= RADAR_SCAN && link->sent) return 0;
-    const uint8_t bytes = link->state == RADAR_SELECT ? 1u : 0u;
-    return Radar_Encode(link->profile.version, link->profile.node, command(link),
-                        link->next_sequence, &link->profile.zone, bytes, wire, capacity);
+    if (link->state == RADAR_SCAN) return link->event && link->locked;
+    return link->event;
 }
 
-void Radar_Sent(RadarStartup *link, uint32_t now)
+static void record(RadarStartup *link, uint8_t kind, uint8_t code, uint16_t detail)
 {
-    if (++link->next_sequence == 0u) link->next_sequence = 1u;
-    if (link->state == RADAR_READY) {
-        link->heartbeat_ms = now;
-    } else {
-        link->sent = true;
-        link->tx_ms = now;
-    }
+    link->error_kind = kind;
+    link->error_code = code;
+    link->error_detail = detail;
+    link->error_state = (uint8_t)link->state;
+}
+
+static void fail(RadarStartup *link, uint8_t kind, uint8_t code, uint16_t detail,
+                 uint32_t now)
+{
+    record(link, kind, code, detail);
+    ++link->failures;
+    if (kind == RADAR_ERR_LINK_LOST) ++link->link_drops;
+    link->state = RADAR_FAULT;
+    link->retry_ms = now;
+    link->pending = 0u;
+    link->sent = link->ack = link->event = link->locked = false;
+    link->overflow_retries = 0u;
 }
 
 static void advance(RadarStartup *link, RadarState next)
 {
     link->state = next;
-    link->sent = false;
-    link->ack = false;
-    link->event = false;
-    link->locked = false;
+    link->pending = 0u;
+    link->sent = link->ack = link->event = link->locked = link->lock_overflow = false;
+}
+
+static void connect_hello(RadarStartup *link, uint32_t now)
+{
+    /* Heartbeat and probe periods start at the moment of connecting. */
+    link->heartbeat_ms = link->probe_ms = now;
+    advance(link, link->hello.zone == link->profile.zone ? RADAR_READ : RADAR_SELECT);
+}
+
+static bool valid_hello(const RadarFrame *f)
+{
+    return f->bytes == 13u;
+}
+
+static bool valid_status(const RadarFrame *f)
+{
+    const uint8_t *p = f->payload;
+    return f->bytes == 5u && p[2] <= 1u && p[4] <= 1u;
 }
 
 static bool valid_grids(const uint8_t *ids, uint8_t count)
 {
     if (count > NAVIGATION_MAX_GRIDS) return false;
     for (uint8_t i = 0u; i < count; ++i) {
-        if (ids[i] >= NAVIGATION_MAX_GRIDS) return false;
+        if (ids[i] > 24u) return false;
     }
     return true;
 }
 
-static void receive(RadarStartup *link, const uint8_t *raw, size_t len, uint32_t now)
+static bool valid_grid_event(const RadarFrame *f)
 {
-    const RadarProfile *profile = &link->profile;
-    const uint16_t bytes = len >= OVERHEAD ? read16(raw + 7) : 0u;
-    if (len < OVERHEAD || raw[0] != 'L' || raw[1] != 'R' || raw[2] != profile->version ||
-        len != OVERHEAD + bytes || crc16(raw, len - 2u) != read16(raw + len - 2u)) {
-        ++link->rejected;
-        return;
-    }
-    if (raw[3] != profile->node) return;
-    const uint8_t type = raw[4];
-    const uint8_t *p = raw + 9;
-    if (type == profile->error_evt && bytes == 3u) {
-        Radar_TransportLoss(link);
-        return;
-    }
-    if (link->state == RADAR_READY) {
-        if ((type == profile->status_evt && bytes == 5u && p[2] <= 1u && p[4] <= 1u) ||
-            (type == profile->ack_evt && bytes == 2u && p[0] == profile->heartbeat_cmd && !p[1])) {
-            link->last_rx_ms = now;
-        }
-        return;
-    }
-    if (!link->sent) return;
-    if (type == profile->ack_evt && bytes == 2u && p[0] == command(link)) {
-        if (p[1] != 0u) {
-            Radar_TransportLoss(link);
-            return;
-        }
-        link->ack = true;
-    }
-    if (type == profile->hello_evt && bytes == 13u && p[2] == profile->version && p[3] <= 2u) {
-        if (link->state == RADAR_HELLO) {
-            advance(link, p[3] == profile->zone ? RADAR_READ : RADAR_SELECT);
-            return;
-        }
-        if (link->state == RADAR_SELECT) link->event = p[3] == profile->zone;
-    }
-    if (link->state == RADAR_READ && type == profile->saved_evt && bytes >= 33u &&
-        bytes == 33u + p[10] && valid_grids(p + 33, p[10])) link->event = true;
-    if (link->state == RADAR_SCAN) {
-        if (type == profile->status_evt && bytes == 5u && p[2] <= 1u && p[4] <= 1u) {
-            if (p[4]) {
-                Radar_TransportLoss(link);
-                return;
-            }
-            if (p[0] == 4u) link->locked = true;
-        }
-        if (type == profile->grid_evt) {
-            if (bytes < 5u || bytes != 5u + p[4] || !valid_grids(p + 5, p[4])) {
-                Radar_TransportLoss(link);
-                return;
-            }
-            link->scan_sequence = (uint32_t)read16(p) | ((uint32_t)read16(p + 2) << 16);
-            link->grid_count = p[4];
-            memcpy(link->grids, p + 5, p[4]);
-            link->event = true;
-        }
-    }
-    if (link->ack && link->event) {
-        if (link->state == RADAR_SELECT) advance(link, RADAR_READ);
-        else if (link->state == RADAR_READ) advance(link, RADAR_SCAN);
-        else if (link->state == RADAR_SCAN && link->locked) {
-            link->last_rx_ms = now;
-            link->heartbeat_ms = now;
+    const uint8_t *p = f->payload;
+    return f->bytes >= 5u && p[4] <= NAVIGATION_MAX_GRIDS && f->bytes == 5u + p[4] &&
+           valid_grids(p + 5, p[4]);
+}
+
+static bool valid_persisted(const RadarFrame *f)
+{
+    const uint8_t *p = f->payload;
+    return f->bytes >= 33u && p[10] <= NAVIGATION_MAX_GRIDS &&
+           f->bytes == 33u + p[10] && valid_grids(p + 33, p[10]);
+}
+
+static void complete(RadarStartup *link, uint32_t now)
+{
+    if (link->state == RADAR_SELECT && link->ack && link->event) {
+        advance(link, RADAR_READ);
+    } else if (link->state == RADAR_READ && link->ack && link->event) {
+        advance(link, RADAR_SCAN);
+    } else if (link->state == RADAR_SCAN && link->ack && link->event && link->locked) {
+        if (!link->lock_overflow || link->overflow_retries >= RADAR_OVERFLOW_RETRIES) {
+            /* Accept the staged result (overflowed after the retry budget too). */
+            link->grid_count = link->new_count;
+            memcpy(link->grids, link->new_grids, link->new_count);
+            link->scan_sequence = link->new_sequence;
+            link->scan_ms = now;
+            ++link->scans;
+            link->scan_overflow = link->lock_overflow;
+            link->overflow_retries = 0u;
             advance(link, RADAR_READY);
+        } else {
+            record(link, RADAR_ERR_OVERFLOW, 0u, RADAR_CMD_SINGLE_MEASURE);
+            ++link->overflow_retries;
+            link->sent = link->ack = link->event = link->locked =
+                link->lock_overflow = false;
         }
+    }
+}
+
+static void receive(RadarStartup *link, const RadarFrame *f, uint32_t now)
+{
+    const uint8_t *p = f->payload;
+    const uint16_t n = f->bytes;
+    link->last_rx_ms = now;
+    switch (f->type) {
+    case RADAR_EVT_HELLO:
+        if (!valid_hello(f)) break;
+        if (p[2] != RADAR_V6_VERSION) {
+            if (link->state == RADAR_HELLO) record(link, RADAR_ERR_PROTOCOL, p[2], 0u);
+            break;
+        }
+        if (p[3] > 2u) break;   /* zone outside the field: not a valid hello */
+        link->hello.valid = true;
+        link->hello.firmware_major = p[0];
+        link->hello.firmware_minor = p[1];
+        link->hello.zone = p[3];
+        link->hello.pose.x_mm = read16s(p + 4);
+        link->hello.pose.y_mm = read16s(p + 6);
+        link->hello.pose.heading_q6 = read16(p + 8);
+        link->hello.running = p[10] != 0u;
+        link->hello.max_scan_points = read16(p + 11);
+        if (link->state == RADAR_HELLO) {
+            connect_hello(link, now);
+        } else if (link->state == RADAR_SELECT) {
+            /* The confirmation counts only after the command went out. */
+            if (link->sent && p[3] == link->profile.zone) link->event = true;
+        } else if (link->state >= RADAR_READ && link->state <= RADAR_READY) {
+            if (p[3] != link->profile.zone) fail(link, RADAR_ERR_ZONE, p[3], 0u, now);
+        }
+        break;
+    case RADAR_EVT_ACK:
+        if (n != 2u) break;
+        if (link->state >= RADAR_SELECT && link->state <= RADAR_SCAN && link->sent &&
+            p[0] == transaction_command(link)) {
+            if (p[1]) {
+                fail(link, RADAR_ERR_DEVICE, p[1], transaction_command(link), now);
+            } else {
+                link->ack = true;
+                link->ack_ms = now;
+            }
+        }
+        break;
+    case RADAR_EVT_STATUS:
+        if (!valid_status(f)) break;
+        if (link->state == RADAR_SCAN && link->sent && p[0] == RADAR_STATUS_LOCKED) {
+            link->locked = true;
+            link->lock_overflow = p[4] != 0u;
+        }
+        break;
+    case RADAR_EVT_OBSTACLE_GRID:
+        if (link->state == RADAR_SCAN && link->sent) {
+            if (!valid_grid_event(f)) {
+                fail(link, RADAR_ERR_BAD_EVENT, RADAR_EVT_OBSTACLE_GRID, 0u, now);
+            } else {
+                link->new_count = p[4];
+                memcpy(link->new_grids, p + 5, p[4]);
+                link->new_sequence = read32(p);
+                link->event = true;
+            }
+        }
+        break;
+    case RADAR_EVT_PERSISTED_STATE:
+        if (link->state == RADAR_READ && link->sent) {
+            if (!valid_persisted(f)) {
+                fail(link, RADAR_ERR_BAD_EVENT, RADAR_EVT_PERSISTED_STATE, 0u, now);
+            } else {
+                link->persisted.valid = true;
+                link->persisted.storage_version = read16(p);
+                link->persisted.record_sequence = read32(p + 2);
+                link->persisted.source_zone = p[6];
+                link->persisted.grid_valid = p[9] != 0u;
+                link->persisted.grid_count = p[10];
+                link->persisted.zone1.x_mm = read16s(p + 11);
+                link->persisted.zone1.y_mm = read16s(p + 13);
+                link->persisted.zone1.heading_q6 = read16(p + 15);
+                link->persisted.zone2.x_mm = read16s(p + 18);
+                link->persisted.zone2.y_mm = read16s(p + 20);
+                link->persisted.zone2.heading_q6 = read16(p + 22);
+                link->event = true;
+            }
+        }
+        break;
+    case RADAR_EVT_ERROR:
+        if (n != 3u) break;
+        if (link->state >= RADAR_SELECT && link->state <= RADAR_SCAN && link->sent) {
+            fail(link, RADAR_ERR_DEVICE, p[0], read16(p + 1), now);
+        } else if (link->state == RADAR_READY) {
+            if (p[0] == RADAR_ERROR_NEED_ZONE) {
+                fail(link, RADAR_ERR_ZONE, RADAR_ERROR_NEED_ZONE, read16(p + 1), now);
+            } else {
+                record(link, RADAR_ERR_DEVICE, p[0], read16(p + 1));
+            }
+        }
+        break;
+    default:
+        break;
+    }
+    complete(link, now);
+}
+
+/* ------------------------------------------------------------------- API */
+bool Radar_Begin(RadarStartup *link, const RadarProfile *profile, uint32_t now)
+{
+    memset(link, 0, sizeof(*link));
+    if (!profile || !profile->confirmed || !profile->node ||
+        profile->node > RADAR_V6_MAX_NODE ||
+        (profile->zone != 1u && profile->zone != 2u)) {
+        return false;
+    }
+    link->profile = *profile;
+    link->state = RADAR_HELLO;
+    link->next_sequence = 1u;
+    link->last_rx_ms = now;
+    return true;
+}
+
+static size_t encode_offer(RadarStartup *link, uint8_t type, uint8_t *wire,
+                           size_t capacity)
+{
+    const uint8_t *payload = NULL;
+    uint16_t bytes = 0u;
+    if (type == RADAR_CMD_SELECT_ZONE) {
+        payload = &link->profile.zone;
+        bytes = 1u;
+    }
+    return Radar_Encode(RADAR_V6_VERSION, link->profile.node, type,
+                        link->next_sequence, payload, bytes, wire, capacity);
+}
+
+size_t Radar_Prepare(RadarStartup *link, uint32_t now, uint8_t *wire, size_t capacity)
+{
+    if (link->parked || link->state == RADAR_DISABLED) return 0;
+    /* Time-outs first. */
+    if (link->state == RADAR_FAULT) {
+        if (now - link->retry_ms < RADAR_RETRY_MS) return 0;
+        advance(link, RADAR_HELLO);
+    }
+    if (connected(link) && now - link->last_rx_ms >= RADAR_LINK_TIMEOUT_MS) {
+        fail(link, RADAR_ERR_LINK_LOST, 0u, 0u, now);
+        return 0;
+    }
+    if (link->state >= RADAR_SELECT && link->state <= RADAR_SCAN && link->sent) {
+        const uint8_t command = transaction_command(link);
+        if (!link->ack && now - link->tx_ms >= RADAR_ACK_TIMEOUT_MS) {
+            fail(link, RADAR_ERR_TIMEOUT, 0u, command, now);
+            return 0;
+        }
+        if (link->ack && !transaction_done(link) &&
+            now - link->ack_ms >= RADAR_OPERATION_TIMEOUT_MS) {
+            fail(link, RADAR_ERR_TIMEOUT, 0u, command, now);
+            return 0;
+        }
+    }
+    /* Idempotent re-offer of the last frame until the port confirms it. */
+    if (link->pending) return encode_offer(link, link->pending, wire, capacity);
+
+    uint8_t type = 0u;
+    if (link->state == RADAR_HELLO) {
+        if (!link->sent || now - link->hello_ms >= RADAR_HELLO_RETRY_MS) {
+            type = RADAR_CMD_HELLO;
+        }
+    } else {
+        /* Priority: transaction command, probe, heartbeat. */
+        if (link->state >= RADAR_SELECT && link->state <= RADAR_SCAN && !link->sent) {
+            type = transaction_command(link);
+        } else if (now - link->probe_ms >= RADAR_HELLO_PROBE_MS) {
+            type = RADAR_CMD_HELLO;
+        } else if (now - link->heartbeat_ms >= RADAR_HEARTBEAT_MS) {
+            type = RADAR_CMD_HEARTBEAT;
+        }
+    }
+    if (!type) return 0;
+    const size_t n = encode_offer(link, type, wire, capacity);
+    if (n) link->pending = type;
+    return n;
+}
+
+void Radar_Sent(RadarStartup *link, uint32_t now)
+{
+    if (!link->pending) return;
+    const uint8_t sent_type = link->pending;
+    link->pending = 0u;
+    if (++link->next_sequence == 0u) link->next_sequence = 1u;
+    if (sent_type == RADAR_CMD_HELLO) {
+        if (link->state == RADAR_HELLO) {
+            link->sent = true;
+            link->hello_ms = now;
+        } else {
+            link->probe_ms = now;
+        }
+    } else if (sent_type == RADAR_CMD_HEARTBEAT) {
+        link->heartbeat_ms = now;
+    } else {
+        /* Transaction command accepted by the port: its time-out starts now. */
+        link->sent = true;
+        link->tx_ms = now;
     }
 }
 
 void Radar_Feed(RadarStartup *link, uint8_t byte, uint32_t now)
 {
-    if (link->state == RADAR_DISABLED || link->state == RADAR_FAULT) return;
+    if (link->parked || link->state == RADAR_DISABLED) return;
     if (byte == 0u) {
-        if (link->received && !link->discarding) {
-            uint8_t raw[MAX_PAYLOAD + OVERHEAD];
-            receive(link, raw, decode(link->encoded, link->received, raw, sizeof(raw)), now);
+        if (link->discarding) {
+            link->discarding = false;
+        } else if (link->received) {
+            uint8_t raw[RADAR_V6_MAX_RAW];
+            RadarFrame frame;
+            if (Radar_Decode(link->encoded, link->received, raw, sizeof(raw), &frame)) {
+                ++link->accepted;
+                if (frame.node == link->profile.node) receive(link, &frame, now);
+            } else {
+                ++link->rejected;
+            }
         }
         link->received = 0u;
-        link->discarding = false;
     } else if (!link->discarding) {
         if (link->received < sizeof(link->encoded)) {
             link->encoded[link->received++] = byte;
         } else {
             ++link->rejected;
+            link->received = 0u;
             link->discarding = true;
         }
     }
 }
 
-void Radar_TransportLoss(RadarStartup *link)
+bool Radar_Rescan(RadarStartup *link, uint32_t now)
 {
-    if (link->state != RADAR_DISABLED) link->state = RADAR_FAULT;
-    link->grid_count = 0u;
-    link->received = 0u;
+    (void)now;
+    if (link->parked || link->state != RADAR_READY) return false;
+    advance(link, RADAR_SCAN);
+    return true;
+}
+
+void Radar_Park(RadarStartup *link)
+{
+    link->parked = true;
+    link->pending = 0u;
 }

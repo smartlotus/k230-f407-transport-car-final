@@ -108,34 +108,27 @@ class CarCore(unittest.TestCase):
 
     def test_silent_radar_never_leaves_boot(self):
         rig = Rig(radar_silent=True)
+        observed = []
 
         def hook(r, st):
             if st["state"] == READY:
                 r.buttons["start"] = 1
+            observed.append((st["radar"], st["selfcheck"], st["state"]))
         rig.on_tick = hook
         rig.stop_when = lambda st: st["now_ms"] > 25000
         st = rig.run()
         self.assertEqual(st["state"], BOOT)
-        self.assertEqual(st["radar"], "FAULT")
+        # M3-1: nothing fails while nobody answers - a silent radar waits in
+        # HELLO forever (no FAULT cycling), and the unroutable/absent route
+        # holds the self-check at ROUTE, not BIAS.
+        self.assertTrue(observed)
+        self.assertTrue(all(o[0] == "HELLO" for o in observed),
+                        {o[0] for o in observed})
+        self.assertTrue(all(o[1] == "ROUTE" for o in observed),
+                        {o[1] for o in observed})
+        self.assertTrue(all(o[2] == BOOT for o in observed))
         self.assertFalse(rig.car.motors_enabled())
         self.assertEqual(rig.waypoints, 0)
-
-    def test_radar_loss_after_ready_faults_link(self):
-        rig = Rig()
-        muted = [False]
-
-        def hook(r, st):
-            if st["state"] == READY:
-                r.buttons["start"] = 1
-            if not muted[0] and st["mission"] == "DRIVE":
-                r.peer.silent = True
-                muted[0] = True
-        rig.on_tick = hook
-        st = rig.run(max_iterations=90000)
-        self.assertTrue(muted[0])
-        self.assertEqual(st["state"], FAULT)
-        self.assertEqual(st["mission_fault"], "LINK")
-        self.assertEqual(rig.car.wheel_rpm()[0], [0.0, 0.0, 0.0, 0.0])
 
     def test_wheel_and_imu_dropout_fault_pose(self):
         for drop in ("wheels", "imu"):

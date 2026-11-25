@@ -9,12 +9,10 @@
 
 /* In-memory CarPorts. One car per process; Host_Reset restores the defaults. */
 
-/* Synthetic radar peer constants, ported from the frozen mission_host.c fixture. */
+/* Radar protocol v6 peer: the real constants live in Radar.c; the host only
+ * chooses node and zone. */
 static const RadarProfile host_radar_peer = {
-    .confirmed = true, .version = 0x81, .node = 1, .zone = 1,
-    .hello_cmd = 0x21, .select_cmd = 0x22, .read_cmd = 0x23, .scan_cmd = 0x24,
-    .heartbeat_cmd = 0x25, .hello_evt = 0x61, .ack_evt = 0x62, .saved_evt = 0x63,
-    .grid_evt = 0x64, .status_evt = 0x65, .error_evt = 0x66
+    .confirmed = true, .node = 1, .zone = 1
 };
 
 typedef struct {
@@ -253,6 +251,10 @@ int Host_Configure(const char *key, double value)
     else if (!strcmp(key, "start_sigma_deg"))
         config.start_sigma_rad = (float)value * 0.017453292519943295f;
     else if (!strcmp(key, "radar.confirmed")) config.radar.confirmed = value != 0.0;
+    else if (!strcmp(key, "radar.node")) config.radar.node = (uint8_t)value;
+    else if (!strcmp(key, "launch.radar_rescan")) config.launch.radar_rescan = (uint8_t)value;
+    else if (!strcmp(key, "launch.radar_scan_timeout_ms"))
+        config.launch.radar_scan_timeout_ms = (uint32_t)value;
     else if (!strcmp(key, "cruise_mm_s")) config.cruise_mm_s = (float)value;
     else if (!strcmp(key, "degraded_mm_s")) config.degraded_mm_s = (float)value;
     else if (!strcmp(key, "localizer.k_along")) config.localizer.k_along = (float)value;
@@ -674,7 +676,8 @@ size_t Host_StatusLine(char *out, size_t capacity)
         "cargo=%u,%u,%u process=%u,%u,%u buffer=%u,%u,%u buffer_layers=%u,%u,%u task=%s "
         "lane_clearance_mm=%.6g drill=%u follow_state=%s follow_reached=%u "
         "loc_mode=%u fix_pose=%lu fix_point=%lu fix_rejected=%lu fix_dropped=%lu "
-        "fix_shift_mm=%.6g fix_edge=%lu picks=%u places=%u selfcheck=%s launch=%u qr_search=%u",
+        "fix_shift_mm=%.6g fix_edge=%lu picks=%u places=%u selfcheck=%s launch=%u qr_search=%u "
+        "radar_scans=%u route_scan=%u",
         state_names[st.state], stop_names[st.stop], (unsigned)st.zone, (unsigned)st.round_id,
         (unsigned long)st.now_ms, (unsigned long)st.elapsed_ms, (unsigned long)st.idle_ms,
         (int)st.time_up,
@@ -707,7 +710,8 @@ size_t Host_StatusLine(char *out, size_t capacity)
         (unsigned long)st.fix_rejected, (unsigned long)st.fix_dropped,
         st.fix_shift_mm, (unsigned long)st.fix_edge,
         (unsigned)st.picks, (unsigned)st.places, SelfCheck_Name(st.selfcheck),
-        (unsigned)st.launch, (unsigned)st.qr_search);
+        (unsigned)st.launch, (unsigned)st.qr_search,
+        (unsigned)st.radar_scans, (unsigned)st.route_scan);
     if (n < 0) return 0;
     if ((size_t)n >= capacity) return capacity - 1u;
     return (size_t)n;

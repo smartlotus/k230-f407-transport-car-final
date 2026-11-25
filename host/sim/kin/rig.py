@@ -153,7 +153,7 @@ class Rig:
     def __init__(self, fault="", zone=1, grids=None, radar_silent=False,
                  configure=None, config_id=None, wheel_radius_mm=None,
                  plant_kwargs=None, imu=None, start_offset=(0.0, 0.0, 0.0),
-                 task=TASK, site=None):
+                 task=TASK, site=None, radar=None):
         self.fault = fault
         self.clock = [0]
         self.car = CarHost()
@@ -176,7 +176,8 @@ class Rig:
             self.plant.yaw_rad = math.remainder(self.plant.yaw_rad + math.radians(dyaw),
                                                 2.0 * math.pi)
         self.imu_model = imu
-        self.peer = RadarPeer(grids=[3] if grids is None else grids, silent=radar_silent)
+        self.peer = RadarPeer(grids=[3] if grids is None else grids,
+                              silent=radar_silent, **(radar or {}))
         if fault in ("misaligned", "stale-projection", "stale-feedback", "limit",
                      "no-contact", "slip", "no-placement", "arm-stuck"):
             if not self.car.workcell_fault(fault):
