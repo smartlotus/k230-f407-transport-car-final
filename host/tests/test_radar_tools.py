@@ -176,6 +176,9 @@ class TestProbe(unittest.TestCase):
         self.assertTrue(result["idle_ok"])
         self.assertTrue(radar_probe.result_ok(result))
         self.assertEqual(len(result["scans"]), 3)
+        self.assertEqual(peer.scans_started, 3)
+        self.assertLess(result["scans"][0]["ms"], 100)             # the handshake scan
+        self.assertGreaterEqual(result["scans"][1]["ms"], 6000)    # after the idle phase
         for scan in result["scans"]:
             self.assertLessEqual(abs(scan["duration_ms"] - 1400), 20, scan)
             self.assertEqual(scan["grids"], [3, 7])
@@ -224,8 +227,8 @@ class TestProbe(unittest.TestCase):
 
         class RotatingPort(PeerPort):
             def write(self, data):
-                # After the first rescan lands (boot + one) the field changed.
-                if self.peer.scans_done >= 2:
+                # The field changes after the first scan: the rescan sees it.
+                if self.peer.scans_done >= 1:
                     self.peer.grids = [11]
                 return super().write(data)
 
@@ -235,9 +238,8 @@ class TestProbe(unittest.TestCase):
         result = radar_probe.probe(port, client, clock_ms, sleep_ms,
                                    scans=2, idle_ms=2000, timeout_ms=30000)
         self.assertTrue(radar_probe.result_ok(result))
-        self.assertEqual(len(result["scans"]), 2)
-        self.assertNotEqual(result["scans"][0]["grids"], result["scans"][1]["grids"])
-        self.assertIn([11], [scan["grids"] for scan in result["scans"]])
+        self.assertEqual([scan["grids"] for scan in result["scans"]], [[3, 7], [11]])
+        self.assertEqual(peer.scans_started, 2)        # --scans counts the first scan
 
 
 if __name__ == "__main__":

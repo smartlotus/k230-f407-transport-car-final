@@ -24,9 +24,10 @@ def probe(port, client, clock_ms, sleep_ms, scans, idle_ms, timeout_ms,
           log=None, echo=None, poll_ms=10):
     """Drive the core client against the device behind `port`.
 
-    Phases: (1) wait for READY (first scan) or timeout_ms; (2) stay idle for
-    idle_ms — the link must remain READY; (3) rescan `scans` times, each
-    bounded by timeout_ms.  Returns the result dict described in the module.
+    Phases: (1) wait for READY (the first scan) or timeout_ms; (2) stay idle for
+    idle_ms - the link must remain READY; (3) rescan until `scans` results are in
+    (the first scan counts), each bounded by timeout_ms.  result["scans"] lists
+    every accepted scan: the time it was requested, how long it took, its grids.
     """
     start = clock_ms()
     splitters = {"F": v6.Splitter(), "R": v6.Splitter()}
@@ -70,11 +71,20 @@ def probe(port, client, clock_ms, sleep_ms, scans, idle_ms, timeout_ms,
                       rejected=client.rejected)
         return result
 
+    def note_scan(requested_at):
+        result["scans"].append({"ms": requested_at - start,
+                                "duration_ms": clock_ms() - requested_at,
+                                "grids": list(client.grids),
+                                "scan_sequence": client.scan_sequence,
+                                "overflow": client.scan_overflow})
+
     while client.state != "READY":
         if clock_ms() - start >= timeout_ms:
             return finish()
         cycle()
     result["ready"] = True
+    # The first scan is timed from the moment the handshake reached SCAN.
+    note_scan(start + next(ms for ms, name in reversed(result["states"]) if name == "SCAN"))
 
     result["idle_ok"] = True
     idle_end = clock_ms() + idle_ms
@@ -83,7 +93,7 @@ def probe(port, client, clock_ms, sleep_ms, scans, idle_ms, timeout_ms,
         if client.state != "READY":
             result["idle_ok"] = False
 
-    for _ in range(scans):
+    while len(result["scans"]) < scans:
         rescan_at = clock_ms()
         if not client.rescan(rescan_at):
             return finish()
@@ -92,11 +102,7 @@ def probe(port, client, clock_ms, sleep_ms, scans, idle_ms, timeout_ms,
             if clock_ms() - rescan_at >= timeout_ms:
                 return finish()
             cycle()
-        result["scans"].append({"ms": rescan_at - start,
-                                "duration_ms": clock_ms() - rescan_at,
-                                "grids": list(client.grids),
-                                "scan_sequence": client.scan_sequence,
-                                "overflow": client.scan_overflow})
+        note_scan(rescan_at)
     return finish()
 
 
@@ -119,7 +125,8 @@ def build_parser():
     parser.add_argument("--node", type=int, default=1, help="client node address")
     parser.add_argument("--baud", type=int, default=115200)
     parser.add_argument("--scans", type=int, default=2,
-                        help="rescans after the boot scan (each stores into radar flash)")
+                        help="grid scans in total, the first one included "
+                             "(each stores into the radar's flash)")
     parser.add_argument("--idle-s", type=float, default=10, dest="idle_s",
                         help="idle phase between READY and the rescans, seconds")
     parser.add_argument("--timeout-s", type=float, default=30, dest="timeout_s",
@@ -165,6 +172,9 @@ def main(argv=None):
     clock_ms = lambda: int(time.monotonic() * 1000)
     client = radar_client.CoreClient(zone=args.zone, node=args.node,
                                      start_ms=clock_ms())
+    if not client.begun:
+        print("radar_probe: node must be 1..254", file=sys.stderr)
+        return 2
     result = {"ready": False, "states": [], "scans": [], "requested": args.scans,
               "idle_ok": False}
     with open(out_path, "w", encoding="ascii") as log:
@@ -177,6 +187,9 @@ def main(argv=None):
                                log=log, echo=print)
         except KeyboardInterrupt:
             print("radar_probe: interrupted")
+        except serial.SerialException as exc:
+            print("radar_probe: %s" % exc, file=sys.stderr)
+            return 2
     _summary(result)
     from host.tools import radar_decode as rd
     try:
