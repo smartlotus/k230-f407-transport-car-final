@@ -34,7 +34,7 @@ class CarRadar(unittest.TestCase):
         READY again with radar_scans 2 and no second bias wait."""
         rig = Rig()
         rec = {"prev": None, "ready1": None, "boot": None, "unmute": None,
-               "ready2": None}
+               "ready2": None, "boot_checks": []}
 
         def hook(r, s):
             entered_ready = s["state"] == READY and rec["prev"] != READY
@@ -44,9 +44,13 @@ class CarRadar(unittest.TestCase):
                 rec["mute"] = s["now_ms"]
             elif s["state"] == BOOT and rec.get("mute") is not None \
                     and rec["unmute"] is None:
-                rec["boot"] = s["now_ms"]
-                r.peer.silent = False
-                rec["unmute"] = s["now_ms"]
+                rec["boot_checks"].append(s["selfcheck"])
+                if len(rec["boot_checks"]) >= 3:
+                    rec["boot"] = rec["boot"] or s["now_ms"]
+                    r.peer.silent = False
+                    rec["unmute"] = s["now_ms"]
+                elif rec["boot"] is None:
+                    rec["boot"] = s["now_ms"]
             elif entered_ready and rec["unmute"] is not None:
                 rec["ready2"] = s["now_ms"]
             rec["prev"] = s["state"]
@@ -54,12 +58,21 @@ class CarRadar(unittest.TestCase):
         rig.stop_when = lambda st: rec["ready2"] is not None
         st = rig.run(max_iterations=MAX)
         self.assertIsNotNone(rec["boot"], "car never dropped to BOOT")
-        self.assertLessEqual(rec["boot"] - rec["mute"], 5200)
+        # The BOOT drop is the 5 s link timeout: measure it from the last
+        # radar answer on the wire, not from the mute itself.
+        answers = [e[0] for e in rig.peer.log
+                   if e[1] == "radar" and e[0] <= rec["mute"]]
+        self.assertTrue(answers, "no radar frames logged before the mute")
+        drop = rec["boot"] - max(answers)
+        self.assertTrue(4900 <= drop <= 5200, drop)
+        # While muted in BOOT the self-check reports the radar/route side.
+        self.assertTrue(all(c == "ROUTE" for c in rec["boot_checks"]),
+                        rec["boot_checks"])
         self.assertEqual(st["state"], READY)
         self.assertEqual(st["radar_scans"], 2)
         # READY returns promptly after the radar is READY again: no second
-        # 3 s bias accumulation on top of the handshake.
-        self.assertLess(rec["ready2"] - rec["unmute"], 30000)
+        # 3 s bias accumulation on top of the handshake (measured ~520 ms).
+        self.assertLess(rec["ready2"] - rec["unmute"], 1500)
 
     def test_rescan_picks_up_changed_field(self):
         """Brief case 3: boot scan [3], grids -> [3,7] at READY + press:
@@ -78,7 +91,7 @@ class CarRadar(unittest.TestCase):
         self.assertEqual(st["grid_count"], 2)
         self.assertEqual(st["radar_scans"], 2)
         self.assertEqual(st["route_scan"], 2)
-        self.assertEqual(st["picks"] + st["places"], 24)
+        self.assertEqual((st["picks"], st["places"]), (12, 12))
         self.assertEqual(rig.car.route_dump(), ref_route([3, 7]))
 
     def test_scan_duration_gates_departure(self):
@@ -98,6 +111,7 @@ class CarRadar(unittest.TestCase):
                                       max(abs(v) for v in r.car.wheel_rpm()[0]))
             if depart[0] is None and s["mission"] != "IDLE":
                 depart[0] = s["now_ms"]
+                mark["depart_elapsed"] = s["elapsed_ms"]
         rig.on_tick = hook
         st = rig.run(max_iterations=MAX)
         self.assertEqual(st["state"], DONE)
@@ -107,21 +121,29 @@ class CarRadar(unittest.TestCase):
         self.assertEqual(mark.get("rpm_max"), 0.0,
                          "wheels moved during the rescan wait")
         self.assertGreaterEqual(depart[0] - mark["press"], 1500)
+        # The 180 s clock counts from the press: elapsed at departure is the
+        # whole scan wait (10 ms tick tolerance).
+        self.assertGreaterEqual(mark["depart_elapsed"],
+                                depart[0] - mark["press"] - 20)
 
     def test_scan_timeout_falls_back_to_boot_route(self):
         """Brief case 5: peer muted in the press step, 2000 ms scan budget ->
         departure ~2000 ms after the press on the boot route."""
         rig = Rig(configure={"launch.radar_scan_timeout_ms": 2000})
-        mark, muted, depart = {}, [False], [None]
+        mark, muted, depart, route = {}, [False], [None], [None]
+        run_checks = set()
 
         def hook(r, s):
             if s["state"] == READY and mark.get("press") is None:
+                route[0] = r.car.route_dump()
                 r.buttons["start"] = 1
                 mark["press"] = s["now_ms"]
                 r.peer.silent = True
                 muted[0] = True
             if depart[0] is None and s["mission"] != "IDLE":
                 depart[0] = s["now_ms"]
+            if s["mission"] != "IDLE" and s["selfcheck"]:
+                run_checks.add(s["selfcheck"])
         rig.on_tick = hook
         st = rig.run(max_iterations=MAX)
         self.assertTrue(muted[0])
@@ -131,6 +153,11 @@ class CarRadar(unittest.TestCase):
         self.assertIsNotNone(depart[0])
         self.assertGreaterEqual(depart[0] - mark["press"], 2000)
         self.assertLess(depart[0] - mark["press"], 3000)
+        self.assertEqual(rig.car.route_dump(), route[0],
+                         "timed-out rescan did not keep the boot route")
+        # The radar is parked mid-handshake here; it must not produce ROUTE
+        # reports for the whole run (condition is pre-round only).
+        self.assertNotIn("ROUTE", run_checks, run_checks)
 
     def test_unroutable_rescan_keeps_old_route(self):
         """Brief case 6: rescan returns all 25 grids -> boot route kept."""
@@ -190,22 +217,22 @@ class CarRadar(unittest.TestCase):
         """Brief case 9: unroutable boot scan -> BOOT with ROUTE, a new scan
         about every 3 s; routable grids -> READY."""
         rig = Rig(grids=list(range(25)))
+        unroutable = list(range(25))
         seen = set()
 
         def hook(r, s):
             if s["now_ms"] > 12000 and r.peer.grids != [3]:
                 r.peer.grids = [3]
-            if s["state"] == BOOT and s["selfcheck"]:
+            if s["state"] == BOOT and s["selfcheck"] and \
+                    list(r.peer.grids) == unroutable and s["radar_scans"] >= 1:
                 seen.add(s["selfcheck"])
         rig.on_tick = hook
         rig.stop_when = lambda st: st["state"] == READY
         st = rig.run(max_iterations=MAX)
         self.assertEqual(st["state"], READY)
-        # The reported check is BIAS, not ROUTE: bias learning starts at the
-        # first route's Loc_Reset, and an unroutable scan never produces one
-        # (behaviour predates M3-1). ROUTE is the blocking condition once BIAS
-        # would clear; assert BOOT was held by the check chain either way.
-        self.assertTrue(seen <= {"BIAS", "ROUTE"}, seen)
+        # ROUTE outranks BIAS in the self-check order: while the field is
+        # unroutable BOOT must be held by ROUTE alone.
+        self.assertEqual(seen, {"ROUTE"}, seen)
         scans = car_scans(rig)
         self.assertGreaterEqual(len(scans), 3)
         gaps = [b[0] - a[0] for a, b in zip(scans, scans[1:])]

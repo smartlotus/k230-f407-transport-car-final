@@ -108,16 +108,25 @@ class CarCore(unittest.TestCase):
 
     def test_silent_radar_never_leaves_boot(self):
         rig = Rig(radar_silent=True)
+        observed = []
 
         def hook(r, st):
             if st["state"] == READY:
                 r.buttons["start"] = 1
+            observed.append((st["radar"], st["selfcheck"], st["state"]))
         rig.on_tick = hook
         rig.stop_when = lambda st: st["now_ms"] > 25000
         st = rig.run()
         self.assertEqual(st["state"], BOOT)
-        # M3-1: a silent radar cycles HELLO<->FAULT instead of staying FAULT.
-        self.assertIn(st["radar"], ("HELLO", "FAULT"))
+        # M3-1: nothing fails while nobody answers - a silent radar waits in
+        # HELLO forever (no FAULT cycling), and the unroutable/absent route
+        # holds the self-check at ROUTE, not BIAS.
+        self.assertTrue(observed)
+        self.assertTrue(all(o[0] == "HELLO" for o in observed),
+                        {o[0] for o in observed})
+        self.assertTrue(all(o[1] == "ROUTE" for o in observed),
+                        {o[1] for o in observed})
+        self.assertTrue(all(o[2] == BOOT for o in observed))
         self.assertFalse(rig.car.motors_enabled())
         self.assertEqual(rig.waypoints, 0)
 

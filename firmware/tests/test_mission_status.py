@@ -1,7 +1,7 @@
 """M3-3: display counters and self-check reasons through Car_Step.
 
 The counters follow 02 section 5.9 via mission/status.c; the self-check order
-CONFIG, ESTOP, WHEEL, IMU, BIAS, ROUTE, VISION, ARM, TOOL is reported on the M
+CONFIG, ESTOP, WHEEL, IMU, ROUTE, BIAS, VISION, ARM, TOOL is reported on the M
 frame fault field while BOOT (telemetry/selfcheck field always carries it).
 """
 import ctypes
@@ -177,9 +177,14 @@ class SelfCheckReasons(unittest.TestCase):
     def _assert_fault(self, rig, name):
         frames = self._boot_m_frames(rig)
         self.assertTrue(frames, "no BOOT M frames")
-        # BIAS may precede checks ordered after it while the bias learns;
+        # Any check ordered before the target may report while it still fails
+        # (ROUTE before the first route, BIAS while the gyro bias learns);
         # the steady-state reason is the last BOOT frame's fault.
-        self.assertTrue({f["fault"] for f in frames} <= {None, "BIAS", name})
+        order = ["CONFIG", "ESTOP", "WHEEL", "IMU", "ROUTE", "BIAS",
+                 "VISION", "ARM", "TOOL"]
+        allowed = {None, name} | set(order[:order.index(name)])
+        self.assertTrue({f["fault"] for f in frames} <= allowed,
+                        {f["fault"] for f in frames} - allowed)
         self.assertEqual(frames[-1]["fault"], name)
 
     def test_config(self):
@@ -212,11 +217,10 @@ class SelfCheckReasons(unittest.TestCase):
         self.assertTrue(all(f["fault"] is None for f in frames if f["state"] == "READY"))
 
     def test_route(self):
-        # ROUTE sits after BIAS in the check order, and bias can only learn
-        # once the route reset has initialised the localizer — so a car that
-        # never had radar reports BIAS, not ROUTE. Reach READY first, then
-        # lose the radar peer inside the same run: the car drops back to BOOT
-        # and the M frames report ROUTE.
+        # ROUTE sits ahead of BIAS in the check order, so a car that never had
+        # radar reports ROUTE, not BIAS. Reach READY first, then lose the radar
+        # peer inside the same run: the car drops back to BOOT and the M frames
+        # report ROUTE.
         rig = Rig()
 
         def kill_radar(r, st):
