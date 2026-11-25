@@ -32,7 +32,19 @@
   "value": null,
   "unit": "",
   "source": "UNKNOWN",
-  "note": "USART6 candidate, legacy comment says UART5"
+  "note": "radar_v6.h: UART5, PC12 TX / PD2 RX (AF8), RX DMA1 Stream0 Ch4 circular, TX DMA1 Stream7 Ch4; the R40 record names USART6; RB-1 decides"
+ },
+ "radar_node": {
+  "value": 1,
+  "unit": "",
+  "source": "DATASHEET",
+  "note": "radar_v6.h LINK_DEFAULT_NODE_ID"
+ },
+ "radar_baud": {
+  "value": 115200,
+  "unit": "bit/s",
+  "source": "DATASHEET",
+  "note": "radar_v6.h: 115200 8N1"
  },
  "imu_uart": {
   "value": null,

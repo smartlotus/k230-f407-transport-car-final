@@ -258,6 +258,7 @@ static void emit_s_fields(Sink *s, const CarStatus *st)
     SF_INT(st->fix_edge);
     SF_INT(st->picks); SF_INT(st->places); SF_INT(st->selfcheck);
     SF_INT(st->launch); SF_INT(st->qr_search);
+    SF_INT(st->radar_scans); SF_INT(st->route_scan);
 #undef SF_INT
 #undef SF_F32
 }

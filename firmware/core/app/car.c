@@ -13,9 +13,16 @@ static CarPorts ports;
 static Localizer loc;
 static Odometry odom;
 static NavigationRoute route;
-static bool route_ready, route_attempted, loc_route_reset;
+static bool route_ready, loc_route_reset;
 static RadarStartup radar;
 static bool radar_started;
+/* M3-1: route is rebuilt for every accepted scan. route_scan is the radar.scans
+ * value the current route was built from (0 = none); route_attempt_scan is the
+ * last scans value a build was tried for. route_scratch holds a candidate route
+ * until a build succeeds. */
+static uint8_t route_scan;
+static uint16_t route_attempt_scan;
+static NavigationRoute route_scratch;
 static VisionLink vision;
 static TransportMission mission;
 static NavigationReturn return_plan;
@@ -63,6 +70,11 @@ static uint32_t view_ready_ms;
 static uint8_t launch_phase;
 static uint32_t launch_start_ms, launch_fix_start_ms, launch_fix_mark;
 static uint8_t launch_fault;             /* 1 EXPAND, 2 NO_FIX */
+/* M3-1 launch phase 3: a fresh grid scan runs concurrently with expand/wait-fix.
+ * launch_scan_wait stays set until the post-press scan arrives or the timeout
+ * lapses; launch_scan_mark is radar.scans when the rescan was issued. */
+static bool launch_scan_wait;
+static uint16_t launch_scan_mark;
 /* M2-4b: pending relocation solution awaiting the confirming frame. */
 static bool reloc_pending_valid;
 static Pose2 reloc_pending;
@@ -518,17 +530,27 @@ static void radar_begin(uint32_t now)
     if (!Radar_Begin(&radar, &profile, now)) return;
     radar_started = true;
     route_ready = false;
-    route_attempted = false;
+    route_scan = 0u;
+    route_attempt_scan = 0u;
     loc_route_reset = false;
+    launch_scan_wait = false;
 }
 
-static void build_route(void)
+/* Build a candidate route for scan id `scan` into route_scratch and commit it
+ * only on success. False keeps the previous route (if any) and clears
+ * route_ready. */
+static bool build_route(uint16_t scan)
 {
-    route_attempted = true;
-    route_ready = Navigation_Build(&route, &config.field[zone - 1u], true,
-                                   radar.grids, radar.grid_count,
-                                   site.raw_dock_dx_mm);
-    if (route_ready) loc_route_reset = false;
+    route_attempt_scan = scan;
+    if (!Navigation_Build(&route_scratch, &config.field[zone - 1u], true,
+                          radar.grids, radar.grid_count, site.raw_dock_dx_mm)) {
+        route_ready = false;
+        return false;
+    }
+    route = route_scratch;
+    route_ready = true;
+    route_scan = (uint8_t)scan;
+    return true;
 }
 
 static float lane_normal_rad(void)
@@ -700,6 +722,15 @@ static bool mission_started(uint32_t now)
     mission.qr_timeout_ms = config.site.qr_timeout_ms;
     if (config.process_docks.timeout_ms) mission.process_docks = &config.process_docks;
     if (config.buffer_docks.timeout_ms) mission.buffer_docks = &config.buffer_docks;
+    return true;
+}
+
+/* M3-1: the round has started — the radar's job is done and it is parked so a
+ * later link loss can no longer stop the mission. */
+static bool launch_finish(uint32_t now)
+{
+    if (!mission_started(now)) return false;
+    Radar_Park(&radar);
     return true;
 }
 
@@ -1067,6 +1098,8 @@ static void fill_status(CarStatus *out, uint32_t now)
     out->launch = launch_phase;
     out->qr_search = (state == CAR_RUN && mission.state == MISSION_QR) ?
                      qr_report : 0u;
+    out->radar_scans = radar.scans;
+    out->route_scan = route_scan;
 }
 
 const NavigationRoute *Car_Route(void)
@@ -1131,7 +1164,9 @@ void Car_Init(const CarConfig *cfg, const CarPorts *p)
     ring_votes.matches = 0u;
     placement.command_id = 0u;
     StatusCounters_Reset();
-    route_ready = route_attempted = loc_route_reset = false;
+    route_ready = loc_route_reset = false;
+    route_scan = 0u;
+    route_attempt_scan = 0u;
     state = CAR_BOOT;
     stop = STOP_NONE;
     round_id = 0;
@@ -1155,6 +1190,8 @@ void Car_Init(const CarConfig *cfg, const CarPorts *p)
     launch_phase = 0u;
     launch_start_ms = launch_fix_start_ms = launch_fix_mark = 0u;
     launch_fault = 0u;
+    launch_scan_wait = false;
+    launch_scan_mark = 0u;
     qr_armed = qr_begun = qr_displaced = false;
     qr_ctrl = 0u;
     qr_seq = qr_n = 0u;
@@ -1269,9 +1306,17 @@ void Car_Step(void)
         }
     }
 
-    /* 2. Links: radar startup, one route build on first READY, feature frames dropped.
-     * Drill mode never builds a route: its local frame origin must not be reset. */
-    if (radar.state == RADAR_READY && !route_attempted && !config.drill) build_route();
+    /* 2. Links: radar startup, route rebuild per accepted scan, feature frames
+     * dropped. Drill mode never builds a route: its local frame origin must not
+     * be reset. A failed build keeps retrying with a fresh scan every 3 s
+     * (counted from the device's own scan timestamp) until one is routable. */
+    if (!config.drill && radar_started &&
+        (state == CAR_BOOT || state == CAR_READY) && radar.state == RADAR_READY) {
+        if (radar.scans != route_attempt_scan) (void)build_route(radar.scans);
+        if (!route_ready && now - radar.scan_ms >= 3000u) {
+            (void)Radar_Rescan(&radar, now);
+        }
+    }
     if (route_ready && !loc_route_reset) reset_for_route(now);
     if (config.drill && !loc_route_reset) {
         /* A drill has no route, but READY still requires bias learning: give the
@@ -1295,7 +1340,8 @@ void Car_Step(void)
     in.config_valid = config_ok();
     in.started = round_id != 0u;
     in.estop = estop;
-    in.radar_ready = config.drill || radar.state == RADAR_READY;
+    /* M3-1: after departure the radar is parked and stops being a condition. */
+    in.radar_ready = config.drill || round_id != 0u || radar.state == RADAR_READY;
     in.route_ready = config.drill || route_ready;
     in.loc = (loc_mode != 0u && Loc_SensorsFresh(&loc, now)) ? LOC_LOST : loc_state;
     /* A chassis drill may run without the arm fitted: its feedback is not required. */
@@ -1351,6 +1397,13 @@ void Car_Step(void)
                 launch_start_ms = now;
                 launch_fix_start_ms = launch_fix_mark = 0u;
                 launch_fault = 0u;
+                /* M3-1: a fresh grid scan runs concurrently with the launch;
+                 * the wait is armed only while a rescan is actually pending. */
+                launch_scan_wait = false;
+                if (config.launch.radar_rescan && Radar_Rescan(&radar, now)) {
+                    launch_scan_wait = true;
+                    launch_scan_mark = radar.scans;
+                }
                 state = CAR_RUN;
             }
         }
@@ -1368,7 +1421,7 @@ void Car_Step(void)
                                     config.view_yaw_tol_deg;
         MissionFeedback fb;
         memset(&fb, 0, sizeof(fb));
-        fb.enabled = !estop && route_ready && radar.state == RADAR_READY;
+        fb.enabled = !estop && route_ready;
         fb.base = (NavigationPose){loc.pose.x_mm, loc.pose.y_mm, deg(loc.pose.yaw_rad)};
         fb.base_valid = loc_pose_ok(loc_state, now);
         fb.base_sample_ms = have_wheel ? last_wheel_ms : 0u;
@@ -1461,9 +1514,29 @@ void Car_Step(void)
         if (launch_phase != 0u) {
             if (estop) {
                 launch_phase = 0u;
+                launch_scan_wait = false;
                 state = CAR_FAULT;
                 fault_estop = true;
-            } else if (launch_phase == 1u) {
+            } else {
+            /* M3-1: the post-press grid scan runs concurrently. A new accepted
+             * scan ends the wait: rebuild into route_scratch and commit only on
+             * success (a failed or timed-out rescan keeps the old route). */
+            if (launch_scan_wait) {
+                if (radar.scans != launch_scan_mark) {
+                    launch_scan_wait = false;
+                    route_attempt_scan = radar.scans;
+                    if (Navigation_Build(&route_scratch, &config.field[zone - 1u], true,
+                                         radar.grids, radar.grid_count,
+                                         site.raw_dock_dx_mm)) {
+                        route = route_scratch;
+                        route_scan = (uint8_t)radar.scans;
+                    }
+                } else if ((uint32_t)(now - launch_start_ms) >=
+                           config.launch.radar_scan_timeout_ms) {
+                    launch_scan_wait = false;
+                }
+            }
+            if (launch_phase == 1u) {
                 if (ports.arm_command) {
                     ArmCommand command;
                     command.id = LAUNCH_CMD_ID;
@@ -1483,9 +1556,11 @@ void Car_Step(void)
                     if (Cam_Valid(&config.camera)) {
                         launch_phase = 2u;
                         launch_fix_start_ms = now;
+                    } else if (launch_scan_wait) {
+                        launch_phase = 3u;
                     } else {
                         launch_phase = 0u;
-                        if (!mission_started(now)) {
+                        if (!launch_finish(now)) {
                             state = CAR_FAULT;
                             fault_estop = false;
                         }
@@ -1493,32 +1568,50 @@ void Car_Step(void)
                 } else if ((uint32_t)(now - launch_start_ms) >=
                            config.launch.expand_timeout_ms) {
                     launch_phase = 0u;
+                    launch_scan_wait = false;
                     launch_fault = 1u;
                     state = CAR_FAULT;
                     fault_estop = false;
                 }
-            } else {
+            } else if (launch_phase == 2u) {
                 if (fix_pose + fix_point + fix_edge != launch_fix_mark) {
-                    launch_phase = 0u;
-                    if (!mission_started(now)) {
-                        state = CAR_FAULT;
-                        fault_estop = false;
+                    if (launch_scan_wait) {
+                        launch_phase = 3u;
+                    } else {
+                        launch_phase = 0u;
+                        if (!launch_finish(now)) {
+                            state = CAR_FAULT;
+                            fault_estop = false;
+                        }
                     }
                 } else if ((uint32_t)(now - launch_fix_start_ms) >=
                            config.launch.start_fix_timeout_ms) {
                     if (config.launch.start_fix_required != 0u) {
                         launch_phase = 0u;
+                        launch_scan_wait = false;
                         launch_fault = 2u;
                         state = CAR_FAULT;
                         fault_estop = false;
+                    } else if (launch_scan_wait) {
+                        launch_phase = 3u;
                     } else {
                         launch_phase = 0u;
-                        if (!mission_started(now)) {
+                        if (!launch_finish(now)) {
                             state = CAR_FAULT;
                             fault_estop = false;
                         }
                     }
                 }
+            } else {
+                /* Phase 3: expand and wait-fix done, still waiting on the scan. */
+                if (!launch_scan_wait) {
+                    launch_phase = 0u;
+                    if (!launch_finish(now)) {
+                        state = CAR_FAULT;
+                        fault_estop = false;
+                    }
+                }
+            }
             }
         }
         /* M3-2 QR search controller: runs before Mission_Tick so this tick's

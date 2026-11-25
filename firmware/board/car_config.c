@@ -107,9 +107,14 @@ void CarConfig_Default(CarConfig *out)
     out->ignore_lane_clearance = false;
     out->field[0] = field_config(1, 0, zone1_initial, zone1_exit, zone1_park);
     out->field[1] = field_config(2, 2, zone2_initial, zone2_exit, zone2_park);
-    /* No confirmed peer constants before M3-1: the radar never begins on the car. */
+    /* The radar peer is confirmed once the RB-1 UART pinout is known. */
+#ifdef CFG_BOARD_RADAR_UART_UNKNOWN
     memset(&out->radar, 0, sizeof(out->radar));
     out->radar.confirmed = false;
+#else
+    out->radar = (RadarProfile){.confirmed = true, .node = CFG_BOARD_RADAR_NODE,
+                                .zone = 1};
+#endif
     out->tool = (GripperLimits){
         .yaw_min_deg = CFG_VEHICLE_ARM_YAW_MIN_DEG,
         .yaw_max_deg = CFG_VEHICLE_ARM_YAW_MAX_DEG,
@@ -277,7 +282,9 @@ void CarConfig_Default(CarConfig *out)
     out->launch = (LaunchConfig){
         .expand_timeout_ms = CFG_MISSION_LAUNCH_EXPAND_TIMEOUT_MS,
         .start_fix_timeout_ms = CFG_MISSION_LAUNCH_START_FIX_TIMEOUT_MS,
-        .start_fix_required = (uint8_t)CFG_MISSION_LAUNCH_START_FIX_REQUIRED};
+        .start_fix_required = (uint8_t)CFG_MISSION_LAUNCH_START_FIX_REQUIRED,
+        .radar_rescan = (uint8_t)CFG_MISSION_LAUNCH_RADAR_RESCAN,
+        .radar_scan_timeout_ms = CFG_MISSION_LAUNCH_RADAR_SCAN_TIMEOUT_MS};
     /* Site survey values and QR search / raw-dock behaviour (M3-2). */
     out->site = (SiteConfig){
         .turntable_center_mm = CFG_SITE_TURNTABLE_CENTER_MM,
