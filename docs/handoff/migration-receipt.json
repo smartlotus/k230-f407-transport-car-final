@@ -1,0 +1,19 @@
+{
+  "source_repository": "smartlotus/k230-f407-transport-car",
+  "source_branch": "ops/m5-close-confirmation",
+  "source_commit": "c8d4d3206f08f01b1e955b0e5f0733f3a2366d99",
+  "destination": "smartlotus/k230-f407-transport-car-final",
+  "unchanged_files_verified": 2239,
+  "historical_ops_files_moved_and_verified": 176,
+  "migrated_entrypoints": [
+    ".gitattributes",
+    "AGENTS.md",
+    "README.md",
+    "docs/handoff/HANDOFF.md"
+  ],
+  "validation": "Git blob identity on imported file bytes; M5-2 evidence and runtime inputs preserved.",
+  "latest_additional_sources": {
+    "docs/handoff/2026-11-24-integration-status.md": "d25ae53a1d2b0063982cb5bb1694f3f610d9012d",
+    "docs/handoff/briefs/m5-1-design.md": "e59bed0980b956506ed5214b6fadbc2ad775959f"
+  }
+}

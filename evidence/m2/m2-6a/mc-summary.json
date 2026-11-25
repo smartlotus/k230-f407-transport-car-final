@@ -1,0 +1,748 @@
+{
+ "jobs": 8,
+ "profile": "vision+odometry-tight",
+ "runs": 200,
+ "seed": 20261124,
+ "variants": {
+  "G": {
+   "counts": {
+    "clean": 199,
+    "stopped": 0,
+    "violation": 1
+   },
+   "digest": "7ea3a33375409db47ecc694926102fdcdad584385cd68085dd5c488a5f823e3b",
+   "dock_error_deg": {
+    "max": null,
+    "min": null,
+    "n": 0,
+    "p5": null,
+    "p50": null,
+    "p95": null
+   },
+   "dock_error_mm": {
+    "max": null,
+    "min": null,
+    "n": 0,
+    "p5": null,
+    "p50": null,
+    "p95": null
+   },
+   "drive_error_deg": {
+    "max": 2.876,
+    "min": 0.436,
+    "n": 200,
+    "p5": 0.684,
+    "p50": 1.389,
+    "p95": 2.193
+   },
+   "drive_error_mm": {
+    "max": 455.954,
+    "min": 8.015,
+    "n": 200,
+    "p5": 13.28,
+    "p50": 26.061,
+    "p95": 45.492
+   },
+   "edge_accepts_total": 130102,
+   "fractions": {
+    "clean": 0.995,
+    "stopped": 0.0,
+    "violation": 0.005
+   },
+   "hold_ms": {
+    "max": 0,
+    "min": 0,
+    "n": 200,
+    "p5": 0.0,
+    "p50": 0.0,
+    "p95": 0.0
+   },
+   "hold_reloc": {
+    "hold_entries_total": 0,
+    "reloc_entries_total": 0,
+    "runs_with_hold": 0,
+    "runs_with_reloc": 0
+   },
+   "mission_faults": {
+    "-": 200
+   },
+   "point_accepts_per_run": {
+    "max": 488,
+    "min": 195,
+    "n": 200,
+    "p5": 239.0,
+    "p50": 344.0,
+    "p95": 460.05
+   },
+   "point_accepts_total": -60859,
+   "pose_fault_fraction": 0.0,
+   "pose_fault_via": {
+    "HOLD_TIMEOUT": 0,
+    "POSE_DIRECT": 0,
+    "RELOC_TIMEOUT": 0
+   },
+   "reloc_ms": {
+    "max": 0,
+    "min": 0,
+    "n": 200,
+    "p5": 0.0,
+    "p50": 0.0,
+    "p95": 0.0
+   },
+   "suspicious_accepts": {
+    "per_accept_ratio": 7.2e-05,
+    "runs_affected": 3,
+    "total": 5
+   },
+   "suspicious_edge_events": 0
+  },
+  "H": {
+   "counts": {
+    "clean": 0,
+    "stopped": 200,
+    "violation": 0
+   },
+   "digest": "6732ed0b0d74a4db13a293e6f1738961c584adde967441484856d943f7211917",
+   "dock_error_deg": {
+    "max": null,
+    "min": null,
+    "n": 0,
+    "p5": null,
+    "p50": null,
+    "p95": null
+   },
+   "dock_error_mm": {
+    "max": null,
+    "min": null,
+    "n": 0,
+    "p5": null,
+    "p50": null,
+    "p95": null
+   },
+   "drive_error_deg": {
+    "max": 2.484,
+    "min": 0.253,
+    "n": 200,
+    "p5": 0.523,
+    "p50": 1.104,
+    "p95": 2.112
+   },
+   "drive_error_mm": {
+    "max": 42.415,
+    "min": 6.46,
+    "n": 200,
+    "p5": 9.484,
+    "p50": 16.654,
+    "p95": 31.217
+   },
+   "edge_accepts_total": 34623,
+   "fractions": {
+    "clean": 0.0,
+    "stopped": 1.0,
+    "violation": 0.0
+   },
+   "hold_ms": {
+    "max": 4520,
+    "min": 3610,
+    "n": 200,
+    "p5": 3610.0,
+    "p50": 3610.0,
+    "p95": 3800.0
+   },
+   "hold_reloc": {
+    "hold_entries_total": 283,
+    "reloc_entries_total": 0,
+    "runs_with_hold": 200,
+    "runs_with_reloc": 0
+   },
+   "mission_faults": {
+    "POSE": 200
+   },
+   "point_accepts_per_run": {
+    "max": 219,
+    "min": 12,
+    "n": 200,
+    "p5": 52.0,
+    "p50": 91.0,
+    "p95": 183.05
+   },
+   "point_accepts_total": -14277,
+   "pose_fault_fraction": 1.0,
+   "pose_fault_via": {
+    "HOLD_TIMEOUT": 200,
+    "POSE_DIRECT": 0,
+    "RELOC_TIMEOUT": 0
+   },
+   "reloc_ms": {
+    "max": 0,
+    "min": 0,
+    "n": 200,
+    "p5": 0.0,
+    "p50": 0.0,
+    "p95": 0.0
+   },
+   "suspicious_accepts": {
+    "per_accept_ratio": 0.0,
+    "runs_affected": 0,
+    "total": 0
+   },
+   "suspicious_edge_events": 0
+  },
+  "I": {
+   "counts": {
+    "clean": 20,
+    "stopped": 180,
+    "violation": 0
+   },
+   "digest": "992735d35d8b3251c642eef1fc96e32f0d2d56d2ef17d48d88741b48d3132b0b",
+   "dock_error_deg": {
+    "max": null,
+    "min": null,
+    "n": 0,
+    "p5": null,
+    "p50": null,
+    "p95": null
+   },
+   "dock_error_mm": {
+    "max": null,
+    "min": null,
+    "n": 0,
+    "p5": null,
+    "p50": null,
+    "p95": null
+   },
+   "drive_error_deg": {
+    "max": 2.042,
+    "min": 0.191,
+    "n": 200,
+    "p5": 0.499,
+    "p50": 1.115,
+    "p95": 1.72
+   },
+   "drive_error_mm": {
+    "max": 24.991,
+    "min": 5.486,
+    "n": 200,
+    "p5": 7.092,
+    "p50": 11.303,
+    "p95": 19.526
+   },
+   "edge_accepts_total": 108483,
+   "fractions": {
+    "clean": 0.1,
+    "stopped": 0.9,
+    "violation": 0.0
+   },
+   "hold_ms": {
+    "max": 3610,
+    "min": 0,
+    "n": 200,
+    "p5": 0.0,
+    "p50": 3610.0,
+    "p95": 3610.0
+   },
+   "hold_reloc": {
+    "hold_entries_total": 180,
+    "reloc_entries_total": 0,
+    "runs_with_hold": 180,
+    "runs_with_reloc": 0
+   },
+   "mission_faults": {
+    "-": 20,
+    "POSE": 180
+   },
+   "point_accepts_per_run": {
+    "max": 450,
+    "min": 46,
+    "n": 200,
+    "p5": 57.0,
+    "p50": 300.0,
+    "p95": 405.1
+   },
+   "point_accepts_total": -52308,
+   "pose_fault_fraction": 0.9,
+   "pose_fault_via": {
+    "HOLD_TIMEOUT": 180,
+    "POSE_DIRECT": 0,
+    "RELOC_TIMEOUT": 0
+   },
+   "reloc_ms": {
+    "max": 0,
+    "min": 0,
+    "n": 200,
+    "p5": 0.0,
+    "p50": 0.0,
+    "p95": 0.0
+   },
+   "suspicious_accepts": {
+    "per_accept_ratio": 0.0,
+    "runs_affected": 0,
+    "total": 0
+   },
+   "suspicious_edge_events": 0
+  },
+  "J": {
+   "counts": {
+    "clean": 175,
+    "stopped": 25,
+    "violation": 0
+   },
+   "digest": "24a1fb0709c4e2ad6fbc1365989e8af9f4f4d0ce6c77017479edbeac62a1a603",
+   "dock_error_deg": {
+    "max": null,
+    "min": null,
+    "n": 0,
+    "p5": null,
+    "p50": null,
+    "p95": null
+   },
+   "dock_error_mm": {
+    "max": null,
+    "min": null,
+    "n": 0,
+    "p5": null,
+    "p50": null,
+    "p95": null
+   },
+   "drive_error_deg": {
+    "max": 2.042,
+    "min": 0.191,
+    "n": 200,
+    "p5": 0.501,
+    "p50": 1.083,
+    "p95": 1.783
+   },
+   "drive_error_mm": {
+    "max": 23.796,
+    "min": 5.893,
+    "n": 200,
+    "p5": 7.124,
+    "p50": 11.311,
+    "p95": 18.081
+   },
+   "edge_accepts_total": 114489,
+   "fractions": {
+    "clean": 0.875,
+    "stopped": 0.125,
+    "violation": 0.0
+   },
+   "hold_ms": {
+    "max": 3610,
+    "min": 0,
+    "n": 200,
+    "p5": 0.0,
+    "p50": 0.0,
+    "p95": 3610.0
+   },
+   "hold_reloc": {
+    "hold_entries_total": 25,
+    "reloc_entries_total": 0,
+    "runs_with_hold": 25,
+    "runs_with_reloc": 0
+   },
+   "mission_faults": {
+    "-": 175,
+    "POSE": 25
+   },
+   "point_accepts_per_run": {
+    "max": 582,
+    "min": 46,
+    "n": 200,
+    "p5": 57.0,
+    "p50": 402.0,
+    "p95": 526.1
+   },
+   "point_accepts_total": -40677,
+   "pose_fault_fraction": 0.125,
+   "pose_fault_via": {
+    "HOLD_TIMEOUT": 25,
+    "POSE_DIRECT": 0,
+    "RELOC_TIMEOUT": 0
+   },
+   "reloc_ms": {
+    "max": 0,
+    "min": 0,
+    "n": 200,
+    "p5": 0.0,
+    "p50": 0.0,
+    "p95": 0.0
+   },
+   "suspicious_accepts": {
+    "per_accept_ratio": 0.0,
+    "runs_affected": 0,
+    "total": 0
+   },
+   "suspicious_edge_events": 0
+  },
+  "K": {
+   "counts": {
+    "clean": 199,
+    "stopped": 0,
+    "violation": 1
+   },
+   "digest": "e167728161b6f6f087d88ab957846a8d889928214ff1935947e2ea0fb89131e5",
+   "dock_error_deg": {
+    "max": null,
+    "min": null,
+    "n": 0,
+    "p5": null,
+    "p50": null,
+    "p95": null
+   },
+   "dock_error_mm": {
+    "max": null,
+    "min": null,
+    "n": 0,
+    "p5": null,
+    "p50": null,
+    "p95": null
+   },
+   "drive_error_deg": {
+    "max": 3.586,
+    "min": 0.402,
+    "n": 200,
+    "p5": 0.719,
+    "p50": 1.4,
+    "p95": 2.49
+   },
+   "drive_error_mm": {
+    "max": 102.964,
+    "min": 6.067,
+    "n": 200,
+    "p5": 12.97,
+    "p50": 32.269,
+    "p95": 57.309
+   },
+   "edge_accepts_total": 130564,
+   "fractions": {
+    "clean": 0.995,
+    "stopped": 0.0,
+    "violation": 0.005
+   },
+   "hold_ms": {
+    "max": 0,
+    "min": 0,
+    "n": 200,
+    "p5": 0.0,
+    "p50": 0.0,
+    "p95": 0.0
+   },
+   "hold_reloc": {
+    "hold_entries_total": 0,
+    "reloc_entries_total": 0,
+    "runs_with_hold": 0,
+    "runs_with_reloc": 0
+   },
+   "mission_faults": {
+    "-": 200
+   },
+   "point_accepts_per_run": {
+    "max": 0,
+    "min": 0,
+    "n": 200,
+    "p5": 0.0,
+    "p50": 0.0,
+    "p95": 0.0
+   },
+   "point_accepts_total": -130564,
+   "pose_fault_fraction": 0.0,
+   "pose_fault_via": {
+    "HOLD_TIMEOUT": 0,
+    "POSE_DIRECT": 0,
+    "RELOC_TIMEOUT": 0
+   },
+   "reloc_ms": {
+    "max": 0,
+    "min": 0,
+    "n": 200,
+    "p5": 0.0,
+    "p50": 0.0,
+    "p95": 0.0
+   },
+   "suspicious_accepts": {
+    "per_accept_ratio": null,
+    "runs_affected": 0,
+    "total": 0
+   },
+   "suspicious_edge_events": 0
+  },
+  "L": {
+   "counts": {
+    "clean": 0,
+    "stopped": 200,
+    "violation": 0
+   },
+   "digest": "e3ce179cfd4476003bbe05a3fdbf9e38aa209edc7830ad256ae2a656d7d912d2",
+   "dock_error_deg": {
+    "max": null,
+    "min": null,
+    "n": 0,
+    "p5": null,
+    "p50": null,
+    "p95": null
+   },
+   "dock_error_mm": {
+    "max": null,
+    "min": null,
+    "n": 0,
+    "p5": null,
+    "p50": null,
+    "p95": null
+   },
+   "drive_error_deg": {
+    "max": 2.003,
+    "min": 0.18,
+    "n": 200,
+    "p5": 0.396,
+    "p50": 0.98,
+    "p95": 1.637
+   },
+   "drive_error_mm": {
+    "max": 24.145,
+    "min": 2.868,
+    "n": 200,
+    "p5": 5.664,
+    "p50": 10.503,
+    "p95": 16.959
+   },
+   "edge_accepts_total": 92887,
+   "fractions": {
+    "clean": 0.0,
+    "stopped": 1.0,
+    "violation": 0.0
+   },
+   "hold_ms": {
+    "max": 4900,
+    "min": 3610,
+    "n": 200,
+    "p5": 3610.0,
+    "p50": 3610.0,
+    "p95": 3610.0
+   },
+   "hold_reloc": {
+    "hold_entries_total": 207,
+    "reloc_entries_total": 0,
+    "runs_with_hold": 200,
+    "runs_with_reloc": 0
+   },
+   "mission_faults": {
+    "POSE": 200
+   },
+   "point_accepts_per_run": {
+    "max": 0,
+    "min": 0,
+    "n": 200,
+    "p5": 0.0,
+    "p50": 0.0,
+    "p95": 0.0
+   },
+   "point_accepts_total": -92887,
+   "pose_fault_fraction": 1.0,
+   "pose_fault_via": {
+    "HOLD_TIMEOUT": 200,
+    "POSE_DIRECT": 0,
+    "RELOC_TIMEOUT": 0
+   },
+   "reloc_ms": {
+    "max": 0,
+    "min": 0,
+    "n": 200,
+    "p5": 0.0,
+    "p50": 0.0,
+    "p95": 0.0
+   },
+   "suspicious_accepts": {
+    "per_accept_ratio": null,
+    "runs_affected": 0,
+    "total": 0
+   },
+   "suspicious_edge_events": 0
+  },
+  "M": {
+   "counts": {
+    "clean": 179,
+    "stopped": 21,
+    "violation": 0
+   },
+   "digest": "8cc78ba97ea8445916198f437ce6fef6d68cc56ea620105e338d98a546652abf",
+   "dock_error_deg": {
+    "max": null,
+    "min": null,
+    "n": 0,
+    "p5": null,
+    "p50": null,
+    "p95": null
+   },
+   "dock_error_mm": {
+    "max": null,
+    "min": null,
+    "n": 0,
+    "p5": null,
+    "p50": null,
+    "p95": null
+   },
+   "drive_error_deg": {
+    "max": 2.706,
+    "min": 0.268,
+    "n": 200,
+    "p5": 0.656,
+    "p50": 1.361,
+    "p95": 2.235
+   },
+   "drive_error_mm": {
+    "max": 23.169,
+    "min": 5.311,
+    "n": 200,
+    "p5": 8.014,
+    "p50": 12.935,
+    "p95": 18.582
+   },
+   "edge_accepts_total": 0,
+   "fractions": {
+    "clean": 0.895,
+    "stopped": 0.105,
+    "violation": 0.0
+   },
+   "hold_ms": {
+    "max": 3610,
+    "min": 0,
+    "n": 200,
+    "p5": 0.0,
+    "p50": 0.0,
+    "p95": 3610.0
+   },
+   "hold_reloc": {
+    "hold_entries_total": 21,
+    "reloc_entries_total": 0,
+    "runs_with_hold": 21,
+    "runs_with_reloc": 0
+   },
+   "mission_faults": {
+    "-": 179,
+    "POSE": 21
+   },
+   "point_accepts_per_run": {
+    "max": 589,
+    "min": 40,
+    "n": 200,
+    "p5": 58.95,
+    "p50": 407.0,
+    "p95": 526.25
+   },
+   "point_accepts_total": 75870,
+   "pose_fault_fraction": 0.105,
+   "pose_fault_via": {
+    "HOLD_TIMEOUT": 21,
+    "POSE_DIRECT": 0,
+    "RELOC_TIMEOUT": 0
+   },
+   "reloc_ms": {
+    "max": 0,
+    "min": 0,
+    "n": 200,
+    "p5": 0.0,
+    "p50": 0.0,
+    "p95": 0.0
+   },
+   "suspicious_accepts": {
+    "per_accept_ratio": 2.6e-05,
+    "runs_affected": 2,
+    "total": 2
+   },
+   "suspicious_edge_events": 0
+  },
+  "N": {
+   "counts": {
+    "clean": 22,
+    "stopped": 178,
+    "violation": 0
+   },
+   "digest": "62ceb71385102aac7bfabe0c920afd29e49d916f95ca91b8f0430906068f6a70",
+   "dock_error_deg": {
+    "max": null,
+    "min": null,
+    "n": 0,
+    "p5": null,
+    "p50": null,
+    "p95": null
+   },
+   "dock_error_mm": {
+    "max": null,
+    "min": null,
+    "n": 0,
+    "p5": null,
+    "p50": null,
+    "p95": null
+   },
+   "drive_error_deg": {
+    "max": 2.944,
+    "min": 0.268,
+    "n": 200,
+    "p5": 0.585,
+    "p50": 1.373,
+    "p95": 2.236
+   },
+   "drive_error_mm": {
+    "max": 23.581,
+    "min": 5.311,
+    "n": 200,
+    "p5": 7.923,
+    "p50": 12.816,
+    "p95": 20.509
+   },
+   "edge_accepts_total": 0,
+   "fractions": {
+    "clean": 0.11,
+    "stopped": 0.89,
+    "violation": 0.0
+   },
+   "hold_ms": {
+    "max": 3610,
+    "min": 0,
+    "n": 200,
+    "p5": 0.0,
+    "p50": 3610.0,
+    "p95": 3610.0
+   },
+   "hold_reloc": {
+    "hold_entries_total": 178,
+    "reloc_entries_total": 0,
+    "runs_with_hold": 178,
+    "runs_with_reloc": 0
+   },
+   "mission_faults": {
+    "-": 22,
+    "POSE": 178
+   },
+   "point_accepts_per_run": {
+    "max": 468,
+    "min": 40,
+    "n": 200,
+    "p5": 58.95,
+    "p50": 304.0,
+    "p95": 405.0
+   },
+   "point_accepts_total": 57340,
+   "pose_fault_fraction": 0.89,
+   "pose_fault_via": {
+    "HOLD_TIMEOUT": 178,
+    "POSE_DIRECT": 0,
+    "RELOC_TIMEOUT": 0
+   },
+   "reloc_ms": {
+    "max": 0,
+    "min": 0,
+    "n": 200,
+    "p5": 0.0,
+    "p50": 0.0,
+    "p95": 0.0
+   },
+   "suspicious_accepts": {
+    "per_accept_ratio": 1.7e-05,
+    "runs_affected": 1,
+    "total": 1
+   },
+   "suspicious_edge_events": 0
+  }
+ }
+}

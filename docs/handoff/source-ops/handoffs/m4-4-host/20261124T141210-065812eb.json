@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "project_id": "f9f5f3430f774db6835f4996693126e6",
+  "task": "m4-4-host",
+  "created_at": "2026-11-24T14:12:10+00:00",
+  "agent": "codex-m4",
+  "session": "20261124-m4-4-host",
+  "branch": "ops/m4-4-host",
+  "head": "83e2feb08caef688d3844280b4c67937484a8faf",
+  "state": "ready",
+  "files": {
+    "evidence/m4/m4-4-host.json": "6b35e9f404612f9c88c38cfba3f458b33a80d5830ba339b8871e570dff8671b2",
+    "k230/app/cameras/camera_manager.py": "dd33d85096b74595c8c6f29549571a85c17fb1184acf8eca47b3547a32d29b62",
+    "k230/app/perception/topface.py": "0ceec02553bcdd9fb43b2458ff957a7b954e6e62c867a0d97eea6d76a5316c42",
+    "k230/app/perception/vision_adapter.py": "226d4cd79018e982805328ecd2b050403f6832e1e5be0313d8b25dd20321c8e3",
+    "k230/app/runtime.py": "61bd587957ba2613d1f6d4bff821813dd2f1432faded05d1633c24abc4babbf4",
+    "k230/bench/mission_service.py": "8b71419f81cb79bc83a59654551cbeb448857904f86aae7ea8579a7261c865cc",
+    "k230/tests/test_mission_workcell_wire.py": "f1dd9098a0d83481363d115175fcf25acfe3043920b76635e5a89c7019f09fa3"
+  },
+  "git_blob_oids": {
+    "evidence/m4/m4-4-host.json": "8864c4c2cda174cd5d96899d1278a20fff2f74a0",
+    "k230/app/cameras/camera_manager.py": "31652651ef7a92f8f3563d8c72698655198b1153",
+    "k230/app/perception/topface.py": "bb252f2fe7ac3bda5d10c785ab7e34dde669d8f2",
+    "k230/app/perception/vision_adapter.py": "a17ea93bbbcee1cb42b65aba168c0f7352400894",
+    "k230/app/runtime.py": "93cab8f2a33c6c16eeb4b996c7049c206ec6c311",
+    "k230/bench/mission_service.py": "6424e84189add6379fcba783aabe4d0a5f4d5731",
+    "k230/tests/test_mission_workcell_wire.py": "bf763ac27cf6abdff22765159b9d2af18d4f9a25"
+  },
+  "scope_git_blob_oids": {
+    "evidence/m4/m4-4-host.json": "8864c4c2cda174cd5d96899d1278a20fff2f74a0",
+    "k230/app/cameras/camera_manager.py": "31652651ef7a92f8f3563d8c72698655198b1153",
+    "k230/app/perception/topface.py": "bb252f2fe7ac3bda5d10c785ab7e34dde669d8f2",
+    "k230/app/perception/vision_adapter.py": "a17ea93bbbcee1cb42b65aba168c0f7352400894",
+    "k230/app/runtime.py": "93cab8f2a33c6c16eeb4b996c7049c206ec6c311",
+    "k230/bench/mission_service.py": "6424e84189add6379fcba783aabe4d0a5f4d5731",
+    "k230/tests/test_mission_workcell_wire.py": "bf763ac27cf6abdff22765159b9d2af18d4f9a25"
+  },
+  "scope_fingerprints": {
+    "evidence/m4/m4-4-host.json": "6b35e9f404612f9c88c38cfba3f458b33a80d5830ba339b8871e570dff8671b2",
+    "k230/app/cameras/camera_manager.py": "dd33d85096b74595c8c6f29549571a85c17fb1184acf8eca47b3547a32d29b62",
+    "k230/app/perception/topface.py": "0ceec02553bcdd9fb43b2458ff957a7b954e6e62c867a0d97eea6d76a5316c42",
+    "k230/app/perception/vision_adapter.py": "226d4cd79018e982805328ecd2b050403f6832e1e5be0313d8b25dd20321c8e3",
+    "k230/app/runtime.py": "61bd587957ba2613d1f6d4bff821813dd2f1432faded05d1633c24abc4babbf4",
+    "k230/bench/mission_service.py": "8b71419f81cb79bc83a59654551cbeb448857904f86aae7ea8579a7261c865cc",
+    "k230/tests/test_mission_workcell_wire.py": "f1dd9098a0d83481363d115175fcf25acfe3043920b76635e5a89c7019f09fa3"
+  },
+  "report": {
+    "completed": [
+      "Wired competition camera roles, persistent TopFace and the workcell v2 pixel path into the mission service.",
+      "Committed host evidence for COLOR, TOP, RING and QR, missing calibration or model, stale frames, 200 mode changes, frozen tensor layout and paired-board wire regression."
+    ],
+    "remaining": [
+      "Run H14 on the measured K230 camera and UART assignment. Verify native processing rate and heap/MMZ over 200 mode changes. Confirm classified ring profiles and fallback LAB settings on the actual workcell."
+    ],
+    "decisions": [
+      "Keep the legacy adapter default for independent bench use. The mission path reports v2 source pixels and leaves projection to the F407.",
+      "ARM and QR may map to one measured camera. Use native planar CSI TopFace for TOP and allow packed capture for COLOR, which shares a frame with the legacy fallback."
+    ],
+    "risks": [
+      "Host tests model camera sensor methods and KPU inference. Physical capture, lens motion, throughput, memory and station calibration remain unmeasured."
+    ],
+    "next_steps": [
+      "Integrate the task branch after review, reuse build_vision for host workcell integration and run H14 when the measured hardware setup is available."
+    ],
+    "verification": [
+      {
+        "command": "python -B tools/run.py test --suite k230",
+        "exit_code": 0,
+        "summary": "135 tests passed, including 8 new workcell tests.",
+        "evidence": [
+          "k230/tests/test_mission_workcell_wire.py",
+          "evidence/m4/m4-4-host.json"
+        ]
+      },
+      {
+        "command": "python -B tools/run.py test --suite host --pattern test_board_pair_v2.py",
+        "exit_code": 0,
+        "summary": "2 v2 paired-board host tests passed.",
+        "evidence": [
+          "evidence/m4/m4-4-host.json"
+        ]
+      },
+      {
+        "command": "Get-FileHash k230/models/topface/topface.kmodel -Algorithm SHA256",
+        "exit_code": 0,
+        "summary": "Frozen TopFace KModel matches the existing release identity.",
+        "evidence": [
+          "evidence/m4/m4-4-host.json"
+        ]
+      }
+    ]
+  }
+}

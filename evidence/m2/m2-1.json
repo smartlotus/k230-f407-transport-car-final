@@ -1,0 +1,84 @@
+{
+ "task": "m2-1",
+ "note": "K230 field feature service + model->source coordinate conversion (host side). k230/app/perception/field_features.py: decode() reproduces the frozen legacy decoder (local-max check only on cells passing the threshold, [kind][row,col] indexing works for ulab/numpy); to_source() maps 160x96 padded model-input pixels to 640x360 source pixels as u=4x+1.5, v=4(y-3)+1.5; FieldFeatures(camera_id='ARM') loads field_heatmap.kmodel with SHA-256 check 2a3825cc... and the legacy AI2D pad/resize config, observe() returns (points,()) K-frame rows (kind,u10,v10,score100) sorted by score desc, capped at 12, u/v clamped to 0-6399/0-3599; detector injectable for host tests. CameraManager.get_frame('ARM') resolves CAMERA_ARM_DEVICE (CSI id or the configured UVC device name; UNKNOWN -> explicit ValueError). mission_service.py constructs FieldFeatures when a field_heatmap.kmodel exists (searched /sdcard/models, /sdcard, cwd) else features=None plus a FIELD_FEATURES startup event; runtime START event gains 'features' flag. host/tools/eval_keypoints.py generates synthetic 640x360 top-down preview views (data.py framing, R37 intrinsics fx=fy=328 cx=319.5 cy=179.5 @640x360, camera height 400mm, in-field random positions, 4 cardinal yaws +-5 deg, seed 3708), runs field_heatmap.onnx and field_heatmap_uint8.onnx, compares the half-pixel vs corner coordinate conventions by measured bias, and reports per-class P/R/F1/P95 plus score distribution. Contract: docs/contracts/protocol-v2.md section 6 now fixes the formula and lists golden vectors. ALL eval numbers are synthetic-preview only, not real-photo conclusions.",
+ "commits": [
+  "a424fc2 M2-1: field feature service, model->source conversion, eval tool"
+ ],
+ "coordinate_conversion": {
+  "chosen": "half_pixel: u=4*x+1.5, v=4*(y-3)+1.5",
+  "rejected": "corner: u=4*x, v=4*(y-3)",
+  "frames": 400,
+  "seed": 3708,
+  "truth_points_in_frame": 504,
+  "pooled_matched_at_12px": 950,
+  "half_pixel": {"mean_du": 0.0755, "mean_dv": -0.2185, "std_du": 1.5905, "std_dv": 1.7166,
+                 "se_du": 0.0516, "se_dv": 0.0557},
+  "corner": {"mean_du": -1.4245, "mean_dv": -1.7185, "std_du": 1.5905, "std_dv": 1.7166,
+             "se_du": 0.0516, "se_dv": 0.0557},
+  "bias_delta": 2.121,
+  "se_diff": 0.107,
+  "distinguishable": true,
+  "analytic_crosscheck": "data.py inference_intrinsics inverts to the same mapping: u_src=4*u_model+1.5, v_src=4*v_model-10.5",
+  "golden_vectors": [
+   [0.0, 0.0, 1.5, -10.5],
+   [20.0, 3.0, 81.5, 1.5],
+   [40.0, 48.0, 161.5, 181.5],
+   [80.25, 50.5, 322.5, 191.5],
+   [159.9, 92.0, 641.1, 357.5],
+   [10.0, 95.9, 41.5, 373.1]
+  ],
+  "evidence_file": "evidence/m2/m2-1/eval_keypoints.json"
+ },
+ "per_class_metrics_8px": {
+  "float": {
+   "detections": 482,
+   "0_yellow_corner": {"precision": 0.9767, "recall": 0.9607, "f1": 0.9686, "p95_px": 4.35, "matched": 293},
+   "1_ring_center": {"precision": 1.0, "recall": 0.9318, "f1": 0.9647, "p95_px": 3.24, "matched": 82},
+   "2_blue_corner": {"precision": 1.0, "recall": 0.901, "f1": 0.9479, "p95_px": 3.6, "matched": 91},
+   "3_field_corner": {"precision": 1.0, "recall": 0.9, "f1": 0.9474, "p95_px": 4.08, "matched": 9},
+   "score": {"min": 0.46, "median": 0.844, "max": 0.977, "mean": 0.809}
+  },
+  "uint8": {
+   "detections": 482,
+   "0_yellow_corner": {"precision": 0.9767, "recall": 0.9607, "f1": 0.9686, "p95_px": 4.35, "matched": 293},
+   "1_ring_center": {"precision": 1.0, "recall": 0.9318, "f1": 0.9647, "p95_px": 3.24, "matched": 82},
+   "2_blue_corner": {"precision": 1.0, "recall": 0.901, "f1": 0.9479, "p95_px": 3.6, "matched": 91},
+   "3_field_corner": {"precision": 1.0, "recall": 0.9, "f1": 0.9474, "p95_px": 4.08, "matched": 9},
+   "score": {"min": 0.46, "median": 0.844, "max": 0.977, "mean": 0.809},
+   "note": "uint8 and float models produced identical decode() rows on all 400 synthetic frames"
+  }
+ },
+ "mutations": {
+  "a_no_local_max": "3x3 check removed -> test_decode_matches_frozen_legacy_on_random_tensors FAIL",
+  "b_no_pad_offset": "to_source drops the -3 pad rows -> test_golden_vectors + test_corner_formula_is_rejected_by_bias + observe K-frame values FAIL (3)",
+  "c_no_uv_clamp": "u10/v10 unclamped -> test_observe_output_ranges + test_observe_returns_k_frame_rows FAIL (2)",
+  "d_sim_frames_accepted": "is_simulated guard removed -> test_observe_rejects_foreign_and_simulated_frames FAIL"
+ },
+ "verification": {
+  "macos_firmware": "230 tests OK (299.2s): +1 test_field_feature_service_output_parses_with_matching_pixels (real C VisionLink parses FieldFeatures.observe rows, pixel values match)",
+  "macos_host": "144 tests OK +2 skips (319.1s): +1 test_eval_keypoints (skipped without numpy/cv2/onnxruntime; PASSED under uv run --with numpy opencv-python onnxruntime, 40 frames)",
+  "macos_k230": "107 tests OK +2 dep skips: +11 (decode differential 330 tensors incl. NaN/inf/ties vs frozen legacy loaded by path, to_source golden vectors, observe ranges/rejects/cap, DRIVE mode cycle IDLE->DRIVE->QR->COLOR->RING->TOP->DRIVE with start/close once and fresh frame ids, start-without-model error)",
+  "macos_firmware_legacy": "ALL SUITES PASSED (12)",
+  "linux_k230": "107 tests OK +2 dep skips, ALL SUITES PASSED (python:3.11-slim+gcc container)",
+  "linux_host": "ALL SUITES PASSED (python:3.11-slim+gcc container; unittest count line truncated by tail, same 144 tests as macOS)",
+  "gen_config_check": "clean, config_id 823b2434, 177 values, 21 UNKNOWN (unchanged: no config keys added)",
+  "import_legacy_verify": "errors[]"
+ },
+ "deviations": [
+  "camera_arm.device stays UNKNOWN: get_frame('ARM') raises a clear ValueError until the bench maps the device; the arm UVC name noted in config/camera_arm.json can be assigned to CAMERA_ARM_DEVICE and reuses the field_usb capture path when it matches",
+  "mission_service.py model search paths are /sdcard/models/field_heatmap.kmodel, /sdcard/field_heatmap.kmodel, field_heatmap.kmodel; board entry cannot run on the host so this wiring is unverified on hardware",
+  "float and uint8 ONNX models produced identical decode() outputs on all 400 synthetic frames (differences below decode resolution); reported as observed, not assumed",
+  "truth includes only landmarks projecting inside the 640x360 frame with an 8 px margin; ~1.26 landmarks visible per frame at 400 mm camera height",
+  "eval_keypoints.py is a research/host tool, not part of the shipped app; it must run under uv with numpy/opencv-python/onnxruntime"
+ ],
+ "limits": [
+  "No on-board verification: KPU start()/detect() path and mission_service wiring are host-untestable; only the detector-injected path is covered",
+  "Synthetic preview renders only; numbers do not predict real-photo accuracy",
+  "decode() differential covers the shim tensor path; the real KPU tensor path shares the same indexing contract but is unverified on device"
+ ],
+ "observations_unasked": [
+  "Residual half-pixel bias is +0.08/-0.22 px (sub-pixel, likely decode cell-center convention); corner formula bias -1.42/-1.72 px matches the analytic 1.5 px half-pixel offset plus pad-row error",
+  "kind 3 (field_corner) has only 2 landmarks and rarely in frame: 9 matched pairs, widest P/R variance; treat its F1 as low-n",
+  "DRIVE-mode K frames observed end-to-end through the real C link parser in firmware suite"
+ ]
+}

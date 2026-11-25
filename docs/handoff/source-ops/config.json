@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "project_id": "f9f5f3430f774db6835f4996693126e6",
+  "coordinator": "coordinator",
+  "main_branch": "main",
+  "sync": {
+    "auto": false,
+    "authorization": "",
+    "remote": "origin",
+    "create_private": false,
+    "repo": null
+  }
+}

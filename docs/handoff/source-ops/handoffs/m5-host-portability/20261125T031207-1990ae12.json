@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "project_id": "f9f5f3430f774db6835f4996693126e6",
+  "task": "m5-host-portability",
+  "created_at": "2026-11-25T03:12:07+00:00",
+  "agent": "codex",
+  "session": "codex-portability-20261125",
+  "branch": "ops/m5-host-portability",
+  "head": "d13a9705fefa179631e6ce1d82cf5078d08f5f11",
+  "state": "ready",
+  "files": {
+    "host/tests/test_kin_core.py": "17d28cd27bee112e8716e0240af2e31cabb22df8d53d2a9755a1e4a145e03bbc",
+    "host/tools/calib_camera.py": "3afacb06c8b6f74003b88b48369a692b327d22e7b018a45cee85180e747a8031"
+  },
+  "git_blob_oids": {
+    "host/tests/test_kin_core.py": "a6c7a85f1f295a2f513b40cf52647e4c57652a79",
+    "host/tools/calib_camera.py": "b0ac825f3adf769c764298bc2336c3baa742205c"
+  },
+  "scope_git_blob_oids": {
+    "host/tests/test_kin_core.py": "a6c7a85f1f295a2f513b40cf52647e4c57652a79",
+    "host/tools/calib_camera.py": "b0ac825f3adf769c764298bc2336c3baa742205c"
+  },
+  "scope_fingerprints": {
+    "host/tests/test_kin_core.py": "17d28cd27bee112e8716e0240af2e31cabb22df8d53d2a9755a1e4a145e03bbc",
+    "host/tools/calib_camera.py": "3afacb06c8b6f74003b88b48369a692b327d22e7b018a45cee85180e747a8031"
+  },
+  "report": {
+    "completed": [
+      "Pass Point3f and Point2f arrays to OpenCV's calibration API while preserving the chessboard geometry helper.",
+      "Replace per-OS string hashes with one portable, explicitly encoded golden. Encoder pulses and times are exact. Pose and gyro samples are quantized to 1e-8 before hashing."
+    ],
+    "remaining": [
+      "Full WSL host suite is running. Complete the separate Blender campaign, then integrate the portability fix with its package."
+    ],
+    "decisions": [
+      "Leave the simulation model and calibration equations unchanged. Test the three affected native Windows cases with UTF-8 enabled. Full native Windows C build remains outside this specific verification."
+    ],
+    "risks": [
+      "The working Windows MinGW host-library build failed in a separate configuration test. WSL covers this C-backed test successfully."
+    ],
+    "next_steps": [
+      "Combine these two files with the final Blender evidence branch once its required workcell runs are verified."
+    ],
+    "verification": [
+      {
+        "command": "python -X utf8 -B -m unittest -q host.tests.test_camera_calib.IntrinsicCalibTests host.tests.test_kin_core.PlantImuTests.test_default_step_sequence_unchanged",
+        "exit_code": 0,
+        "summary": "3 affected tests passed on native Windows with OpenCV 4.13, NumPy 2.2.6.",
+        "evidence": []
+      },
+      {
+        "command": "python -B -m unittest -q host.tests.test_camera_calib host.tests.test_kin_core.PlantImuTests.test_default_step_sequence_unchanged",
+        "exit_code": 0,
+        "summary": "17 targeted tests passed in Ubuntu 24.04 WSL, including both intrinsics cases and the shared 300-step golden.",
+        "evidence": []
+      }
+    ]
+  }
+}

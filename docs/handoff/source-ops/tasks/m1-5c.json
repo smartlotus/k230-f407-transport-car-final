@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "project_id": "f9f5f3430f774db6835f4996693126e6",
+  "id": "m1-5c",
+  "title": "Follower end-segment robustness to actuator delay + localizer reset transient",
+  "paths": [
+    "firmware/core/motion",
+    "firmware/core/est",
+    "firmware/core/app",
+    "firmware/board",
+    "firmware/host",
+    "firmware/tests",
+    "config",
+    "k230/app/config_gen.py",
+    "host/sim/kin",
+    "host/tests",
+    "evidence/m1/m1-5c.json",
+    "evidence/m1/m1-5c"
+  ],
+  "lane": "serial",
+  "resources": [],
+  "depends": [
+    "m1-5b",
+    "m1-6b"
+  ],
+  "acceptance": [
+    "14-cell delay matrix DONE + B table 12 DONE + invariants + ARM build + dual-platform tests"
+  ],
+  "branch": "ops/m1-5c",
+  "state": "integrated",
+  "claimed": false,
+  "agent": "devin",
+  "session": "s-m1-5c-1",
+  "revision": 5,
+  "handoff": ".ops/handoffs/m1-5c/20261123T144838-72b9442f.json",
+  "updated_at": "2026-11-23T14:50:24+00:00",
+  "integrated_commit": "13ca8a7d56bf36e3526113e12a6b726aa1f67077",
+  "source_commit": "13ca8a7d56bf36e3526113e12a6b726aa1f67077",
+  "integration_evidence": "evidence/m1/m1-5c.json"
+}

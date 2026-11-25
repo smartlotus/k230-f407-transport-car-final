@@ -1,0 +1,314 @@
+{
+  "task": "m5-close-view-reaim",
+  "base": "f8b0b4c09af5587d1080ea4e92e25531746f34ea",
+  "verification_scope": "One black raw pickup with Blender geometry, frozen TopFace and the production wire path. Arm feedback and carrier deposit use a host fixture. The default configuration disables reaim.",
+  "model_sha256": "833e5786d3a0385b75ee38638993c56adbcce30165e5f67a02f26ebebd7b0ad4",
+  "clamp_tolerance_mm": 2.0,
+  "reaim_limit_mm": 4.0,
+  "cases": {
+    "baseline-minus-1.4": {
+      "exposure_ev": -1.4,
+      "status": {
+        "state": "FAULT",
+        "mission": "FAULT",
+        "stage": 1,
+        "mission_fault": "TOOL",
+        "grip_fault": "INTERLOCK",
+        "elapsed_ms": 20610,
+        "picks": 0,
+        "places": 0
+      },
+      "records": 2389,
+      "exact_replay": true,
+      "telemetry_sha256": "a49fa9dce3c349e3c0ca8f8399395f1f7eb28ac04b958d294222d894350a4994",
+      "authorisations": {
+        "lower": {
+          "step": 2300,
+          "frame_ids": [
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "aligned": true
+        }
+      },
+      "independent_contact": null,
+      "independent_proof": null,
+      "pass": false,
+      "descents": [
+        2300
+      ],
+      "retry": null,
+      "files": {
+        "baseline-minus-1.4/result.json": {
+          "sha256": "8d69277dc85f14ffcb5d92c7c9116f6092f1d3c235f1df6447ad399a563a0943",
+          "bytes": 3974
+        },
+        "baseline-minus-1.4/replay.json": {
+          "sha256": "d313694678ddb6433ec954c8832bf4fc97c5aa551d40fcd3714bf8586201cca5",
+          "bytes": 443
+        },
+        "baseline-minus-1.4/pickup.tlm": {
+          "sha256": "a49fa9dce3c349e3c0ca8f8399395f1f7eb28ac04b958d294222d894350a4994",
+          "bytes": 636769
+        },
+        "baseline-minus-1.4/pickup.tlm.json": {
+          "sha256": "cc8ee9404d22d6e6412944afcc595ae8f8382817b6854cd2914af1e09abf8d80",
+          "bytes": 869
+        },
+        "baseline-minus-1.4/pickup-first.png": {
+          "sha256": "e830a4cc3a13acb128887d021e4df8fd448edd33ee97919b08995f3bc30413d6",
+          "bytes": 216384
+        },
+        "baseline-minus-1.4/current.png": {
+          "sha256": "ac9b15fa54be0be3bf487ba377b533833ec8b433bb6731ab4ba68f576e4c33de",
+          "bytes": 207436
+        }
+      }
+    },
+    "baseline-minus-2.6": {
+      "exposure_ev": -2.6,
+      "status": {
+        "state": "FAULT",
+        "mission": "FAULT",
+        "stage": 1,
+        "mission_fault": "TOOL",
+        "grip_fault": "INTERLOCK",
+        "elapsed_ms": 20610,
+        "picks": 0,
+        "places": 0
+      },
+      "records": 2389,
+      "exact_replay": true,
+      "telemetry_sha256": "3c5e229a1f2f173fc202aa5a00bfae5d07708eacc330dd074cf84a93021d146d",
+      "authorisations": {
+        "lower": {
+          "step": 2300,
+          "frame_ids": [
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "aligned": true
+        }
+      },
+      "independent_contact": null,
+      "independent_proof": null,
+      "pass": false,
+      "descents": [
+        2300
+      ],
+      "retry": null,
+      "files": {
+        "baseline-minus-2.6/result.json": {
+          "sha256": "156b5fb2926a1699e15eecb5be9edfb1a7cafd385e789914ef9b0ca080a19720",
+          "bytes": 3974
+        },
+        "baseline-minus-2.6/replay.json": {
+          "sha256": "48e7441a62d2d453f2a6c7dbd48ba1e0b2ca6ab73e4e97d91085ed7e21bfca4a",
+          "bytes": 441
+        },
+        "baseline-minus-2.6/pickup.tlm": {
+          "sha256": "3c5e229a1f2f173fc202aa5a00bfae5d07708eacc330dd074cf84a93021d146d",
+          "bytes": 636769
+        },
+        "baseline-minus-2.6/pickup.tlm.json": {
+          "sha256": "cc8ee9404d22d6e6412944afcc595ae8f8382817b6854cd2914af1e09abf8d80",
+          "bytes": 869
+        },
+        "baseline-minus-2.6/pickup-first.png": {
+          "sha256": "76d29ea1d29d45c0f31b2cfb1707da569bf7c99d0ea61b013f653875f3748dbc",
+          "bytes": 206023
+        },
+        "baseline-minus-2.6/current.png": {
+          "sha256": "0be9589b45fe5630317666c49d4dfbac15f9a2770152c4462f8eea14a286fce0",
+          "bytes": 196743
+        }
+      }
+    },
+    "reaim-minus-1.4": {
+      "exposure_ev": -1.4,
+      "status": {
+        "state": "RUN",
+        "mission": "TARGET",
+        "stage": 1,
+        "mission_fault": null,
+        "grip_fault": null,
+        "elapsed_ms": 21320,
+        "picks": 1,
+        "places": 0
+      },
+      "records": 2460,
+      "exact_replay": true,
+      "telemetry_sha256": "2cb441234b7a73d57ccc718b4cc0091bf64dc857092922ea54be045f652ab251",
+      "authorisations": {
+        "lower": {
+          "step": 2390,
+          "frame_ids": [
+            18,
+            19,
+            20
+          ],
+          "aligned": true
+        },
+        "clamp": {
+          "step": 2439,
+          "frame_ids": [
+            23,
+            24,
+            25
+          ],
+          "aligned": true
+        }
+      },
+      "independent_contact": {
+        "reason": "OPPOSED_JAW_CONTACT",
+        "pass": true,
+        "horizontal_error_mm": 2.177998904654411,
+        "height_mm": 112.64599609375,
+        "fixture_gap_mm": 40.0
+      },
+      "independent_proof": {
+        "holding": true,
+        "reason": "HELD_AFTER_TRIAL_LIFT",
+        "lift_mm": 10.0
+      },
+      "pass": true,
+      "descents": [
+        2300,
+        2390
+      ],
+      "retry": {
+        "lift_command_step": 2330,
+        "stopped_lift_ack_step": 2331,
+        "lift_mm": 400.0,
+        "raised_aim_command_steps": [
+          2332,
+          2359
+        ]
+      },
+      "files": {
+        "reaim-minus-1.4/result.json": {
+          "sha256": "fe148b84a16b171c7a829c61fb66ca909125ed3da822cb7a04427c2b7ee1f9dd",
+          "bytes": 6709
+        },
+        "reaim-minus-1.4/replay.json": {
+          "sha256": "5ab5e15ecbb82a2d4f9bef5e549836114409f3b103ac30997016ef7266b0594d",
+          "bytes": 432
+        },
+        "reaim-minus-1.4/pickup.tlm": {
+          "sha256": "2cb441234b7a73d57ccc718b4cc0091bf64dc857092922ea54be045f652ab251",
+          "bytes": 674371
+        },
+        "reaim-minus-1.4/pickup.tlm.json": {
+          "sha256": "df54b24a911590258f9f9263b16bdd4e718031d47daf47a6d4f0b1239b3b92c8",
+          "bytes": 909
+        },
+        "reaim-minus-1.4/pickup-first.png": {
+          "sha256": "0fb249fc7bd4580c8a792659a50fe438270969e45d45012dd0b426e4bf4282b3",
+          "bytes": 216371
+        },
+        "reaim-minus-1.4/current.png": {
+          "sha256": "3ec5ef76d358df12964c148c26427c1439351f3e9cecb678d565a5dd268a1e9c",
+          "bytes": 207264
+        }
+      }
+    },
+    "reaim-minus-2.6": {
+      "exposure_ev": -2.6,
+      "status": {
+        "state": "FAULT",
+        "mission": "FAULT",
+        "stage": 1,
+        "mission_fault": "TOOL",
+        "grip_fault": "INTERLOCK",
+        "elapsed_ms": 21510,
+        "picks": 0,
+        "places": 0
+      },
+      "records": 2479,
+      "exact_replay": true,
+      "telemetry_sha256": "4e13ce5ba9875878a3ce5c872f6488a2c6e3202ba65ec7536ae8bdd34934795a",
+      "authorisations": {
+        "lower": {
+          "step": 2390,
+          "frame_ids": [
+            18,
+            19,
+            20
+          ],
+          "aligned": true
+        }
+      },
+      "independent_contact": null,
+      "independent_proof": null,
+      "pass": false,
+      "descents": [
+        2300,
+        2390
+      ],
+      "retry": {
+        "lift_command_step": 2330,
+        "stopped_lift_ack_step": 2331,
+        "lift_mm": 400.0,
+        "raised_aim_command_steps": [
+          2332,
+          2359
+        ]
+      },
+      "files": {
+        "reaim-minus-2.6/result.json": {
+          "sha256": "da5de22d3084dd39a65242c691055a73a05411701b9419b859ee29732f92de0c",
+          "bytes": 5936
+        },
+        "reaim-minus-2.6/replay.json": {
+          "sha256": "a2daea33cf39037e792e89459df8fbebc4e5e8ca30e0ee9a26c8ae733fd12bfe",
+          "bytes": 432
+        },
+        "reaim-minus-2.6/pickup.tlm": {
+          "sha256": "4e13ce5ba9875878a3ce5c872f6488a2c6e3202ba65ec7536ae8bdd34934795a",
+          "bytes": 672005
+        },
+        "reaim-minus-2.6/pickup.tlm.json": {
+          "sha256": "df54b24a911590258f9f9263b16bdd4e718031d47daf47a6d4f0b1239b3b92c8",
+          "bytes": 909
+        },
+        "reaim-minus-2.6/pickup-first.png": {
+          "sha256": "64d782ecbfe575299717e719a4635c3d63e063248e8a0e373d2f6d4132ea8845",
+          "bytes": 206010
+        },
+        "reaim-minus-2.6/current.png": {
+          "sha256": "0120dea3effc49341bfb738c74ecfa48d118469a6ba42829dc8140918122e419",
+          "bytes": 196800
+        }
+      }
+    }
+  },
+  "replay_compatibility": {
+    "red_combined_baseline_steps": 1749,
+    "black_reaim_minus_1_4_steps": 2460
+  },
+  "host": {
+    "targeted_tests_passed": 11,
+    "lift_ack_assertion_rerun_passed": true
+  },
+  "arm": {
+    "toolchain": "arm-none-eabi-gcc 13.2.1",
+    "flash_text_and_data_bytes": 106312,
+    "ram_bytes": 47376,
+    "elf_sha256": "d7ea478dc2a09933ca24848aee627fb1ebae37e0306341be820d960660a82508",
+    "hex_sha256": "71fa513cc0625879d0061b97dda634a0601d497f8112b3c6ee33edca219a1258",
+    "bin_sha256": "8e088b73e8b0ea20dd318bd466fe87099b1486083c3f108ee563542b437f3e65"
+  },
+  "artifact": {
+    "path": "evidence/m5/close-view-reaim-traces.zip",
+    "sha256": "e5c2b48879f719814d70a52b2538a8d26b10ec9077085e45f7c266e5cb369a77",
+    "bytes": 2258462
+  }
+}

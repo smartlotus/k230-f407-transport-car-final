@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "project_id": "f9f5f3430f774db6835f4996693126e6",
+  "id": "m1-4",
+  "title": "里程计和定位器的预测部分（含陀螺零偏和静止判定）",
+  "paths": [
+    "firmware/core/est",
+    "firmware/tests",
+    "evidence/m1/m1-4.json"
+  ],
+  "lane": "parallel",
+  "resources": [],
+  "depends": [],
+  "acceptance": [
+    "单测覆盖直行、横移、原地转、打滑注入、静止冻结、IMU 断流；静止时协方差不增长"
+  ],
+  "branch": "ops/m1-4",
+  "state": "integrated",
+  "claimed": false,
+  "agent": "devin",
+  "session": "s-m1-4-1",
+  "revision": 5,
+  "handoff": ".ops/handoffs/m1-4/20261121T092944-6bf47b42.json",
+  "updated_at": "2026-11-21T09:29:45+00:00",
+  "integrated_commit": "ee544faec194ad0790f2acf2924337ec10b4a47f",
+  "source_commit": "3c3380224bc89a86b5950c481cce50515bf7695a",
+  "integration_evidence": "evidence/m1/m1-4.json"
+}

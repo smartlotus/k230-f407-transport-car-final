@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "project_id": "f9f5f3430f774db6835f4996693126e6",
+  "id": "m5-blender-workcell",
+  "title": "Connect Blender raw-station pixels to the formal pickup controller",
+  "paths": [
+    "host/sim/blender/render_drive.py",
+    "host/sim/blender/workcell_closed_loop.py",
+    "evidence/m5/blender-pickup.json",
+    "docs/runbooks/RB-Blender-workcell.md",
+    "firmware/core/app/car.c",
+    "firmware/core/app/car.h",
+    "firmware/host/host_car.c",
+    "evidence/m5/blender-pickup-traces.zip",
+    "host/tests/test_workcell_integration.py"
+  ],
+  "lane": "parallel",
+  "resources": [],
+  "depends": [
+    "m4-2",
+    "m4-3"
+  ],
+  "acceptance": [
+    "The Blender material scene feeds the frozen TopFace and production V codec into Car_Step. At least one grasp and one absent-material case are recorded and independently judged."
+  ],
+  "branch": "ops/m5-blender-workcell",
+  "state": "ready",
+  "claimed": false,
+  "agent": "codex",
+  "session": "codex-blender-pickup-20261124",
+  "revision": 7,
+  "handoff": ".ops/handoffs/m5-blender-workcell/20261124T144942-10be54cc.json",
+  "updated_at": "2026-11-24T14:49:44+00:00"
+}

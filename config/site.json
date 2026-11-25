@@ -1,0 +1,48 @@
+{
+ "turntable_center_mm": {
+  "value": [
+   1200,
+   -80
+  ],
+  "unit": "mm",
+  "source": "ASSUMED",
+  "note": "nominal; the venue places it 1100..1300 from the right edge"
+ },
+ "qr_board_y_mm": {
+  "value": 1200,
+  "unit": "mm",
+  "source": "ASSUMED",
+  "note": "nominal; the venue places it 1100..1300 from the top edge"
+ },
+ "search_half_range_mm": {
+  "value": 120,
+  "unit": "mm",
+  "source": "ASSUMED"
+ },
+ "qr_dwell_ms": {
+  "value": 1500,
+  "unit": "ms",
+  "source": "ASSUMED"
+ },
+ "qr_step_mm": {
+  "value": 60,
+  "unit": "mm",
+  "source": "ASSUMED"
+ },
+ "qr_search_speed_mm_s": {
+  "value": 100,
+  "unit": "mm/s",
+  "source": "ASSUMED"
+ },
+ "qr_timeout_ms": {
+  "value": 25000,
+  "unit": "ms",
+  "source": "ASSUMED"
+ },
+ "raw_dock_dx_mm": {
+  "value": 0,
+  "unit": "mm",
+  "source": "ASSUMED",
+  "note": "= turntable center X - 1200; fill after site survey; clamped to +-search_half_range_mm"
+ }
+}

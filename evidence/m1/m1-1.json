@@ -1,0 +1,136 @@
+{
+  "task": "M1-1 firmware core skeleton: ports.h seam, Car_Init/Car_Step, supervisor, host APIs + SIL, kin rig, STM32 diagnostic port",
+  "commit": "ops/m1-1 working tree (base 9680e96)",
+  "runs": [
+    {
+      "name": "host-tests-macos-clang",
+      "command": "python -B tools/run.py test",
+      "exit_code": 0,
+      "metrics": {
+        "suites": [
+          {"suite": "firmware", "tests": 45, "result": "OK"},
+          {"suite": "firmware-legacy", "tests": 12, "result": "OK"},
+          {"suite": "k230", "tests": 86, "result": "OK (skipped=2: numpy/cv2)"},
+          {"suite": "host", "tests": 18, "result": "OK"}
+        ],
+        "car_step_mission": "28 waypoints, 24 picks, 24 places, 103310 virtual ms"
+      }
+    },
+    {
+      "name": "host-tests-linux-gcc",
+      "command": "docker run --rm -v $PWD:/src -w /src python:3.11-slim-bookworm bash -c 'apt-get install -y gcc && python -B tools/run.py test'",
+      "exit_code": 0,
+      "metrics": {
+        "gcc": "gcc (Debian 12.2.0-14+deb12u1) 12.2.0",
+        "suites": [
+          {"suite": "firmware", "tests": 45, "result": "OK"},
+          {"suite": "firmware-legacy", "tests": 12, "result": "OK"},
+          {"suite": "k230", "tests": 86, "result": "OK (skipped=2: numpy/cv2)"},
+          {"suite": "host", "tests": 18, "result": "OK"}
+        ],
+        "car_step_mission": "28 waypoints, 24 picks, 24 places, 103310 virtual ms"
+      }
+    },
+    {
+      "name": "arm-release-build",
+      "command": "python -B tools/run.py build arm",
+      "exit_code": 0,
+      "metrics": {
+        "image": "k230-f407-arm-build (ubuntu:24.04 + gcc-arm-none-eabi 13.2.1 + cmake + ninja)",
+        "toolchain": "arm-none-eabi-gcc (15:13.2.rel1-2) 13.2.1 20231009",
+        "text": 68416,
+        "data": 540,
+        "bss": 31180,
+        "flash": 68956,
+        "ram": 31720,
+        "flash_region_used": "69016 B of 1 MB (6.58%)",
+        "ram_region_used": "31720 B of 128 KB (24.20%)",
+        "elf_sha256": "f910c193149613ce0adc99c72190c1ee60c41709fc8a6d7b3c1db430d8168c0d",
+        "hex_sha256": "b18a8bb9b2ff49d27f5992ec1a4cd1915afaad0a9fdc96e319ce6a35b7d686b8",
+        "bin_sha256": "eec4ffbccebc3508f0c58eaa0fdf7449b3ca5ab38d235cbd1215cbf9964d415a",
+        "artifacts": "build/arm/Release/transport_car_v2.{elf,hex,bin,map}"
+      }
+    },
+    {
+      "name": "mutation-checks",
+      "command": "apply one safety mutation to car.c/supervisor.c/car_config.c, run the firmware suite, restore",
+      "exit_code": 0,
+      "metrics": {
+        "results": [
+          "no-start-edge (car.c start edge removed) -> FAILED: firmware",
+          "estop-no-motors-off (supervisor.c) -> FAILED: firmware",
+          "estop-ignored (supervisor.c) -> FAILED: firmware",
+          "no-zero-rpm (car.c else branch) -> FAILED: firmware (4 failures)",
+          "base-valid-true (car.c) -> FAILED: firmware (3 failures)",
+          "degraded-no-limit (supervisor.c) -> FAILED: firmware",
+          "zone2-uses-zone1 (car_config.c) -> FAILED: firmware (25 errors)",
+          "no-drive-scan (car.c) -> FAILED: firmware (2 failures)",
+          "ready-no-session (car.c) -> FAILED: firmware"
+        ],
+        "undetected": [],
+        "note": "no-start-edge initially survived because BOOT->READY->RUN can happen inside one Car_Step; test_start_requires_release_and_edge now also asserts the round never starts while the button stayed held"
+      }
+    },
+    {
+      "name": "frozen-and-config",
+      "command": "python -B tools/import_legacy.py --verify && python -B tools/run.py gen-config --check",
+      "exit_code": 0,
+      "metrics": {
+        "frozen_files_verified": 1561,
+        "errors": 0,
+        "config_id": "197a749d",
+        "config_values": 101,
+        "config_unknown": 21
+      }
+    },
+    {
+      "name": "sil-boot-only",
+      "command": "build/host/car_sil-<hash> --steps 300",
+      "exit_code": 0,
+      "metrics": {"final_state": "BOOT", "states_seen": "BOOT only"}
+    }
+  ],
+  "summary": {
+    "car_step_order": "input sampling, link/radar/route, estimate, supervisor, mission state machine, motion/arm outputs, wire output (firmware/core/app/car.c)",
+    "full_round": {
+      "waypoints": 28,
+      "picks": 24,
+      "places": 24,
+      "virtual_ms": 103310,
+      "final": "DONE stage=7 transfer=48,3,2,5,2,2,0,0"
+    },
+    "fault_tuples": {
+      "wrong-vision": [2, 0, 0, 0, 0],
+      "simulated-vision": [2, 0, 0, 0, 0],
+      "stalled": [2, 0, 0, 0, 0],
+      "stale-projection": [2, 0, 0, 0, 0],
+      "misaligned": [3, 1, 0, 0, 0],
+      "stale-feedback": [3, 2, 0, 0, 0],
+      "limit": [3, 2, 0, 0, 0],
+      "no-contact": [3, 4, 0, 0, 0],
+      "slip": [3, 5, 1, 0, 0],
+      "no-placement": [3, 1, 1, 1, 1],
+      "link-loss": [0, 2, 1, 1, 0],
+      "note": "identical to firmware/legacy/Transport_car/tests/verify_model_mission.py scenarios"
+    },
+    "new_files": [
+      "firmware/core/ports.h",
+      "firmware/core/manip/manip_provider.h",
+      "firmware/core/app/car.h", "firmware/core/app/car.c",
+      "firmware/core/app/supervisor.h", "firmware/core/app/supervisor.c",
+      "firmware/board/car_config.h", "firmware/board/car_config.c",
+      "firmware/host/host_car.h", "firmware/host/host_car.c",
+      "firmware/host/host_workcell.h", "firmware/host/host_workcell.c",
+      "firmware/host/car_sil.c",
+      "firmware/port/stm32/CMakeLists.txt", "firmware/port/stm32/port_car.c",
+      "firmware/port/stm32/bsp_usart.h", "firmware/port/stm32/cmake/arm-none-eabi.cmake",
+      "firmware/tests/test_car_core.py", "firmware/tests/test_car_mission.py",
+      "host/sim/kin/binding.py", "host/sim/kin/plant.py",
+      "host/sim/kin/radar_peer.py", "host/sim/kin/rig.py",
+      "host/sim/cli.py", "host/tools/build.py", "host/tools/doctor.py",
+      "tools/docker/arm-build.Dockerfile"
+    ]
+  },
+  "verdict": "PASS",
+  "limits": "ARM firmware is compiled but not flashed. On the STM32 build only the K230 vision link (USART3 DMA) is bound; wheels, IMU, arm, radar, buttons and estop ports report no-device (estop fail-safe true), so the diagnostic build can only handshake and emit M frames. The host plant is an ideal kinematic model, the pose servo is a temporary test rig implementation, and ignore_lane_clearance defaults on for the host because feature updates arrive in M2-3. The K230 app remains vision-only."
+}

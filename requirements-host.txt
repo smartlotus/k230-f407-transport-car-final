@@ -1,0 +1,8 @@
+# Optional host packages. The default test suites need only the standard library and a C compiler.
+# Blender simulation, calibration tools and the numpy/OpenCV test cases use these.
+numpy==2.2.6
+opencv-python-headless==4.13.0.92
+onnxruntime==1.24.4
+Pillow==12.3.0
+scipy==1.15.3
+mujoco==3.3.7

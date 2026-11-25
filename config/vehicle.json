@@ -1,0 +1,178 @@
+{
+ "chassis": {
+  "length_mm": {
+   "value": 295,
+   "unit": "mm",
+   "source": "DATASHEET",
+   "note": "hand drawing, legacy vehicle_dimensions.json"
+  },
+  "width_mm": {
+   "value": 280,
+   "unit": "mm",
+   "source": "DATASHEET",
+   "note": "hand drawing"
+  },
+  "envelope_width_mm": {
+   "value": 280,
+   "unit": "mm",
+   "source": "ASSUMED",
+   "note": "rule (6) judges the body projection without the arm; wheels, guards and cables that protrude still count, measure in RB-1"
+  }
+ },
+ "wheels": {
+  "radius_mm": {
+   "value": 34,
+   "unit": "mm",
+   "source": "ASSUMED",
+   "note": "simulation value; legacy firmware used 30"
+  },
+  "track_mm": {
+   "value": 244,
+   "unit": "mm",
+   "source": "ASSUMED",
+   "note": "wheel centre spacing across; legacy firmware used 300"
+  },
+  "wheelbase_mm": {
+   "value": 198,
+   "unit": "mm",
+   "source": "ASSUMED",
+   "note": "wheel centre spacing along; legacy firmware used 300"
+  },
+  "pulses_per_rev": {
+   "value": null,
+   "unit": "pulses",
+   "source": "UNKNOWN",
+   "note": "Gimbal.c used 3200, bsp_can.h used 51200; measure in RB-3"
+  },
+  "order": {
+   "value": [
+    "front_left",
+    "front_right",
+    "rear_left",
+    "rear_right"
+   ],
+   "unit": "",
+   "source": "ASSUMED",
+   "note": "legacy Chassis.c addresses 1..4"
+  },
+  "sign": {
+   "value": [
+    1,
+    -1,
+    1,
+    -1
+   ],
+   "unit": "",
+   "source": "ASSUMED",
+   "note": "legacy Chassis.c motor direction signs"
+  }
+ },
+ "arm": {
+  "pivot_x_mm": {
+   "value": 79.05,
+   "unit": "mm",
+   "source": "ASSUMED",
+   "note": "solved in the R2 model"
+  },
+  "pivot_y_mm": {
+   "value": 33,
+   "unit": "mm",
+   "source": "ASSUMED"
+  },
+  "camera_radius_mm": {
+   "value": 180,
+   "unit": "mm",
+   "source": "MEASURED",
+   "note": "user confirmed pivot to lens distance"
+  },
+  "camera_lateral_mm": {
+   "value": 0,
+   "unit": "mm",
+   "source": "ASSUMED",
+   "note": "RB-5 calibration"
+  },
+  "tcp_outward_mm": {
+   "value": 15,
+   "unit": "mm",
+   "source": "ASSUMED"
+  },
+  "tcp_lateral_mm": {
+   "value": 0,
+   "unit": "mm",
+   "source": "ASSUMED",
+   "note": "RB-8 teach"
+  },
+  "tcp_below_lens_mm": {
+   "value": 100,
+   "unit": "mm",
+   "source": "MEASURED",
+   "note": "User supplied 100 mm vertically from lens centre to closed-jaw centre on 2026-11-24"
+  },
+  "drive_theta_deg": {
+   "value": -90,
+   "unit": "deg",
+   "source": "MEASURED",
+   "note": "user confirmed: camera over the right side while driving"
+  },
+  "stow_theta_deg": {
+   "value": 90,
+   "unit": "deg",
+   "source": "ASSUMED"
+  },
+  "drive_height_mm": {
+   "value": 400,
+   "unit": "mm",
+   "source": "MEASURED",
+   "note": "user confirmed optical height while driving"
+  },
+  "height_min_mm": {
+   "value": 100,
+   "unit": "mm",
+   "source": "MEASURED"
+  },
+  "height_max_mm": {
+   "value": 400,
+   "unit": "mm",
+   "source": "MEASURED"
+  },
+  "slide_min_mm": {
+   "value": -25,
+   "unit": "mm",
+   "source": "ASSUMED"
+  },
+  "slide_max_mm": {
+   "value": 35,
+   "unit": "mm",
+   "source": "ASSUMED"
+  },
+  "jaw_open_mm": {
+   "value": 60,
+   "unit": "mm",
+   "source": "ASSUMED"
+  },
+  "yaw_min_deg": {
+   "value": -90,
+   "unit": "deg",
+   "source": "ASSUMED",
+   "note": "legacy host fixture value"
+  },
+  "yaw_max_deg": {
+   "value": 145,
+   "unit": "deg",
+   "source": "ASSUMED",
+   "note": "legacy host fixture value"
+  },
+  "stow_slide_mm": {
+   "value": 35,
+   "unit": "mm",
+   "source": "ASSUMED",
+   "note": "legacy host fixture value"
+  },
+  "proof_lift_mm": {
+   "value": 10,
+   "unit": "mm",
+   "source": "ASSUMED",
+   "note": "legacy host fixture value"
+  }
+ }
+}

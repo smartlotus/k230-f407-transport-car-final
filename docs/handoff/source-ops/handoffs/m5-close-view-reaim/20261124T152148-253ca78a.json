@@ -1,0 +1,124 @@
+{
+  "schema_version": 1,
+  "project_id": "f9f5f3430f774db6835f4996693126e6",
+  "task": "m5-close-view-reaim",
+  "created_at": "2026-11-24T15:21:48+00:00",
+  "agent": "codex",
+  "session": "codex-close-view-20261124",
+  "branch": "ops/m5-close-view-reaim",
+  "head": "f8b0b4c09af5587d1080ea4e92e25531746f34ea",
+  "state": "ready",
+  "files": {
+    "docs/runbooks/RB-Blender-workcell.md": "b63379d2f88933e9299389c535cf5cd39c2832465a29f19fdd9834b1616e8b14",
+    "evidence/m5/close-view-reaim-traces.zip": "e5c2b48879f719814d70a52b2538a8d26b10ec9077085e45f7c266e5cb369a77",
+    "evidence/m5/close-view-reaim.json": "147e0a189eae523057cb7a2b6e28520cbaf2e4636b09744c54ce86f53982648c",
+    "firmware/core/app/car.c": "bdf2c9631033407b4fa8f5236abd272edd52eb1d141fb3039b5948ec69d6c612",
+    "firmware/core/app/car.h": "cba53c14d5e151812852b1a8408226665165b29b148dd428f3249674d1dee83c",
+    "firmware/core/manip/Gripper.c": "5cddeb52e131f5f6dcc3d0be4463020291c2b986fd570ea0aa71a16f6efa1c11",
+    "firmware/core/manip/Gripper.h": "f2550e8ad2d7e2aa12ecdf50e40148ab8c0a344968a85fa36bb7526af89977ca",
+    "firmware/host/host_car.c": "ad476da40b5e07123ca24b238f42f9cd4d0bf17ad026415e1541569be7560acd",
+    "host/sim/blender/workcell_closed_loop.py": "afa94976fa3793b0ca3347c2a8ecbe09ec74882ac6c487fe90b32157a98f402b",
+    "host/tests/test_visual_pickup.py": "26a939dacb9e64412861e5142e600eb834a9f4ee9be19c028158e9446e587b3f",
+    "host/tools/telemetry.py": "25c2ffa0ca590be864f4d713e40c56d1dfcef168aaad723c224925985105b26f"
+  },
+  "git_blob_oids": {
+    "docs/runbooks/RB-Blender-workcell.md": "c6b89f928d046acd1a6d56c78a643825bac801f1",
+    "evidence/m5/close-view-reaim-traces.zip": "7ff215f9682662de675f548f7d6af4b1f8785e3e",
+    "evidence/m5/close-view-reaim.json": "97eab9398a33ea01605dd757c1e78fc65e44be15",
+    "firmware/core/app/car.c": "418b9b745745342942bc455d80852d3e515d909a",
+    "firmware/core/app/car.h": "d03400c9b49a5320a1dde4a98e307135cd183e87",
+    "firmware/core/manip/Gripper.c": "fb097a711eecd35ce2d67b6c072f36590d70bab9",
+    "firmware/core/manip/Gripper.h": "a9321fbf31f407f8cd09e24b28c550b2c679ea3f",
+    "firmware/host/host_car.c": "2812cd7b6871a90a35abf5a27c28a6413df9515a",
+    "host/sim/blender/workcell_closed_loop.py": "1211fc15c4f4404f52d47daaaa011b1ad95ed656",
+    "host/tests/test_visual_pickup.py": "2e2492a8aeb2c1b4a4cc854695395bfb67881549",
+    "host/tools/telemetry.py": "36290937f8942e5a18d3f21ccb34896e5dac99c6"
+  },
+  "scope_git_blob_oids": {
+    "docs/runbooks/RB-Blender-workcell.md": "c6b89f928d046acd1a6d56c78a643825bac801f1",
+    "evidence/m5/close-view-reaim-traces.zip": "7ff215f9682662de675f548f7d6af4b1f8785e3e",
+    "evidence/m5/close-view-reaim.json": "97eab9398a33ea01605dd757c1e78fc65e44be15",
+    "firmware/core/app/car.c": "418b9b745745342942bc455d80852d3e515d909a",
+    "firmware/core/app/car.h": "d03400c9b49a5320a1dde4a98e307135cd183e87",
+    "firmware/core/manip/Gripper.c": "fb097a711eecd35ce2d67b6c072f36590d70bab9",
+    "firmware/core/manip/Gripper.h": "a9321fbf31f407f8cd09e24b28c550b2c679ea3f",
+    "firmware/host/host_car.c": "2812cd7b6871a90a35abf5a27c28a6413df9515a",
+    "host/sim/blender/workcell_closed_loop.py": "1211fc15c4f4404f52d47daaaa011b1ad95ed656",
+    "host/tests/test_visual_pickup.py": "2e2492a8aeb2c1b4a4cc854695395bfb67881549",
+    "host/tools/telemetry.py": "36290937f8942e5a18d3f21ccb34896e5dac99c6"
+  },
+  "scope_fingerprints": {
+    "docs/runbooks/RB-Blender-workcell.md": "b63379d2f88933e9299389c535cf5cd39c2832465a29f19fdd9834b1616e8b14",
+    "evidence/m5/close-view-reaim-traces.zip": "e5c2b48879f719814d70a52b2538a8d26b10ec9077085e45f7c266e5cb369a77",
+    "evidence/m5/close-view-reaim.json": "147e0a189eae523057cb7a2b6e28520cbaf2e4636b09744c54ce86f53982648c",
+    "firmware/core/app/car.c": "bdf2c9631033407b4fa8f5236abd272edd52eb1d141fb3039b5948ec69d6c612",
+    "firmware/core/app/car.h": "cba53c14d5e151812852b1a8408226665165b29b148dd428f3249674d1dee83c",
+    "firmware/core/manip/Gripper.c": "5cddeb52e131f5f6dcc3d0be4463020291c2b986fd570ea0aa71a16f6efa1c11",
+    "firmware/core/manip/Gripper.h": "f2550e8ad2d7e2aa12ecdf50e40148ab8c0a344968a85fa36bb7526af89977ca",
+    "firmware/host/host_car.c": "ad476da40b5e07123ca24b238f42f9cd4d0bf17ad026415e1541569be7560acd",
+    "host/sim/blender/workcell_closed_loop.py": "afa94976fa3793b0ca3347c2a8ecbe09ec74882ac6c487fe90b32157a98f402b",
+    "host/tests/test_visual_pickup.py": "26a939dacb9e64412861e5142e600eb834a9f4ee9be19c028158e9446e587b3f",
+    "host/tools/telemetry.py": "25c2ffa0ca590be864f4d713e40c56d1dfcef168aaad723c224925985105b26f"
+  },
+  "report": {
+    "completed": [
+      "Implemented one opt-in close-view retry. The open gripper first lifts vertically to acknowledged travel height. It can then make a bounded yaw/slide adjustment and must pass new high-view and close-view gates.",
+      "Archived matching Blender A/B captures, independent contact and proof-lift results, and byte-exact replay receipts for both exposures."
+    ],
+    "remaining": [
+      "A darker Blender run still reports a low-view disagreement after one retry and stops without a clamp or score. Full rendered route and placement qualification remain outstanding.",
+      "The retry stays disabled in the hardware baseline. Real camera/arm geometry, heights, and station fixtures require calibration."
+    ],
+    "decisions": [
+      "The experiment uses a 4 mm maximum recoverable disagreement and leaves the 2 mm close gate and 2.5 px descent gate in force. Configuration rejects retry bounds above twice the configured close gate."
+    ],
+    "risks": [
+      "The Blender station renders material imagery. The host still supplies actuator feedback and carrier release, so this is not a real hardware qualification."
+    ],
+    "next_steps": [
+      "Use the passing black case and negative lighting case as fixtures while wiring the PROCESS rendered placement stage. Qualify the real arm geometry and exposure before enabling the retry."
+    ],
+    "verification": [
+      {
+        "command": "PYTHONPATH=.:k230 python -B -m unittest -v host.tests.test_visual_pickup host.tests.test_workcell_integration host.tests.test_time_budget_return",
+        "exit_code": 0,
+        "summary": "11 targeted tests pass. Both full host rounds preserve their existing replay SHA256. The added stopped-lift acknowledgment assertion also passed in an individual rerun.",
+        "evidence": [
+          "evidence/m5/close-view-reaim.json"
+        ]
+      },
+      {
+        "command": "PYTHONPATH=.:k230 python -B -m host.sim.blender.workcell_closed_loop --zone 1 --exposure -1.4 --clamp-tolerance-mm 2 --close-reaim-limit-mm 4 (see runbook for Blender path and output)",
+        "exit_code": 0,
+        "summary": "One scored pickup after 10 mm proof lift. The 2460-step recording exactly replays with the final joint bounds. The independently computed horizontal contact error is 2.18 mm.",
+        "evidence": [
+          "evidence/m5/close-view-reaim.json",
+          "evidence/m5/close-view-reaim-traces.zip"
+        ]
+      },
+      {
+        "command": "python -B - (validate trace CRCs, stopped lift acknowledgment, no clamp or score on rejected trials, and archive hashes)",
+        "exit_code": 0,
+        "summary": "The -2.6 EV scenario returned exit 1 as expected. The audit verified the one retry, then INTERLOCK at the unchanged close gate. No close command or score. Exact replay of 2479 steps.",
+        "evidence": [
+          "evidence/m5/close-view-reaim.json",
+          "evidence/m5/close-view-reaim-traces.zip"
+        ]
+      },
+      {
+        "command": "python3 -B tools/run.py build arm",
+        "exit_code": 0,
+        "summary": "Cortex-M4 ELF/HEX/BIN linked successfully. SHA256 on all three independently matches the build report.",
+        "evidence": [
+          "evidence/m5/close-view-reaim.json"
+        ]
+      },
+      {
+        "command": "git diff --check",
+        "exit_code": 0,
+        "summary": "Clean whitespace validation.",
+        "evidence": []
+      }
+    ]
+  }
+}

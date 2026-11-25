@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "project_id": "f9f5f3430f774db6835f4996693126e6",
+  "id": "m0-h-prep",
+  "title": "M0-3 和 M0-4 的准备：RB-1、RB-2 步骤、记录表、串口旁听解码",
+  "paths": [
+    "docs/runbooks",
+    "docs/hardware",
+    "host/tools/wire_decode.py",
+    "host/tests/test_wire_decode.py",
+    "evidence/m0/m0-h-prep.json"
+  ],
+  "lane": "parallel",
+  "resources": [],
+  "depends": [],
+  "acceptance": [
+    "步骤文档和记录表齐全；wire_decode 对 v1 和 v2 抓包给出逐帧判读并有测试"
+  ],
+  "branch": "ops/m0-h-prep",
+  "state": "integrated",
+  "claimed": false,
+  "agent": "devin",
+  "session": "s-m0-h-prep-1",
+  "revision": 5,
+  "handoff": ".ops/handoffs/m0-h-prep/20261121T092255-1cdbf423.json",
+  "updated_at": "2026-11-21T09:22:55+00:00",
+  "integrated_commit": "579106a0376afd7d2f7af8d7cd7356f7aac44ac0",
+  "source_commit": "080f31010fd2c2e05e25c90c342f5350d44213f7",
+  "integration_evidence": "evidence/m0/m0-h-prep.json"
+}

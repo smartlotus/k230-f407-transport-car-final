@@ -1,0 +1,20 @@
+{
+  "status": "PASS",
+  "opset": 13,
+  "sha256": "adc397fb5e96472a6750c9dbf2928c0a455bcb4d27a01559383d9794ae7a73c2",
+  "cases": 12,
+  "input_shape": [
+    1,
+    3,
+    96,
+    160
+  ],
+  "output_shape": [
+    1,
+    12,
+    24,
+    40
+  ],
+  "max_logit_abs_error": 4.76837158203125e-06,
+  "host_ort_median_ms": 0.19779999274760485
+}

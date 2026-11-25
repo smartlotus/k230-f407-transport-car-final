@@ -1,0 +1,118 @@
+{
+  "schema_version": 1,
+  "project_id": "f9f5f3430f774db6835f4996693126e6",
+  "task": "m5-raw-batch",
+  "created_at": "2026-11-25T00:47:43+00:00",
+  "agent": "codex",
+  "session": "codex-raw-batch-20261125",
+  "branch": "ops/m5-raw-batch",
+  "head": "9a9995caabba6034488e805ea473a9b3d13c325b",
+  "state": "paused",
+  "files": {
+    "docs/runbooks/RB-Blender-workcell.md": "ae5ac57e5fb807846667383b33b51b95802875a38d649c6fb86b07fccf99879d",
+    "evidence/m5/raw-batch-traces.zip": "9a8f9ee4bb9c5fc36968cb8e959b830c3f6ba7db2ffc93e1145635d5a63eb3de",
+    "evidence/m5/raw-batch.json": "2ce6ffb89dab39a681498ff7a3c7df40fbf43c8c948037f75b5243ef9e6509e0",
+    "firmware/core/app/car.c": "8f540ac7d852c0da4d8e3597c97f4659187330b740b0cbc926b8ce62a6e1fd8e",
+    "firmware/core/app/car.h": "56cf5166bb3da6c2e4b1779ce2bdb45d4c1845f681bd96d8a3ac51e6b33ae01f",
+    "firmware/host/host_car.c": "9aa8070a747069f5bf5749d3a3b9c81e459f1b02003cee0df5bcb61739a4e044",
+    "host/sim/blender/process_batch.py": "704dd67b6bd3d6be8c6f0d49c31515d24e3f1aa973dbc522b1fe88e2aab7b3fa",
+    "host/sim/blender/raw_batch.py": "a17951d3679aa3df8dd70bdcc1b0c08672a33660c48a2dd202a9e2af9ca0b49f"
+  },
+  "git_blob_oids": {
+    "docs/runbooks/RB-Blender-workcell.md": "2c8d847b81b7590f689b295b5e6b829f0d1a9e40",
+    "evidence/m5/raw-batch-traces.zip": "e6b2c5cb021773105dbf8783e4e25bbcb67ab086",
+    "evidence/m5/raw-batch.json": "292817bca81fd45909df9140ce1b8c0103620cef",
+    "firmware/core/app/car.c": "507975290d97c7d8256ab3b7f8bdf9df2be2ba11",
+    "firmware/core/app/car.h": "1d375d1b32bdce1d21369f5357a5c8eda7cb8072",
+    "firmware/host/host_car.c": "ad6f89d67f5aa5d2d1e33c34658c03c913a885e4",
+    "host/sim/blender/process_batch.py": "7483fb2ac5bc2055e34554aeb57e09768041f8e1",
+    "host/sim/blender/raw_batch.py": "9735d62ad26d0301947641961fbe4879eb61fee1"
+  },
+  "scope_git_blob_oids": {
+    "docs/runbooks/RB-Blender-workcell.md": "2c8d847b81b7590f689b295b5e6b829f0d1a9e40",
+    "evidence/m5/raw-batch-traces.zip": "e6b2c5cb021773105dbf8783e4e25bbcb67ab086",
+    "evidence/m5/raw-batch.json": "292817bca81fd45909df9140ce1b8c0103620cef",
+    "firmware/core/app/car.c": "507975290d97c7d8256ab3b7f8bdf9df2be2ba11",
+    "firmware/core/app/car.h": "1d375d1b32bdce1d21369f5357a5c8eda7cb8072",
+    "firmware/host/host_car.c": "ad6f89d67f5aa5d2d1e33c34658c03c913a885e4",
+    "host/sim/blender/process_batch.py": "7483fb2ac5bc2055e34554aeb57e09768041f8e1",
+    "host/sim/blender/raw_batch.py": "9735d62ad26d0301947641961fbe4879eb61fee1"
+  },
+  "scope_fingerprints": {
+    "docs/runbooks/RB-Blender-workcell.md": "ae5ac57e5fb807846667383b33b51b95802875a38d649c6fb86b07fccf99879d",
+    "evidence/m5/raw-batch-traces.zip": "9a8f9ee4bb9c5fc36968cb8e959b830c3f6ba7db2ffc93e1145635d5a63eb3de",
+    "evidence/m5/raw-batch.json": "2ce6ffb89dab39a681498ff7a3c7df40fbf43c8c948037f75b5243ef9e6509e0",
+    "firmware/core/app/car.c": "8f540ac7d852c0da4d8e3597c97f4659187330b740b0cbc926b8ce62a6e1fd8e",
+    "firmware/core/app/car.h": "56cf5166bb3da6c2e4b1779ce2bdb45d4c1845f681bd96d8a3ac51e6b33ae01f",
+    "firmware/host/host_car.c": "9aa8070a747069f5bf5749d3a3b9c81e459f1b02003cee0df5bcb61739a4e044",
+    "host/sim/blender/process_batch.py": "704dd67b6bd3d6be8c6f0d49c31515d24e3f1aa973dbc522b1fe88e2aab7b3fa",
+    "host/sim/blender/raw_batch.py": "a17951d3679aa3df8dd70bdcc1b0c08672a33660c48a2dd202a9e2af9ca0b49f"
+  },
+  "report": {
+    "completed": [
+      "Integrated an optical RAW plant with individually persistent CAD blocks on the archived Blender turntable. Existing K230 runtime supplies pixels to the F407 core. A 260 mm intermediate view corrects target bias before the original close-height interlock.",
+      "Both start zones completed three independently verified first-batch lifts. Zone 2 completed two visits with all six RAW lifts and both PROCESS visits in 150.77 s using host driving features.",
+      "The 925 ms short-dwell control stopped before its first clamp. All six RAW evidence traces replay exactly. Each recorded RAW clamp passed a separate geometric grip and dwell-window audit.",
+      "A separate zone 1 render-driven PROCESS run with the 215 mm release inspection finished in 129.40 s."
+    ],
+    "remaining": [
+      "With rendered DRIVE and RAW enabled together, zone 2 stops at the second black placement check. With RAW and host driving features, zone 1 stops at the first black PROCESS pickup. Both preserve the safety gates and have exact replays.",
+      "Carrier placement currently uses an ideal host fixture whose projected horizontal position disagrees with the CAD-based bay coordinate by 33.14 mm. BUFFER remains a host fixture. The full Blender M5-2 matrix remains open."
+    ],
+    "decisions": [
+      "Bench-only settings use a radius of 120 mm, a 3.1 s dwell, a 2 s move per 120 degrees, an x offset of -45 mm at the RAW approach, and the supplied 100 mm lens-to-jaw vertical distance.",
+      "Adopted 215 mm for the PROCESS alternate release inspection based on its valid detection at three recovered real render poses. PROCESS target admission still checks color and ring."
+    ],
+    "risks": [
+      "All hardware profile fields remain subject to actual board implementation and measurement. The RAW window was independently measured in the simulated plant; the board does not receive tray feedback.",
+      "Existing broad host suite issues identified at c202d15 are recorded in the parent evidence and preserved outside this change."
+    ],
+    "next_steps": [
+      "Replace the legacy carrier target with a calibrated, opt-in Arm_Solve profile using the physical bay centers and the grasp height from each source. Track persistent physical carrier bodies and independently verify release/regrasp.",
+      "Wire first-layer ring placement and second-layer support verification through the same F407 and Blender scenario, then close the remaining rendered process cases."
+    ],
+    "verification": [
+      {
+        "command": "process_batch --render-raw at zone 2 with 152+312+215+123",
+        "exit_code": 0,
+        "summary": "Six RAW trial lifts, six verified PROCESS placements and six PROCESS retrieves, exact 15404-step replay.",
+        "evidence": [
+          "evidence/m5/raw-batch.json",
+          "evidence/m5/raw-batch-traces.zip"
+        ]
+      },
+      {
+        "command": "process_batch --case raw-short-dwell",
+        "exit_code": 0,
+        "summary": "925 ms dwell stopped before closing, exact 2130-step replay.",
+        "evidence": [
+          "evidence/m5/raw-batch.json",
+          "evidence/m5/raw-batch-traces.zip"
+        ]
+      },
+      {
+        "command": "process_batch --render-raw at zone 1 and --render-raw --render-drive at zone 2",
+        "exit_code": 1,
+        "summary": "Each RAW visit proved by geometry and stopped later at a PROCESS vision gate.",
+        "evidence": [
+          "evidence/m5/raw-batch.json",
+          "evidence/m5/raw-batch-traces.zip"
+        ]
+      },
+      {
+        "command": "python -B -m unittest host.tests.test_visual_pickup host.tests.test_visual_placement host.tests.test_workcell_integration host.tests.test_process_docks host.tests.test_time_budget_return",
+        "exit_code": 0,
+        "summary": "17 affected host tests passed.",
+        "evidence": []
+      },
+      {
+        "command": "python3 -B tools/run.py build arm",
+        "exit_code": 0,
+        "summary": "Current ARM binary, HEX and ELF built and hashed.",
+        "evidence": [
+          "evidence/m5/raw-batch.json"
+        ]
+      }
+    ]
+  }
+}

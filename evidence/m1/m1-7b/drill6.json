@@ -1,0 +1,18 @@
+{
+  "bytes": 561989,
+  "commit": "66db705c7e7b541a409bc7742a9bd434ac087eba",
+  "config_id": "6C56A38F",
+  "configure": {
+    "drill": 6,
+    "telemetry_level": 2
+  },
+  "drill": 6,
+  "frames": 7574,
+  "parse_errors": 0,
+  "scenario": {
+    "drill": 6
+  },
+  "sha256": "d0d7a5756ea5ba1970309f332798d52810a7358304540285a91c1801be6e54a3",
+  "source": "host",
+  "telemetry_level": 2
+}

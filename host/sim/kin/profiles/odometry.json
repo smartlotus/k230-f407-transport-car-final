@@ -1,0 +1,22 @@
+{
+ "name": "odometry",
+ "note": "ASSUMED: uncalibrated-car ranges from docs/plan/04-work-plan.md M2-4 row; wheel radii, span, slip, gyro and start-pose spreads. Start offsets stay inside the 300 mm zone at zero yaw (x +-10 mm, y +-2.5 mm); residual yaw corners are measured as zone-edge ticks, not lane violations. base.start_delay_ms=5000 gives the IMU bias learner a stationary window.",
+ "base": {"start_delay_ms": 5000},
+ "vary": {
+  "plant.radius_scale_common": ["uniform", 0.97, 1.03],
+  "plant.radius_scale_wheel": ["uniform", 0.995, 1.005],
+  "plant.half_span_scale": ["uniform", 0.98, 1.02],
+  "plant.lateral_eff": ["uniform", 0.90, 1.00],
+  "plant.forward_eff": ["uniform", 0.98, 1.00],
+  "imu.bias_dps": ["uniform", -1.0, 1.0],
+  "imu.residual_bias_dps": ["uniform", -0.5, 0.5],
+  "imu.scale": ["uniform", 0.99, 1.01],
+  "imu.noise_dps": ["const", 0.05],
+  "start.dx_mm": ["uniform", -10.0, 10.0],
+  "start.dy_mm": ["uniform", -2.5, 2.5],
+  "start.dyaw_deg": ["uniform", -1.0, 1.0],
+  "plant.command_delay_ms": ["uniform", 10.0, 40.0],
+  "zone": ["choice", [1, 2]],
+  "grids": ["choice", [[], [3], [3, 7]]]
+ }
+}

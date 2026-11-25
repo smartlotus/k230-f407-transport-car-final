@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "project_id": "f9f5f3430f774db6835f4996693126e6",
+  "task": "m5-process-docks",
+  "created_at": "2026-11-24T17:09:53+00:00",
+  "agent": "codex",
+  "session": "codex-process-docks-20261124",
+  "branch": "ops/m5-process-docks",
+  "head": "fc095f952c20088c47a929bfc94c17529501784b",
+  "state": "ready",
+  "files": {
+    "docs/runbooks/RB-Blender-workcell.md": "9a21b4219f44dcdaa7baf494028f86cddf40d92bfd295e70bf0859e63b7850f9",
+    "evidence/m5/process-docks-traces.zip": "b4e7862e3a15b5add0b85863654c69538f6fb6ac12016e8410713acd157123e0",
+    "evidence/m5/process-docks.json": "433c5719d79043db9968950fdce1264fb2659f7427fe29aabc817cc476ba50d2",
+    "firmware/core/app/car.c": "ed155beb32a2da002da82c2ae895211e199f34d789632da7fbd973d309daff05",
+    "firmware/core/app/car.h": "2ed8147770c88a3583560898e84cc43164aed9f52780e207cff1853cb085cb9f",
+    "firmware/core/mission/TransportMission.c": "a033b5c7acea79f5c6b4e9bc7b8d71f32e5c78df36b6111e481ba48801e40d73",
+    "firmware/core/mission/TransportMission.h": "a5db05e7df1105884662f8621c404bc3b00d17128b7c5eb4a6bc5c97cc958186",
+    "firmware/host/host_car.c": "fe042bc249408a7cb55c12922bb9cae934a41ebb6f282ea202bdb9c349e433b7",
+    "host/sim/blender/process_closed_loop.py": "331aa04b9cfdcbe9f6df3f67deb4fa973ea248de8b7cc2f93d422a9adb3fcb36",
+    "host/tests/test_process_docks.py": "5ce02e20631f5982282607c82029294a8917441d8097096e1009d6c26cbd5c44",
+    "host/tools/telemetry.py": "a04be12c852aaf87dd03e57cbaeed772569ee1865a52b94486ee0dfa1a598a6b"
+  },
+  "git_blob_oids": {
+    "docs/runbooks/RB-Blender-workcell.md": "d840706f80bb2b411fa836cf626369dc757870c2",
+    "evidence/m5/process-docks-traces.zip": "77b3f49072cbad2f4cb98faa24c52311067e40b7",
+    "evidence/m5/process-docks.json": "e5be43855aa7f0fb78b49e138b6bf56082ab9329",
+    "firmware/core/app/car.c": "d709b55f67e99602afab199df0bfe301b853cf76",
+    "firmware/core/app/car.h": "411acdb148dccc05d25b0af87f4ed3da1e6b8742",
+    "firmware/core/mission/TransportMission.c": "a4e9a160763c811e048365d8d28b43e4f4852471",
+    "firmware/core/mission/TransportMission.h": "df0b9c0d083f6b6e5708f8f3c78321118518ffb0",
+    "firmware/host/host_car.c": "007e864d3ba0ec8ee8876817b6b0306fca96778d",
+    "host/sim/blender/process_closed_loop.py": "145f5b98c2fc333c79dacb5fcc1818f0cad1eb4d",
+    "host/tests/test_process_docks.py": "57844faa9ce44958d3a215799ac9e4b07d50304f",
+    "host/tools/telemetry.py": "a496ff46772287c60106446b24edb6b5fc261ad2"
+  },
+  "scope_git_blob_oids": {
+    "docs/runbooks/RB-Blender-workcell.md": "d840706f80bb2b411fa836cf626369dc757870c2",
+    "evidence/m5/process-docks-traces.zip": "77b3f49072cbad2f4cb98faa24c52311067e40b7",
+    "evidence/m5/process-docks.json": "e5be43855aa7f0fb78b49e138b6bf56082ab9329",
+    "firmware/core/app/car.c": "d709b55f67e99602afab199df0bfe301b853cf76",
+    "firmware/core/app/car.h": "411acdb148dccc05d25b0af87f4ed3da1e6b8742",
+    "firmware/core/mission/TransportMission.c": "a4e9a160763c811e048365d8d28b43e4f4852471",
+    "firmware/core/mission/TransportMission.h": "df0b9c0d083f6b6e5708f8f3c78321118518ffb0",
+    "firmware/host/host_car.c": "007e864d3ba0ec8ee8876817b6b0306fca96778d",
+    "host/sim/blender/process_closed_loop.py": "145f5b98c2fc333c79dacb5fcc1818f0cad1eb4d",
+    "host/tests/test_process_docks.py": "57844faa9ce44958d3a215799ac9e4b07d50304f",
+    "host/tools/telemetry.py": "a496ff46772287c60106446b24edb6b5fc261ad2"
+  },
+  "scope_fingerprints": {
+    "docs/runbooks/RB-Blender-workcell.md": "9a21b4219f44dcdaa7baf494028f86cddf40d92bfd295e70bf0859e63b7850f9",
+    "evidence/m5/process-docks-traces.zip": "b4e7862e3a15b5add0b85863654c69538f6fb6ac12016e8410713acd157123e0",
+    "evidence/m5/process-docks.json": "433c5719d79043db9968950fdce1264fb2659f7427fe29aabc817cc476ba50d2",
+    "firmware/core/app/car.c": "ed155beb32a2da002da82c2ae895211e199f34d789632da7fbd973d309daff05",
+    "firmware/core/app/car.h": "2ed8147770c88a3583560898e84cc43164aed9f52780e207cff1853cb085cb9f",
+    "firmware/core/mission/TransportMission.c": "a033b5c7acea79f5c6b4e9bc7b8d71f32e5c78df36b6111e481ba48801e40d73",
+    "firmware/core/mission/TransportMission.h": "a5db05e7df1105884662f8621c404bc3b00d17128b7c5eb4a6bc5c97cc958186",
+    "firmware/host/host_car.c": "fe042bc249408a7cb55c12922bb9cae934a41ebb6f282ea202bdb9c349e433b7",
+    "host/sim/blender/process_closed_loop.py": "331aa04b9cfdcbe9f6df3f67deb4fa973ea248de8b7cc2f93d422a9adb3fcb36",
+    "host/tests/test_process_docks.py": "5ce02e20631f5982282607c82029294a8917441d8097096e1009d6c26cbd5c44",
+    "host/tools/telemetry.py": "a04be12c852aaf87dd03e57cbaeed772569ee1865a52b94486ee0dfa1a598a6b"
+  },
+  "report": {
+    "completed": [
+      "Added audited, reversible processing dock moves between transfer pairs while the tool is stowed and empty. The localization gate checks the audited envelope for each move, and the mission returns to the nominal dock before departing the station.",
+      "Rendered first processing-ring placement on rings 2 and 3 from both zones, verified the two image gates and independently judged chassis clearance, landed block position and return.",
+      "Verified two full host rounds through all processing pairs, encoder loss, excessive pose uncertainty, early return, and the Cortex-M4 build."
+    ],
+    "remaining": [
+      "Native CanMV and on-vehicle calibration remain outstanding. Host arm, radar and carrier fixtures do not prove real actuator or hardware behavior.",
+      "Blender all-round M5-2 needs raw pickup, all placements including retrieval, buffering and stacking, actual rendered drive feature integration and the full fault matrix.",
+      "An earlier RAW-to-home path with the edge/all-kind pose profile safely stops POSE at a 57 s limit in both baseline and the new branch. Fresh-fix recovery remains open."
+    ],
+    "decisions": [
+      "Ring 3 uses a different candidate dock because the original candidate's cargo occludes the ring. All ring-specific routes remain opt-in and require a measured clearance profile."
+    ],
+    "risks": [
+      "The observed minimum chassis clearances and placement errors come from the archived field and assumed vehicle model."
+    ],
+    "next_steps": [
+      "Connect the plant's carrier and processing release/retrieval state to the renderer for repeated transfers, then compose the measured drive and remaining workcells."
+    ],
+    "verification": [
+      {
+        "command": "python -B -m host.sim.blender.process_closed_loop --case redock --slot 2|3 --zone 1|2 (runbook has the exact argument form)",
+        "exit_code": 0,
+        "summary": "Four actual render trials pass. They replay 3519, 3744, 2907 and 3151 Core steps, with swept minima 36.38 mm and 19.75 mm or better. Recomputed minima and all trace hashes.",
+        "evidence": [
+          "evidence/m5/process-docks.json",
+          "evidence/m5/process-docks-traces.zip"
+        ]
+      },
+      {
+        "command": "python -B -m unittest -v host.tests.test_process_docks",
+        "exit_code": 0,
+        "summary": "Two complete host campaigns successfully visited 16 alternate maneuvers each and returned, exact replay. Excess uncertainty withheld wheel commands, encoder loss stopped, and a 65 s budget refused a new dock departure and parked with three pickups.",
+        "evidence": [
+          "evidence/m5/process-docks.json"
+        ]
+      },
+      {
+        "command": "python -B -m unittest -v host.tests.test_time_budget_return host.tests.test_visual_placement host.tests.test_workcell_integration",
+        "exit_code": 0,
+        "summary": "Seven prior host tests passed, including unchanged replay digests for both original workcell rounds.",
+        "evidence": []
+      },
+      {
+        "command": "python -B tools/run.py test --suite firmware --pattern test_car_mission.py",
+        "exit_code": 0,
+        "summary": "Two firmware mission tests passed.",
+        "evidence": []
+      },
+      {
+        "command": "python3 -B tools/run.py build arm",
+        "exit_code": 0,
+        "summary": "Cortex-M4 ELF/HEX/BIN built and verified by SHA-256. No board flashed.",
+        "evidence": [
+          "evidence/m5/process-docks.json"
+        ]
+      },
+      {
+        "command": "git diff --check",
+        "exit_code": 0,
+        "summary": "Whitespace check passed.",
+        "evidence": []
+      }
+    ]
+  }
+}

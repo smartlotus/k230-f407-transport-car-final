@@ -1,0 +1,57 @@
+{
+  "task": "M0-1",
+  "commit": "9452a851bb0af97c97ec192aca327b4a800ce9f1",
+  "runs": [
+    {
+      "name": "doctor-fresh-clone",
+      "command": "python -B tools/run.py doctor --json",
+      "exit_code": 0,
+      "metrics": {
+        "capabilities": {
+          "host_tests": true,
+          "arm_build": false,
+          "blender_sim": false
+        },
+        "tools": {
+          "python": "3.11.18",
+          "git": "git version 2.54.0 (Apple Git-157)",
+          "c_compiler": "Apple clang version 21.0.0 (clang-2100.4.1.1)",
+          "cmake": null,
+          "ninja": null,
+          "arm_gcc": null,
+          "blender": "Blender 5.3.0",
+          "docker": "Docker version 29.8.2, build 7fc2dff"
+        },
+        "python_modules": {
+          "numpy": false,
+          "cv2": false,
+          "onnxruntime": false,
+          "scipy": false,
+          "mujoco": false,
+          "PIL": false
+        }
+      }
+    },
+    {
+      "name": "test-fresh-clone",
+      "command": "python -B tools/run.py test",
+      "exit_code": 0,
+      "metrics": {
+        "last_line": "ALL SUITES PASSED"
+      }
+    },
+    {
+      "name": "ops-status",
+      "command": "python -B .ops/tools/ops.py status",
+      "exit_code": 0,
+      "metrics": {
+        "healthy": true,
+        "tasks": [
+          "m0-1"
+        ]
+      }
+    }
+  ],
+  "verdict": "PASS",
+  "limits": "Checked on one macOS arm64 host with Python 3.11.18 and Apple clang 21. No test suites exist yet. CMake, Ninja and the Arm GNU toolchain are absent here, so ARM builds cannot run on this machine."
+}

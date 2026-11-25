@@ -1,0 +1,35 @@
+{
+  "task": "m5-time-budget",
+  "date": "2026-11-24",
+  "config_id": "C478259B",
+  "test": "python -B tools/run.py test --suite host --pattern test_time_budget_return.py",
+  "tests_passed": 3,
+  "host_configuration": {
+    "time_budget.transfer_ms": 12000,
+    "time_budget.reserve_ms": 2500,
+    "time_budget.speed_mm_s": 300
+  },
+  "return_before_first_grasp": [
+    {"zone": 1, "limit_ms": 42000, "elapsed_ms": 40690, "outcome": "DONE", "scored_picks": 0, "lane_violation": false, "park_margin_mm": 2.232, "exact_replay_steps": 4397},
+    {"zone": 2, "limit_ms": 42000, "elapsed_ms": 28920, "outcome": "DONE", "scored_picks": 0, "lane_violation": false, "park_margin_mm": 1.976, "exact_replay_steps": 3219}
+  ],
+  "return_before_departing_raw": [
+    {"zone": 1, "limit_ms": 58000, "elapsed_ms": 41610, "outcome": "DONE", "scored_picks": 3, "scored_places": 0, "lane_violation": false},
+    {"zone": 2, "limit_ms": 58000, "elapsed_ms": 29840, "outcome": "DONE", "scored_picks": 3, "scored_places": 0, "lane_violation": false}
+  ],
+  "hard_deadline": {"zone": 1, "limit_ms": 10000, "first_fault_ms": 10000, "fault": "TIMEOUT", "wheel_output_after_fault": [0, 0, 0, 0], "exact_replay": true},
+  "arm": {
+    "toolchain": "arm-none-eabi-gcc 13.2.1",
+    "linker_flash_bytes": 105924,
+    "ram_bytes": 47368,
+    "elf_sha256": "fc1696538ac1193dddf822e58db8c298a4d72f2103f8e4af94d0ac67bfee3f08",
+    "hex_sha256": "7e3a973b18aff9e28c8803912b84812cf4bbc946344f3dcecef446eda191eb4a",
+    "bin_sha256": "8de0c3d1f52c8ccde9831b0b2f44694eb46de9ce80b1ade4a888f279dbc5b052"
+  },
+  "limits": [
+    "The timing policy is opt-in. Board profile remains disabled pending measured driving and transfer durations.",
+    "An early return starts only from a verified dock with a raised stowed tool and no ambiguous load.",
+    "Reverse travel requires an auditable previously travelled prefix. Reaching the home zone cannot be guaranteed after the hard deadline, a new obstacle, or a loss of localization.",
+    "This uses synthetic localization observations and host workcell feedback. It is not a full M5-1 or M5-2 acceptance."
+  ]
+}

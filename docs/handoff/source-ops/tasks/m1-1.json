@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "project_id": "f9f5f3430f774db6835f4996693126e6",
+  "id": "m1-1",
+  "title": "固件核心骨架：ports.h、Car_Init/Car_Step、主机库和 SIL 入口、ARM 构建",
+  "paths": [
+    "firmware/core/ports.h",
+    "firmware/core/app",
+    "firmware/core/manip/manip_provider.h",
+    "firmware/board",
+    "firmware/host",
+    "firmware/port/stm32",
+    "firmware/tests",
+    "host/sim/kin",
+    "host/tools",
+    "host/tests",
+    "tools",
+    "config",
+    "k230/app/config_gen.py",
+    "AGENTS.md",
+    "evidence/m1/m1-1.json"
+  ],
+  "lane": "serial",
+  "resources": [],
+  "depends": [
+    "m0-2",
+    "m0-5",
+    "m1-2",
+    "m1-4",
+    "m0-7"
+  ],
+  "acceptance": [
+    "ARM Release 构建成功并记录 FLASH 和 RAM；旧整轮主机测试由 Car_Step 驱动后仍是 28 航点、24 取、24 放；11 个故障注入结果不变"
+  ],
+  "branch": "ops/m1-1",
+  "state": "integrated",
+  "claimed": false,
+  "agent": "devin",
+  "session": "s-m1-1-1",
+  "revision": 5,
+  "handoff": ".ops/handoffs/m1-1/20261121T123115-95188847.json",
+  "updated_at": "2026-11-21T12:31:44+00:00",
+  "integrated_commit": "035aca6695bf7111556cb5b4acb70f4519abc9cc",
+  "source_commit": "558054de2aefc4cd0da2610e521c9d9992ac2612",
+  "integration_evidence": "evidence/m1/m1-1.json"
+}

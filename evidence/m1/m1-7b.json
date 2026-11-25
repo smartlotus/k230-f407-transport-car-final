@@ -1,0 +1,408 @@
+{
+ "task": "m1-7b",
+ "commit": "66db705c7e7b541a409bc7742a9bd434ac087eba",
+ "config_id": "6c56a38f",
+ "baseline": "f608a08",
+ "verdict": "PASS",
+ "runs": [
+  {
+   "scenario": "z1-g3",
+   "outcome": "DONE",
+   "mission_fault": null,
+   "steps": 7974,
+   "cycles": 7974,
+   "elapsed_ms": 76460,
+   "picks": 24,
+   "places": 24,
+   "bytes": 2642379,
+   "frames": 31292,
+   "sha256": "c72633621fee3d522cfd3c523fffaeccb2ac02e2531e8847a86e77b369611203",
+   "replay_steps": 7974,
+   "replay_consistent": true,
+   "parse_errors": 0,
+   "truncated_tail": null,
+   "record": "build/m1-7b/z1-g3.tlm",
+   "sidecar": "evidence/m1/m1-7b/z1-g3.json",
+   "replay": "evidence/m1/m1-7b/z1-g3-replay.json"
+  },
+  {
+   "scenario": "z2-g37",
+   "outcome": "DONE",
+   "mission_fault": null,
+   "steps": 7853,
+   "cycles": 7853,
+   "elapsed_ms": 75260,
+   "picks": 24,
+   "places": 24,
+   "bytes": 2608647,
+   "frames": 30843,
+   "sha256": "ed65964627a8b01af58a3b8f8781e520fd203160894ee78f47a6e5167ebb78b7",
+   "replay_steps": 7853,
+   "replay_consistent": true,
+   "parse_errors": 0,
+   "truncated_tail": null,
+   "record": "build/m1-7b/z2-g37.tlm",
+   "sidecar": "evidence/m1/m1-7b/z2-g37.json",
+   "replay": "evidence/m1/m1-7b/z2-g37-replay.json"
+  },
+  {
+   "scenario": "drill6",
+   "outcome": "DONE",
+   "mission_fault": null,
+   "steps": 2322,
+   "cycles": null,
+   "elapsed_ms": null,
+   "picks": null,
+   "places": null,
+   "bytes": 561989,
+   "frames": 7574,
+   "sha256": "d0d7a5756ea5ba1970309f332798d52810a7358304540285a91c1801be6e54a3",
+   "replay_steps": 2322,
+   "replay_consistent": true,
+   "parse_errors": 0,
+   "truncated_tail": null,
+   "record": "build/m1-7b/drill6.tlm",
+   "sidecar": "evidence/m1/m1-7b/drill6.json",
+   "replay": "evidence/m1/m1-7b/drill6-replay.json"
+  },
+  {
+   "scenario": "odometry",
+   "outcome": "DONE",
+   "mission_fault": null,
+   "steps": 7887,
+   "cycles": 7887,
+   "elapsed_ms": 70550,
+   "picks": 24,
+   "places": 24,
+   "bytes": 2574048,
+   "frames": 30731,
+   "sha256": "865d6394aed75b8594dfde1c84a8b78cc60488203cf1cd8f2fbb2c0a20cba3b1",
+   "replay_steps": 7887,
+   "replay_consistent": true,
+   "parse_errors": 0,
+   "truncated_tail": null,
+   "record": "build/m1-7b/odometry.tlm",
+   "sidecar": "evidence/m1/m1-7b/odometry.json",
+   "replay": "evidence/m1/m1-7b/odometry-replay.json"
+  },
+  {
+   "scenario": "slip",
+   "outcome": "FAULT",
+   "mission_fault": "TOOL",
+   "steps": 2239,
+   "cycles": 2239,
+   "elapsed_ms": 19110,
+   "picks": 0,
+   "places": 0,
+   "bytes": 661055,
+   "frames": 8236,
+   "sha256": "287240fa555feff6aa75195077fe7a4c0853fb1ab757684598aeceab4fb431c3",
+   "replay_steps": 2239,
+   "replay_consistent": true,
+   "parse_errors": 0,
+   "truncated_tail": null,
+   "record": "build/m1-7b/slip.tlm",
+   "sidecar": "evidence/m1/m1-7b/slip.json",
+   "replay": "evidence/m1/m1-7b/slip-replay.json"
+  },
+  {
+   "scenario": "link-loss",
+   "outcome": "FAULT",
+   "mission_fault": "LINK",
+   "steps": 2244,
+   "cycles": 2244,
+   "elapsed_ms": 19160,
+   "picks": 1,
+   "places": 0,
+   "bytes": 663911,
+   "frames": 8265,
+   "sha256": "aeee65c1415d466290e02da5e7e80798dad11aae2943ff58f5ea8ec3c61de45b",
+   "replay_steps": 2244,
+   "replay_consistent": true,
+   "parse_errors": 0,
+   "truncated_tail": null,
+   "record": "build/m1-7b/link-loss.tlm",
+   "sidecar": "evidence/m1/m1-7b/link-loss.json",
+   "replay": "evidence/m1/m1-7b/link-loss-replay.json"
+  },
+  {
+   "scenario": "stalled",
+   "outcome": "FAULT",
+   "mission_fault": "TIMEOUT",
+   "steps": 2388,
+   "cycles": 2388,
+   "elapsed_ms": 20600,
+   "picks": 0,
+   "places": 0,
+   "bytes": 664379,
+   "frames": 8742,
+   "sha256": "c2ffd9597d0d544150169235311ca564d7d8362cedb7b53a8dc9ebca1a978f03",
+   "replay_steps": 2388,
+   "replay_consistent": true,
+   "parse_errors": 0,
+   "truncated_tail": null,
+   "record": "build/m1-7b/stalled.tlm",
+   "sidecar": "evidence/m1/m1-7b/stalled.json",
+   "replay": "evidence/m1/m1-7b/stalled-replay.json"
+  },
+  {
+   "scenario": "lane-lost",
+   "outcome": "FAULT",
+   "mission_fault": "POSE",
+   "steps": 388,
+   "cycles": 388,
+   "elapsed_ms": 600,
+   "picks": 0,
+   "places": 0,
+   "bytes": 87451,
+   "frames": 1275,
+   "sha256": "6a495aeb740c3603a4126b6ef5a38ef0612dc41f2a2c45ecf6606bf954432b51",
+   "replay_steps": 388,
+   "replay_consistent": true,
+   "parse_errors": 0,
+   "truncated_tail": null,
+   "record": "build/m1-7b/lane-lost.tlm",
+   "sidecar": "evidence/m1/m1-7b/lane-lost.json",
+   "replay": "evidence/m1/m1-7b/lane-lost-replay.json"
+  },
+  {
+   "scenario": "pos-mode0",
+   "outcome": "DONE",
+   "mission_fault": null,
+   "steps": 7787,
+   "cycles": 7787,
+   "elapsed_ms": 74590,
+   "picks": 24,
+   "places": 24,
+   "bytes": 2581311,
+   "frames": 30586,
+   "sha256": "6846a62556f1f6902b8ef5b3077b8f7c1422acc627cc9b5b8c07951c2d7affcf",
+   "replay_steps": 7787,
+   "replay_consistent": true,
+   "parse_errors": 0,
+   "truncated_tail": null,
+   "record": "build/m1-7b/pos-mode0.tlm",
+   "sidecar": "evidence/m1/m1-7b/pos-mode0.json",
+   "replay": "evidence/m1/m1-7b/pos-mode0-replay.json"
+  }
+ ],
+ "backlog": {
+  "level1": {
+   "steps": 7974,
+   "bytes": 545600,
+   "parse_errors": 0,
+   "all": {
+    "n": 7974,
+    "mean": 68.4,
+    "p99": 276,
+    "max": 278
+   },
+   "backlog": {
+    "460800": {
+     "budget_bytes_per_step": 460.8,
+     "max_backlog_bytes": 0.0,
+     "over_budget_steps": 0,
+     "final_backlog_bytes": 0.0
+    },
+    "921600": {
+     "budget_bytes_per_step": 921.6,
+     "max_backlog_bytes": 0.0,
+     "over_budget_steps": 0,
+     "final_backlog_bytes": 0.0
+    }
+   },
+   "record": "build/m1-7b/z1-g3-l1.tlm",
+   "sidecar": "evidence/m1/m1-7b/z1-g3-l1.json"
+  },
+  "level2": {
+   "steps": 7974,
+   "bytes": 2642379,
+   "parse_errors": 0,
+   "all": {
+    "n": 7974,
+    "mean": 331.4,
+    "p99": 782,
+    "max": 846
+   },
+   "backlog": {
+    "460800": {
+     "budget_bytes_per_step": 460.8,
+     "max_backlog_bytes": 17253.8,
+     "over_budget_steps": 1855,
+     "final_backlog_bytes": 0.0
+    },
+    "921600": {
+     "budget_bytes_per_step": 921.6,
+     "max_backlog_bytes": 0.0,
+     "over_budget_steps": 0,
+     "final_backlog_bytes": 0.0
+    }
+   },
+   "record": "build/m1-7b/z1-g3-l2.tlm"
+  }
+ },
+ "trace_sha256": {
+  "level": 0,
+  "scenarios": [
+   {
+    "scenario": "z1-g0",
+    "m1-7b": "119f92fddf53df2bfa227b47880efda6a615dbf5d1cbeba6f7825f4f022f2942",
+    "f608a08": "119f92fddf53df2bfa227b47880efda6a615dbf5d1cbeba6f7825f4f022f2942",
+    "identical": true,
+    "outcome_m1-7b": "DONE",
+    "outcome_base": "DONE"
+   },
+   {
+    "scenario": "z1-g3",
+    "m1-7b": "613e50a23d9d9cf0cc96ed518634439e8e9cec4d60354ef0f98854a18f480904",
+    "f608a08": "613e50a23d9d9cf0cc96ed518634439e8e9cec4d60354ef0f98854a18f480904",
+    "identical": true,
+    "outcome_m1-7b": "DONE",
+    "outcome_base": "DONE"
+   },
+   {
+    "scenario": "z1-g37",
+    "m1-7b": "a77a37c4d5d826e68939948e8ad169c2b736bb9eff2d4beb0c481533e9ebb267",
+    "f608a08": "a77a37c4d5d826e68939948e8ad169c2b736bb9eff2d4beb0c481533e9ebb267",
+    "identical": true,
+    "outcome_m1-7b": "DONE",
+    "outcome_base": "DONE"
+   },
+   {
+    "scenario": "z2-g0",
+    "m1-7b": "49f0d2843a3addcade5ea4ab112f7364ff1ad0d8d6462fcfa1b9ae9054049d32",
+    "f608a08": "49f0d2843a3addcade5ea4ab112f7364ff1ad0d8d6462fcfa1b9ae9054049d32",
+    "identical": true,
+    "outcome_m1-7b": "DONE",
+    "outcome_base": "DONE"
+   },
+   {
+    "scenario": "z2-g3",
+    "m1-7b": "e610ecc547382a3e46c9d52361614c7b1f14ee9ef442c18300e1cbbc58a9a323",
+    "f608a08": "e610ecc547382a3e46c9d52361614c7b1f14ee9ef442c18300e1cbbc58a9a323",
+    "identical": true,
+    "outcome_m1-7b": "DONE",
+    "outcome_base": "DONE"
+   },
+   {
+    "scenario": "z2-g37",
+    "m1-7b": "171ea24f721568ab0eb065051b9aa99bea61c8a6e2a953ca5c3321f281930231",
+    "f608a08": "171ea24f721568ab0eb065051b9aa99bea61c8a6e2a953ca5c3321f281930231",
+    "identical": true,
+    "outcome_m1-7b": "DONE",
+    "outcome_base": "DONE"
+   }
+  ],
+  "all_identical": true
+ },
+ "acceptance": {
+  "nine_records_replay_byte_identical": true,
+  "truncated_tail_null_on_complete_records": true,
+  "l2_460800_max_backlog_bytes": 17253.8,
+  "l2_460800_over_budget_steps": 1855,
+  "l2_921600_max_backlog_bytes": 0.0,
+  "l1_460800_max_backlog_bytes": 0.0,
+  "trace_sha256_all_identical": true
+ },
+ "summary": {
+  "records": {
+   "count": 9,
+   "all_replay_consistent": true,
+   "note": "raw .tlm in build/m1-7b/ (gitignored); sidecars + replay reports committed under evidence/m1/m1-7b/; byte deltas vs the M1-7 records are exactly the H-frame ports field (+6 B per H emission)"
+  },
+  "backlog": {
+   "level2": {
+    "steps": 7974,
+    "bytes": 2642379,
+    "all": {
+     "mean": 331.37,
+     "p99": 782,
+     "max": 846
+    },
+    "460800": {
+     "budget": 460.8,
+     "over_budget_steps": 1855,
+     "over_budget_pct": 23.3,
+     "max_backlog_bytes": 17253.8
+    },
+    "921600": {
+     "budget": 921.6,
+     "over_budget_steps": 0,
+     "max_backlog_bytes": 0.0
+    }
+   },
+   "level1": {
+    "steps": 7974,
+    "bytes": 545600,
+    "all": {
+     "mean": 68.42,
+     "p99": 276,
+     "max": 278
+    },
+    "460800": {
+     "budget": 460.8,
+     "over_budget_steps": 0,
+     "max_backlog_bytes": 0.0
+    },
+    "921600": {
+     "budget": 921.6,
+     "over_budget_steps": 0,
+     "max_backlog_bytes": 0.0
+    }
+   },
+   "note": "user's independent M1-7 measurement: L2@460800 worst backlog 17248 B; m1-7b re-record gives 17253.8 B (diff 5.8 B < 200 B gate). Fractional backlog is inherent: the drain is baud/1000 = 460.8 B per 10 ms step."
+  },
+  "arm_release": {
+   "toolchain": "arm-none-eabi-gcc 13.2.1 (Docker k230-f407-arm-build)",
+   "build_dir": "build/arm/m17b",
+   "before_m1_7": {
+    "flash": 81232,
+    "ram": 43416
+   },
+   "after": {
+    "flash": 81436,
+    "ram": 43416,
+    "text": 80832,
+    "data": 544,
+    "bss": 42872,
+    "elf_sha256": "39480967da04093bb69cee1f376beeaae99c0c19493b19ee1d61b339901a2f67",
+    "bin_sha256": "9db301a24761e548b795beb73d218e7649990af2a3f7bf7d75ddafc261190215",
+    "hex_sha256": "c792b8dc94764ed1d28e54c1c3bbc06f484e514f1b281a9154e3ba0d3c07e98f"
+   },
+   "delta": {
+    "flash": 204,
+    "ram": 0
+   },
+   "note": "FLASH +204 B is port_mask() in Car_Init, the mask field in Telemetry_Init/emit_h and the NULL-telemetry guard; host-only code (ports.mask/profile.board/dirty_reads) is not in the ARM image. STM32 telemetry UART remains NULL."
+  },
+  "tests": {
+   "macos_clang": {
+    "firmware": "114 OK",
+    "host": "67 OK",
+    "command": "python -B tools/run.py test --suite firmware|host"
+   },
+   "linux_gcc": {
+    "firmware": "114 OK (79.7s)",
+    "host": "67 OK (76.2s)",
+    "command": "docker python:3.11-slim-bookworm + gcc: test --suite firmware && --suite host"
+   },
+   "gen_config_check": "config_id 6c56a38f, 120 values, 21 UNKNOWN",
+   "import_legacy_verify": "1561 frozen, errors=[]"
+  }
+ },
+ "invariants": {
+  "control_unchanged": "six nominal trace_sha256 identical to f608a08 (level 0 runs on both trees)",
+  "telemetry_never_affects_control": "unchanged from M1-7",
+  "board_profile_replay": "profile.board resets to CarConfig_Default; UNKNOWN quantities replay as recorded via sidecar configure overrides"
+ },
+ "limits": [
+  "host-side injection/replay semantics; STM32 telemetry UART still NULL",
+  "board-profile replay verified on host records only (no real board capture)",
+  "evidence/digests deterministic within macOS clang; Linux verified by suite"
+ ],
+ "deviations": [
+  "R4 test expectation: brief predicted the first divergence at O.calls when replay ignores ports.mask; in fact the regenerated H frame itself reports ports=65535 vs recorded mask, so the first divergence is H.ports at step 1 (earlier and more precise). Rule satisfied: ignoring the mask still diverges; test asserts H/ports.",
+  "R1 edge: when an earlier divergence exists, truncated_tail stays null because the tail's strict-prefix property cannot be verified after the fail-fast break (the step=None form would mislabel a mid-step cut).",
+  "L1 per-step byte sizes for backlog are sink-measured block lengths, not parse-grouped: H frames carry no step and frames_by_step would glue them onto a later S-bearing step."
+ ]
+}

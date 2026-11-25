@@ -1,0 +1,203 @@
+{
+ "task": "m3-2",
+ "note": "Site params + QR scan search + raw-dock offset + turntable circle fit (host side). config/site.json gains qr_dwell_ms=1500, qr_step_mm=60, qr_search_speed_mm_s=100, qr_timeout_ms=25000, raw_dock_dx_mm=0 (all ASSUMED). New firmware/core/nav/site.{h,c}: SiteConfig/Site state, Site_SetRawDockDx clamped to +-search_half_range_mm (120), Site_FitCircleCenter (known-radius Gauss-Newton, 8 fixed iters, float, no dynamic memory; rejects n<3, angular spread <20 deg, divergence, rms>15 mm). Python ref host/ref/site.py. QR search: car.c qr_tick state machine (idle/dwell/move/return) sweeps offsets 0,+60,-60,+120,-120 then restarts at 0; dwell qr_dwell_ms per stop; any valid task code (incl. mid-move) ends the search; on detection the car returns to the nominal scan point, settles, then the next stage departs from nominal. QR stage timeout = qr_timeout_ms (25 s); other stages keep 12 s. CarStatus.qr_search = stop index + 1 (0 idle/nominal), S frame and Host_StatusLine append qr_search. MissionFeedback.qr_search gates the QR-code latch (pending code consumed only when not searching) and exempts pose faults during search. Raw dock: Navigation_Build takes raw_dock_dx_mm; stages ending at the raw area append (node4.x+dx, node4.y) after the node point; stages leaving it prepend a return to node 4; |dx|<1 mm -> point-identical route; route built once at radar-ready, later Site_SetRawDockDx does not rebuild. Sim: scenario site={qr_dy_mm, qr_view_half_mm=70, raw_dx_mm}; fake detector returns the task code only when true pose is within view half range of the board; MC profile host/sim/kin/profiles/site.json (qr_dy_mm U+-100, qr_view_half_mm U 50-90). Raw-area online self-cal deferred to M4-6 (07-revisions S-01).",
+ "commits": [],
+ "implementation": {
+  "qr_search_controller": "firmware/core/app/car.c qr_tick: static qr_off[32] built at arm (0,+step,-step,+2step,-2step while |off|<=search_half_range_mm), dwell/move/return states; follower path = single offset waypoint at lane direction of the dock heading; qr_search_speed_mm_s caps speed via existing supervisor/follower cap",
+  "mission_integration": "TransportMission.qr_timeout_ms (default 12 s) set from config.site.qr_timeout_ms in mission_started; MissionFeedback.qr_search bool gates qr_code latch + pose-fault exemption while MISSION_QR",
+  "telemetry": "CarStatus.qr_search (uint8 stop index+1), telemetry.c S frame tail append, telemetry.py S_NAMES/_s_fields, telemetry.md, Host_StatusLine qr_search=",
+  "site_module": "firmware/core/nav/site.{h,c}: SiteConfig (turntable_center_mm, qr_board_y_mm, search_half_range_mm, qr_dwell_ms, qr_step_mm, qr_search_speed_mm_s, qr_timeout_ms, raw_dock_dx_mm), Site runtime + Site_SetRawDockDx clamp, Site_FitCircleCenter",
+  "route_dock": "Navigation.c: dock_dx && to_node==PP_RAW_NODE appends offset point after node-4 point; dock_return prepends node-4 point for stages leaving raw area",
+  "sim": "rig.py _Detector gates QR task code on |car_true_y - board_y| <= qr_view_half_mm while facing; scenario.py site spec + validation; montecarlo profile site.json; binding.py nav/site.c + Host_SiteRawDockDx/Host_SiteSetRawDockDx ctypes",
+  "config": "config/site.json +5 keys ASSUMED; car_config.c CFG_SITE_* defaults; host site.* configure keys incl turntable_center_x_mm/y_mm"
+ },
+ "qr_search_cases": {
+  "source": "evidence/m3/m3-2/qr_cases.json (rig runs, vision off, view_half=70 unless noted)",
+  "table": [
+   {
+    "qr_dy_mm": 0,
+    "result": "found nominal",
+    "qr_span_ms": 10,
+    "visited": [],
+    "max_abs_dy": 0.03
+   },
+   {
+    "qr_dy_mm": 50,
+    "result": "found nominal",
+    "qr_span_ms": 10,
+    "visited": [],
+    "max_abs_dy": 0.03
+   },
+   {
+    "qr_dy_mm": -50,
+    "result": "found nominal",
+    "qr_span_ms": 10,
+    "visited": [],
+    "max_abs_dy": 0.03
+   },
+   {
+    "qr_dy_mm": 100,
+    "result": "found @+60",
+    "qr_span_ms": 2990,
+    "visited": [
+     60
+    ],
+    "max_abs_dy": 34.08
+   },
+   {
+    "qr_dy_mm": -100,
+    "result": "found @-60",
+    "qr_span_ms": 6460,
+    "visited": [
+     60,
+     -60
+    ],
+    "max_abs_dy": 60.01
+   },
+   {
+    "qr_dy_mm": 130,
+    "result": "found @+60 (edge)",
+    "qr_span_ms": 4010,
+    "visited": [
+     60
+    ],
+    "max_abs_dy": 60.01
+   },
+   {
+    "qr_dy_mm": -130,
+    "result": "found @-120 (swept all)",
+    "qr_span_ms": 15160,
+    "visited": [
+     60,
+     -60,
+     120,
+     -120
+    ],
+    "max_abs_dy": 120.02
+   },
+   {
+    "qr_dy_mm": 250,
+    "result": "TIMEOUT fault @24990 ms",
+    "visited_sweep": "cycles 0,+60,-60,+120,-120",
+    "max_abs_dy": 120.06
+   },
+   {
+    "qr_dy_mm": 180,
+    "view_half_mm": 100,
+    "result": "found mid-move",
+    "detect_y": 1280.84,
+    "follow": "MOVE",
+    "visited": [
+     60,
+     -60,
+     120
+    ]
+   }
+  ],
+  "notes": "qr_span_ms = first->last MISSION_QR tick (includes return-to-nominal leg). Nominal hits behave exactly as before (10 ms = 1 tick to latch+depart). Return to nominal verified: last QR tick |y-1200| <= 0.03 mm in every found case; full rounds for all 7 offsets DONE clean (test_full_rounds_clean_for_all_offsets). MC 200 rounds site.json all left QR stage."
+ },
+ "montecarlo": {
+  "profile": "host/sim/kin/profiles/site.json (qr_dy_mm U[-100,100], qr_view_half_mm U[50,90])",
+  "runs": 200,
+  "seed": 20261201,
+  "stop_at_stage": 1,
+  "all_left_qr_stage": true,
+  "qr_ms": {
+   "min": 10,
+   "p50": 10,
+   "p95": 6420,
+   "max": 6770
+  },
+  "digest": "464f344e7701b09e923bebd2df403c249cd0a08f89fe42e6b99b8f381291ce79",
+  "file": "evidence/m3/m3-2/mc_site_200.json"
+ },
+ "raw_dock": {
+  "route_dump": "evidence/m3/m3-2/dock_routes.json",
+  "dx_plus80": "stages 1,4 last points (1200,340,-90)->(1280,340,-90); stage 2,5 prepend node-4 return",
+  "dx_minus80": "same with (1120,340,-90)",
+  "dx_zero": "route point-identical to baseline",
+  "dx_200": "clamped to +120 -> (1320,340,-90)",
+  "closed_loop": "run_scenario dx=+-80 full rounds DONE clean 24 picks/24 places, dock truth |err| <= 15 mm (test_dock_truth_within_tolerance)",
+  "post_build_set": "Site_SetRawDockDx after route build does not alter route (test_set_after_route_build_does_not_rebuild)"
+ },
+ "circle_fit": {
+  "file": "evidence/m3/m3-2/fit_differential.json",
+  "cases": 1200,
+  "seed": 20261202,
+  "both_ok": 1186,
+  "rejected_both": 14,
+  "ok_mismatch_nonboundary": 0,
+  "ok_mismatch_boundary": 0,
+  "center_diff_max_mm": 0.00015,
+  "rms_diff_max": 4e-05,
+  "manual": "semicircle 10 pts guess-off-100mm -> centre err <0.01mm; collinear/10deg/30mm-noise all rejected"
+ },
+ "mutations": {
+  "a_no_restart_at_zero": "wrap skips index 0 -> test_qr_timeout_faults_beyond_range FAIL ('search never returned to the nominal offset')",
+  "b_no_return_after_detect": "return leg removed -> pending qr_code only consumed at next nominal dwell, sweep continues -> test_offset_reported_positions FAIL x3 ('sweep continued past the detecting stop': +100/-100 visited full sweep, +130 last stop -120 out of view)",
+  "c_qr_timeout_12s": "mission.qr_timeout_ms=12000 -> test_qr_timeout FAIL (11990 ms < 24000)",
+  "d_dock_before_node4": "offset point inserted before node-4 point -> test_dock_offset_appends_and_returns + test_dock_truth_within_tolerance FAIL x4",
+  "e_no_spread_check": "spread_ok always true -> test_manual_rejections FAIL (10 deg arc accepted)",
+  "all_reverted": true
+ },
+ "nominal_scenarios": {
+  "trace_sha256": "all six identical to baseline 5724e5b (vision off)",
+  "baseline_file": "evidence/m3/m3-2/audit_baseline_5724e5b.json",
+  "new_file": "evidence/m3/m3-2/audit_nominal.json",
+  "sha256": [
+   "119f92fddf53df2bfa22",
+   "613e50a23d9d9cf0cc96",
+   "a77a37c4d5d826e68939",
+   "49f0d2843a3addcade5e",
+   "e610ecc547382a3e46c9",
+   "171ea24f721568ab0eb0"
+  ]
+ },
+ "config_id": {
+  "old": "35d2c64f",
+  "new": "823b2434",
+  "values": "172 -> 177 (+5 site keys)"
+ },
+ "arm_release": {
+  "flash_old": 97144,
+  "flash_new": 98608,
+  "delta": 312,
+  "ram_old": 44168,
+  "ram_new": 44480,
+  "note": "site.c fitter + qr_off[32] statics + Site state"
+ },
+ "verification": {
+  "macos_firmware": "229 tests OK (254.6s): includes test_site 18 (fit 5 + QR 7 + dock 6)",
+  "macos_host": "143 OK +1 cv2 skip (ALL SUITES PASSED, rerun after 2 tail-assertion fixes)",
+  "macos_k230": "96 OK +2 dep skips",
+  "linux_firmware": "229 tests OK (286.7s) ALL SUITES PASSED",
+  "linux_host": "143 tests OK, ALL SUITES PASSED (rerun after tail-assertion fixes)",
+  "gen_config_check": "clean, config_id 823b2434, 177 values, 21 UNKNOWN",
+  "import_legacy_verify": "errors[]",
+  "lane_audit": "all clearances within 0.5 mm",
+  "edge_audit": "enabled kinds >= 95%",
+  "firmware_legacy": "ALL SUITES PASSED (12)",
+  "telemetry_record_replay": "test_search_record_replays_byte_exact: qr_dy_mm=100 sweep records .tlm, replay consistent + no parse errors; S frames show qr_search 2,3,...,1"
+ },
+ "host_suite_failures": {
+  "test_status_line_and_s_frame_carry_fix_edge": "S_NAMES tail position assertions updated for appended qr_search (fix_edge -5->-6, launch->qr_search last, fields[-6])",
+  "test_short_s_frame_parses_with_none_tail": "dropped-tail field is now qr_search not launch; assertNotIn updated"
+ },
+ "deviations": [
+  "qr_search CarStatus semantics: brief says 'position index + 1, 0 = none'; implemented as stop index + 1 where nominal dwell/idle report 0 and displaced stops report 2..5 (index 0 offset is nominal -> 0; return leg reports 1). Documented in site.h/telemetry.md.",
+  "test_offset_reported_positions asserts exact visited sequence only for unambiguous offsets; +-130 edge cases legitimately stop at different stops under sub-mm pose noise (boundary |dy|=70 == view half-range), so those assert prefix-order + last-stop-in-view.",
+  "Mutation b literal removal still returns to nominal via the sweep restart (pending qr_code consumed at next nominal dwell); caught by the strengthened exact-visited assertion, not by last_y (return happens anyway, just ~one cycle late).",
+  "qr_report added to Car_Init reset: host runs share statics across CarHost instances; without it a fresh rig's first QR row showed the previous run's last stop index (observed [3,0,2,3,4,1] contamination). On-device single instance unaffected.",
+  "firmware/port/stm32/CMakeLists.txt added to task paths post-registration (site.c build entry); sqlite record synced."
+ ],
+ "limits": [
+  "Site_FitCircleCenter is math-only per brief; not wired into any mission flow (raw-area self-cal deferred to M4-6, 07-revisions S-01).",
+  "qr_view_half_mm=70 and MC profile ranges are ASSUMED pending real QR board measurements.",
+  "raw_dock_dx_mm is a config/site parameter; Site_SetRawDockDx exists for the future self-cal writer but post-build calls intentionally do not rebuild the route."
+ ],
+ "observations_unasked": [
+  "RAM +312 B mainly qr_off[32] (128 B) + Site/config copies; FLASH +1464 B for site.c fitter + qr_tick + route dock logic.",
+  "Search cycle time ~10.5 s per full sweep (5 stops x (move ~0.6-1.2 s + dwell 1.5 s)); worst-case detection-to-depart adds up to one cycle only if detection lands just after a nominal dwell - the dedicated return leg makes the common case prompt.",
+  "qr_dy_mm=-130 needed all four displaced stops (boundary geometry: -60 stop sits exactly 70 mm from the board, inside view only by sub-mm noise luck; -120 stop catches it deterministically at 10 mm)."
+ ]
+}

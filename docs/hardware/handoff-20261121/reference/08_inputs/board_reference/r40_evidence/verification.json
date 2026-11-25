@@ -1,0 +1,71 @@
+{
+  "release": "R40",
+  "host": {
+    "environment": "Ubuntu-24.04 WSL, Python 3 and GCC",
+    "working_directory": "firmware/stm32/Transport_car",
+    "command": "python3 -B -m unittest discover -s tests -p 'verify*.py'",
+    "tests_passed": 12,
+    "r40_checks": [
+      "F407 P encoder to CanMV L observation",
+      "prior age and profile gating",
+      "ambiguous or absent prior rejection"
+    ],
+    "full_mission_regressions": "28 waypoints and 24 picks/releases under host fixtures"
+  },
+  "f407_build": {
+    "mode": "Release, default diagnostic bindings",
+    "toolchain": "Arm GNU 13.2.1, CMake/Ninja",
+    "flash_used_bytes": 76624,
+    "ram_used_bytes": 32368,
+    "files": {
+      "Transport_car.bin": {
+        "bytes": 76624,
+        "sha256": "d0e6178cc7eaaf0b578c0561597aeea8b0919ecebf30c5177e4f8a971fb8b021"
+      },
+      "Transport_car.elf": {
+        "bytes": 467188,
+        "sha256": "278de0f7496beb8e4267bb9e9e5b1d31b9c5b472324f402eb82b39d15b09629c"
+      },
+      "Transport_car.hex": {
+        "bytes": 215453,
+        "sha256": "00b0c471c1477e68b48d78fc58670b68e6825c98e564042c4675e0fc80783579"
+      }
+    },
+    "execution": "built only; not flashed"
+  },
+  "k230": {
+    "witness": "native-witness.json",
+    "live_uvc_kpu_frames": 95,
+    "physical_field_fixes": 0,
+    "synthetic_geometry_l_frames": 6,
+    "memory_uart": true,
+    "persistent_installation": false,
+    "runtime": "CanMV v1.8-36-gae2f20d and nncase 2.11.0",
+    "prior_attempts": [
+      "UVC warm-up needed more than the first capture attempt",
+      "CanMV math.hypot absent; replaced with sqrt(x*x + y*y)",
+      "One earlier MJPEG frame was dropped after a JPEG decoder exception; subsequent inference continued"
+    ]
+  },
+  "competition_inputs": {
+    "rules/official-2027-task.pdf": {
+      "bytes": 645562,
+      "sha256": "1ac7fa340193591874e3ec84f9427567864c16ab39fb500db814a4d2cfc000e4"
+    },
+    "field/field_gray_v1.blend": {
+      "bytes": 173426,
+      "sha256": "b5bea8c6738bc7ebd8d57cdae34af99d1cf10b3fc782ea9c6c986e8802441e95"
+    },
+    "field/field_mask.png": {
+      "bytes": 9545,
+      "sha256": "fa5f526d741e27af830cc4b5a6c3e945ef48442670db3aabd12bd642def6f8d2"
+    }
+  },
+  "pending": [
+    "physical F407 UART",
+    "verified board I/O bindings and IMU installation",
+    "camera-to-body and field map survey",
+    "real track visual accuracy",
+    "real whole-round operation"
+  ]
+}

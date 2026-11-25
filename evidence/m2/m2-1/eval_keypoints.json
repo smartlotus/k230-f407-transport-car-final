@@ -1,0 +1,154 @@
+{
+ "chosen_formula": "half_pixel",
+ "formula_comparison": {
+  "bias_delta": 2.1213203435596424,
+  "distinguishable": true,
+  "per_model": {
+   "float": {
+    "corner": {
+     "matched": 475,
+     "mean_du": -1.424494942969868,
+     "mean_dv": -1.7185496431179277,
+     "std_du": 1.5905105616865207,
+     "std_dv": 1.7165771416185556
+    },
+    "half_pixel": {
+     "matched": 475,
+     "mean_du": 0.07550505703013216,
+     "mean_dv": -0.2185496431179278,
+     "std_du": 1.5905105616865207,
+     "std_dv": 1.7165771416185556
+    }
+   },
+   "uint8": {
+    "corner": {
+     "matched": 475,
+     "mean_du": -1.424494942969868,
+     "mean_dv": -1.7185496431179277,
+     "std_du": 1.5905105616865207,
+     "std_dv": 1.7165771416185556
+    },
+    "half_pixel": {
+     "matched": 475,
+     "mean_du": 0.07550505703013216,
+     "mean_dv": -0.2185496431179278,
+     "std_du": 1.5905105616865207,
+     "std_dv": 1.7165771416185556
+    }
+   }
+  },
+  "pooled": {
+   "corner": {
+    "matched": 950,
+    "mean_du": -1.424494942969868,
+    "mean_dv": -1.7185496431179277,
+    "se_du": 0.05160297672805495,
+    "se_dv": 0.05569311667878886,
+    "std_du": 1.5905105616865207,
+    "std_dv": 1.7165771416185556
+   },
+   "half_pixel": {
+    "matched": 950,
+    "mean_du": 0.07550505703013216,
+    "mean_dv": -0.2185496431179278,
+    "se_du": 0.05160297672805495,
+    "se_dv": 0.05569311667878886,
+    "std_du": 1.5905105616865207,
+    "std_dv": 1.7165771416185556
+   }
+  },
+  "radius_px": 12.0,
+  "se_diff": 0.10737402341901295
+ },
+ "frames": 400,
+ "inputs": {
+  "mask": "/Users/zhuyouqian/Desktop/other/k230-f407-transport-car/assets/field/field_mask.png",
+  "models": {
+   "float": "/Users/zhuyouqian/Desktop/other/k230-f407-transport-car/assets/models/field_heatmap.onnx",
+   "uint8": "/Users/zhuyouqian/Desktop/other/k230-f407-transport-car/assets/models/field_heatmap_uint8.onnx"
+  },
+  "preview": "/Users/zhuyouqian/Desktop/other/k230-f407-transport-car/research/field_keypoints/field_preview.png",
+  "seed": 3708
+ },
+ "metric_radius_px": 8.0,
+ "models": {
+  "float": {
+   "classes": {
+    "0": {
+     "f1": 0.9685950413223142,
+     "matched": 293,
+     "p95_px": 4.352918204688527,
+     "precision": 0.9766666666666667,
+     "recall": 0.9606557377049181
+    },
+    "1": {
+     "f1": 0.9647058823529412,
+     "matched": 82,
+     "p95_px": 3.242664302170037,
+     "precision": 1.0,
+     "recall": 0.9318181818181818
+    },
+    "2": {
+     "f1": 0.9479166666666667,
+     "matched": 91,
+     "p95_px": 3.5956926040137307,
+     "precision": 1.0,
+     "recall": 0.900990099009901
+    },
+    "3": {
+     "f1": 0.9473684210526316,
+     "matched": 9,
+     "p95_px": 4.081943916362472,
+     "precision": 1.0,
+     "recall": 0.9
+    }
+   },
+   "detections": 482,
+   "score_max": 0.9771639717108115,
+   "score_mean": 0.8091995688498008,
+   "score_median": 0.8444180270255583,
+   "score_min": 0.4600551265208874
+  },
+  "uint8": {
+   "classes": {
+    "0": {
+     "f1": 0.9685950413223142,
+     "matched": 293,
+     "p95_px": 4.352918204688527,
+     "precision": 0.9766666666666667,
+     "recall": 0.9606557377049181
+    },
+    "1": {
+     "f1": 0.9647058823529412,
+     "matched": 82,
+     "p95_px": 3.242664302170037,
+     "precision": 1.0,
+     "recall": 0.9318181818181818
+    },
+    "2": {
+     "f1": 0.9479166666666667,
+     "matched": 91,
+     "p95_px": 3.5956926040137307,
+     "precision": 1.0,
+     "recall": 0.900990099009901
+    },
+    "3": {
+     "f1": 0.9473684210526316,
+     "matched": 9,
+     "p95_px": 4.081943916362472,
+     "precision": 1.0,
+     "recall": 0.9
+    }
+   },
+   "detections": 482,
+   "score_max": 0.9771639717108115,
+   "score_mean": 0.8091995688498008,
+   "score_median": 0.8444180270255583,
+   "score_min": 0.4600551265208874
+  }
+ },
+ "note": "Synthetic preview renders only; not real-photo conclusions.",
+ "status": "PASS",
+ "truth_margin_px": 8.0,
+ "truth_points": 504
+}

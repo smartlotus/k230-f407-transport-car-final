@@ -1,0 +1,908 @@
+{
+  "task": "m5-process-ring",
+  "base": "c202d15709bbf20bf981556ac59be5927fa05843",
+  "scopes": [
+    "Blender field and imported CAD material, paired K230 adapter and F407 Car_Step",
+    "Host actuator feedback, raw pickups, radar, QR and carrier plant",
+    "Deterministic image per settled camera geometry. Repeated acquisitions use distinct camera frames",
+    "Independent geometric placement with low vertical release; no real actuator dynamics"
+  ],
+  "arm": {
+    "toolchain": "arm-none-eabi-gcc 13.2.1",
+    "flash_text_and_data_bytes": 106808,
+    "ram_bytes": 47408,
+    "elf_sha256": "cab98e77c71f4025c33fe5e720c93b93f6333993431d543ee7a5f5170da650e8",
+    "hex_sha256": "9b8537b5a64b7b4cf6362b691d8d7c2d1bef79fc3fcf6277933d60170e781e77",
+    "bin_sha256": "adaadd692144a33a69b7317d3d4bfba711e889700bdedf41e224255165f4901d"
+  },
+  "regressions": {
+    "targeted_host_tests": 13,
+    "car_mission_tests": 2
+  },
+  "cases": {
+    "1-nominal": {
+      "status": {
+        "state": "RUN",
+        "mission": "GRIP",
+        "mission_fault": null,
+        "grip_fault": null,
+        "stage": 2,
+        "places": 1,
+        "process": [
+          1,
+          0,
+          0
+        ],
+        "elapsed_ms": 29330
+      },
+      "zone": 1,
+      "scenario": "nominal",
+      "slot": 1,
+      "estimated_reach_at_nominal_dock": {
+        "1": {
+          "status": "OK",
+          "yaw_deg": -59.15895075476202,
+          "slide_mm": 33.222265565829474,
+          "base_move_mm": [
+            0.0,
+            0.0
+          ]
+        },
+        "2": {
+          "status": "YAW_LIMIT",
+          "yaw_deg": -99.55949788054924,
+          "slide_mm": 3.709341753225061,
+          "base_move_mm": [
+            -4.050000000000011,
+            -33.000000000000014
+          ]
+        },
+        "3": {
+          "status": "YAW_LIMIT",
+          "yaw_deg": -133.04277156913562,
+          "slide_mm": 73.11453242970623,
+          "base_move_mm": [
+            -4.050000000000011,
+            -183.0
+          ]
+        }
+      },
+      "rendered_views": 2,
+      "steps": 3261,
+      "exact_replay": true,
+      "independent_judge": {
+        "target_slot": 1,
+        "observed_slot": 1,
+        "scoring_zone": 1,
+        "placement_state": "IN_RING",
+        "stable": true,
+        "tilted": false,
+        "calibrated": true,
+        "official_points": 15,
+        "status": "SCORED",
+        "reason": "MATCHING_SLOT_AND_ZONE",
+        "center_error_mm": 0.5068389463976855,
+        "fully_visible_ring_numbers": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "block_diameter_mm": 50.0
+      },
+      "telemetry_sha256": "5bfdb0d8088d290d51d5e202b580fe137fc9b8f49d581cb2f73f074c13e4df8f",
+      "release": {
+        "transfer": 8,
+        "slot": 1,
+        "color": 1,
+        "x_mm": 1049.6490689913721,
+        "y_mm": 2324.6343045737653,
+        "bottom_at_release_mm": 4.0,
+        "command_id": 54,
+        "ms": 32100
+      },
+      "actuator_ack": {
+        "aim": {
+          "step": 3206,
+          "applied_id": 52,
+          "yaw": -58.88685989379883,
+          "lift": 400.0,
+          "slide": 32.208648681640625,
+          "gap": 40.0
+        },
+        "lower": {
+          "step": 3208,
+          "applied_id": 53,
+          "yaw": -58.88685989379883,
+          "lift": 134.0,
+          "slide": 32.208648681640625,
+          "gap": 40.0
+        },
+        "release": {
+          "step": 3210,
+          "applied_id": 54,
+          "yaw": -58.88685989379883,
+          "lift": 134.0,
+          "slide": 32.208648681640625,
+          "gap": 60.0
+        }
+      },
+      "ring_frame_ids": [
+        9,
+        10,
+        11
+      ],
+      "inspection_frame_ids": [
+        14,
+        15,
+        16
+      ],
+      "files": {
+        "1-nominal/current.png": {
+          "sha256": "2e9aab5b9f7d428dc4829a6e26e9ac65998f18e440413025af78bac6e4fd8622",
+          "bytes": 98682
+        },
+        "1-nominal/done.png": {
+          "sha256": "8d7d1bc4b0f3b301d5b55388304c86f0308877a32d220b1a76edd7fc8da74d72",
+          "bytes": 142421
+        },
+        "1-nominal/inspect.png": {
+          "sha256": "2e9aab5b9f7d428dc4829a6e26e9ac65998f18e440413025af78bac6e4fd8622",
+          "bytes": 98682
+        },
+        "1-nominal/process.tlm": {
+          "sha256": "5bfdb0d8088d290d51d5e202b580fe137fc9b8f49d581cb2f73f074c13e4df8f",
+          "bytes": 899256
+        },
+        "1-nominal/process.tlm.json": {
+          "sha256": "026ee9bf7d0b52badfcb14c3a3cf215f565476885d9baaa835b6f74a3746da48",
+          "bytes": 1179
+        },
+        "1-nominal/replay.json": {
+          "sha256": "043090852eb11bf9b391d128ee749834b06915c9b21c0bf70c20929732191825",
+          "bytes": 442
+        },
+        "1-nominal/result.json": {
+          "sha256": "5717c167e139503c836e2fb1318e21053ac5b3663f6c35d0f6a90bdb684c0ca5",
+          "bytes": 7007
+        }
+      }
+    },
+    "2-nominal": {
+      "status": {
+        "state": "RUN",
+        "mission": "GRIP",
+        "mission_fault": null,
+        "grip_fault": null,
+        "stage": 2,
+        "places": 1,
+        "process": [
+          1,
+          0,
+          0
+        ],
+        "elapsed_ms": 24720
+      },
+      "zone": 2,
+      "scenario": "nominal",
+      "slot": 1,
+      "estimated_reach_at_nominal_dock": {
+        "1": {
+          "status": "OK",
+          "yaw_deg": -59.15895075476202,
+          "slide_mm": 33.222265565829474,
+          "base_move_mm": [
+            0.0,
+            0.0
+          ]
+        },
+        "2": {
+          "status": "YAW_LIMIT",
+          "yaw_deg": -99.55949788054924,
+          "slide_mm": 3.709341753225061,
+          "base_move_mm": [
+            -4.050000000000011,
+            -33.000000000000014
+          ]
+        },
+        "3": {
+          "status": "YAW_LIMIT",
+          "yaw_deg": -133.04277156913562,
+          "slide_mm": 73.11453242970623,
+          "base_move_mm": [
+            -4.050000000000011,
+            -183.0
+          ]
+        }
+      },
+      "rendered_views": 2,
+      "steps": 2799,
+      "exact_replay": true,
+      "independent_judge": {
+        "target_slot": 1,
+        "observed_slot": 1,
+        "scoring_zone": 1,
+        "placement_state": "IN_RING",
+        "stable": true,
+        "tilted": false,
+        "calibrated": true,
+        "official_points": 15,
+        "status": "SCORED",
+        "reason": "MATCHING_SLOT_AND_ZONE",
+        "center_error_mm": 0.4789188568800591,
+        "fully_visible_ring_numbers": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "block_diameter_mm": 50.0
+      },
+      "telemetry_sha256": "ce3960d7ebea2704af23cd4e509c56aab91c5881472fcef1f07e41e5f8b0930c",
+      "release": {
+        "transfer": 8,
+        "slot": 1,
+        "color": 1,
+        "x_mm": 1049.5794671658925,
+        "y_mm": 2324.7708375970783,
+        "bottom_at_release_mm": 4.0,
+        "command_id": 54,
+        "ms": 27480
+      },
+      "actuator_ack": {
+        "aim": {
+          "step": 2744,
+          "applied_id": 52,
+          "yaw": -59.04385757446289,
+          "lift": 400.0,
+          "slide": 33.245758056640625,
+          "gap": 40.0
+        },
+        "lower": {
+          "step": 2746,
+          "applied_id": 53,
+          "yaw": -59.04385757446289,
+          "lift": 134.0,
+          "slide": 33.245758056640625,
+          "gap": 40.0
+        },
+        "release": {
+          "step": 2748,
+          "applied_id": 54,
+          "yaw": -59.04385757446289,
+          "lift": 134.0,
+          "slide": 33.245758056640625,
+          "gap": 60.0
+        }
+      },
+      "ring_frame_ids": [
+        9,
+        10,
+        11
+      ],
+      "inspection_frame_ids": [
+        14,
+        15,
+        16
+      ],
+      "files": {
+        "2-nominal/current.png": {
+          "sha256": "bc43e9391797dd899ada38a7f84ae262e0a2538e9d646abbcd7ddab8775dcee9",
+          "bytes": 98390
+        },
+        "2-nominal/done.png": {
+          "sha256": "54cdf09e1a489013c84a2e71a56afae6f8a1db1f0c7b1441ea532354ca563080",
+          "bytes": 142731
+        },
+        "2-nominal/inspect.png": {
+          "sha256": "bc43e9391797dd899ada38a7f84ae262e0a2538e9d646abbcd7ddab8775dcee9",
+          "bytes": 98390
+        },
+        "2-nominal/process.tlm": {
+          "sha256": "ce3960d7ebea2704af23cd4e509c56aab91c5881472fcef1f07e41e5f8b0930c",
+          "bytes": 770742
+        },
+        "2-nominal/process.tlm.json": {
+          "sha256": "026ee9bf7d0b52badfcb14c3a3cf215f565476885d9baaa835b6f74a3746da48",
+          "bytes": 1179
+        },
+        "2-nominal/replay.json": {
+          "sha256": "582f20a08c788e78ade58a55e7faa6c40c943fac85c0edb5f198ae2c6319235b",
+          "bytes": 441
+        },
+        "2-nominal/result.json": {
+          "sha256": "1cf7af49e5666c377fab4e621c1f234e493c6c2ff156db55849975409ca58590",
+          "bytes": 7012
+        }
+      }
+    },
+    "2-missing": {
+      "status": {
+        "state": "FAULT",
+        "mission": "FAULT",
+        "mission_fault": "TOOL",
+        "grip_fault": "TIMEOUT",
+        "stage": 2,
+        "places": 0,
+        "process": [
+          0,
+          0,
+          0
+        ],
+        "elapsed_ms": 27810
+      },
+      "zone": 2,
+      "scenario": "missing",
+      "slot": 1,
+      "estimated_reach_at_nominal_dock": {
+        "1": {
+          "status": "OK",
+          "yaw_deg": -59.15895075476202,
+          "slide_mm": 33.222265565829474,
+          "base_move_mm": [
+            0.0,
+            0.0
+          ]
+        },
+        "2": {
+          "status": "YAW_LIMIT",
+          "yaw_deg": -99.55949788054924,
+          "slide_mm": 3.709341753225061,
+          "base_move_mm": [
+            -4.050000000000011,
+            -33.000000000000014
+          ]
+        },
+        "3": {
+          "status": "YAW_LIMIT",
+          "yaw_deg": -133.04277156913562,
+          "slide_mm": 73.11453242970623,
+          "base_move_mm": [
+            -4.050000000000011,
+            -183.0
+          ]
+        }
+      },
+      "rendered_views": 2,
+      "steps": 3108,
+      "exact_replay": true,
+      "independent_judge": {
+        "target_slot": 1,
+        "observed_slot": null,
+        "scoring_zone": null,
+        "placement_state": "UNKNOWN",
+        "stable": false,
+        "tilted": false,
+        "calibrated": false,
+        "official_points": null,
+        "status": "UNKNOWN",
+        "reason": "PLACEMENT_OBSERVATION_REQUIRED"
+      },
+      "telemetry_sha256": "a52e342699e485b6f5cb2af16cf48ec8eaabcbbc76123b288147f9625d69b4e5",
+      "release": {
+        "transfer": 8,
+        "slot": 1,
+        "color": 1,
+        "x_mm": 1049.5794671658925,
+        "y_mm": 2324.7708375970783,
+        "bottom_at_release_mm": 4.0,
+        "command_id": 54,
+        "ms": 27480
+      },
+      "actuator_ack": {
+        "aim": {
+          "step": 2744,
+          "applied_id": 52,
+          "yaw": -59.04385757446289,
+          "lift": 400.0,
+          "slide": 33.245758056640625,
+          "gap": 40.0
+        },
+        "lower": {
+          "step": 2746,
+          "applied_id": 53,
+          "yaw": -59.04385757446289,
+          "lift": 134.0,
+          "slide": 33.245758056640625,
+          "gap": 40.0
+        },
+        "release": {
+          "step": 2748,
+          "applied_id": 54,
+          "yaw": -59.04385757446289,
+          "lift": 134.0,
+          "slide": 33.245758056640625,
+          "gap": 60.0
+        }
+      },
+      "ring_frame_ids": [
+        9,
+        10,
+        11
+      ],
+      "inspection_frame_ids": [],
+      "files": {
+        "2-missing/current.png": {
+          "sha256": "9fd239d7b51be9a2d46f5ae29a13f82c1e166d409e785b8e7d03877ff278df0d",
+          "bytes": 94407
+        },
+        "2-missing/done.png": {
+          "sha256": "1cfaef8e9de0be06042d8c58e7e6089a76f7efb3d5b60b9ecaca211a54a3c04b",
+          "bytes": 142731
+        },
+        "2-missing/inspect.png": {
+          "sha256": "9fd239d7b51be9a2d46f5ae29a13f82c1e166d409e785b8e7d03877ff278df0d",
+          "bytes": 94407
+        },
+        "2-missing/process.tlm": {
+          "sha256": "a52e342699e485b6f5cb2af16cf48ec8eaabcbbc76123b288147f9625d69b4e5",
+          "bytes": 878575
+        },
+        "2-missing/process.tlm.json": {
+          "sha256": "026ee9bf7d0b52badfcb14c3a3cf215f565476885d9baaa835b6f74a3746da48",
+          "bytes": 1179
+        },
+        "2-missing/replay.json": {
+          "sha256": "fa3c877c21df75ea5dceb7fa37be20a8a60b8e4b547cd185a36e1f29b964a6b8",
+          "bytes": 442
+        },
+        "2-missing/result.json": {
+          "sha256": "aad7eeb88882d68b711ebcefd2219580d50eb24b556c44028bf5abde7d13da89",
+          "bytes": 15367
+        }
+      }
+    },
+    "2-offset": {
+      "status": {
+        "state": "FAULT",
+        "mission": "FAULT",
+        "mission_fault": "TOOL",
+        "grip_fault": "TIMEOUT",
+        "stage": 2,
+        "places": 0,
+        "process": [
+          0,
+          0,
+          0
+        ],
+        "elapsed_ms": 27810
+      },
+      "zone": 2,
+      "scenario": "offset",
+      "slot": 1,
+      "estimated_reach_at_nominal_dock": {
+        "1": {
+          "status": "OK",
+          "yaw_deg": -59.15895075476202,
+          "slide_mm": 33.222265565829474,
+          "base_move_mm": [
+            0.0,
+            0.0
+          ]
+        },
+        "2": {
+          "status": "YAW_LIMIT",
+          "yaw_deg": -99.55949788054924,
+          "slide_mm": 3.709341753225061,
+          "base_move_mm": [
+            -4.050000000000011,
+            -33.000000000000014
+          ]
+        },
+        "3": {
+          "status": "YAW_LIMIT",
+          "yaw_deg": -133.04277156913562,
+          "slide_mm": 73.11453242970623,
+          "base_move_mm": [
+            -4.050000000000011,
+            -183.0
+          ]
+        }
+      },
+      "rendered_views": 2,
+      "steps": 3108,
+      "exact_replay": true,
+      "independent_judge": {
+        "target_slot": 1,
+        "observed_slot": 1,
+        "scoring_zone": null,
+        "placement_state": "OUTSIDE",
+        "stable": true,
+        "tilted": false,
+        "calibrated": true,
+        "official_points": 0,
+        "status": "SCORED",
+        "reason": "OUTSIDE_FELL_OR_TILTED",
+        "center_error_mm": 34.58022650133965,
+        "fully_visible_ring_numbers": [],
+        "block_diameter_mm": 50.0
+      },
+      "telemetry_sha256": "9e058d42d7e9636fcc79d9f5047eb748e797ae72b2c65ad18ce792a0947f1ac1",
+      "release": {
+        "transfer": 8,
+        "slot": 1,
+        "color": 1,
+        "x_mm": 1049.5794671658925,
+        "y_mm": 2324.7708375970783,
+        "bottom_at_release_mm": 4.0,
+        "command_id": 54,
+        "ms": 27480
+      },
+      "actuator_ack": {
+        "aim": {
+          "step": 2744,
+          "applied_id": 52,
+          "yaw": -59.04385757446289,
+          "lift": 400.0,
+          "slide": 33.245758056640625,
+          "gap": 40.0
+        },
+        "lower": {
+          "step": 2746,
+          "applied_id": 53,
+          "yaw": -59.04385757446289,
+          "lift": 134.0,
+          "slide": 33.245758056640625,
+          "gap": 40.0
+        },
+        "release": {
+          "step": 2748,
+          "applied_id": 54,
+          "yaw": -59.04385757446289,
+          "lift": 134.0,
+          "slide": 33.245758056640625,
+          "gap": 60.0
+        }
+      },
+      "ring_frame_ids": [
+        9,
+        10,
+        11
+      ],
+      "inspection_frame_ids": [
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41
+      ],
+      "files": {
+        "2-offset/current.png": {
+          "sha256": "9906e21bd056d3fd5248617dd0e710d5a91548aea605053df671545213aad6be",
+          "bytes": 95993
+        },
+        "2-offset/done.png": {
+          "sha256": "983955fe515e3a4e74acdb639c4e8f6f919fce140d83e04b2018c6e627b8d9b8",
+          "bytes": 142731
+        },
+        "2-offset/inspect.png": {
+          "sha256": "9906e21bd056d3fd5248617dd0e710d5a91548aea605053df671545213aad6be",
+          "bytes": 95993
+        },
+        "2-offset/process.tlm": {
+          "sha256": "9e058d42d7e9636fcc79d9f5047eb748e797ae72b2c65ad18ce792a0947f1ac1",
+          "bytes": 878875
+        },
+        "2-offset/process.tlm.json": {
+          "sha256": "026ee9bf7d0b52badfcb14c3a3cf215f565476885d9baaa835b6f74a3746da48",
+          "bytes": 1179
+        },
+        "2-offset/replay.json": {
+          "sha256": "4330b4894ebce7d268e020f7607829ead28383489ef69d941d5f87427d0d3318",
+          "bytes": 441
+        },
+        "2-offset/result.json": {
+          "sha256": "7a3f856d7dc656703871c94fe1a4b7e1fa868a9e24ece9dcc65b47aa1981c7ac",
+          "bytes": 15614
+        }
+      }
+    },
+    "2-unreachable": {
+      "status": {
+        "state": "FAULT",
+        "mission": "FAULT",
+        "mission_fault": "TIMEOUT",
+        "grip_fault": "INTERLOCK",
+        "stage": 2,
+        "places": 0,
+        "process": [
+          0,
+          0,
+          0
+        ],
+        "elapsed_ms": 36320
+      },
+      "zone": 2,
+      "scenario": "unreachable",
+      "slot": 2,
+      "estimated_reach_at_nominal_dock": {
+        "1": {
+          "status": "OK",
+          "yaw_deg": -59.15895075476202,
+          "slide_mm": 33.222265565829474,
+          "base_move_mm": [
+            0.0,
+            0.0
+          ]
+        },
+        "2": {
+          "status": "YAW_LIMIT",
+          "yaw_deg": -99.55949788054924,
+          "slide_mm": 3.709341753225061,
+          "base_move_mm": [
+            -4.050000000000011,
+            -33.000000000000014
+          ]
+        },
+        "3": {
+          "status": "YAW_LIMIT",
+          "yaw_deg": -133.04277156913562,
+          "slide_mm": 73.11453242970623,
+          "base_move_mm": [
+            -4.050000000000011,
+            -183.0
+          ]
+        }
+      },
+      "rendered_views": 1,
+      "steps": 3959,
+      "exact_replay": true,
+      "independent_judge": {
+        "target_slot": 2,
+        "observed_slot": null,
+        "scoring_zone": null,
+        "placement_state": "UNKNOWN",
+        "stable": false,
+        "tilted": false,
+        "calibrated": false,
+        "official_points": null,
+        "status": "UNKNOWN",
+        "reason": "PLACEMENT_OBSERVATION_REQUIRED"
+      },
+      "telemetry_sha256": "1c49a433d7a16cc2f41626454780b0c4ec34ca868df25443d5d4374312cd3c32",
+      "release": null,
+      "actuator_ack": {},
+      "ring_frame_ids": null,
+      "inspection_frame_ids": null,
+      "files": {
+        "2-unreachable/current.png": {
+          "sha256": "1cda7b514f0751b0cee5d89e84c19115d513ec6efbfb80aa432d103b230bf077",
+          "bytes": 142731
+        },
+        "2-unreachable/done.png": {
+          "sha256": "1cda7b514f0751b0cee5d89e84c19115d513ec6efbfb80aa432d103b230bf077",
+          "bytes": 142731
+        },
+        "2-unreachable/process.tlm": {
+          "sha256": "1c49a433d7a16cc2f41626454780b0c4ec34ca868df25443d5d4374312cd3c32",
+          "bytes": 1189124
+        },
+        "2-unreachable/process.tlm.json": {
+          "sha256": "026ee9bf7d0b52badfcb14c3a3cf215f565476885d9baaa835b6f74a3746da48",
+          "bytes": 1179
+        },
+        "2-unreachable/replay.json": {
+          "sha256": "184f4f416c55b8a43b1a91d8e2952c1d7bbbbd61e3040c3efebc4c109bc319b6",
+          "bytes": 447
+        },
+        "2-unreachable/result.json": {
+          "sha256": "8394df27f20bb2137bd62954c38fc4bafb17e40850280c2dd04261fc63819197",
+          "bytes": 41753
+        }
+      }
+    },
+    "2-repeated-ring": {
+      "status": {
+        "state": "FAULT",
+        "mission": "FAULT",
+        "mission_fault": "TIMEOUT",
+        "grip_fault": "INTERLOCK",
+        "stage": 2,
+        "places": 0,
+        "process": [
+          0,
+          0,
+          0
+        ],
+        "elapsed_ms": 36320
+      },
+      "zone": 2,
+      "scenario": "repeated-ring",
+      "slot": 1,
+      "estimated_reach_at_nominal_dock": {
+        "1": {
+          "status": "OK",
+          "yaw_deg": -59.15895075476202,
+          "slide_mm": 33.222265565829474,
+          "base_move_mm": [
+            0.0,
+            0.0
+          ]
+        },
+        "2": {
+          "status": "YAW_LIMIT",
+          "yaw_deg": -99.55949788054924,
+          "slide_mm": 3.709341753225061,
+          "base_move_mm": [
+            -4.050000000000011,
+            -33.000000000000014
+          ]
+        },
+        "3": {
+          "status": "YAW_LIMIT",
+          "yaw_deg": -133.04277156913562,
+          "slide_mm": 73.11453242970623,
+          "base_move_mm": [
+            -4.050000000000011,
+            -183.0
+          ]
+        }
+      },
+      "rendered_views": 1,
+      "steps": 3959,
+      "exact_replay": true,
+      "independent_judge": {
+        "target_slot": 1,
+        "observed_slot": null,
+        "scoring_zone": null,
+        "placement_state": "UNKNOWN",
+        "stable": false,
+        "tilted": false,
+        "calibrated": false,
+        "official_points": null,
+        "status": "UNKNOWN",
+        "reason": "PLACEMENT_OBSERVATION_REQUIRED"
+      },
+      "telemetry_sha256": "f8e5236137c68e1a06adcf2fa33badca788bfb769455fa9f66f2153a605f21aa",
+      "release": null,
+      "actuator_ack": {},
+      "ring_frame_ids": null,
+      "inspection_frame_ids": null,
+      "files": {
+        "2-repeated-ring/current.png": {
+          "sha256": "b04d363ff3281e8033e5f4693f88d31cf134e15ca902f9a4734f0c53222a68b5",
+          "bytes": 142731
+        },
+        "2-repeated-ring/done.png": {
+          "sha256": "b04d363ff3281e8033e5f4693f88d31cf134e15ca902f9a4734f0c53222a68b5",
+          "bytes": 142731
+        },
+        "2-repeated-ring/process.tlm": {
+          "sha256": "f8e5236137c68e1a06adcf2fa33badca788bfb769455fa9f66f2153a605f21aa",
+          "bytes": 1188836
+        },
+        "2-repeated-ring/process.tlm.json": {
+          "sha256": "026ee9bf7d0b52badfcb14c3a3cf215f565476885d9baaa835b6f74a3746da48",
+          "bytes": 1179
+        },
+        "2-repeated-ring/replay.json": {
+          "sha256": "0ba6b29934961adbfeb57b176940cd08e0eedf22c428a291b7dea6b1dc209a8a",
+          "bytes": 449
+        },
+        "2-repeated-ring/result.json": {
+          "sha256": "8a0aa2ec7576b11c009a2be2d6fe2356cf4af6ccdf6bebd83a24a63bbe53e0d2",
+          "bytes": 41491
+        }
+      }
+    }
+  },
+  "simulated_dock_candidates": {
+    "method": "1 mm / 1 degree sampled chassis sweep using the existing field-mask Judge. Model-only geometry.",
+    "poses": {
+      "1": {
+        "dock_pose": [
+          1200,
+          2055,
+          90
+        ],
+        "route": [
+          [
+            1200.0,
+            2050.0,
+            90.0
+          ],
+          [
+            1200,
+            2055,
+            90.0
+          ],
+          [
+            1200,
+            2055,
+            90
+          ]
+        ],
+        "swept_clearance_mm": 55.0,
+        "arm_yaw_deg": -58.5,
+        "slide_mm": 28.94
+      },
+      "2": {
+        "dock_pose": [
+          1205,
+          2050,
+          80
+        ],
+        "route": [
+          [
+            1200.0,
+            2050.0,
+            90.0
+          ],
+          [
+            1205,
+            2050,
+            90.0
+          ],
+          [
+            1205,
+            2050,
+            80
+          ]
+        ],
+        "swept_clearance_mm": 36.514,
+        "arm_yaw_deg": -84.12,
+        "slide_mm": -3.08
+      },
+      "3": {
+        "dock_pose": [
+          1250,
+          2035,
+          60
+        ],
+        "route": [
+          [
+            1200.0,
+            2050.0,
+            90.0
+          ],
+          [
+            1250,
+            2035,
+            90.0
+          ],
+          [
+            1250,
+            2035,
+            60
+          ]
+        ],
+        "swept_clearance_mm": 20.006,
+        "arm_yaw_deg": -83.48,
+        "slide_mm": 28.54
+      }
+    },
+    "integration_status": "Candidate poses. Repositioning, pose-validity gating, stow and return require runtime validation."
+  },
+  "archive": {
+    "path": "evidence/m5/process-ring-traces.zip",
+    "sha256": "e666ab390d8ff7becf7f4001d725a18839d46f91ce7272bdb5aa399d37d64eb6",
+    "bytes": 3128363
+  }
+}

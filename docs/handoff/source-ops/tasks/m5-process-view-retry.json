@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "project_id": "f9f5f3430f774db6835f4996693126e6",
+  "id": "m5-process-view-retry",
+  "title": "Recover a missing process view before touching cargo",
+  "paths": [
+    "firmware/core/app/car.c",
+    "firmware/core/app/car.h",
+    "firmware/core/manip/Gripper.c",
+    "firmware/core/manip/Gripper.h",
+    "firmware/host/host_car.c",
+    "host/sim/blender/process_batch.py",
+    "docs/runbooks/RB-Blender-workcell.md",
+    "evidence/m5/process-view-retry.json",
+    "evidence/m5/process-view-retry-traces.zip"
+  ],
+  "lane": "serial",
+  "resources": [],
+  "depends": [],
+  "acceptance": [
+    "One approved second lift-only view for placement and pickup acquisition, independent original gates, complete both PROCESS visits and stop on still missing items."
+  ],
+  "branch": "ops/m5-process-view-retry",
+  "state": "paused",
+  "claimed": false,
+  "agent": "codex",
+  "session": "codex-process-view-20261125",
+  "revision": 4,
+  "handoff": ".ops/handoffs/m5-process-view-retry/20261124T175517-21d5f032.json",
+  "updated_at": "2026-11-24T17:55:36+00:00"
+}

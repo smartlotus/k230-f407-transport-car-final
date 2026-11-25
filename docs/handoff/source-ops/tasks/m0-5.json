@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "project_id": "f9f5f3430f774db6835f4996693126e6",
+  "id": "m0-5",
+  "title": "协议 v2：契约、黄金向量、双端编解码、HELLO 会话、序号回绕",
+  "paths": [
+    "docs/contracts",
+    "firmware/core/link",
+    "firmware/tests",
+    "k230/app",
+    "k230/tests",
+    "host/tests",
+    "host/tools",
+    "tools",
+    "evidence/m0/m0-5.json"
+  ],
+  "lane": "serial",
+  "resources": [],
+  "depends": [],
+  "acceptance": [
+    "C 和 Python 对黄金向量逐字节一致；模糊输入不崩溃不误收；主机上 K230 运行时和 F407 链路核心对跑 HELLO、DRIVE、K、RING、V、M"
+  ],
+  "branch": "ops/m0-5",
+  "state": "integrated",
+  "claimed": false,
+  "agent": "devin",
+  "session": "s-m0-5-1",
+  "revision": 5,
+  "handoff": ".ops/handoffs/m0-5/20261121T091605-53c606a2.json",
+  "updated_at": "2026-11-21T09:16:08+00:00",
+  "integrated_commit": "8382bc0d1c7e0294986310656a3497b7136c4efd",
+  "source_commit": "4f33fec98542fd08dc737a585d1d561c6378b5a0",
+  "integration_evidence": "evidence/m0/m0-5.json"
+}

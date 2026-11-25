@@ -1,0 +1,67 @@
+{
+ "device": {
+  "value": null,
+  "unit": "",
+  "source": "UNKNOWN",
+  "note": "UVC name openaicam#openaicam was seen on the bench; confirm it is the arm camera"
+ },
+ "width_px": {
+  "value": 640,
+  "unit": "px",
+  "source": "ASSUMED",
+  "note": "source image size used by both KPU services"
+ },
+ "height_px": {
+  "value": 360,
+  "unit": "px",
+  "source": "ASSUMED"
+ },
+ "fx_px": {
+  "value": null,
+  "unit": "px",
+  "source": "UNKNOWN",
+  "note": "RB-5"
+ },
+ "fy_px": {
+  "value": null,
+  "unit": "px",
+  "source": "UNKNOWN",
+  "note": "RB-5"
+ },
+ "cx_px": {
+  "value": null,
+  "unit": "px",
+  "source": "UNKNOWN",
+  "note": "RB-5"
+ },
+ "cy_px": {
+  "value": null,
+  "unit": "px",
+  "source": "UNKNOWN",
+  "note": "RB-5"
+ },
+ "k1": {
+  "value": null,
+  "unit": "",
+  "source": "UNKNOWN",
+  "note": "RB-5"
+ },
+ "k2": {
+  "value": null,
+  "unit": "",
+  "source": "UNKNOWN",
+  "note": "RB-5"
+ },
+ "mount": {
+  "value": null,
+  "unit": "",
+  "source": "UNKNOWN",
+  "note": "3x3 installation rotation matrix, row-major 9 values, see docs/contracts/camera-model.md; RB-5"
+ },
+ "latency_ms": {
+  "value": null,
+  "unit": "ms",
+  "source": "UNKNOWN",
+  "note": "RB-6"
+ }
+}

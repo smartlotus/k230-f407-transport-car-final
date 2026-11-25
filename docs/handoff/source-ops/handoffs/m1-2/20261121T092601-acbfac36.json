@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "project_id": "f9f5f3430f774db6835f4996693126e6",
+  "task": "m1-2",
+  "created_at": "2026-11-21T09:26:01+00:00",
+  "agent": "devin",
+  "session": "s-m1-2-1",
+  "branch": "ops/m1-2",
+  "head": "ca1f509e72e5fb920a6e03446e46109a290c0cce",
+  "state": "ready",
+  "files": {
+    "evidence/m1/m1-2.json": "fc9b4b4d2224d82332ad27ce7fdd8599316de75a82cf84892ab393b73c3c9ecb",
+    "firmware/core/drivers/zdt_frame.c": "16b152af80446b4ecbebe9849c44c6cea2312bb83f4d279fbb89db6b55ddb1cb",
+    "firmware/core/drivers/zdt_frame.h": "a7bdcef6d8e876eb27b85e081457fd76c717faed141d25198bd3a821c28b91f2",
+    "firmware/core/motion/mecanum.c": "2c7b49c4265c7e433e0e6669c0a8afb9d82298b715062c11428d67660ca80b1d",
+    "firmware/core/motion/mecanum.h": "b2a78073450cb71680a4a9b37a689611180e11a05dd1861ed3c1fc9572569bfb",
+    "firmware/tests/c/chassis_host.c": "c83dc4ff9b92f1cd653b0b0745ae485423833aebb050e80c2479197c21ec006b",
+    "firmware/tests/test_chassis.py": "514db82b9be0c8c3a399724b62a5ce2ae0aef78cc226bd5a65bf38e6afab4f00"
+  },
+  "git_blob_oids": {
+    "evidence/m1/m1-2.json": "940790591045d2bd0512fff3631020e2317474fb",
+    "firmware/core/drivers/zdt_frame.c": "989b6df0710a09de79d89b4085313b76cb7bf569",
+    "firmware/core/drivers/zdt_frame.h": "529561762889c5e14ecf65394b3aebdc9956449f",
+    "firmware/core/motion/mecanum.c": "5d6e1cf3b4a3872f14af0a1264c07119da15dbc2",
+    "firmware/core/motion/mecanum.h": "7d4051149775fb41835de5379782bdea6e05740e",
+    "firmware/tests/c/chassis_host.c": "2d6cde95e4e39ceb4889988e7c2707277a749804",
+    "firmware/tests/test_chassis.py": "39c849c589afd8c8a3dc790068b9fc9547322ebb"
+  },
+  "scope_git_blob_oids": {
+    "evidence/m1/m1-2.json": "940790591045d2bd0512fff3631020e2317474fb",
+    "firmware/core/drivers/yahboom_imu.c": "b7b8ab5fe902d9f462e2922b1851da3761980fb1",
+    "firmware/core/drivers/yahboom_imu.h": "6d3c6c9dd7eed5bdd49691732ebfd15bc85cfc29",
+    "firmware/core/drivers/zdt_frame.c": "989b6df0710a09de79d89b4085313b76cb7bf569",
+    "firmware/core/drivers/zdt_frame.h": "529561762889c5e14ecf65394b3aebdc9956449f",
+    "firmware/core/motion/mecanum.c": "5d6e1cf3b4a3872f14af0a1264c07119da15dbc2",
+    "firmware/core/motion/mecanum.h": "7d4051149775fb41835de5379782bdea6e05740e",
+    "firmware/tests/c/chassis_host.c": "2d6cde95e4e39ceb4889988e7c2707277a749804",
+    "firmware/tests/c/link_host.c": "8ec9675e4a89767fe9b257c65fc2851406bd30b6",
+    "firmware/tests/c/protocol_vectors_host.c": "8800fd216ded209d52daa5849be87ab374e31320",
+    "firmware/tests/c/test_yahboom.c": "430bc077ff32a30ccab1b930734e4dda8a00c1c3",
+    "firmware/tests/corepaths.py": "54eb3c385c8a42e1a0053e3a7b5de9f567c18cd2",
+    "firmware/tests/test_chassis.py": "39c849c589afd8c8a3dc790068b9fc9547322ebb",
+    "firmware/tests/test_imported_core.py": "6cd76f283935dd336f4e8cdd8f7b9b12195e9712",
+    "firmware/tests/test_protocol_vectors.py": "fd285e6e342fb2732821aa49443b50e0f870888f",
+    "firmware/tests/test_vision_link.py": "59fca747401a60385f1407967a2ad306300cdd74"
+  },
+  "scope_fingerprints": {
+    "evidence/m1/m1-2.json": "fc9b4b4d2224d82332ad27ce7fdd8599316de75a82cf84892ab393b73c3c9ecb",
+    "firmware/core/drivers/yahboom_imu.c": "1510fed0ea52daad5c6332da0778c54acab6b701f5de0f664a151fc75ca90785",
+    "firmware/core/drivers/yahboom_imu.h": "0ce1d95d097c3a493c6a9f38c3f57b6bebf6a2d8f64bbfd7b13a874f726e1530",
+    "firmware/core/drivers/zdt_frame.c": "16b152af80446b4ecbebe9849c44c6cea2312bb83f4d279fbb89db6b55ddb1cb",
+    "firmware/core/drivers/zdt_frame.h": "a7bdcef6d8e876eb27b85e081457fd76c717faed141d25198bd3a821c28b91f2",
+    "firmware/core/motion/mecanum.c": "2c7b49c4265c7e433e0e6669c0a8afb9d82298b715062c11428d67660ca80b1d",
+    "firmware/core/motion/mecanum.h": "b2a78073450cb71680a4a9b37a689611180e11a05dd1861ed3c1fc9572569bfb",
+    "firmware/tests/c/chassis_host.c": "c83dc4ff9b92f1cd653b0b0745ae485423833aebb050e80c2479197c21ec006b",
+    "firmware/tests/c/link_host.c": "96e39dd42fe6ed716081552e4b03f87d0ef5cad08e7c230c356e8057ce7e835d",
+    "firmware/tests/c/protocol_vectors_host.c": "327443da9388a33396bb3294dbd9dc20cb78d75382b39eea97bef51950598765",
+    "firmware/tests/c/test_yahboom.c": "643bcf20069a598692889c279bbf16512c3028513cf0c3a463116df3940aa9d7",
+    "firmware/tests/corepaths.py": "beeaa15159c103475978332f06142929b2aa8989de37871d035561b9028b2df4",
+    "firmware/tests/test_chassis.py": "514db82b9be0c8c3a399724b62a5ce2ae0aef78cc226bd5a65bf38e6afab4f00",
+    "firmware/tests/test_imported_core.py": "e76a0a17860c1e7120792ad5fae4d0a2e3e0b805845fb95bacf0b54cabb59da0",
+    "firmware/tests/test_protocol_vectors.py": "0b5365a5cdff8aacb91828004dd6a2e09e14997709226956d384fd6824c35a24",
+    "firmware/tests/test_vision_link.py": "7911e968b509a4901ce7f5f58118e04699cf8b6149a050e791bb6de8b682637a"
+  },
+  "report": {
+    "completed": [
+      "firmware/core/drivers/zdt_frame：速度帧、位置帧、定时回传请求的编码，位置回传的解析",
+      "firmware/core/motion/mecanum：车体速度到四轮转速、四轮脉冲增量到车体位移、车体位移到四轮脉冲"
+    ],
+    "remaining": [
+      "STM32 端口层的电机总线收发（串口或 CAN）要等 RB-1 确定总线后写",
+      "H1 台架：逐轮核对地址、方向、轮序"
+    ],
+    "decisions": [
+      "轮序固定为左前、右前、左后、右后，电机安装方向用 sign[4] 表达",
+      "车体系 +X 向右、+Y 向前，与规划第 3 节一致"
+    ],
+    "risks": [
+      "位置回传帧的符号字节取自旧 CAN 接收代码，未经实测"
+    ],
+    "next_steps": [
+      "M1-4 里程计和定位器预测部分"
+    ],
+    "verification": [
+      {
+        "command": "python -B tools/run.py test（macOS clang 和 Linux GCC 容器）；3 个故障注入",
+        "exit_code": 0,
+        "summary": "固件套件 19 项通过；3 个注入的故障都被发现",
+        "evidence": [
+          "evidence/m1/m1-2.json"
+        ]
+      }
+    ]
+  }
+}

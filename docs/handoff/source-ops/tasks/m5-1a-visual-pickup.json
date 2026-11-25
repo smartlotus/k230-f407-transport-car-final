@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "project_id": "f9f5f3430f774db6835f4996693126e6",
+  "id": "m5-1a-visual-pickup",
+  "title": "Close the first station pickup loop through F407",
+  "paths": [
+    "firmware/core/app/car.c",
+    "firmware/core/app/car.h",
+    "firmware/core/manip/Gripper.c",
+    "firmware/core/manip/Gripper.h",
+    "firmware/core/mission/TransportMission.c",
+    "firmware/core/mission/TransportMission.h",
+    "firmware/host/host_car.c",
+    "host/sim/kin/rig.py",
+    "host/tests/test_visual_pickup.py",
+    "evidence/m5/m5-1a.json",
+    "docs/handoff/briefs/m5-1a.md"
+  ],
+  "lane": "parallel",
+  "resources": [],
+  "depends": [
+    "m4-2",
+    "m4-3"
+  ],
+  "acceptance": [
+    "A live V-frame target drives re-aim, three distinct settled frames gate descent and clamp, proof lift gates scoring, and stale or bad evidence fails safely."
+  ],
+  "branch": "ops/m5-1a-visual-pickup",
+  "state": "ready",
+  "claimed": false,
+  "agent": "codex",
+  "session": "codex-visual-pickup-20261124",
+  "revision": 4,
+  "handoff": ".ops/handoffs/m5-1a-visual-pickup/20261124T141147-e88ce7b2.json",
+  "updated_at": "2026-11-24T14:12:05+00:00"
+}

@@ -1,0 +1,660 @@
+H 1 6C56A38F 2 0
+I 10 20 1 10 [0, 0, 0, 0] 0 0 1 10
+A 0 -90.0 400.0 35.0 60.0 1
+G 10 0.0 0.0 -0.0 1
+V step=1 bytes=25
+O 963 1 [0.0, 0.0, 0.0, 0.0] 0 27 6ACE 13 82F4 5AF64E0A
+S step=1 state=BOOT(0) stop=NOT_STARTED(2) zone=1 round_id=0 elapsed_ms=0 idle_ms=0 flags=0 loc=INIT(0) x=0 y=0 yaw=0 sigma_major=0 sigma_yaw=0 gyro_bias=0 speed_limit=0 vx=0 vy=0 wz=0 lane_clearance=1e+09 radar=HELLO(1) failed_stage=255 grid_count=0 turn_fallbacks=0 scan_mode=IDLE(5) scan_station=ANY(0) scan_target=0 vision_accepted=1 vision_rejected=0 feature_frames=0 mission=IDLE(0) mission_fault=LINK(0) stage=0 waypoint=0 operation=0 t_id=0 t_station=0 t_batch=0 t_color=0 t_slot=0 t_layer=0 t_pick=0 t_carrier=0 base_x=0 base_y=0 base_yaw=0 grip_stage=IDLE(0) grip_fault=-(0) cargo0=0 cargo1=0 cargo2=0 process0=0 process1=0 process2=0 buffer0=0 buffer1=0 buffer2=0 layers0=0 layers1=0 layers2=0 task=- drill=0 follow_state=IDLE(0) follow_reached=0 now_ms=10
+I 20 20 1 20 [0, 0, 0, 0] 0 0 1 20
+G 20 0.0 0.0 -0.0 1
+V step=2 bytes=23
+R step=2 bytes=26
+O 963 1 [0.0, 0.0, 0.0, 0.0] 0 22 8E45 14 6C52 7964415B
+S step=2 state=BOOT(0) stop=NOT_STARTED(2) zone=1 round_id=0 elapsed_ms=0 idle_ms=0 flags=128 loc=INIT(0) x=0 y=0 yaw=0 sigma_major=0 sigma_yaw=0 gyro_bias=0 speed_limit=0 vx=0 vy=0 wz=0 lane_clearance=1e+09 radar=SELECT(2) failed_stage=255 grid_count=0 turn_fallbacks=0 scan_mode=IDLE(5) scan_station=ANY(0) scan_target=0 vision_accepted=2 vision_rejected=0 feature_frames=0 mission=IDLE(0) mission_fault=LINK(0) stage=0 waypoint=0 operation=0 t_id=0 t_station=0 t_batch=0 t_color=0 t_slot=0 t_layer=0 t_pick=0 t_carrier=0 base_x=0 base_y=0 base_yaw=0 grip_stage=IDLE(0) grip_fault=-(0) cargo0=0 cargo1=0 cargo2=0 process0=0 process1=0 process2=0 buffer0=0 buffer1=0 buffer2=0 layers0=0 layers1=0 layers2=0 task=- drill=0 follow_state=IDLE(0) follow_reached=0 now_ms=20
+I 30 20 1 30 [0, 0, 0, 0] 0 0 1 30
+G 30 0.0 0.0 -0.0 1
+V step=3 bytes=23
+R step=3 bytes=41
+O 963 1 [0.0, 0.0, 0.0, 0.0] 0 27 E16B 13 9A97 98B9DC1D
+S step=3 state=BOOT(0) stop=NOT_STARTED(2) zone=1 round_id=0 elapsed_ms=0 idle_ms=0 flags=384 loc=INIT(0) x=0 y=0 yaw=0 sigma_major=0 sigma_yaw=0 gyro_bias=0 speed_limit=0 vx=0 vy=0 wz=0 lane_clearance=1e+09 radar=READ(3) failed_stage=255 grid_count=0 turn_fallbacks=0 scan_mode=IDLE(5) scan_station=ANY(0) scan_target=0 vision_accepted=3 vision_rejected=0 feature_frames=0 mission=IDLE(0) mission_fault=LINK(0) stage=0 waypoint=0 operation=0 t_id=0 t_station=0 t_batch=0 t_color=0 t_slot=0 t_layer=0 t_pick=0 t_carrier=0 base_x=0 base_y=0 base_yaw=0 grip_stage=IDLE(0) grip_fault=-(0) cargo0=0 cargo1=0 cargo2=0 process0=0 process1=0 process2=0 buffer0=0 buffer1=0 buffer2=0 layers0=0 layers1=0 layers2=0 task=- drill=0 follow_state=IDLE(0) follow_reached=0 now_ms=30
+I 40 20 1 40 [0, 0, 0, 0] 0 0 1 40
+G 40 0.0 0.0 -0.0 1
+R step=4 bytes=62
+O 771 1 [0.0, 0.0, 0.0, 0.0] 0 0 0000 13 963B 62BD6D7B
+I 50 20 1 50 [0, 0, 0, 0] 0 0 1 50
+G 50 0.0 0.0 -0.0 1
+R step=5 bytes=52
+O 3 1 [0.0, 0.0, 0.0, 0.0] 0 0 0000 0 0000 202831A5
+S step=5 state=BOOT(0) stop=NOT_STARTED(2) zone=1 round_id=0 elapsed_ms=0 idle_ms=0 flags=448 loc=INIT(0) x=150 y=150 yaw=0 sigma_major=6 sigma_yaw=0.010472 gyro_bias=0 speed_limit=0 vx=0 vy=0 wz=0 lane_clearance=1e+09 radar=READY(5) failed_stage=255 grid_count=1 turn_fallbacks=0 scan_mode=IDLE(5) scan_station=ANY(0) scan_target=0 vision_accepted=3 vision_rejected=0 feature_frames=0 mission=IDLE(0) mission_fault=LINK(0) stage=0 waypoint=0 operation=0 t_id=0 t_station=0 t_batch=0 t_color=0 t_slot=0 t_layer=0 t_pick=0 t_carrier=0 base_x=0 base_y=0 base_yaw=0 grip_stage=IDLE(0) grip_fault=-(0) cargo0=0 cargo1=0 cargo2=0 process0=0 process1=0 process2=0 buffer0=0 buffer1=0 buffer2=0 layers0=0 layers1=0 layers2=0 task=- drill=0 follow_state=IDLE(0) follow_reached=0 now_ms=50
+I 60 20 1 60 [0, 0, 0, 0] 0 0 1 60
+G 60 0.0 0.0 -0.0 1
+O 3 1 [0.0, 0.0, 0.0, 0.0] 0 0 0000 0 0000 B599D390
+S step=6 state=BOOT(0) stop=NOT_STARTED(2) zone=1 round_id=0 elapsed_ms=0 idle_ms=0 flags=448 loc=OK(1) x=150 y=150 yaw=0 sigma_major=6 sigma_yaw=0.010472 gyro_bias=0 speed_limit=0 vx=0 vy=0 wz=0 lane_clearance=1e+09 radar=READY(5) failed_stage=255 grid_count=1 turn_fallbacks=0 scan_mode=IDLE(5) scan_station=ANY(0) scan_target=0 vision_accepted=3 vision_rejected=0 feature_frames=0 mission=IDLE(0) mission_fault=LINK(0) stage=0 waypoint=0 operation=0 t_id=0 t_station=0 t_batch=0 t_color=0 t_slot=0 t_layer=0 t_pick=0 t_carrier=0 base_x=0 base_y=0 base_yaw=0 grip_stage=IDLE(0) grip_fault=-(0) cargo0=0 cargo1=0 cargo2=0 process0=0 process1=0 process2=0 buffer0=0 buffer1=0 buffer2=0 layers0=0 layers1=0 layers2=0 task=- drill=0 follow_state=IDLE(0) follow_reached=0 now_ms=60
+I 70 20 1 70 [0, 0, 0, 0] 0 0 1 70
+G 70 0.0 0.0 -0.0 1
+O 3 1 [0.0, 0.0, 0.0, 0.0] 0 0 0000 0 0000 EA102EBC
+I 80 20 1 80 [0, 0, 0, 0] 0 0 1 80
+G 80 0.0 0.0 -0.0 1
+O 3 1 [0.0, 0.0, 0.0, 0.0] 0 0 0000 0 0000 CF1F1086
+I 90 20 1 90 [0, 0, 0, 0] 0 0 1 90
+G 90 0.0 0.0 -0.0 1
+O 3 1 [0.0, 0.0, 0.0, 0.0] 0 0 0000 0 0000 E91B8057
+I 100 20 1 100 [0, 0, 0, 0] 0 0 1 100
+G 100 0.0 0.0 -0.0 1
+O 3 1 [0.0, 0.0, 0.0, 0.0] 0 0 0000 0 0000 D876DB89
+S step=10 state=BOOT(0) stop=NOT_STARTED(2) zone=1 round_id=0 elapsed_ms=0 idle_ms=0 flags=448 loc=OK(1) x=150 y=150 yaw=0 sigma_major=6.00013 sigma_yaw=0.010492 gyro_bias=0 speed_limit=0 vx=0 vy=0 wz=0 lane_clearance=1e+09 radar=READY(5) failed_stage=255 grid_count=1 turn_fallbacks=0 scan_mode=IDLE(5) scan_station=ANY(0) scan_target=0 vision_accepted=3 vision_rejected=0 feature_frames=0 mission=IDLE(0) mission_fault=LINK(0) stage=0 waypoint=0 operation=0 t_id=0 t_station=0 t_batch=0 t_color=0 t_slot=0 t_layer=0 t_pick=0 t_carrier=0 base_x=0 base_y=0 base_yaw=0 grip_stage=IDLE(0) grip_fault=-(0) cargo0=0 cargo1=0 cargo2=0 process0=0 process1=0 process2=0 buffer0=0 buffer1=0 buffer2=0 layers0=0 layers1=0 layers2=0 task=- drill=0 follow_state=IDLE(0) follow_reached=0 now_ms=100
+I 110 20 1 110 [0, 0, 0, 0] 0 0 1 110
+G 110 0.0 0.0 -0.0 1
+O 3 1 [0.0, 0.0, 0.0, 0.0] 0 0 0000 0 0000 530AB40F
+I 120 20 1 120 [0, 0, 0, 0] 0 0 1 120
+G 120 0.0 0.0 -0.0 1
+O 3 1 [0.0, 0.0, 0.0, 0.0] 0 0 0000 0 0000 DA38B0D4
+I 130 20 1 130 [0, 0, 0, 0] 0 0 1 130
+G 130 0.0 0.0 -0.0 1
+O 3 1 [0.0, 0.0, 0.0, 0.0] 0 0 0000 0 0000 F0946848
+I 140 20 1 140 [0, 0, 0, 0] 0 0 1 140
+G 140 0.0 0.0 -0.0 1
+O 3 1 [0.0, 0.0, 0.0, 0.0] 0 0 0000 0 0000 5ED09DD0
+I 150 20 1 150 [0, 0, 0, 0] 0 0 1 150
+G 150 0.0 0.0 -0.0 1
+O 3 1 [0.0, 0.0, 0.0, 0.0] 0 0 0000 0 0000 532C566F
+S step=15 state=BOOT(0) stop=NOT_STARTED(2) zone=1 round_id=0 elapsed_ms=0 idle_ms=0 flags=448 loc=OK(1) x=150 y=150 yaw=0 sigma_major=6.0003 sigma_yaw=0.010517 gyro_bias=0 speed_limit=0 vx=0 vy=0 wz=0 lane_clearance=1e+09 radar=READY(5) failed_stage=255 grid_count=1 turn_fallbacks=0 scan_mode=IDLE(5) scan_station=ANY(0) scan_target=0 vision_accepted=3 vision_rejected=0 feature_frames=0 mission=IDLE(0) mission_fault=LINK(0) stage=0 waypoint=0 operation=0 t_id=0 t_station=0 t_batch=0 t_color=0 t_slot=0 t_layer=0 t_pick=0 t_carrier=0 base_x=0 base_y=0 base_yaw=0 grip_stage=IDLE(0) grip_fault=-(0) cargo0=0 cargo1=0 cargo2=0 process0=0 process1=0 process2=0 buffer0=0 buffer1=0 buffer2=0 layers0=0 layers1=0 layers2=0 task=- drill=0 follow_state=IDLE(0) follow_reached=0 now_ms=150
+I 160 20 1 160 [0, 0, 0, 0] 0 0 1 160
+G 160 0.0 0.0 -0.0 1
+O 3 1 [0.0, 0.0, 0.0, 0.0] 0 0 0000 0 0000 4D405FB2
+I 170 20 1 170 [0, 0, 0, 0] 0 0 1 170
+G 170 0.0 0.0 -0.0 1
+O 3 1 [0.0, 0.0, 0.0, 0.0] 0 0 0000 0 0000 BF3A5A0E
+I 180 20 1 180 [0, 0, 0, 0] 0 0 1 180
+G 180 0.0 0.0 -0.0 1
+O 3 1 [0.0, 0.0, 0.0, 0.0] 0 0 0000 0 0000 D7628725
+I 190 20 1 190 [0, 0, 0, 0] 0 0 1 190
+G 190 0.0 0.0 -0.0 1
+O 3 1 [0.0, 0.0, 0.0, 0.0] 0 0 0000 0 0000 346020F1
+I 200 20 1 200 [0, 0, 0, 0] 0 0 1 200
+G 200 0.0 0.0 -0.0 1
+O 3 1 [0.0, 0.0, 0.0, 0.0] 0 0 0000 0 0000 3E3BF59E
+S step=20 state=BOOT(0) stop=NOT_STARTED(2) zone=1 round_id=0 elapsed_ms=0 idle_ms=0 flags=448 loc=OK(1) x=150 y=150 yaw=0 sigma_major=6.00047 sigma_yaw=0.010542 gyro_bias=0 speed_limit=0 vx=0 vy=0 wz=0 lane_clearance=1e+09 radar=READY(5) failed_stage=255 grid_count=1 turn_fallbacks=0 scan_mode=IDLE(5) scan_station=ANY(0) scan_target=0 vision_accepted=3 vision_rejected=0 feature_frames=0 mission=IDLE(0) mission_fault=LINK(0) stage=0 waypoint=0 operation=0 t_id=0 t_station=0 t_batch=0 t_color=0 t_slot=0 t_layer=0 t_pick=0 t_carrier=0 base_x=0 base_y=0 base_yaw=0 grip_stage=IDLE(0) grip_fault=-(0) cargo0=0 cargo1=0 cargo2=0 process0=0 process1=0 process2=0 buffer0=0 buffer1=0 buffer2=0 layers0=0 layers1=0 layers2=0 task=- drill=0 follow_state=IDLE(0) follow_reached=0 now_ms=200
+I 210 20 1 210 [0, 0, 0, 0] 0 0 1 210
+G 210 0.0 0.0 -0.0 1
+O 3 1 [0.0, 0.0, 0.0, 0.0] 0 0 0000 0 0000 2C391FAD
+I 220 20 1 220 [0, 0, 0, 0] 0 0 1 220
+G 220 0.0 0.0 -0.0 1
+O 3 1 [0.0, 0.0, 0.0, 0.0] 0 0 0000 0 0000 7D924645
+I 230 20 1 230 [0, 0, 0, 0] 0 0 1 230
+G 230 0.0 0.0 -0.0 1
+O 3 1 [0.0, 0.0, 0.0, 0.0] 0 0 0000 0 0000 7B350DB9
+I 240 20 1 240 [0, 0, 0, 0] 0 0 1 240
+G 240 0.0 0.0 -0.0 1
+O 3 1 [0.0, 0.0, 0.0, 0.0] 0 0 0000 0 0000 2493B6E0
+I 250 20 1 250 [0, 0, 0, 0] 0 0 1 250
+G 250 0.0 0.0 -0.0 1
+O 3 1 [0.0, 0.0, 0.0, 0.0] 0 0 0000 0 0000 ADE110F7
+S step=25 state=BOOT(0) stop=NOT_STARTED(2) zone=1 round_id=0 elapsed_ms=0 idle_ms=0 flags=448 loc=OK(1) x=150 y=150 yaw=0 sigma_major=6.00063 sigma_yaw=0.010567 gyro_bias=0 speed_limit=0 vx=0 vy=0 wz=0 lane_clearance=1e+09 radar=READY(5) failed_stage=255 grid_count=1 turn_fallbacks=0 scan_mode=IDLE(5) scan_station=ANY(0) scan_target=0 vision_accepted=3 vision_rejected=0 feature_frames=0 mission=IDLE(0) mission_fault=LINK(0) stage=0 waypoint=0 operation=0 t_id=0 t_station=0 t_batch=0 t_color=0 t_slot=0 t_layer=0 t_pick=0 t_carrier=0 base_x=0 base_y=0 base_yaw=0 grip_stage=IDLE(0) grip_fault=-(0) cargo0=0 cargo1=0 cargo2=0 process0=0 process1=0 process2=0 buffer0=0 buffer1=0 buffer2=0 layers0=0 layers1=0 layers2=0 task=- drill=0 follow_state=IDLE(0) follow_reached=0 now_ms=250
+I 260 20 1 260 [0, 0, 0, 0] 0 0 1 260
+G 260 0.0 0.0 -0.0 1
+O 3 1 [0.0, 0.0, 0.0, 0.0] 0 0 0000 0 0000 D79128C6
+I 270 20 1 270 [0, 0, 0, 0] 0 0 1 270
+G 270 0.0 0.0 -0.0 1
+O 3 1 [0.0, 0.0, 0.0, 0.0] 0 0 0000 0 0000 4839C13A
+S step=27 state=BOOT(0) stop=NOT_STARTED(2) zone=1 round_id=0 elapsed_ms=0 idle_ms=0 flags=454 loc=OK(1) x=150 y=150 yaw=0 sigma_major=6.00067 sigma_yaw=0.010572 gyro_bias=0 speed_limit=0 vx=0 vy=0 wz=0 lane_clearance=1e+09 radar=READY(5) failed_stage=255 grid_count=1 turn_fallbacks=0 scan_mode=IDLE(5) scan_station=ANY(0) scan_target=0 vision_accepted=3 vision_rejected=0 feature_frames=0 mission=IDLE(0) mission_fault=LINK(0) stage=0 waypoint=0 operation=0 t_id=0 t_station=0 t_batch=0 t_color=0 t_slot=0 t_layer=0 t_pick=0 t_carrier=0 base_x=0 base_y=0 base_yaw=0 grip_stage=IDLE(0) grip_fault=-(0) cargo0=0 cargo1=0 cargo2=0 process0=0 process1=0 process2=0 buffer0=0 buffer1=0 buffer2=0 layers0=0 layers1=0 layers2=0 task=- drill=0 follow_state=IDLE(0) follow_reached=0 now_ms=270
+I 280 20 1 280 [0, 0, 0, 0] 0 0 1 280
+G 280 0.0 0.0 -0.0 1
+O 3 1 [0.0, 0.0, 0.0, 0.0] 0 0 0000 0 0000 CFA1DDF5
+I 290 20 1 290 [0, 0, 0, 0] 0 0 1 290
+G 290 0.0 0.0 -0.0 1
+O 3 1 [0.0, 0.0, 0.0, 0.0] 0 0 0000 0 0000 D6BAECB4
+I 300 20 1 300 [0, 0, 0, 0] 0 0 1 300
+G 300 0.0 0.0 -0.0 1
+O 3 1 [0.0, 0.0, 0.0, 0.0] 0 0 0000 0 0000 06BA3DCA
+S step=30 state=BOOT(0) stop=NOT_STARTED(2) zone=1 round_id=0 elapsed_ms=0 idle_ms=0 flags=454 loc=OK(1) x=150 y=150 yaw=0 sigma_major=6.00067 sigma_yaw=0.010572 gyro_bias=0 speed_limit=0 vx=0 vy=0 wz=0 lane_clearance=1e+09 radar=READY(5) failed_stage=255 grid_count=1 turn_fallbacks=0 scan_mode=IDLE(5) scan_station=ANY(0) scan_target=0 vision_accepted=3 vision_rejected=0 feature_frames=0 mission=IDLE(0) mission_fault=LINK(0) stage=0 waypoint=0 operation=0 t_id=0 t_station=0 t_batch=0 t_color=0 t_slot=0 t_layer=0 t_pick=0 t_carrier=0 base_x=0 base_y=0 base_yaw=0 grip_stage=IDLE(0) grip_fault=-(0) cargo0=0 cargo1=0 cargo2=0 process0=0 process1=0 process2=0 buffer0=0 buffer1=0 buffer2=0 layers0=0 layers1=0 layers2=0 task=- drill=0 follow_state=IDLE(0) follow_reached=0 now_ms=300
+I 310 20 1 310 [0, 0, 0, 0] 0 0 1 310
+G 310 0.0 0.0 -0.0 1
+O 3 1 [0.0, 0.0, 0.0, 0.0] 0 0 0000 0 0000 1FA10C8B
+I 320 20 1 320 [0, 0, 0, 0] 0 0 1 320
+G 320 0.0 0.0 -0.0 1
+O 3 1 [0.0, 0.0, 0.0, 0.0] 0 0 0000 0 0000 348C5F48
+I 330 20 1 330 [0, 0, 0, 0] 0 0 1 330
+G 330 0.0 0.0 -0.0 1
+O 3 1 [0.0, 0.0, 0.0, 0.0] 0 0 0000 0 0000 2D976E09
+I 340 20 1 340 [0, 0, 0, 0] 0 0 1 340
+G 340 0.0 0.0 -0.0 1
+O 3 1 [0.0, 0.0, 0.0, 0.0] 0 0 0000 0 0000 62D6F8CE
+I 350 20 1 350 [0, 0, 0, 0] 0 0 1 350
+G 350 0.0 0.0 -0.0 1
+O 3 1 [0.0, 0.0, 0.0, 0.0] 0 0 0000 0 0000 7BCDC98F
+S step=35 state=BOOT(0) stop=NOT_STARTED(2) zone=1 round_id=0 elapsed_ms=0 idle_ms=0 flags=454 loc=OK(1) x=150 y=150 yaw=0 sigma_major=6.00067 sigma_yaw=0.010572 gyro_bias=0 speed_limit=0 vx=0 vy=0 wz=0 lane_clearance=1e+09 radar=READY(5) failed_stage=255 grid_count=1 turn_fallbacks=0 scan_mode=IDLE(5) scan_station=ANY(0) scan_target=0 vision_accepted=3 vision_rejected=0 feature_frames=0 mission=IDLE(0) mission_fault=LINK(0) stage=0 waypoint=0 operation=0 t_id=0 t_station=0 t_batch=0 t_color=0 t_slot=0 t_layer=0 t_pick=0 t_carrier=0 base_x=0 base_y=0 base_yaw=0 grip_stage=IDLE(0) grip_fault=-(0) cargo0=0 cargo1=0 cargo2=0 process0=0 process1=0 process2=0 buffer0=0 buffer1=0 buffer2=0 layers0=0 layers1=0 layers2=0 task=- drill=0 follow_state=IDLE(0) follow_reached=0 now_ms=350
+I 360 20 1 360 [0, 0, 0, 0] 0 0 1 360
+G 360 0.0 0.0 -0.0 1
+O 3 1 [0.0, 0.0, 0.0, 0.0] 0 0 0000 0 0000 50E09A4C
+I 370 20 1 370 [0, 0, 0, 0] 0 0 1 370
+G 370 0.0 0.0 -0.0 1
+O 3 1 [0.0, 0.0, 0.0, 0.0] 0 0 0000 0 0000 49FBAB0D
+I 380 20 1 380 [0, 0, 0, 0] 0 0 1 380
+G 380 0.0 0.0 -0.0 1
+O 3 1 [0.0, 0.0, 0.0, 0.0] 0 0 0000 0 0000 CE63B7C2
+I 390 20 1 390 [0, 0, 0, 0] 0 0 1 390
+G 390 0.0 0.0 -0.0 1
+O 3 1 [0.0, 0.0, 0.0, 0.0] 0 0 0000 0 0000 D7788683
+I 400 20 1 400 [0, 0, 0, 0] 0 0 1 400
+G 400 0.0 0.0 -0.0 1
+O 3 1 [0.0, 0.0, 0.0, 0.0] 0 0 0000 0 0000 03F52B4F
+S step=40 state=BOOT(0) stop=NOT_STARTED(2) zone=1 round_id=0 elapsed_ms=0 idle_ms=0 flags=454 loc=OK(1) x=150 y=150 yaw=0 sigma_major=6.00067 sigma_yaw=0.010572 gyro_bias=0 speed_limit=0 vx=0 vy=0 wz=0 lane_clearance=1e+09 radar=READY(5) failed_stage=255 grid_count=1 turn_fallbacks=0 scan_mode=IDLE(5) scan_station=ANY(0) scan_target=0 vision_accepted=3 vision_rejected=0 feature_frames=0 mission=IDLE(0) mission_fault=LINK(0) stage=0 waypoint=0 operation=0 t_id=0 t_station=0 t_batch=0 t_color=0 t_slot=0 t_layer=0 t_pick=0 t_carrier=0 base_x=0 base_y=0 base_yaw=0 grip_stage=IDLE(0) grip_fault=-(0) cargo0=0 cargo1=0 cargo2=0 process0=0 process1=0 process2=0 buffer0=0 buffer1=0 buffer2=0 layers0=0 layers1=0 layers2=0 task=- drill=0 follow_state=IDLE(0) follow_reached=0 now_ms=400
+I 410 20 1 410 [0, 0, 0, 0] 0 0 1 410
+G 410 0.0 0.0 -0.0 1
+O 3 1 [0.0, 0.0, 0.0, 0.0] 0 0 0000 0 0000 1AEE1A0E
+I 420 20 1 420 [0, 0, 0, 0] 0 0 1 420
+G 420 0.0 0.0 -0.0 1
+O 3 1 [0.0, 0.0, 0.0, 0.0] 0 0 0000 0 0000 31C349CD
+I 430 20 1 430 [0, 0, 0, 0] 0 0 1 430
+G 430 0.0 0.0 -0.0 1
+O 3 1 [0.0, 0.0, 0.0, 0.0] 0 0 0000 0 0000 28D8788C
+I 440 20 1 440 [0, 0, 0, 0] 0 0 1 440
+G 440 0.0 0.0 -0.0 1
+O 3 1 [0.0, 0.0, 0.0, 0.0] 0 0 0000 0 0000 6799EE4B
+I 450 20 1 450 [0, 0, 0, 0] 0 0 1 450
+G 450 0.0 0.0 -0.0 1
+O 3 1 [0.0, 0.0, 0.0, 0.0] 0 0 0000 0 0000 7E82DF0A
+S step=45 state=BOOT(0) stop=NOT_STARTED(2) zone=1 round_id=0 elapsed_ms=0 idle_ms=0 flags=454 loc=OK(1) x=150 y=150 yaw=0 sigma_major=6.00067 sigma_yaw=0.010572 gyro_bias=0 speed_limit=0 vx=0 vy=0 wz=0 lane_clearance=1e+09 radar=READY(5) failed_stage=255 grid_count=1 turn_fallbacks=0 scan_mode=IDLE(5) scan_station=ANY(0) scan_target=0 vision_accepted=3 vision_rejected=0 feature_frames=0 mission=IDLE(0) mission_fault=LINK(0) stage=0 waypoint=0 operation=0 t_id=0 t_station=0 t_batch=0 t_color=0 t_slot=0 t_layer=0 t_pick=0 t_carrier=0 base_x=0 base_y=0 base_yaw=0 grip_stage=IDLE(0) grip_fault=-(0) cargo0=0 cargo1=0 cargo2=0 process0=0 process1=0 process2=0 buffer0=0 buffer1=0 buffer2=0 layers0=0 layers1=0 layers2=0 task=- drill=0 follow_state=IDLE(0) follow_reached=0 now_ms=450
+I 460 20 1 460 [0, 0, 0, 0] 0 0 1 460
+G 460 0.0 0.0 -0.0 1
+O 3 1 [0.0, 0.0, 0.0, 0.0] 0 0 0000 0 0000 55AF8CC9
+I 470 20 1 470 [0, 0, 0, 0] 0 0 1 470
+G 470 0.0 0.0 -0.0 1
+O 3 1 [0.0, 0.0, 0.0, 0.0] 0 0 0000 0 0000 4CB4BD88
+I 480 20 1 480 [0, 0, 0, 0] 0 0 1 480
+G 480 0.0 0.0 -0.0 1
+O 3 1 [0.0, 0.0, 0.0, 0.0] 0 0 0000 0 0000 CB2CA147
+I 490 20 1 490 [0, 0, 0, 0] 0 0 1 490
+G 490 0.0 0.0 -0.0 1
+O 3 1 [0.0, 0.0, 0.0, 0.0] 0 0 0000 0 0000 D2379006
+I 500 20 1 500 [0, 0, 0, 0] 0 0 1 500
+G 500 0.0 0.0 -0.0 1
+O 3 1 [0.0, 0.0, 0.0, 0.0] 0 0 0000 0 0000 02374178
+S step=50 state=BOOT(0) stop=NOT_STARTED(2) zone=1 round_id=0 elapsed_ms=0 idle_ms=0 flags=454 loc=OK(1) x=150 y=150 yaw=0 sigma_major=6.00067 sigma_yaw=0.010572 gyro_bias=0 speed_limit=0 vx=0 vy=0 wz=0 lane_clearance=1e+09 radar=READY(5) failed_stage=255 grid_count=1 turn_fallbacks=0 scan_mode=IDLE(5) scan_station=ANY(0) scan_target=0 vision_accepted=3 vision_rejected=0 feature_frames=0 mission=IDLE(0) mission_fault=LINK(0) stage=0 waypoint=0 operation=0 t_id=0 t_station=0 t_batch=0 t_color=0 t_slot=0 t_layer=0 t_pick=0 t_carrier=0 base_x=0 base_y=0 base_yaw=0 grip_stage=IDLE(0) grip_fault=-(0) cargo0=0 cargo1=0 cargo2=0 process0=0 process1=0 process2=0 buffer0=0 buffer1=0 buffer2=0 layers0=0 layers1=0 layers2=0 task=- drill=0 follow_state=IDLE(0) follow_reached=0 now_ms=500
+I 510 20 1 510 [0, 0, 0, 0] 0 0 1 510
+G 510 0.0 0.0 -0.0 1
+O 3 1 [0.0, 0.0, 0.0, 0.0] 0 0 0000 0 0000 1B2C7039
+I 520 20 1 520 [0, 0, 0, 0] 0 0 1 520
+G 520 0.0 0.0 -0.0 1
+O 3 1 [0.0, 0.0, 0.0, 0.0] 0 0 0000 0 0000 300123FA
+I 530 20 1 530 [0, 0, 0, 0] 0 0 1 530
+G 530 0.0 0.0 -0.0 1
+O 195 1 [0.0, 0.0, 0.0, 0.0] 0 27 FDF5 0 0000 291A12BB
+I 540 20 1 540 [0, 0, 0, 0] 0 0 1 540
+G 540 0.0 0.0 -0.0 1
+O 3 1 [0.0, 0.0, 0.0, 0.0] 0 0 0000 0 0000 665B847C
+I 550 20 1 550 [0, 0, 0, 0] 0 0 1 550
+G 550 0.0 0.0 -0.0 1
+O 771 1 [0.0, 0.0, 0.0, 0.0] 0 0 0000 13 7202 7F40B53D
+S step=55 state=BOOT(0) stop=NOT_STARTED(2) zone=1 round_id=0 elapsed_ms=0 idle_ms=0 flags=454 loc=OK(1) x=150 y=150 yaw=0 sigma_major=6.00067 sigma_yaw=0.010572 gyro_bias=0 speed_limit=0 vx=0 vy=0 wz=0 lane_clearance=1e+09 radar=READY(5) failed_stage=255 grid_count=1 turn_fallbacks=0 scan_mode=IDLE(5) scan_station=ANY(0) scan_target=0 vision_accepted=3 vision_rejected=0 feature_frames=0 mission=IDLE(0) mission_fault=LINK(0) stage=0 waypoint=0 operation=0 t_id=0 t_station=0 t_batch=0 t_color=0 t_slot=0 t_layer=0 t_pick=0 t_carrier=0 base_x=0 base_y=0 base_yaw=0 grip_stage=IDLE(0) grip_fault=-(0) cargo0=0 cargo1=0 cargo2=0 process0=0 process1=0 process2=0 buffer0=0 buffer1=0 buffer2=0 layers0=0 layers1=0 layers2=0 task=- drill=0 follow_state=IDLE(0) follow_reached=0 now_ms=550
+I 560 20 1 560 [0, 0, 0, 0] 0 0 1 560
+G 560 0.0 0.0 -0.0 1
+R step=56 bytes=18
+O 3 1 [0.0, 0.0, 0.0, 0.0] 0 0 0000 0 0000 546DE6FE
+I 570 20 1 570 [0, 0, 0, 0] 0 0 1 570
+G 570 0.0 0.0 -0.0 1
+O 3 1 [0.0, 0.0, 0.0, 0.0] 0 0 0000 0 0000 4D76D7BF
+I 580 20 1 580 [0, 0, 0, 0] 0 0 1 580
+G 580 0.0 0.0 -0.0 1
+O 3 1 [0.0, 0.0, 0.0, 0.0] 0 0 0000 0 0000 CAEECB70
+I 590 20 1 590 [0, 0, 0, 0] 0 0 1 590
+G 590 0.0 0.0 -0.0 1
+O 3 1 [0.0, 0.0, 0.0, 0.0] 0 0 0000 0 0000 D3F5FA31
+I 600 20 1 600 [0, 0, 0, 0] 0 0 1 600
+G 600 0.0 0.0 -0.0 1
+O 3 1 [0.0, 0.0, 0.0, 0.0] 0 0 0000 0 0000 0071FF21
+S step=60 state=BOOT(0) stop=NOT_STARTED(2) zone=1 round_id=0 elapsed_ms=0 idle_ms=0 flags=454 loc=OK(1) x=150 y=150 yaw=0 sigma_major=6.00067 sigma_yaw=0.010572 gyro_bias=0 speed_limit=0 vx=0 vy=0 wz=0 lane_clearance=1e+09 radar=READY(5) failed_stage=255 grid_count=1 turn_fallbacks=0 scan_mode=IDLE(5) scan_station=ANY(0) scan_target=0 vision_accepted=3 vision_rejected=0 feature_frames=0 mission=IDLE(0) mission_fault=LINK(0) stage=0 waypoint=0 operation=0 t_id=0 t_station=0 t_batch=0 t_color=0 t_slot=0 t_layer=0 t_pick=0 t_carrier=0 base_x=0 base_y=0 base_yaw=0 grip_stage=IDLE(0) grip_fault=-(0) cargo0=0 cargo1=0 cargo2=0 process0=0 process1=0 process2=0 buffer0=0 buffer1=0 buffer2=0 layers0=0 layers1=0 layers2=0 task=- drill=0 follow_state=IDLE(0) follow_reached=0 now_ms=600
+I 610 20 1 610 [0, 0, 0, 0] 0 0 1 610
+G 610 0.0 0.0 -0.0 1
+O 3 1 [0.0, 0.0, 0.0, 0.0] 0 0 0000 0 0000 196ACE60
+I 620 20 1 620 [0, 0, 0, 0] 0 0 1 620
+G 620 0.0 0.0 -0.0 1
+O 3 1 [0.0, 0.0, 0.0, 0.0] 0 0 0000 0 0000 32479DA3
+I 630 20 1 630 [0, 0, 0, 0] 0 0 1 630
+G 630 0.0 0.0 -0.0 1
+O 3 1 [0.0, 0.0, 0.0, 0.0] 0 0 0000 0 0000 2B5CACE2
+I 640 20 1 640 [0, 0, 0, 0] 0 0 1 640
+G 640 0.0 0.0 -0.0 1
+O 3 1 [0.0, 0.0, 0.0, 0.0] 0 0 0000 0 0000 641D3A25
+I 650 20 1 650 [0, 0, 0, 0] 0 0 1 650
+G 650 0.0 0.0 -0.0 1
+O 3 1 [0.0, 0.0, 0.0, 0.0] 0 0 0000 0 0000 7D060B64
+S step=65 state=BOOT(0) stop=NOT_STARTED(2) zone=1 round_id=0 elapsed_ms=0 idle_ms=0 flags=454 loc=OK(1) x=150 y=150 yaw=0 sigma_major=6.00067 sigma_yaw=0.010572 gyro_bias=0 speed_limit=0 vx=0 vy=0 wz=0 lane_clearance=1e+09 radar=READY(5) failed_stage=255 grid_count=1 turn_fallbacks=0 scan_mode=IDLE(5) scan_station=ANY(0) scan_target=0 vision_accepted=3 vision_rejected=0 feature_frames=0 mission=IDLE(0) mission_fault=LINK(0) stage=0 waypoint=0 operation=0 t_id=0 t_station=0 t_batch=0 t_color=0 t_slot=0 t_layer=0 t_pick=0 t_carrier=0 base_x=0 base_y=0 base_yaw=0 grip_stage=IDLE(0) grip_fault=-(0) cargo0=0 cargo1=0 cargo2=0 process0=0 process1=0 process2=0 buffer0=0 buffer1=0 buffer2=0 layers0=0 layers1=0 layers2=0 task=- drill=0 follow_state=IDLE(0) follow_reached=0 now_ms=650
+I 660 20 1 660 [0, 0, 0, 0] 0 0 1 660
+G 660 0.0 0.0 -0.0 1
+O 3 1 [0.0, 0.0, 0.0, 0.0] 0 0 0000 0 0000 562B58A7
+I 670 20 1 670 [0, 0, 0, 0] 0 0 1 670
+G 670 0.0 0.0 -0.0 1
+O 3 1 [0.0, 0.0, 0.0, 0.0] 0 0 0000 0 0000 4F3069E6
+I 680 20 1 680 [0, 0, 0, 0] 0 0 1 680
+G 680 0.0 0.0 -0.0 1
+O 3 1 [0.0, 0.0, 0.0, 0.0] 0 0 0000 0 0000 C8A87529
+I 690 20 1 690 [0, 0, 0, 0] 0 0 1 690
+G 690 0.0 0.0 -0.0 1
+O 3 1 [0.0, 0.0, 0.0, 0.0] 0 0 0000 0 0000 D1B34468
+I 700 20 1 700 [0, 0, 0, 0] 0 0 1 700
+G 700 0.0 0.0 -0.0 1
+O 3 1 [0.0, 0.0, 0.0, 0.0] 0 0 0000 0 0000 01B39516
+S step=70 state=BOOT(0) stop=NOT_STARTED(2) zone=1 round_id=0 elapsed_ms=0 idle_ms=0 flags=454 loc=OK(1) x=150 y=150 yaw=0 sigma_major=6.00067 sigma_yaw=0.010572 gyro_bias=0 speed_limit=0 vx=0 vy=0 wz=0 lane_clearance=1e+09 radar=READY(5) failed_stage=255 grid_count=1 turn_fallbacks=0 scan_mode=IDLE(5) scan_station=ANY(0) scan_target=0 vision_accepted=3 vision_rejected=0 feature_frames=0 mission=IDLE(0) mission_fault=LINK(0) stage=0 waypoint=0 operation=0 t_id=0 t_station=0 t_batch=0 t_color=0 t_slot=0 t_layer=0 t_pick=0 t_carrier=0 base_x=0 base_y=0 base_yaw=0 grip_stage=IDLE(0) grip_fault=-(0) cargo0=0 cargo1=0 cargo2=0 process0=0 process1=0 process2=0 buffer0=0 buffer1=0 buffer2=0 layers0=0 layers1=0 layers2=0 task=- drill=0 follow_state=IDLE(0) follow_reached=0 now_ms=700
+I 710 20 1 710 [0, 0, 0, 0] 0 0 1 710
+G 710 0.0 0.0 -0.0 1
+O 3 1 [0.0, 0.0, 0.0, 0.0] 0 0 0000 0 0000 18A8A457
+I 720 20 1 720 [0, 0, 0, 0] 0 0 1 720
+G 720 0.0 0.0 -0.0 1
+O 3 1 [0.0, 0.0, 0.0, 0.0] 0 0 0000 0 0000 3385F794
+I 730 20 1 730 [0, 0, 0, 0] 0 0 1 730
+G 730 0.0 0.0 -0.0 1
+O 3 1 [0.0, 0.0, 0.0, 0.0] 0 0 0000 0 0000 2A9EC6D5
+I 740 20 1 740 [0, 0, 0, 0] 0 0 1 740
+G 740 0.0 0.0 -0.0 1
+O 3 1 [0.0, 0.0, 0.0, 0.0] 0 0 0000 0 0000 65DF5012
+I 750 20 1 750 [0, 0, 0, 0] 0 0 1 750
+G 750 0.0 0.0 -0.0 1
+O 3 1 [0.0, 0.0, 0.0, 0.0] 0 0 0000 0 0000 7CC46153
+S step=75 state=BOOT(0) stop=NOT_STARTED(2) zone=1 round_id=0 elapsed_ms=0 idle_ms=0 flags=454 loc=OK(1) x=150 y=150 yaw=0 sigma_major=6.00067 sigma_yaw=0.010572 gyro_bias=0 speed_limit=0 vx=0 vy=0 wz=0 lane_clearance=1e+09 radar=READY(5) failed_stage=255 grid_count=1 turn_fallbacks=0 scan_mode=IDLE(5) scan_station=ANY(0) scan_target=0 vision_accepted=3 vision_rejected=0 feature_frames=0 mission=IDLE(0) mission_fault=LINK(0) stage=0 waypoint=0 operation=0 t_id=0 t_station=0 t_batch=0 t_color=0 t_slot=0 t_layer=0 t_pick=0 t_carrier=0 base_x=0 base_y=0 base_yaw=0 grip_stage=IDLE(0) grip_fault=-(0) cargo0=0 cargo1=0 cargo2=0 process0=0 process1=0 process2=0 buffer0=0 buffer1=0 buffer2=0 layers0=0 layers1=0 layers2=0 task=- drill=0 follow_state=IDLE(0) follow_reached=0 now_ms=750
+I 760 20 1 760 [0, 0, 0, 0] 0 0 1 760
+G 760 0.0 0.0 -0.0 1
+O 3 1 [0.0, 0.0, 0.0, 0.0] 0 0 0000 0 0000 57E93290
+I 770 20 1 770 [0, 0, 0, 0] 0 0 1 770
+G 770 0.0 0.0 -0.0 1
+O 3 1 [0.0, 0.0, 0.0, 0.0] 0 0 0000 0 0000 4EF203D1
+I 780 20 1 780 [0, 0, 0, 0] 0 0 1 780
+G 780 0.0 0.0 -0.0 1
+O 3 1 [0.0, 0.0, 0.0, 0.0] 0 0 0000 0 0000 C96A1F1E
+I 790 20 1 790 [0, 0, 0, 0] 0 0 1 790
+G 790 0.0 0.0 -0.0 1
+O 3 1 [0.0, 0.0, 0.0, 0.0] 0 0 0000 0 0000 D0712E5F
+I 800 20 1 800 [0, 0, 0, 0] 0 0 1 800
+G 800 0.0 0.0 -0.0 1
+O 3 1 [0.0, 0.0, 0.0, 0.0] 0 0 0000 0 0000 0AEFD22B
+S step=80 state=BOOT(0) stop=NOT_STARTED(2) zone=1 round_id=0 elapsed_ms=0 idle_ms=0 flags=454 loc=OK(1) x=150 y=150 yaw=0 sigma_major=6.00067 sigma_yaw=0.010572 gyro_bias=0 speed_limit=0 vx=0 vy=0 wz=0 lane_clearance=1e+09 radar=READY(5) failed_stage=255 grid_count=1 turn_fallbacks=0 scan_mode=IDLE(5) scan_station=ANY(0) scan_target=0 vision_accepted=3 vision_rejected=0 feature_frames=0 mission=IDLE(0) mission_fault=LINK(0) stage=0 waypoint=0 operation=0 t_id=0 t_station=0 t_batch=0 t_color=0 t_slot=0 t_layer=0 t_pick=0 t_carrier=0 base_x=0 base_y=0 base_yaw=0 grip_stage=IDLE(0) grip_fault=-(0) cargo0=0 cargo1=0 cargo2=0 process0=0 process1=0 process2=0 buffer0=0 buffer1=0 buffer2=0 layers0=0 layers1=0 layers2=0 task=- drill=0 follow_state=IDLE(0) follow_reached=0 now_ms=800
+I 810 20 1 810 [0, 0, 0, 0] 0 0 1 810
+G 810 0.0 0.0 -0.0 1
+O 3 1 [0.0, 0.0, 0.0, 0.0] 0 0 0000 0 0000 13F4E36A
+I 820 20 1 820 [0, 0, 0, 0] 0 0 1 820
+G 820 0.0 0.0 -0.0 1
+O 3 1 [0.0, 0.0, 0.0, 0.0] 0 0 0000 0 0000 38D9B0A9
+I 830 20 1 830 [0, 0, 0, 0] 0 0 1 830
+G 830 0.0 0.0 -0.0 1
+O 3 1 [0.0, 0.0, 0.0, 0.0] 0 0 0000 0 0000 21C281E8
+I 840 20 1 840 [0, 0, 0, 0] 0 0 1 840
+G 840 0.0 0.0 -0.0 1
+O 3 1 [0.0, 0.0, 0.0, 0.0] 0 0 0000 0 0000 6E83172F
+I 850 20 1 850 [0, 0, 0, 0] 0 0 1 850
+G 850 0.0 0.0 -0.0 1
+O 3 1 [0.0, 0.0, 0.0, 0.0] 0 0 0000 0 0000 7798266E
+S step=85 state=BOOT(0) stop=NOT_STARTED(2) zone=1 round_id=0 elapsed_ms=0 idle_ms=0 flags=454 loc=OK(1) x=150 y=150 yaw=0 sigma_major=6.00067 sigma_yaw=0.010572 gyro_bias=0 speed_limit=0 vx=0 vy=0 wz=0 lane_clearance=1e+09 radar=READY(5) failed_stage=255 grid_count=1 turn_fallbacks=0 scan_mode=IDLE(5) scan_station=ANY(0) scan_target=0 vision_accepted=3 vision_rejected=0 feature_frames=0 mission=IDLE(0) mission_fault=LINK(0) stage=0 waypoint=0 operation=0 t_id=0 t_station=0 t_batch=0 t_color=0 t_slot=0 t_layer=0 t_pick=0 t_carrier=0 base_x=0 base_y=0 base_yaw=0 grip_stage=IDLE(0) grip_fault=-(0) cargo0=0 cargo1=0 cargo2=0 process0=0 process1=0 process2=0 buffer0=0 buffer1=0 buffer2=0 layers0=0 layers1=0 layers2=0 task=- drill=0 follow_state=IDLE(0) follow_reached=0 now_ms=850
+I 860 20 1 860 [0, 0, 0, 0] 0 0 1 860
+G 860 0.0 0.0 -0.0 1
+O 3 1 [0.0, 0.0, 0.0, 0.0] 0 0 0000 0 0000 5CB575AD
+I 870 20 1 870 [0, 0, 0, 0] 0 0 1 870
+G 870 0.0 0.0 -0.0 1
+O 3 1 [0.0, 0.0, 0.0, 0.0] 0 0 0000 0 0000 45AE44EC
+I 880 20 1 880 [0, 0, 0, 0] 0 0 1 880
+G 880 0.0 0.0 -0.0 1
+O 3 1 [0.0, 0.0, 0.0, 0.0] 0 0 0000 0 0000 C2365823
+I 890 20 1 890 [0, 0, 0, 0] 0 0 1 890
+G 890 0.0 0.0 -0.0 1
+O 3 1 [0.0, 0.0, 0.0, 0.0] 0 0 0000 0 0000 DB2D6962
+I 900 20 1 900 [0, 0, 0, 0] 0 0 1 900
+G 900 0.0 0.0 -0.0 1
+O 3 1 [0.0, 0.0, 0.0, 0.0] 0 0 0000 0 0000 0B2DB81C
+S step=90 state=BOOT(0) stop=NOT_STARTED(2) zone=1 round_id=0 elapsed_ms=0 idle_ms=0 flags=454 loc=OK(1) x=150 y=150 yaw=0 sigma_major=6.00067 sigma_yaw=0.010572 gyro_bias=0 speed_limit=0 vx=0 vy=0 wz=0 lane_clearance=1e+09 radar=READY(5) failed_stage=255 grid_count=1 turn_fallbacks=0 scan_mode=IDLE(5) scan_station=ANY(0) scan_target=0 vision_accepted=3 vision_rejected=0 feature_frames=0 mission=IDLE(0) mission_fault=LINK(0) stage=0 waypoint=0 operation=0 t_id=0 t_station=0 t_batch=0 t_color=0 t_slot=0 t_layer=0 t_pick=0 t_carrier=0 base_x=0 base_y=0 base_yaw=0 grip_stage=IDLE(0) grip_fault=-(0) cargo0=0 cargo1=0 cargo2=0 process0=0 process1=0 process2=0 buffer0=0 buffer1=0 buffer2=0 layers0=0 layers1=0 layers2=0 task=- drill=0 follow_state=IDLE(0) follow_reached=0 now_ms=900
+I 910 20 1 910 [0, 0, 0, 0] 0 0 1 910
+G 910 0.0 0.0 -0.0 1
+O 3 1 [0.0, 0.0, 0.0, 0.0] 0 0 0000 0 0000 1236895D
+I 920 20 1 920 [0, 0, 0, 0] 0 0 1 920
+G 920 0.0 0.0 -0.0 1
+O 3 1 [0.0, 0.0, 0.0, 0.0] 0 0 0000 0 0000 391BDA9E
+I 930 20 1 930 [0, 0, 0, 0] 0 0 1 930
+G 930 0.0 0.0 -0.0 1
+O 3 1 [0.0, 0.0, 0.0, 0.0] 0 0 0000 0 0000 2000EBDF
+I 940 20 1 940 [0, 0, 0, 0] 0 0 1 940
+G 940 0.0 0.0 -0.0 1
+O 3 1 [0.0, 0.0, 0.0, 0.0] 0 0 0000 0 0000 6F417D18
+I 950 20 1 950 [0, 0, 0, 0] 0 0 1 950
+G 950 0.0 0.0 -0.0 1
+O 3 1 [0.0, 0.0, 0.0, 0.0] 0 0 0000 0 0000 765A4C59
+S step=95 state=BOOT(0) stop=NOT_STARTED(2) zone=1 round_id=0 elapsed_ms=0 idle_ms=0 flags=454 loc=OK(1) x=150 y=150 yaw=0 sigma_major=6.00067 sigma_yaw=0.010572 gyro_bias=0 speed_limit=0 vx=0 vy=0 wz=0 lane_clearance=1e+09 radar=READY(5) failed_stage=255 grid_count=1 turn_fallbacks=0 scan_mode=IDLE(5) scan_station=ANY(0) scan_target=0 vision_accepted=3 vision_rejected=0 feature_frames=0 mission=IDLE(0) mission_fault=LINK(0) stage=0 waypoint=0 operation=0 t_id=0 t_station=0 t_batch=0 t_color=0 t_slot=0 t_layer=0 t_pick=0 t_carrier=0 base_x=0 base_y=0 base_yaw=0 grip_stage=IDLE(0) grip_fault=-(0) cargo0=0 cargo1=0 cargo2=0 process0=0 process1=0 process2=0 buffer0=0 buffer1=0 buffer2=0 layers0=0 layers1=0 layers2=0 task=- drill=0 follow_state=IDLE(0) follow_reached=0 now_ms=950
+I 960 20 1 960 [0, 0, 0, 0] 0 0 1 960
+G 960 0.0 0.0 -0.0 1
+O 3 1 [0.0, 0.0, 0.0, 0.0] 0 0 0000 0 0000 5D771F9A
+I 970 20 1 970 [0, 0, 0, 0] 0 0 1 970
+G 970 0.0 0.0 -0.0 1
+O 3 1 [0.0, 0.0, 0.0, 0.0] 0 0 0000 0 0000 446C2EDB
+I 980 20 1 980 [0, 0, 0, 0] 0 0 1 980
+G 980 0.0 0.0 -0.0 1
+O 3 1 [0.0, 0.0, 0.0, 0.0] 0 0 0000 0 0000 C3F43214
+I 990 20 1 990 [0, 0, 0, 0] 0 0 1 990
+G 990 0.0 0.0 -0.0 1
+O 3 1 [0.0, 0.0, 0.0, 0.0] 0 0 0000 0 0000 DAEF0355
+I 1000 20 1 1000 [0, 0, 0, 0] 0 0 1 1000
+G 1000 0.0 0.0 -0.0 1
+O 3 1 [0.0, 0.0, 0.0, 0.0] 0 0 0000 0 0000 25658639
+S step=100 state=BOOT(0) stop=NOT_STARTED(2) zone=1 round_id=0 elapsed_ms=0 idle_ms=0 flags=454 loc=OK(1) x=150 y=150 yaw=0 sigma_major=6.00067 sigma_yaw=0.010572 gyro_bias=0 speed_limit=0 vx=0 vy=0 wz=0 lane_clearance=1e+09 radar=READY(5) failed_stage=255 grid_count=1 turn_fallbacks=0 scan_mode=IDLE(5) scan_station=ANY(0) scan_target=0 vision_accepted=3 vision_rejected=0 feature_frames=0 mission=IDLE(0) mission_fault=LINK(0) stage=0 waypoint=0 operation=0 t_id=0 t_station=0 t_batch=0 t_color=0 t_slot=0 t_layer=0 t_pick=0 t_carrier=0 base_x=0 base_y=0 base_yaw=0 grip_stage=IDLE(0) grip_fault=-(0) cargo0=0 cargo1=0 cargo2=0 process0=0 process1=0 process2=0 buffer0=0 buffer1=0 buffer2=0 layers0=0 layers1=0 layers2=0 task=- drill=0 follow_state=IDLE(0) follow_reached=0 now_ms=1000
+I 1010 20 1 1010 [0, 0, 0, 0] 0 0 1 1010
+G 1010 0.0 0.0 -0.0 1
+V step=101 bytes=25
+R step=101 bytes=18
+O 3 1 [0.0, 0.0, 0.0, 0.0] 0 0 0000 0 0000 9BD6B8F5
+I 1020 20 1 1020 [0, 0, 0, 0] 0 0 1 1020
+G 1020 0.0 0.0 -0.0 1
+O 195 1 [0.0, 0.0, 0.0, 0.0] 0 19 66B5 0 0000 B0FBEB36
+I 1030 20 1 1030 [0, 0, 0, 0] 0 0 1 1030
+G 1030 0.0 0.0 -0.0 1
+V step=103 bytes=32
+O 195 1 [0.0, 0.0, 0.0, 0.0] 0 27 F591 0 0000 5C85DBB5
+I 1040 20 1 1040 [0, 0, 0, 0] 0 0 1 1040
+G 1040 0.0 0.0 -0.0 1
+O 3 1 [0.0, 0.0, 0.0, 0.0] 0 0 0000 0 0000 13C44D72
+I 1050 20 1 1050 [0, 0, 0, 0] 0 0 1 1050
+G 1050 0.0 0.0 -0.0 1
+O 771 1 [0.0, 0.0, 0.0, 0.0] 0 0 0000 13 7E64 0ADF7C33
+S step=105 state=BOOT(0) stop=NOT_STARTED(2) zone=1 round_id=0 elapsed_ms=0 idle_ms=0 flags=454 loc=OK(1) x=150 y=150 yaw=0 sigma_major=6.00067 sigma_yaw=0.010572 gyro_bias=0 speed_limit=0 vx=0 vy=0 wz=0 lane_clearance=1e+09 radar=READY(5) failed_stage=255 grid_count=1 turn_fallbacks=0 scan_mode=IDLE(5) scan_station=ANY(0) scan_target=0 vision_accepted=5 vision_rejected=0 feature_frames=0 mission=IDLE(0) mission_fault=LINK(0) stage=0 waypoint=0 operation=0 t_id=0 t_station=0 t_batch=0 t_color=0 t_slot=0 t_layer=0 t_pick=0 t_carrier=0 base_x=0 base_y=0 base_yaw=0 grip_stage=IDLE(0) grip_fault=-(0) cargo0=0 cargo1=0 cargo2=0 process0=0 process1=0 process2=0 buffer0=0 buffer1=0 buffer2=0 layers0=0 layers1=0 layers2=0 task=- drill=0 follow_state=IDLE(0) follow_reached=0 now_ms=1050
+I 1060 20 1 1060 [0, 0, 0, 0] 0 0 1 1060
+G 1060 0.0 0.0 -0.0 1
+R step=106 bytes=18
+O 3 1 [0.0, 0.0, 0.0, 0.0] 0 0 0000 0 0000 21F22FF0
+I 1070 20 1 1070 [0, 0, 0, 0] 0 0 1 1070
+G 1070 0.0 0.0 -0.0 1
+O 3 1 [0.0, 0.0, 0.0, 0.0] 0 0 0000 0 0000 38E91EB1
+I 1080 20 1 1080 [0, 0, 0, 0] 0 0 1 1080
+G 1080 0.0 0.0 -0.0 1
+O 3 1 [0.0, 0.0, 0.0, 0.0] 0 0 0000 0 0000 BF71027E
+I 1090 20 1 1090 [0, 0, 0, 0] 0 0 1 1090
+G 1090 0.0 0.0 -0.0 1
+O 3 1 [0.0, 0.0, 0.0, 0.0] 0 0 0000 0 0000 A66A333F
+I 1100 20 1 1100 [0, 0, 0, 0] 0 0 1 1100
+G 1100 0.0 0.0 -0.0 1
+O 3 1 [0.0, 0.0, 0.0, 0.0] 0 0 0000 0 0000 766AE241
+S step=110 state=BOOT(0) stop=NOT_STARTED(2) zone=1 round_id=0 elapsed_ms=0 idle_ms=0 flags=454 loc=OK(1) x=150 y=150 yaw=0 sigma_major=6.00067 sigma_yaw=0.010572 gyro_bias=0 speed_limit=0 vx=0 vy=0 wz=0 lane_clearance=1e+09 radar=READY(5) failed_stage=255 grid_count=1 turn_fallbacks=0 scan_mode=IDLE(5) scan_station=ANY(0) scan_target=0 vision_accepted=5 vision_rejected=0 feature_frames=0 mission=IDLE(0) mission_fault=LINK(0) stage=0 waypoint=0 operation=0 t_id=0 t_station=0 t_batch=0 t_color=0 t_slot=0 t_layer=0 t_pick=0 t_carrier=0 base_x=0 base_y=0 base_yaw=0 grip_stage=IDLE(0) grip_fault=-(0) cargo0=0 cargo1=0 cargo2=0 process0=0 process1=0 process2=0 buffer0=0 buffer1=0 buffer2=0 layers0=0 layers1=0 layers2=0 task=- drill=0 follow_state=IDLE(0) follow_reached=0 now_ms=1100
+I 1110 20 1 1110 [0, 0, 0, 0] 0 0 1 1110
+G 1110 0.0 0.0 -0.0 1
+O 3 1 [0.0, 0.0, 0.0, 0.0] 0 0 0000 0 0000 6F71D300
+I 1120 20 1 1120 [0, 0, 0, 0] 0 0 1 1120
+G 1120 0.0 0.0 -0.0 1
+O 3 1 [0.0, 0.0, 0.0, 0.0] 0 0 0000 0 0000 445C80C3
+I 1130 20 1 1130 [0, 0, 0, 0] 0 0 1 1130
+G 1130 0.0 0.0 -0.0 1
+O 3 1 [0.0, 0.0, 0.0, 0.0] 0 0 0000 0 0000 5D47B182
+I 1140 20 1 1140 [0, 0, 0, 0] 0 0 1 1140
+G 1140 0.0 0.0 -0.0 1
+O 3 1 [0.0, 0.0, 0.0, 0.0] 0 0 0000 0 0000 12062745
+I 1150 20 1 1150 [0, 0, 0, 0] 0 0 1 1150
+G 1150 0.0 0.0 -0.0 1
+O 3 1 [0.0, 0.0, 0.0, 0.0] 0 0 0000 0 0000 0B1D1604
+S step=115 state=BOOT(0) stop=NOT_STARTED(2) zone=1 round_id=0 elapsed_ms=0 idle_ms=0 flags=454 loc=OK(1) x=150 y=150 yaw=0 sigma_major=6.00067 sigma_yaw=0.010572 gyro_bias=0 speed_limit=0 vx=0 vy=0 wz=0 lane_clearance=1e+09 radar=READY(5) failed_stage=255 grid_count=1 turn_fallbacks=0 scan_mode=IDLE(5) scan_station=ANY(0) scan_target=0 vision_accepted=5 vision_rejected=0 feature_frames=0 mission=IDLE(0) mission_fault=LINK(0) stage=0 waypoint=0 operation=0 t_id=0 t_station=0 t_batch=0 t_color=0 t_slot=0 t_layer=0 t_pick=0 t_carrier=0 base_x=0 base_y=0 base_yaw=0 grip_stage=IDLE(0) grip_fault=-(0) cargo0=0 cargo1=0 cargo2=0 process0=0 process1=0 process2=0 buffer0=0 buffer1=0 buffer2=0 layers0=0 layers1=0 layers2=0 task=- drill=0 follow_state=IDLE(0) follow_reached=0 now_ms=1150
+I 1160 20 1 1160 [0, 0, 0, 0] 0 0 1 1160
+G 1160 0.0 0.0 -0.0 1
+O 3 1 [0.0, 0.0, 0.0, 0.0] 0 0 0000 0 0000 203045C7
+I 1170 20 1 1170 [0, 0, 0, 0] 0 0 1 1170
+G 1170 0.0 0.0 -0.0 1
+O 3 1 [0.0, 0.0, 0.0, 0.0] 0 0 0000 0 0000 392B7486
+I 1180 20 1 1180 [0, 0, 0, 0] 0 0 1 1180
+G 1180 0.0 0.0 -0.0 1
+O 3 1 [0.0, 0.0, 0.0, 0.0] 0 0 0000 0 0000 BEB36849
+I 1190 20 1 1190 [0, 0, 0, 0] 0 0 1 1190
+G 1190 0.0 0.0 -0.0 1
+O 3 1 [0.0, 0.0, 0.0, 0.0] 0 0 0000 0 0000 A7A85908
+I 1200 20 1 1200 [0, 0, 0, 0] 0 0 1 1200
+G 1200 0.0 0.0 -0.0 1
+O 3 1 [0.0, 0.0, 0.0, 0.0] 0 0 0000 0 0000 742C5C18
+S step=120 state=BOOT(0) stop=NOT_STARTED(2) zone=1 round_id=0 elapsed_ms=0 idle_ms=0 flags=454 loc=OK(1) x=150 y=150 yaw=0 sigma_major=6.00067 sigma_yaw=0.010572 gyro_bias=0 speed_limit=0 vx=0 vy=0 wz=0 lane_clearance=1e+09 radar=READY(5) failed_stage=255 grid_count=1 turn_fallbacks=0 scan_mode=IDLE(5) scan_station=ANY(0) scan_target=0 vision_accepted=5 vision_rejected=0 feature_frames=0 mission=IDLE(0) mission_fault=LINK(0) stage=0 waypoint=0 operation=0 t_id=0 t_station=0 t_batch=0 t_color=0 t_slot=0 t_layer=0 t_pick=0 t_carrier=0 base_x=0 base_y=0 base_yaw=0 grip_stage=IDLE(0) grip_fault=-(0) cargo0=0 cargo1=0 cargo2=0 process0=0 process1=0 process2=0 buffer0=0 buffer1=0 buffer2=0 layers0=0 layers1=0 layers2=0 task=- drill=0 follow_state=IDLE(0) follow_reached=0 now_ms=1200
+I 1210 20 1 1210 [0, 0, 0, 0] 0 0 1 1210
+G 1210 0.0 0.0 -0.0 1
+O 3 1 [0.0, 0.0, 0.0, 0.0] 0 0 0000 0 0000 6D376D59
+I 1220 20 1 1220 [0, 0, 0, 0] 0 0 1 1220
+G 1220 0.0 0.0 -0.0 1
+O 3 1 [0.0, 0.0, 0.0, 0.0] 0 0 0000 0 0000 461A3E9A
+I 1230 20 1 1230 [0, 0, 0, 0] 0 0 1 1230
+G 1230 0.0 0.0 -0.0 1
+O 3 1 [0.0, 0.0, 0.0, 0.0] 0 0 0000 0 0000 5F010FDB
+I 1240 20 1 1240 [0, 0, 0, 0] 0 0 1 1240
+G 1240 0.0 0.0 -0.0 1
+O 3 1 [0.0, 0.0, 0.0, 0.0] 0 0 0000 0 0000 1040991C
+I 1250 20 1 1250 [0, 0, 0, 0] 0 0 1 1250
+G 1250 0.0 0.0 -0.0 1
+O 3 1 [0.0, 0.0, 0.0, 0.0] 0 0 0000 0 0000 095BA85D
+S step=125 state=BOOT(0) stop=NOT_STARTED(2) zone=1 round_id=0 elapsed_ms=0 idle_ms=0 flags=454 loc=OK(1) x=150 y=150 yaw=0 sigma_major=6.00067 sigma_yaw=0.010572 gyro_bias=0 speed_limit=0 vx=0 vy=0 wz=0 lane_clearance=1e+09 radar=READY(5) failed_stage=255 grid_count=1 turn_fallbacks=0 scan_mode=IDLE(5) scan_station=ANY(0) scan_target=0 vision_accepted=5 vision_rejected=0 feature_frames=0 mission=IDLE(0) mission_fault=LINK(0) stage=0 waypoint=0 operation=0 t_id=0 t_station=0 t_batch=0 t_color=0 t_slot=0 t_layer=0 t_pick=0 t_carrier=0 base_x=0 base_y=0 base_yaw=0 grip_stage=IDLE(0) grip_fault=-(0) cargo0=0 cargo1=0 cargo2=0 process0=0 process1=0 process2=0 buffer0=0 buffer1=0 buffer2=0 layers0=0 layers1=0 layers2=0 task=- drill=0 follow_state=IDLE(0) follow_reached=0 now_ms=1250
+I 1260 20 1 1260 [0, 0, 0, 0] 0 0 1 1260
+G 1260 0.0 0.0 -0.0 1
+O 3 1 [0.0, 0.0, 0.0, 0.0] 0 0 0000 0 0000 2276FB9E
+I 1270 20 1 1270 [0, 0, 0, 0] 0 0 1 1270
+G 1270 0.0 0.0 -0.0 1
+O 3 1 [0.0, 0.0, 0.0, 0.0] 0 0 0000 0 0000 3B6DCADF
+I 1280 20 1 1280 [0, 0, 0, 0] 0 0 1 1280
+G 1280 0.0 0.0 -0.0 1
+O 3 1 [0.0, 0.0, 0.0, 0.0] 0 0 0000 0 0000 BCF5D610
+I 1290 20 1 1290 [0, 0, 0, 0] 0 0 1 1290
+G 1290 0.0 0.0 -0.0 1
+O 3 1 [0.0, 0.0, 0.0, 0.0] 0 0 0000 0 0000 A5EEE751
+I 1300 20 1 1300 [0, 0, 0, 0] 0 0 1 1300
+G 1300 0.0 0.0 -0.0 1
+O 3 1 [0.0, 0.0, 0.0, 0.0] 0 0 0000 0 0000 75EE362F
+S step=130 state=BOOT(0) stop=NOT_STARTED(2) zone=1 round_id=0 elapsed_ms=0 idle_ms=0 flags=454 loc=OK(1) x=150 y=150 yaw=0 sigma_major=6.00067 sigma_yaw=0.010572 gyro_bias=0 speed_limit=0 vx=0 vy=0 wz=0 lane_clearance=1e+09 radar=READY(5) failed_stage=255 grid_count=1 turn_fallbacks=0 scan_mode=IDLE(5) scan_station=ANY(0) scan_target=0 vision_accepted=5 vision_rejected=0 feature_frames=0 mission=IDLE(0) mission_fault=LINK(0) stage=0 waypoint=0 operation=0 t_id=0 t_station=0 t_batch=0 t_color=0 t_slot=0 t_layer=0 t_pick=0 t_carrier=0 base_x=0 base_y=0 base_yaw=0 grip_stage=IDLE(0) grip_fault=-(0) cargo0=0 cargo1=0 cargo2=0 process0=0 process1=0 process2=0 buffer0=0 buffer1=0 buffer2=0 layers0=0 layers1=0 layers2=0 task=- drill=0 follow_state=IDLE(0) follow_reached=0 now_ms=1300
+I 1310 20 1 1310 [0, 0, 0, 0] 0 0 1 1310
+G 1310 0.0 0.0 -0.0 1
+O 3 1 [0.0, 0.0, 0.0, 0.0] 0 0 0000 0 0000 6CF5076E
+I 1320 20 1 1320 [0, 0, 0, 0] 0 0 1 1320
+G 1320 0.0 0.0 -0.0 1
+O 3 1 [0.0, 0.0, 0.0, 0.0] 0 0 0000 0 0000 47D854AD
+I 1330 20 1 1330 [0, 0, 0, 0] 0 0 1 1330
+G 1330 0.0 0.0 -0.0 1
+O 3 1 [0.0, 0.0, 0.0, 0.0] 0 0 0000 0 0000 5EC365EC
+I 1340 20 1 1340 [0, 0, 0, 0] 0 0 1 1340
+G 1340 0.0 0.0 -0.0 1
+O 3 1 [0.0, 0.0, 0.0, 0.0] 0 0 0000 0 0000 1182F32B
+I 1350 20 1 1350 [0, 0, 0, 0] 0 0 1 1350
+G 1350 0.0 0.0 -0.0 1
+O 3 1 [0.0, 0.0, 0.0, 0.0] 0 0 0000 0 0000 0899C26A
+S step=135 state=BOOT(0) stop=NOT_STARTED(2) zone=1 round_id=0 elapsed_ms=0 idle_ms=0 flags=454 loc=OK(1) x=150 y=150 yaw=0 sigma_major=6.00067 sigma_yaw=0.010572 gyro_bias=0 speed_limit=0 vx=0 vy=0 wz=0 lane_clearance=1e+09 radar=READY(5) failed_stage=255 grid_count=1 turn_fallbacks=0 scan_mode=IDLE(5) scan_station=ANY(0) scan_target=0 vision_accepted=5 vision_rejected=0 feature_frames=0 mission=IDLE(0) mission_fault=LINK(0) stage=0 waypoint=0 operation=0 t_id=0 t_station=0 t_batch=0 t_color=0 t_slot=0 t_layer=0 t_pick=0 t_carrier=0 base_x=0 base_y=0 base_yaw=0 grip_stage=IDLE(0) grip_fault=-(0) cargo0=0 cargo1=0 cargo2=0 process0=0 process1=0 process2=0 buffer0=0 buffer1=0 buffer2=0 layers0=0 layers1=0 layers2=0 task=- drill=0 follow_state=IDLE(0) follow_reached=0 now_ms=1350
+I 1360 20 1 1360 [0, 0, 0, 0] 0 0 1 1360
+G 1360 0.0 0.0 -0.0 1
+O 3 1 [0.0, 0.0, 0.0, 0.0] 0 0 0000 0 0000 23B491A9
+I 1370 20 1 1370 [0, 0, 0, 0] 0 0 1 1370
+G 1370 0.0 0.0 -0.0 1
+O 3 1 [0.0, 0.0, 0.0, 0.0] 0 0 0000 0 0000 3AAFA0E8
+I 1380 20 1 1380 [0, 0, 0, 0] 0 0 1 1380
+G 1380 0.0 0.0 -0.0 1
+O 3 1 [0.0, 0.0, 0.0, 0.0] 0 0 0000 0 0000 BD37BC27
+I 1390 20 1 1390 [0, 0, 0, 0] 0 0 1 1390
+G 1390 0.0 0.0 -0.0 1
+O 3 1 [0.0, 0.0, 0.0, 0.0] 0 0 0000 0 0000 A42C8D66
+I 1400 20 1 1400 [0, 0, 0, 0] 0 0 1 1400
+G 1400 0.0 0.0 -0.0 1
+O 3 1 [0.0, 0.0, 0.0, 0.0] 0 0 0000 0 0000 70A120AA
+S step=140 state=BOOT(0) stop=NOT_STARTED(2) zone=1 round_id=0 elapsed_ms=0 idle_ms=0 flags=454 loc=OK(1) x=150 y=150 yaw=0 sigma_major=6.00067 sigma_yaw=0.010572 gyro_bias=0 speed_limit=0 vx=0 vy=0 wz=0 lane_clearance=1e+09 radar=READY(5) failed_stage=255 grid_count=1 turn_fallbacks=0 scan_mode=IDLE(5) scan_station=ANY(0) scan_target=0 vision_accepted=5 vision_rejected=0 feature_frames=0 mission=IDLE(0) mission_fault=LINK(0) stage=0 waypoint=0 operation=0 t_id=0 t_station=0 t_batch=0 t_color=0 t_slot=0 t_layer=0 t_pick=0 t_carrier=0 base_x=0 base_y=0 base_yaw=0 grip_stage=IDLE(0) grip_fault=-(0) cargo0=0 cargo1=0 cargo2=0 process0=0 process1=0 process2=0 buffer0=0 buffer1=0 buffer2=0 layers0=0 layers1=0 layers2=0 task=- drill=0 follow_state=IDLE(0) follow_reached=0 now_ms=1400
+I 1410 20 1 1410 [0, 0, 0, 0] 0 0 1 1410
+G 1410 0.0 0.0 -0.0 1
+O 3 1 [0.0, 0.0, 0.0, 0.0] 0 0 0000 0 0000 69BA11EB
+I 1420 20 1 1420 [0, 0, 0, 0] 0 0 1 1420
+G 1420 0.0 0.0 -0.0 1
+O 3 1 [0.0, 0.0, 0.0, 0.0] 0 0 0000 0 0000 42974228
+I 1430 20 1 1430 [0, 0, 0, 0] 0 0 1 1430
+G 1430 0.0 0.0 -0.0 1
+O 3 1 [0.0, 0.0, 0.0, 0.0] 0 0 0000 0 0000 5B8C7369
+I 1440 20 1 1440 [0, 0, 0, 0] 0 0 1 1440
+G 1440 0.0 0.0 -0.0 1
+O 3 1 [0.0, 0.0, 0.0, 0.0] 0 0 0000 0 0000 14CDE5AE
+I 1450 20 1 1450 [0, 0, 0, 0] 0 0 1 1450
+G 1450 0.0 0.0 -0.0 1
+O 3 1 [0.0, 0.0, 0.0, 0.0] 0 0 0000 0 0000 0DD6D4EF
+S step=145 state=BOOT(0) stop=NOT_STARTED(2) zone=1 round_id=0 elapsed_ms=0 idle_ms=0 flags=454 loc=OK(1) x=150 y=150 yaw=0 sigma_major=6.00067 sigma_yaw=0.010572 gyro_bias=0 speed_limit=0 vx=0 vy=0 wz=0 lane_clearance=1e+09 radar=READY(5) failed_stage=255 grid_count=1 turn_fallbacks=0 scan_mode=IDLE(5) scan_station=ANY(0) scan_target=0 vision_accepted=5 vision_rejected=0 feature_frames=0 mission=IDLE(0) mission_fault=LINK(0) stage=0 waypoint=0 operation=0 t_id=0 t_station=0 t_batch=0 t_color=0 t_slot=0 t_layer=0 t_pick=0 t_carrier=0 base_x=0 base_y=0 base_yaw=0 grip_stage=IDLE(0) grip_fault=-(0) cargo0=0 cargo1=0 cargo2=0 process0=0 process1=0 process2=0 buffer0=0 buffer1=0 buffer2=0 layers0=0 layers1=0 layers2=0 task=- drill=0 follow_state=IDLE(0) follow_reached=0 now_ms=1450
+I 1460 20 1 1460 [0, 0, 0, 0] 0 0 1 1460
+G 1460 0.0 0.0 -0.0 1
+O 3 1 [0.0, 0.0, 0.0, 0.0] 0 0 0000 0 0000 26FB872C
+I 1470 20 1 1470 [0, 0, 0, 0] 0 0 1 1470
+G 1470 0.0 0.0 -0.0 1
+O 3 1 [0.0, 0.0, 0.0, 0.0] 0 0 0000 0 0000 3FE0B66D
+I 1480 20 1 1480 [0, 0, 0, 0] 0 0 1 1480
+G 1480 0.0 0.0 -0.0 1
+O 3 1 [0.0, 0.0, 0.0, 0.0] 0 0 0000 0 0000 B878AAA2
+I 1490 20 1 1490 [0, 0, 0, 0] 0 0 1 1490
+G 1490 0.0 0.0 -0.0 1
+O 3 1 [0.0, 0.0, 0.0, 0.0] 0 0 0000 0 0000 A1639BE3
+I 1500 20 1 1500 [0, 0, 0, 0] 0 0 1 1500
+G 1500 0.0 0.0 -0.0 1
+O 3 1 [0.0, 0.0, 0.0, 0.0] 0 0 0000 0 0000 71634A9D
+S step=150 state=BOOT(0) stop=NOT_STARTED(2) zone=1 round_id=0 elapsed_ms=0 idle_ms=0 flags=454 loc=OK(1) x=150 y=150 yaw=0 sigma_major=6.00067 sigma_yaw=0.010572 gyro_bias=0 speed_limit=0 vx=0 vy=0 wz=0 lane_clearance=1e+09 radar=READY(5) failed_stage=255 grid_count=1 turn_fallbacks=0 scan_mode=IDLE(5) scan_station=ANY(0) scan_target=0 vision_accepted=5 vision_rejected=0 feature_frames=0 mission=IDLE(0) mission_fault=LINK(0) stage=0 waypoint=0 operation=0 t_id=0 t_station=0 t_batch=0 t_color=0 t_slot=0 t_layer=0 t_pick=0 t_carrier=0 base_x=0 base_y=0 base_yaw=0 grip_stage=IDLE(0) grip_fault=-(0) cargo0=0 cargo1=0 cargo2=0 process0=0 process1=0 process2=0 buffer0=0 buffer1=0 buffer2=0 layers0=0 layers1=0 layers2=0 task=- drill=0 follow_state=IDLE(0) follow_reached=0 now_ms=1500
+I 1510 20 1 1510 [0, 0, 0, 0] 0 0 1 1510
+G 1510 0.0 0.0 -0.0 1
+O 3 1 [0.0, 0.0, 0.0, 0.0] 0 0 0000 0 0000 68787BDC
+I 1520 20 1 1520 [0, 0, 0, 0] 0 0 1 1520
+G 1520 0.0 0.0 -0.0 1
+O 3 1 [0.0, 0.0, 0.0, 0.0] 0 0 0000 0 0000 4355281F
+I 1530 20 1 1530 [0, 0, 0, 0] 0 0 1 1530
+G 1530 0.0 0.0 -0.0 1
+O 195 1 [0.0, 0.0, 0.0, 0.0] 0 27 F1A3 0 0000 5A4E195E
+I 1540 20 1 1540 [0, 0, 0, 0] 0 0 1 1540
+G 1540 0.0 0.0 -0.0 1
+O 3 1 [0.0, 0.0, 0.0, 0.0] 0 0 0000 0 0000 150F8F99
+I 1550 20 1 1550 [0, 0, 0, 0] 0 0 1 1550
+G 1550 0.0 0.0 -0.0 1
+O 771 1 [0.0, 0.0, 0.0, 0.0] 0 0 0000 13 46C5 0C14BED8
+S step=155 state=BOOT(0) stop=NOT_STARTED(2) zone=1 round_id=0 elapsed_ms=0 idle_ms=0 flags=454 loc=OK(1) x=150 y=150 yaw=0 sigma_major=6.00067 sigma_yaw=0.010572 gyro_bias=0 speed_limit=0 vx=0 vy=0 wz=0 lane_clearance=1e+09 radar=READY(5) failed_stage=255 grid_count=1 turn_fallbacks=0 scan_mode=IDLE(5) scan_station=ANY(0) scan_target=0 vision_accepted=5 vision_rejected=0 feature_frames=0 mission=IDLE(0) mission_fault=LINK(0) stage=0 waypoint=0 operation=0 t_id=0 t_station=0 t_batch=0 t_color=0 t_slot=0 t_layer=0 t_pick=0 t_carrier=0 base_x=0 base_y=0 base_yaw=0 grip_stage=IDLE(0) grip_fault=-(0) cargo0=0 cargo1=0 cargo2=0 process0=0 process1=0 process2=0 buffer0=0 buffer1=0 buffer2=0 layers0=0 layers1=0 layers2=0 task=- drill=0 follow_state=IDLE(0) follow_reached=0 now_ms=1550
+I 1560 20 1 1560 [0, 0, 0, 0] 0 0 1 1560
+G 1560 0.0 0.0 -0.0 1
+R step=156 bytes=18
+O 3 1 [0.0, 0.0, 0.0, 0.0] 0 0 0000 0 0000 2739ED1B
+I 1570 20 1 1570 [0, 0, 0, 0] 0 0 1 1570
+G 1570 0.0 0.0 -0.0 1
+O 3 1 [0.0, 0.0, 0.0, 0.0] 0 0 0000 0 0000 3E22DC5A
+I 1580 20 1 1580 [0, 0, 0, 0] 0 0 1 1580
+G 1580 0.0 0.0 -0.0 1
+O 3 1 [0.0, 0.0, 0.0, 0.0] 0 0 0000 0 0000 B9BAC095
+I 1590 20 1 1590 [0, 0, 0, 0] 0 0 1 1590
+G 1590 0.0 0.0 -0.0 1
+O 3 1 [0.0, 0.0, 0.0, 0.0] 0 0 0000 0 0000 A0A1F1D4
+I 1600 20 1 1600 [0, 0, 0, 0] 0 0 1 1600
+G 1600 0.0 0.0 -0.0 1
+O 3 1 [0.0, 0.0, 0.0, 0.0] 0 0 0000 0 0000 7325F4C4
+S step=160 state=BOOT(0) stop=NOT_STARTED(2) zone=1 round_id=0 elapsed_ms=0 idle_ms=0 flags=454 loc=OK(1) x=150 y=150 yaw=0 sigma_major=6.00067 sigma_yaw=0.010572 gyro_bias=0 speed_limit=0 vx=0 vy=0 wz=0 lane_clearance=1e+09 radar=READY(5) failed_stage=255 grid_count=1 turn_fallbacks=0 scan_mode=IDLE(5) scan_station=ANY(0) scan_target=0 vision_accepted=5 vision_rejected=0 feature_frames=0 mission=IDLE(0) mission_fault=LINK(0) stage=0 waypoint=0 operation=0 t_id=0 t_station=0 t_batch=0 t_color=0 t_slot=0 t_layer=0 t_pick=0 t_carrier=0 base_x=0 base_y=0 base_yaw=0 grip_stage=IDLE(0) grip_fault=-(0) cargo0=0 cargo1=0 cargo2=0 process0=0 process1=0 process2=0 buffer0=0 buffer1=0 buffer2=0 layers0=0 layers1=0 layers2=0 task=- drill=0 follow_state=IDLE(0) follow_reached=0 now_ms=1600
+I 1610 20 1 1610 [0, 0, 0, 0] 0 0 1 1610
+G 1610 0.0 0.0 -0.0 1
+O 3 1 [0.0, 0.0, 0.0, 0.0] 0 0 0000 0 0000 6A3EC585
+I 1620 20 1 1620 [0, 0, 0, 0] 0 0 1 1620
+G 1620 0.0 0.0 -0.0 1
+O 3 1 [0.0, 0.0, 0.0, 0.0] 0 0 0000 0 0000 41139646
+I 1630 20 1 1630 [0, 0, 0, 0] 0 0 1 1630
+G 1630 0.0 0.0 -0.0 1
+O 3 1 [0.0, 0.0, 0.0, 0.0] 0 0 0000 0 0000 5808A707
+I 1640 20 1 1640 [0, 0, 0, 0] 0 0 1 1640
+G 1640 0.0 0.0 -0.0 1
+O 3 1 [0.0, 0.0, 0.0, 0.0] 0 0 0000 0 0000 174931C0
+I 1650 20 1 1650 [0, 0, 0, 0] 0 0 1 1650
+G 1650 0.0 0.0 -0.0 1
+O 3 1 [0.0, 0.0, 0.0, 0.0] 0 0 0000 0 0000 0E520081
+S step=165 state=BOOT(0) stop=NOT_STARTED(2) zone=1 round_id=0 elapsed_ms=0 idle_ms=0 flags=454 loc=OK(1) x=150 y=150 yaw=0 sigma_major=6.00067 sigma_yaw=0.010572 gyro_bias=0 speed_limit=0 vx=0 vy=0 wz=0 lane_clearance=1e+09 radar=READY(5) failed_stage=255 grid_count=1 turn_fallbacks=0 scan_mode=IDLE(5) scan_station=ANY(0) scan_target=0 vision_accepted=5 vision_rejected=0 feature_frames=0 mission=IDLE(0) mission_fault=LINK(0) stage=0 waypoint=0 operation=0 t_id=0 t_station=0 t_batch=0 t_color=0 t_slot=0 t_layer=0 t_pick=0 t_carrier=0 base_x=0 base_y=0 base_yaw=0 grip_stage=IDLE(0) grip_fault=-(0) cargo0=0 cargo1=0 cargo2=0 process0=0 process1=0 process2=0 buffer0=0 buffer1=0 buffer2=0 layers0=0 layers1=0 layers2=0 task=- drill=0 follow_state=IDLE(0) follow_reached=0 now_ms=1650
+I 1660 20 1 1660 [0, 0, 0, 0] 0 0 1 1660
+G 1660 0.0 0.0 -0.0 1
+O 3 1 [0.0, 0.0, 0.0, 0.0] 0 0 0000 0 0000 257F5342
+I 1670 20 1 1670 [0, 0, 0, 0] 0 0 1 1670
+G 1670 0.0 0.0 -0.0 1
+O 3 1 [0.0, 0.0, 0.0, 0.0] 0 0 0000 0 0000 3C646203
+I 1680 20 1 1680 [0, 0, 0, 0] 0 0 1 1680
+G 1680 0.0 0.0 -0.0 1
+O 3 1 [0.0, 0.0, 0.0, 0.0] 0 0 0000 0 0000 BBFC7ECC
+I 1690 20 1 1690 [0, 0, 0, 0] 0 0 1 1690
+G 1690 0.0 0.0 -0.0 1
+O 3 1 [0.0, 0.0, 0.0, 0.0] 0 0 0000 0 0000 A2E74F8D
+I 1700 20 1 1700 [0, 0, 0, 0] 0 0 1 1700
+G 1700 0.0 0.0 -0.0 1
+O 3 1 [0.0, 0.0, 0.0, 0.0] 0 0 0000 0 0000 72E79EF3
+S step=170 state=BOOT(0) stop=NOT_STARTED(2) zone=1 round_id=0 elapsed_ms=0 idle_ms=0 flags=454 loc=OK(1) x=150 y=150 yaw=0 sigma_major=6.00067 sigma_yaw=0.010572 gyro_bias=0 speed_limit=0 vx=0 vy=0 wz=0 lane_clearance=1e+09 radar=READY(5) failed_stage=255 grid_count=1 turn_fallbacks=0 scan_mode=IDLE(5) scan_station=ANY(0) scan_target=0 vision_accepted=5 vision_rejected=0 feature_frames=0 mission=IDLE(0) mission_fault=LINK(0) stage=0 waypoint=0 operation=0 t_id=0 t_station=0 t_batch=0 t_color=0 t_slot=0 t_layer=0 t_pick=0 t_carrier=0 base_x=0 base_y=0 base_yaw=0 grip_stage=IDLE(0) grip_fault=-(0) cargo0=0 cargo1=0 cargo2=0 process0=0 process1=0 process2=0 buffer0=0 buffer1=0 buffer2=0 layers0=0 layers1=0 layers2=0 task=- drill=0 follow_state=IDLE(0) follow_reached=0 now_ms=1700
+I 1710 20 1 1710 [0, 0, 0, 0] 0 0 1 1710
+G 1710 0.0 0.0 -0.0 1
+O 3 1 [0.0, 0.0, 0.0, 0.0] 0 0 0000 0 0000 6BFCAFB2
+I 1720 20 1 1720 [0, 0, 0, 0] 0 0 1 1720
+G 1720 0.0 0.0 -0.0 1
+O 3 1 [0.0, 0.0, 0.0, 0.0] 0 0 0000 0 0000 40D1FC71
+I 1730 20 1 1730 [0, 0, 0, 0] 0 0 1 1730
+G 1730 0.0 0.0 -0.0 1
+O 3 1 [0.0, 0.0, 0.0, 0.0] 0 0 0000 0 0000 59CACD30
+I 1740 20 1 1740 [0, 0, 0, 0] 0 0 1 1740
+G 1740 0.0 0.0 -0.0 1
+O 3 1 [0.0, 0.0, 0.0, 0.0] 0 0 0000 0 0000 168B5BF7
+I 1750 20 1 1750 [0, 0, 0, 0] 0 0 1 1750
+G 1750 0.0 0.0 -0.0 1
+O 3 1 [0.0, 0.0, 0.0, 0.0] 0 0 0000 0 0000 0F906AB6
+S step=175 state=BOOT(0) stop=NOT_STARTED(2) zone=1 round_id=0 elapsed_ms=0 idle_ms=0 flags=454 loc=OK(1) x=150 y=150 yaw=0 sigma_major=6.00067 sigma_yaw=0.010572 gyro_bias=0 speed_limit=0 vx=0 vy=0 wz=0 lane_clearance=1e+09 radar=READY(5) failed_stage=255 grid_count=1 turn_fallbacks=0 scan_mode=IDLE(5) scan_station=ANY(0) scan_target=0 vision_accepted=5 vision_rejected=0 feature_frames=0 mission=IDLE(0) mission_fault=LINK(0) stage=0 waypoint=0 operation=0 t_id=0 t_station=0 t_batch=0 t_color=0 t_slot=0 t_layer=0 t_pick=0 t_carrier=0 base_x=0 base_y=0 base_yaw=0 grip_stage=IDLE(0) grip_fault=-(0) cargo0=0 cargo1=0 cargo2=0 process0=0 process1=0 process2=0 buffer0=0 buffer1=0 buffer2=0 layers0=0 layers1=0 layers2=0 task=- drill=0 follow_state=IDLE(0) follow_reached=0 now_ms=1750
+I 1760 20 1 1760 [0, 0, 0, 0] 0 0 1 1760
+G 1760 0.0 0.0 -0.0 1
+O 3 1 [0.0, 0.0, 0.0, 0.0] 0 0 0000 0 0000 24BD3975
+I 1770 20 1 1770 [0, 0, 0, 0] 0 0 1 1770
+G 1770 0.0 0.0 -0.0 1
+O 3 1 [0.0, 0.0, 0.0, 0.0] 0 0 0000 0 0000 3DA60834
+I 1780 20 1 1780 [0, 0, 0, 0] 0 0 1 1780
+G 1780 0.0 0.0 -0.0 1
+O 3 1 [0.0, 0.0, 0.0, 0.0] 0 0 0000 0 0000 BA3E14FB
+I 1790 20 1 1790 [0, 0, 0, 0] 0 0 1 1790
+G 1790 0.0 0.0 -0.0 1
+O 3 1 [0.0, 0.0, 0.0, 0.0] 0 0 0000 0 0000 A32525BA
+I 1800 20 1 1800 [0, 0, 0, 0] 0 0 1 1800
+G 1800 0.0 0.0 -0.0 1
+O 3 1 [0.0, 0.0, 0.0, 0.0] 0 0 0000 0 0000 79BBD9CE
+S step=180 state=BOOT(0) stop=NOT_STARTED(2) zone=1 round_id=0 elapsed_ms=0 idle_ms=0 flags=454 loc=OK(1) x=150 y=150 yaw=0 sigma_major=6.00067 sigma_yaw=0.010572 gyro_bias=0 speed_limit=0 vx=0 vy=0 wz=0 lane_clearance=1e+09 radar=READY(5) failed_stage=255 grid_count=1 turn_fallbacks=0 scan_mode=IDLE(5) scan_station=ANY(0) scan_target=0 vision_accepted=5 vision_rejected=0 feature_frames=0 mission=IDLE(0) mission_fault=LINK(0) stage=0 waypoint=0 operation=0 t_id=0 t_station=0 t_batch=0 t_color=0 t_slot=0 t_layer=0 t_pick=0 t_carrier=0 base_x=0 base_y=0 base_yaw=0 grip_stage=IDLE(0) grip_fault=-(0) cargo0=0 cargo1=0 cargo2=0 process0=0 process1=0 process2=0 buffer0=0 buffer1=0 buffer2=0 layers0=0 layers1=0 layers2=0 task=- drill=0 follow_state=IDLE(0) follow_reached=0 now_ms=1800
+I 1810 20 1 1810 [0, 0, 0, 0] 0 0 1 1810
+G 1810 0.0 0.0 -0.0 1
+O 3 1 [0.0, 0.0, 0.0, 0.0] 0 0 0000 0 0000 60A0E88F
+I 1820 20 1 1820 [0, 0, 0, 0] 0 0 1 1820
+G 1820 0.0 0.0 -0.0 1
+O 3 1 [0.0, 0.0, 0.0, 0.0] 0 0 0000 0 0000 4B8DBB4C
+I 1830 20 1 1830 [0, 0, 0, 0] 0 0 1 1830
+G 1830 0.0 0.0 -0.0 1
+O 3 1 [0.0, 0.0, 0.0, 0.0] 0 0 0000 0 0000 52968A0D
+I 1840 20 1 1840 [0, 0, 0, 0] 0 0 1 1840
+G 1840 0.0 0.0 -0.0 1
+O 3 1 [0.0, 0.0, 0.0, 0.0] 0 0 0000 0 0000 1DD71CCA
+I 1850 20 1 1850 [0, 0, 0, 0] 0 0 1 1850
+G 1850 0.0 0.0 -0.0 1
+O 3 1 [0.0, 0.0, 0.0, 0.0] 0 0 0000 0 0000 04CC2D8B
+S step=185 state=BOOT(0) stop=NOT_STARTED(2) zone=1 round_id=0 elapsed_ms=0 idle_ms=0 flags=454 loc=OK(1) x=150 y=150 yaw=0 sigma_major=6.00067 sigma_yaw=0.010572 gyro_bias=0 speed_limit=0 vx=0 vy=0 wz=0 lane_clearance=1e+09 radar=READY(5) failed_stage=255 grid_count=1 turn_fallbacks=0 scan_mode=IDLE(5) scan_station=ANY(0) scan_target=0 vision_accepted=5 vision_rejected=0 feature_frames=0 mission=IDLE(0) mission_fault=LINK(0) stage=0 waypoint=0 operation=0 t_id=0 t_station=0 t_batch=0 t_color=0 t_slot=0 t_layer=0 t_pick=0 t_carrier=0 base_x=0 base_y=0 base_yaw=0 grip_stage=IDLE(0) grip_fault=-(0) cargo0=0 cargo1=0 cargo2=0 process0=0 process1=0 process2=0 buffer0=0 buffer1=0 buffer2=0 layers0=0 layers1=0 layers2=0 task=- drill=0 follow_state=IDLE(0) follow_reached=0 now_ms=1850
+I 1860 20 1 1860 [0, 0, 0, 0] 0 0 1 1860
+G 1860 0.0 0.0 -0.0 1
+O 3 1 [0.0, 0.0, 0.0, 0.0] 0 0 0000 0 0000 2FE17E48
+I 1870 20 1 1870 [0, 0, 0, 0] 0 0 1 1870
+G 1870 0.0 0.0 -0.0 1
+O 3 1 [0.0, 0.0, 0.0, 0.0] 0 0 0000 0 0000 36FA4F09
+I 1880 20 1 1880 [0, 0, 0, 0] 0 0 1 1880
+G 1880 0.0 0.0 -0.0 1
+O 3 1 [0.0, 0.0, 0.0, 0.0] 0 0 0000 0 0000 B16253C6
+I 1890 20 1 1890 [0, 0, 0, 0] 0 0 1 1890
+G 1890 0.0 0.0 -0.0 1
+O 3 1 [0.0, 0.0, 0.0, 0.0] 0 0 0000 0 0000 A8796287
+I 1900 20 1 1900 [0, 0, 0, 0] 0 0 1 1900
+G 1900 0.0 0.0 -0.0 1
+O 3 1 [0.0, 0.0, 0.0, 0.0] 0 0 0000 0 0000 7879B3F9
+S step=190 state=BOOT(0) stop=NOT_STARTED(2) zone=1 round_id=0 elapsed_ms=0 idle_ms=0 flags=454 loc=OK(1) x=150 y=150 yaw=0 sigma_major=6.00067 sigma_yaw=0.010572 gyro_bias=0 speed_limit=0 vx=0 vy=0 wz=0 lane_clearance=1e+09 radar=READY(5) failed_stage=255 grid_count=1 turn_fallbacks=0 scan_mode=IDLE(5) scan_station=ANY(0) scan_target=0 vision_accepted=5 vision_rejected=0 feature_frames=0 mission=IDLE(0) mission_fault=LINK(0) stage=0 waypoint=0 operation=0 t_id=0 t_station=0 t_batch=0 t_color=0 t_slot=0 t_layer=0 t_pick=0 t_carrier=0 base_x=0 base_y=0 base_yaw=0 grip_stage=IDLE(0) grip_fault=-(0) cargo0=0 cargo1=0 cargo2=0 process0=0 process1=0 process2=0 buffer0=0 buffer1=0 buffer2=0 layers0=0 layers1=0 layers2=0 task=- drill=0 follow_state=IDLE(0) follow_reached=0 now_ms=1900
+I 1910 20 1 1910 [0, 0, 0, 0] 0 0 1 1910
+G 1910 0.0 0.0 -0.0 1
+O 3 1 [0.0, 0.0, 0.0, 0.0] 0 0 0000 0 0000 616282B8
+I 1920 20 1 1920 [0, 0, 0, 0] 0 0 1 1920
+G 1920 0.0 0.0 -0.0 1
+O 3 1 [0.0, 0.0, 0.0, 0.0] 0 0 0000 0 0000 4A4FD17B
+I 1930 20 1 1930 [0, 0, 0, 0] 0 0 1 1930
+G 1930 0.0 0.0 -0.0 1
+O 3 1 [0.0, 0.0, 0.0, 0.0] 0 0 0000 0 0000 5354E03A
+I 1940 20 1 1940 [0, 0, 0, 0] 0 0 1 1940
+G 1940 0.0 0.0 -0.0 1
+O 3 1 [0.0, 0.0, 0.0, 0.0] 0 0 0000 0 0000 1C1576FD
+I 1950 20 1 1950 [0, 0, 0, 0] 0 0 1 1950
+G 1950 0.0 0.0 -0.0 1
+O 3 1 [0.0, 0.0, 0.0, 0.0] 0 0 0000 0 0000 050E47BC
+S step=195 state=BOOT(0) stop=NOT_STARTED(2) zone=1 round_id=0 elapsed_ms=0 idle_ms=0 flags=454 loc=OK(1) x=150 y=150 yaw=0 sigma_major=6.00067 sigma_yaw=0.010572 gyro_bias=0 speed_limit=0 vx=0 vy=0 wz=0 lane_clearance=1e+09 radar=READY(5) failed_stage=255 grid_count=1 turn_fallbacks=0 scan_mode=IDLE(5) scan_station=ANY(0) scan_target=0 vision_accepted=5 vision_rejected=0 feature_frames=0 mission=IDLE(0) mission_fault=LINK(0) stage=0 waypoint=0 operation=0 t_id=0 t_station=0 t_batch=0 t_color=0 t_slot=0 t_layer=0 t_pick=0 t_carrier=0 base_x=0 base_y=0 base_yaw=0 grip_stage=IDLE(0) grip_fault=-(0) cargo0=0 cargo1=0 cargo2=0 process0=0 process1=0 process2=0 buffer0=0 buffer1=0 buffer2=0 layers0=0 layers1=0 layers2=0 task=- drill=0 follow_state=IDLE(0) follow_reached=0 now_ms=1950
+I 1960 20 1 1960 [0, 0, 0, 0] 0 0 1 1960
+G 1960 0.0 0.0 -0.0 1
+O 3 1 [0.0, 0.0, 0.0, 0.0] 0 0 0000 0 0000 2E23147F
+I 1970 20 1 1970 [0, 0, 0, 0] 0 0 1 1970
+G 1970 0.0 0.0 -0.0 1
+O 3 1 [0.0, 0.0, 0.0, 0.0] 0 0 0000 0 0000 3738253E
+I 1980 20 1 1980 [0, 0, 0, 0] 0 0 1 1980
+G 1980 0.0 0.0 -0.0 1
+O 3 1 [0.0, 0.0, 0.0, 0.0] 0 0 0000 0 0000 B0A039F1
+I 1990 20 1 1990 [0, 0, 0, 0] 0 0 1 1990
+G 1990 0.0 0.0 -0.0 1
+O 3 1 [0.0, 0.0, 0.0, 0.0] 0 0 0000 0 0000 A9BB08B0
+I 2000 20 1 2000 [0, 0, 0, 0] 0 0 1 2000
+G 2000 0.0 0.0 -0.0 1
+O 3 1 [0.0, 0.0, 0.0, 0.0] 0 0 0000 0 0000 651D2798
+S step=200 state=BOOT(0) stop=NOT_STARTED(2) zone=1 round_id=0 elapsed_ms=0 idle_ms=0 flags=454 loc=OK(1) x=150 y=150 yaw=0 sigma_major=6.00067 sigma_yaw=0.010572 gyro_bias=0 speed_limit=0 vx=0 vy=0 wz=0 lane_clearance=1e+09 radar=READY(5) failed_stage=255 grid_count=1 turn_fallbacks=0 scan_mode=IDLE(5) scan_station=ANY(0) scan_target=0 vision_accepted=5 vision_rejected=0 feature_frames=0 mission=IDLE(0) mission_fault=LINK(0) stage=0 waypoint=0 operation=0 t_id=0 t_station=0 t_batch=0 t_color=0 t_slot=0 t_layer=0 t_pick=0 t_carrier=0 base_x=0 base_y=0 base_yaw=0 grip_stage=IDLE(0) grip_fault=-(0) cargo0=0 cargo1=0 cargo2=0 process0=0 process1=0 process2=0 buffer0=0 buffer1=0 buffer2=0 layers0=0 layers1=0 layers2=0 task=- drill=0 follow_state=IDLE(0) follow_reached=0 now_ms=2000

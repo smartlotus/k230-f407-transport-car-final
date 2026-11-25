@@ -1,0 +1,122 @@
+{
+  "schema_version": 1,
+  "project_id": "f9f5f3430f774db6835f4996693126e6",
+  "task": "m5-process-ring",
+  "created_at": "2026-11-24T15:48:25+00:00",
+  "agent": "codex",
+  "session": "codex-process-ring-20261124",
+  "branch": "ops/m5-process-ring",
+  "head": "c202d15709bbf20bf981556ac59be5927fa05843",
+  "state": "ready",
+  "files": {
+    "docs/runbooks/RB-Blender-workcell.md": "b0fd0cb1df36ef3ec0020b4a7757270bef2418313bfa1668575286469f9478d2",
+    "evidence/m5/process-ring-traces.zip": "e666ab390d8ff7becf7f4001d725a18839d46f91ce7272bdb5aa399d37d64eb6",
+    "evidence/m5/process-ring.json": "4fdf24d6da68b5c843ea9d79a66f2386cc0cb9ee66eb7c2d8edab7cc6453310f",
+    "firmware/core/app/car.c": "a50cdbd77f805471bda6c397e745bec1919e485be7698310b81a71454b89b5f9",
+    "firmware/core/app/car.h": "e13fdb6490f4236ffdf23ae350f30193dd963822c6c6576da2a31a058796c68e",
+    "firmware/core/manip/Gripper.c": "98e32a802a85b64ba31a8cb3639198fd4001ba1c7d5c7a6c7d05f0a2de52440f",
+    "firmware/core/manip/Gripper.h": "9dac965297a490a546c5de35094928f5bf911c965b62d08cd2b8fa100eb5dbb2",
+    "firmware/host/host_car.c": "332e2811dfdce950a19409972c27508bd78cadbe74896eaa6980ce2385d6c3ce",
+    "host/sim/blender/process_closed_loop.py": "992508167e20d6cd65e7c38e52ebb17e844bc36ab0e8b540401283d60d547f3d"
+  },
+  "git_blob_oids": {
+    "docs/runbooks/RB-Blender-workcell.md": "c2c95371216cf5ebac8c6ed6d28625c99d13ef28",
+    "evidence/m5/process-ring-traces.zip": "76b1a2b0f4bdd98571b293c0c7869612ebd8b7c7",
+    "evidence/m5/process-ring.json": "098df881fe8511a262cf3bc3e8fbe6b8b111daba",
+    "firmware/core/app/car.c": "14f3c4ca41c20bd0fd73d6428437e7c5b72c3260",
+    "firmware/core/app/car.h": "9ac75fb07b5443cf172ef10abbec9d5744e90d85",
+    "firmware/core/manip/Gripper.c": "aed15b21e2fbedbe4dcff0c81710ae146cabdfcc",
+    "firmware/core/manip/Gripper.h": "7a400bb0a72e121c9df6ab8255f37846a117d20e",
+    "firmware/host/host_car.c": "0a8006282c22231c7d2f7ca24f1131d6e107190c",
+    "host/sim/blender/process_closed_loop.py": "f376cacaa26ab704f9b2c1c8b2f02307a36c0043"
+  },
+  "scope_git_blob_oids": {
+    "docs/runbooks/RB-Blender-workcell.md": "c2c95371216cf5ebac8c6ed6d28625c99d13ef28",
+    "evidence/m5/process-ring-traces.zip": "76b1a2b0f4bdd98571b293c0c7869612ebd8b7c7",
+    "evidence/m5/process-ring.json": "098df881fe8511a262cf3bc3e8fbe6b8b111daba",
+    "firmware/core/app/car.c": "14f3c4ca41c20bd0fd73d6428437e7c5b72c3260",
+    "firmware/core/app/car.h": "9ac75fb07b5443cf172ef10abbec9d5744e90d85",
+    "firmware/core/manip/Gripper.c": "aed15b21e2fbedbe4dcff0c81710ae146cabdfcc",
+    "firmware/core/manip/Gripper.h": "7a400bb0a72e121c9df6ab8255f37846a117d20e",
+    "firmware/host/host_car.c": "0a8006282c22231c7d2f7ca24f1131d6e107190c",
+    "host/sim/blender/process_closed_loop.py": "f376cacaa26ab704f9b2c1c8b2f02307a36c0043"
+  },
+  "scope_fingerprints": {
+    "docs/runbooks/RB-Blender-workcell.md": "b0fd0cb1df36ef3ec0020b4a7757270bef2418313bfa1668575286469f9478d2",
+    "evidence/m5/process-ring-traces.zip": "e666ab390d8ff7becf7f4001d725a18839d46f91ce7272bdb5aa399d37d64eb6",
+    "evidence/m5/process-ring.json": "4fdf24d6da68b5c843ea9d79a66f2386cc0cb9ee66eb7c2d8edab7cc6453310f",
+    "firmware/core/app/car.c": "a50cdbd77f805471bda6c397e745bec1919e485be7698310b81a71454b89b5f9",
+    "firmware/core/app/car.h": "e13fdb6490f4236ffdf23ae350f30193dd963822c6c6576da2a31a058796c68e",
+    "firmware/core/manip/Gripper.c": "98e32a802a85b64ba31a8cb3639198fd4001ba1c7d5c7a6c7d05f0a2de52440f",
+    "firmware/core/manip/Gripper.h": "9dac965297a490a546c5de35094928f5bf911c965b62d08cd2b8fa100eb5dbb2",
+    "firmware/host/host_car.c": "332e2811dfdce950a19409972c27508bd78cadbe74896eaa6980ce2385d6c3ce",
+    "host/sim/blender/process_closed_loop.py": "992508167e20d6cd65e7c38e52ebb17e844bc36ab0e8b540401283d60d547f3d"
+  },
+  "report": {
+    "completed": [
+      "Selected the processing ring from Blender RGB through K230 v2, projected it into the workcell in Car_Step, and confirmed the drop from three new color frames after raising for inspection.",
+      "From both initial zones the first block landed in simulated scoring zone 1. Missing and shifted drops were refused after release; unreachable and repeated ring observations timed out without descent.",
+      "Audited candidate poses for all three ring slots with the existing field mask and nominal arm inverse kinematics."
+    ],
+    "remaining": [
+      "The PROCESS bench still uses host raw pickup, carrier, actuator, QR and radar fixtures. The simulated release uses a short vertical drop rather than dynamic contact.",
+      "Implement and validate chassis repositioning and return for the other PROCESS rings, then verify other cells and the four full rounds. Physical calibration and board tests remain outstanding."
+    ],
+    "decisions": [
+      "The carried block can occlude the ring after aiming. Admit via three independent ring frame IDs while unobscured, check stopped joint feedback through lowering and release, and require fresh TopFace frames for placement.",
+      "Keep the ring-aim path opt-in. Use the existing field mask and simulated arm reach for the proposed other docks."
+    ],
+    "risks": [
+      "Nominal clearance and slide margins use the archived field shape and assumed body/arm geometry. Real values require the existing H16 procedures."
+    ],
+    "next_steps": [
+      "Move each ring through a bounded, audited stop and return using Car_Step and the held/stowed tool constraints, then render placement and retrieval from those poses."
+    ],
+    "verification": [
+      {
+        "command": "python -B -m host.sim.blender.process_closed_loop (two nominal zones and four rejection scenarios; see runbook)",
+        "exit_code": 0,
+        "summary": "Six trials passed and exactly replayed. Nominal errors 0.507 mm and 0.479 mm in separate initial zones; missing, offset, unreachable and repeated ring cases scored zero.",
+        "evidence": [
+          "evidence/m5/process-ring.json",
+          "evidence/m5/process-ring-traces.zip"
+        ]
+      },
+      {
+        "command": "python -B - (validate telemetry CRCs, stopped command acknowledgments, frame separation, and evidence archive SHA256)",
+        "exit_code": 0,
+        "summary": "Verified aim, descent, release and inspection order and the absence of inadmissible scoring or actuation. Four negative scenarios and both successful cases are archived.",
+        "evidence": [
+          "evidence/m5/process-ring.json",
+          "evidence/m5/process-ring-traces.zip"
+        ]
+      },
+      {
+        "command": "python -B -m unittest -v host.tests.test_visual_placement host.tests.test_visual_pickup host.tests.test_time_budget_return",
+        "exit_code": 0,
+        "summary": "13 targeted host tests passed.",
+        "evidence": []
+      },
+      {
+        "command": "python -B tools/run.py test --suite firmware --pattern test_car_mission.py",
+        "exit_code": 0,
+        "summary": "2 Car_Step mission tests passed, including the fault matrix.",
+        "evidence": []
+      },
+      {
+        "command": "python3 -B tools/run.py build arm",
+        "exit_code": 0,
+        "summary": "ARM ELF, HEX and BIN compiled and checksum-verified; no board flashed.",
+        "evidence": [
+          "evidence/m5/process-ring.json"
+        ]
+      },
+      {
+        "command": "git diff --check",
+        "exit_code": 0,
+        "summary": "Whitespace validation passed.",
+        "evidence": []
+      }
+    ]
+  }
+}

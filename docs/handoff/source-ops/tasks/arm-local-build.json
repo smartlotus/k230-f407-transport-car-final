@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "project_id": "f9f5f3430f774db6835f4996693126e6",
+  "id": "arm-local-build",
+  "title": "Use the Cortex-M toolchain for native ARM builds",
+  "paths": [
+    "host/tools/build.py",
+    "evidence/m5/arm-local-build.json"
+  ],
+  "lane": "parallel",
+  "resources": [],
+  "depends": [],
+  "acceptance": [
+    "The normal build arm command produces an ARM EABI ELF and reports verified binary hashes on a WSL host."
+  ],
+  "branch": "ops/arm-local-build",
+  "state": "ready",
+  "claimed": false,
+  "agent": "codex",
+  "session": "codex-arm-local-20261124",
+  "revision": 4,
+  "handoff": ".ops/handoffs/arm-local-build/20261124T145556-3ee2a117.json",
+  "updated_at": "2026-11-24T14:55:57+00:00"
+}

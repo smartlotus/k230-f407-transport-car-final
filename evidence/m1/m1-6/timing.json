@@ -1,0 +1,551 @@
+{
+ "note": "B timing budget: 6 speed groups x nominal/slow actuator (zone1 grids[3]); slow=plant.command_delay_ms=40,plant.rpm_slew_per_s=1000. error_* = estimate-minus-truth per spec 3.6; docks_max = worst per-stage dock error; drive_max = worst estimate error during DRIVE.",
+ "expected": {
+  "elapsed_ms": {
+   "1": 125420,
+   "2": 106830,
+   "3": 89800,
+   "4": 76230,
+   "5": 72740,
+   "6": 60620
+  },
+  "follow": {
+   "1": {
+    "TURN": 43320,
+    "MOVE": 71820
+   },
+   "2": {
+    "TURN": 43320,
+    "MOVE": 53250
+   },
+   "3": {
+    "TURN": 31270,
+    "MOVE": 48060
+   },
+   "4": {
+    "TURN": 25110,
+    "MOVE": 40130
+   },
+   "5": {
+    "TURN": 25110,
+    "MOVE": 36410
+   },
+   "6": {
+    "TURN": 20040,
+    "MOVE": 28640
+   }
+  }
+ },
+ "rows": [
+  {
+   "group": 1,
+   "variant": "nom",
+   "params": {
+    "cruise_mm_s": 250,
+    "accel_mm_s2": 500,
+    "turn_deg_s": 60,
+    "turn_accel_deg_s2": 180
+   },
+   "outcome": "DONE",
+   "mission_fault": null,
+   "elapsed_ms": 125420,
+   "expected_ms": 125420,
+   "match": true,
+   "follow_ms": {
+    "FINE": 20,
+    "MOVE": 71820,
+    "SETTLE": 2120,
+    "TURN": 43320
+   },
+   "drive_ms": 117360,
+   "stage_ms": [
+    20890,
+    13630,
+    11150,
+    13180,
+    13300,
+    11150,
+    13180,
+    20880
+   ],
+   "lane_min_clearance_mm": 11.299,
+   "error_max_mm": 212.132,
+   "error_max_deg": 0.003,
+   "error_final_mm": 0.042,
+   "error_final_deg": 0.002,
+   "docks_max_mm": 0.057,
+   "docks_max_deg": 0.002,
+   "drive_max_mm": 0.084,
+   "drive_max_deg": 0.003,
+   "clean": true,
+   "follow_match": true
+  },
+  {
+   "group": 1,
+   "variant": "slow",
+   "params": {
+    "cruise_mm_s": 250,
+    "accel_mm_s2": 500,
+    "turn_deg_s": 60,
+    "turn_accel_deg_s2": 180
+   },
+   "outcome": "DONE",
+   "mission_fault": null,
+   "elapsed_ms": 129330,
+   "expected_ms": null,
+   "match": null,
+   "follow_ms": {
+    "FINE": 190,
+    "MOVE": 71660,
+    "SETTLE": 3740,
+    "TURN": 45590
+   },
+   "drive_ms": 121260,
+   "stage_ms": [
+    21470,
+    14160,
+    11580,
+    13680,
+    13820,
+    11580,
+    13680,
+    21290
+   ],
+   "lane_min_clearance_mm": 10.966,
+   "error_max_mm": 212.132,
+   "error_max_deg": 0.003,
+   "error_final_mm": 0.092,
+   "error_final_deg": 0.003,
+   "docks_max_mm": 0.092,
+   "docks_max_deg": 0.003,
+   "drive_max_mm": 0.121,
+   "drive_max_deg": 0.003,
+   "clean": true
+  },
+  {
+   "group": 2,
+   "variant": "nom",
+   "params": {
+    "cruise_mm_s": 400,
+    "accel_mm_s2": 500,
+    "turn_deg_s": 60,
+    "turn_accel_deg_s2": 180
+   },
+   "outcome": "DONE",
+   "mission_fault": null,
+   "elapsed_ms": 106830,
+   "expected_ms": 106830,
+   "match": true,
+   "follow_ms": {
+    "FINE": 20,
+    "MOVE": 53250,
+    "SETTLE": 2100,
+    "TURN": 43320
+   },
+   "drive_ms": 98770,
+   "stage_ms": [
+    17660,
+    11560,
+    8900,
+    11300,
+    11360,
+    8900,
+    11300,
+    17790
+   ],
+   "lane_min_clearance_mm": 11.211,
+   "error_max_mm": 212.132,
+   "error_max_deg": 0.003,
+   "error_final_mm": 0.094,
+   "error_final_deg": 0.002,
+   "docks_max_mm": 0.094,
+   "docks_max_deg": 0.002,
+   "drive_max_mm": 0.096,
+   "drive_max_deg": 0.003,
+   "clean": true,
+   "follow_match": true
+  },
+  {
+   "group": 2,
+   "variant": "slow",
+   "params": {
+    "cruise_mm_s": 400,
+    "accel_mm_s2": 500,
+    "turn_deg_s": 60,
+    "turn_accel_deg_s2": 180
+   },
+   "outcome": "DONE",
+   "mission_fault": null,
+   "elapsed_ms": 110600,
+   "expected_ms": null,
+   "match": null,
+   "follow_ms": {
+    "FINE": 190,
+    "MOVE": 52910,
+    "SETTLE": 3750,
+    "TURN": 45600
+   },
+   "drive_ms": 102530,
+   "stage_ms": [
+    18230,
+    12060,
+    9310,
+    11780,
+    11880,
+    9310,
+    11780,
+    18180
+   ],
+   "lane_min_clearance_mm": 11.036,
+   "error_max_mm": 212.132,
+   "error_max_deg": 0.003,
+   "error_final_mm": 0.077,
+   "error_final_deg": 0.003,
+   "docks_max_mm": 0.077,
+   "docks_max_deg": 0.003,
+   "drive_max_mm": 0.104,
+   "drive_max_deg": 0.003,
+   "clean": true
+  },
+  {
+   "group": 3,
+   "variant": "nom",
+   "params": {
+    "cruise_mm_s": 400,
+    "accel_mm_s2": 800,
+    "turn_deg_s": 90,
+    "turn_accel_deg_s2": 270
+   },
+   "outcome": "DONE",
+   "mission_fault": null,
+   "elapsed_ms": 89800,
+   "expected_ms": 89800,
+   "match": true,
+   "follow_ms": {
+    "FINE": 40,
+    "MOVE": 48060,
+    "SETTLE": 2290,
+    "TURN": 31270
+   },
+   "drive_ms": 81740,
+   "stage_ms": [
+    14780,
+    9480,
+    7590,
+    9210,
+    9280,
+    7590,
+    9210,
+    14600
+   ],
+   "lane_min_clearance_mm": 11.285,
+   "error_max_mm": 212.132,
+   "error_max_deg": 0.009,
+   "error_final_mm": 0.012,
+   "error_final_deg": 0.009,
+   "docks_max_mm": 0.024,
+   "docks_max_deg": 0.009,
+   "drive_max_mm": 0.04,
+   "drive_max_deg": 0.009,
+   "clean": true,
+   "follow_match": true
+  },
+  {
+   "group": 3,
+   "variant": "slow",
+   "params": {
+    "cruise_mm_s": 400,
+    "accel_mm_s2": 800,
+    "turn_deg_s": 90,
+    "turn_accel_deg_s2": 270
+   },
+   "outcome": "DONE",
+   "mission_fault": null,
+   "elapsed_ms": 96640,
+   "expected_ms": null,
+   "match": null,
+   "follow_ms": {
+    "FINE": 250,
+    "MOVE": 47820,
+    "SETTLE": 3930,
+    "TURN": 36490
+   },
+   "drive_ms": 88570,
+   "stage_ms": [
+    15620,
+    10380,
+    8490,
+    10080,
+    10170,
+    8260,
+    10080,
+    15490
+   ],
+   "lane_min_clearance_mm": 10.85,
+   "error_max_mm": 212.132,
+   "error_max_deg": 0.001,
+   "error_final_mm": 0.009,
+   "error_final_deg": 0.0,
+   "docks_max_mm": 0.02,
+   "docks_max_deg": 0.0,
+   "drive_max_mm": 0.037,
+   "drive_max_deg": 0.001,
+   "clean": false
+  },
+  {
+   "group": 4,
+   "variant": "nom",
+   "params": {
+    "cruise_mm_s": 500,
+    "accel_mm_s2": 1000,
+    "turn_deg_s": 120,
+    "turn_accel_deg_s2": 360
+   },
+   "outcome": "DONE",
+   "mission_fault": null,
+   "elapsed_ms": 76230,
+   "expected_ms": 76230,
+   "match": true,
+   "follow_ms": {
+    "FINE": 100,
+    "MOVE": 40130,
+    "SETTLE": 2740,
+    "TURN": 25110
+   },
+   "drive_ms": 68160,
+   "stage_ms": [
+    12100,
+    8080,
+    6230,
+    7620,
+    7910,
+    6230,
+    7850,
+    12140
+   ],
+   "lane_min_clearance_mm": 11.129,
+   "error_max_mm": 212.132,
+   "error_max_deg": 0.001,
+   "error_final_mm": 0.052,
+   "error_final_deg": 0.001,
+   "docks_max_mm": 0.052,
+   "docks_max_deg": 0.001,
+   "drive_max_mm": 0.053,
+   "drive_max_deg": 0.001,
+   "clean": true,
+   "follow_match": true
+  },
+  {
+   "group": 4,
+   "variant": "slow",
+   "params": {
+    "cruise_mm_s": 500,
+    "accel_mm_s2": 1000,
+    "turn_deg_s": 120,
+    "turn_accel_deg_s2": 360
+   },
+   "outcome": "DONE",
+   "mission_fault": null,
+   "elapsed_ms": 89820,
+   "expected_ms": null,
+   "match": null,
+   "follow_ms": {
+    "FINE": 390,
+    "MOVE": 39860,
+    "SETTLE": 4800,
+    "TURN": 36620
+   },
+   "drive_ms": 81750,
+   "stage_ms": [
+    14200,
+    9760,
+    7720,
+    9440,
+    9610,
+    7500,
+    9440,
+    14080
+   ],
+   "lane_min_clearance_mm": 11.127,
+   "error_max_mm": 212.132,
+   "error_max_deg": 0.001,
+   "error_final_mm": 0.052,
+   "error_final_deg": 0.001,
+   "docks_max_mm": 0.052,
+   "docks_max_deg": 0.001,
+   "drive_max_mm": 0.052,
+   "drive_max_deg": 0.001,
+   "clean": false
+  },
+  {
+   "group": 5,
+   "variant": "nom",
+   "params": {
+    "cruise_mm_s": 600,
+    "accel_mm_s2": 1000,
+    "turn_deg_s": 120,
+    "turn_accel_deg_s2": 360
+   },
+   "outcome": "DONE",
+   "mission_fault": null,
+   "elapsed_ms": 72740,
+   "expected_ms": 72740,
+   "match": true,
+   "follow_ms": {
+    "FINE": 120,
+    "MOVE": 36410,
+    "SETTLE": 2960,
+    "TURN": 25110
+   },
+   "drive_ms": 64680,
+   "stage_ms": [
+    11470,
+    7670,
+    5750,
+    7480,
+    7540,
+    5750,
+    7480,
+    11540
+   ],
+   "lane_min_clearance_mm": 11.11,
+   "error_max_mm": 212.132,
+   "error_max_deg": 0.001,
+   "error_final_mm": 0.031,
+   "error_final_deg": 0.001,
+   "docks_max_mm": 0.034,
+   "docks_max_deg": 0.001,
+   "drive_max_mm": 0.059,
+   "drive_max_deg": 0.001,
+   "clean": true,
+   "follow_match": true
+  },
+  {
+   "group": 5,
+   "variant": "slow",
+   "params": {
+    "cruise_mm_s": 600,
+    "accel_mm_s2": 1000,
+    "turn_deg_s": 120,
+    "turn_accel_deg_s2": 360
+   },
+   "outcome": "DONE",
+   "mission_fault": null,
+   "elapsed_ms": 85840,
+   "expected_ms": null,
+   "match": null,
+   "follow_ms": {
+    "FINE": 390,
+    "MOVE": 36120,
+    "SETTLE": 4800,
+    "TURN": 36380
+   },
+   "drive_ms": 77770,
+   "stage_ms": [
+    13700,
+    9240,
+    7250,
+    9050,
+    8990,
+    7030,
+    9050,
+    13460
+   ],
+   "lane_min_clearance_mm": 11.137,
+   "error_max_mm": 212.132,
+   "error_max_deg": 0.002,
+   "error_final_mm": 0.06,
+   "error_final_deg": 0.001,
+   "docks_max_mm": 0.06,
+   "docks_max_deg": 0.001,
+   "drive_max_mm": 0.066,
+   "drive_max_deg": 0.002,
+   "clean": false
+  },
+  {
+   "group": 6,
+   "variant": "nom",
+   "params": {
+    "cruise_mm_s": 800,
+    "accel_mm_s2": 1500,
+    "turn_deg_s": 180,
+    "turn_accel_deg_s2": 540
+   },
+   "outcome": "DONE",
+   "mission_fault": null,
+   "elapsed_ms": 60620,
+   "expected_ms": 60620,
+   "match": true,
+   "follow_ms": {
+    "FINE": 190,
+    "MOVE": 28640,
+    "SETTLE": 3590,
+    "TURN": 20040
+   },
+   "drive_ms": 52540,
+   "stage_ms": [
+    9390,
+    6180,
+    4790,
+    6040,
+    6090,
+    4790,
+    6050,
+    9210
+   ],
+   "lane_min_clearance_mm": 10.87,
+   "error_max_mm": 212.132,
+   "error_max_deg": 0.001,
+   "error_final_mm": 0.034,
+   "error_final_deg": 0.001,
+   "docks_max_mm": 0.046,
+   "docks_max_deg": 0.001,
+   "drive_max_mm": 0.089,
+   "drive_max_deg": 0.001,
+   "clean": true,
+   "follow_match": true
+  },
+  {
+   "group": 6,
+   "variant": "slow",
+   "params": {
+    "cruise_mm_s": 800,
+    "accel_mm_s2": 1500,
+    "turn_deg_s": 180,
+    "turn_accel_deg_s2": 540
+   },
+   "outcome": "FAULT",
+   "mission_fault": "TIMEOUT",
+   "elapsed_ms": 21340,
+   "expected_ms": null,
+   "match": null,
+   "follow_ms": {
+    "FINE": 0,
+    "MOVE": 720,
+    "SETTLE": 0,
+    "TURN": 20020
+   },
+   "drive_ms": 20740,
+   "stage_ms": [
+    20740,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "lane_min_clearance_mm": null,
+   "error_max_mm": 212.132,
+   "error_max_deg": 0.0,
+   "error_final_mm": 0.018,
+   "error_final_deg": 0.0,
+   "docks_max_mm": null,
+   "docks_max_deg": null,
+   "drive_max_mm": 0.038,
+   "drive_max_deg": 0.0,
+   "clean": false
+  }
+ ]
+}

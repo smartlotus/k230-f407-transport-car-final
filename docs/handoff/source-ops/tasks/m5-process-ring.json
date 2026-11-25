@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "project_id": "f9f5f3430f774db6835f4996693126e6",
+  "id": "m5-process-ring",
+  "title": "Use the observed processing ring to place and verify the first block",
+  "paths": [
+    "firmware/core/app/car.c",
+    "firmware/core/app/car.h",
+    "firmware/core/manip/Gripper.c",
+    "firmware/core/manip/Gripper.h",
+    "firmware/host/host_car.c",
+    "host/sim/blender/process_closed_loop.py",
+    "docs/runbooks/RB-Blender-workcell.md",
+    "evidence/m5/process-ring.json",
+    "evidence/m5/process-ring-traces.zip"
+  ],
+  "lane": "serial",
+  "resources": [],
+  "depends": [],
+  "acceptance": [
+    "Render and recognize a reachable ring, derive an arm target in Car_Step, verify the release from fresh RGB, independently score its landing, exactly replay, and reject unreachable and missing-block cases."
+  ],
+  "branch": "ops/m5-process-ring",
+  "state": "ready",
+  "claimed": false,
+  "agent": "codex",
+  "session": "codex-process-ring-20261124",
+  "revision": 5,
+  "handoff": ".ops/handoffs/m5-process-ring/20261124T154855-2eacd3c1.json",
+  "updated_at": "2026-11-24T15:49:16+00:00"
+}

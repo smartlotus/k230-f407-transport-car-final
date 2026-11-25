@@ -1,0 +1,26 @@
+{
+  "date": "2026-11-24",
+  "environment": "Ubuntu 24.04 WSL2",
+  "core_source": "c5023f95d529fe4ea0df60e4e02299fff4ec150f",
+  "command": "python -B tools/run.py build arm",
+  "toolchain": "arm-none-eabi-gcc (15:13.2.rel1-2) 13.2.1 20231009",
+  "architecture": "ARM ELF32, v7E-M, EABI5 hard-float",
+  "linker_flash_bytes": 103156,
+  "size_flash_bytes": 103096,
+  "ram_bytes": 44784,
+  "artifacts": {
+    "transport_car_v2.elf": {
+      "sha256": "d5422ad199639d7e0884e159b431e187fb7e7ca38c317856c50bbb9969b50adf",
+      "bytes": 462340
+    },
+    "transport_car_v2.bin": {
+      "sha256": "c0f39d9def4133ecfad50d881fa8094f86f54b80b0f3b94f2e1d516c2ea07d30",
+      "bytes": 103156
+    },
+    "transport_car_v2.hex": {
+      "sha256": "fa8cec574862a3e9fccb127ac9182b1568fd05189cd6ffb0f7e4f033d12408ee",
+      "bytes": 290071
+    }
+  },
+  "scope": "Build and executable format verified. Hardware and flashing not performed."
+}

@@ -1,0 +1,18 @@
+
+# ops-pipeline local exclusions
+.ops/local/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+__pycache__/
+
+# Build outputs and local environments
+/build/
+/build-arm/
+/dist/
+/.venv/
+/experiments/
+*.pyc
+.DS_Store

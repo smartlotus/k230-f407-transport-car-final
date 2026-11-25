@@ -1,0 +1,339 @@
+{
+  "snapshot_at_local": "2026-11-25T11:14:03+08:00",
+  "repositories": 6,
+  "curated_links": 114,
+  "indexed_git_file_entries": 80808,
+  "local_inventory_entries": 309,
+  "evidence_provenance": {
+    "evidence/rules/2027-attachment-2-1-competition-task-and-operation.pdf": {
+      "path": "project-archive/competition/2027-attachment-2-1-competition-task-and-operation.pdf",
+      "url": "https://github.com/smartlotus/k230-continuous-sim/blob/af28b77e4a9d6125fc5c6b392979e13ef920238e/project-archive/competition/2027-attachment-2-1-competition-task-and-operation.pdf"
+    },
+    "evidence/rules/2027-attachment-2-2-scoring-and-rules.pdf": {
+      "path": "project-archive/competition/2027-attachment-2-2-scoring-and-rules.pdf",
+      "url": "https://github.com/smartlotus/k230-continuous-sim/blob/af28b77e4a9d6125fc5c6b392979e13ef920238e/project-archive/competition/2027-attachment-2-2-scoring-and-rules.pdf"
+    },
+    "evidence/rules/2027-competition-briefing-slides.pdf": {
+      "path": "project-archive/competition/2027-competition-briefing-slides.pdf",
+      "url": "https://github.com/smartlotus/k230-continuous-sim/blob/af28b77e4a9d6125fc5c6b392979e13ef920238e/project-archive/competition/2027-competition-briefing-slides.pdf"
+    },
+    "evidence/rules/rules-digest.md": {
+      "repo": "smartlotus/k230-f407-transport-car",
+      "commit": "0582384403d3b6e0fb02a15037b72103c4e0cb09",
+      "path": "docs/plan/06-rules-digest.md",
+      "url": "https://github.com/smartlotus/k230-f407-transport-car/blob/0582384403d3b6e0fb02a15037b72103c4e0cb09/docs/plan/06-rules-digest.md"
+    },
+    "evidence/hardware-facts.md": {
+      "repo": "smartlotus/k230-f407-transport-car",
+      "commit": "abfdba88f91f0e0cfb9f5fab079bcb1ffdf692aa",
+      "path": "docs/hardware/FACTS.md",
+      "url": "https://github.com/smartlotus/k230-f407-transport-car/blob/abfdba88f91f0e0cfb9f5fab079bcb1ffdf692aa/docs/hardware/FACTS.md"
+    },
+    "evidence/protocol-v2.md": {
+      "repo": "smartlotus/k230-f407-transport-car",
+      "commit": "0582384403d3b6e0fb02a15037b72103c4e0cb09",
+      "path": "docs/contracts/protocol-v2.md",
+      "url": "https://github.com/smartlotus/k230-f407-transport-car/blob/0582384403d3b6e0fb02a15037b72103c4e0cb09/docs/contracts/protocol-v2.md"
+    },
+    "evidence/m3-3-display.json": {
+      "repo": "smartlotus/k230-f407-transport-car",
+      "commit": "0582384403d3b6e0fb02a15037b72103c4e0cb09",
+      "path": "evidence/m3/m3-3.json",
+      "url": "https://github.com/smartlotus/k230-f407-transport-car/blob/0582384403d3b6e0fb02a15037b72103c4e0cb09/evidence/m3/m3-3.json"
+    },
+    "evidence/blender-workcell-runbook.md": {
+      "repo": "smartlotus/k230-f407-transport-car",
+      "commit": "d13a9705fefa179631e6ce1d82cf5078d08f5f11",
+      "path": "docs/runbooks/RB-Blender-workcell.md",
+      "url": "https://github.com/smartlotus/k230-f407-transport-car/blob/d13a9705fefa179631e6ce1d82cf5078d08f5f11/docs/runbooks/RB-Blender-workcell.md"
+    },
+    "evidence/m5-view-diagnostics.json": {
+      "repo": "smartlotus/k230-f407-transport-car",
+      "commit": "d13a9705fefa179631e6ce1d82cf5078d08f5f11",
+      "path": "evidence/m5/blender-round-traces/view-diagnostics.json",
+      "url": "https://github.com/smartlotus/k230-f407-transport-car/blob/d13a9705fefa179631e6ce1d82cf5078d08f5f11/evidence/m5/blender-round-traces/view-diagnostics.json"
+    },
+    "evidence/m5-close-view-reaim.json": {
+      "repo": "smartlotus/k230-f407-transport-car",
+      "commit": "c202d15709bbf20bf981556ac59be5927fa05843",
+      "path": "evidence/m5/close-view-reaim.json",
+      "url": "https://github.com/smartlotus/k230-f407-transport-car/blob/c202d15709bbf20bf981556ac59be5927fa05843/evidence/m5/close-view-reaim.json"
+    },
+    "evidence/m5-buffer-stack.json": {
+      "repo": "smartlotus/k230-f407-transport-car",
+      "commit": "90b4cff4d59f3d055a75d0f5a2c148ac452afb65",
+      "path": "evidence/m5/buffer-stack.json",
+      "url": "https://github.com/smartlotus/k230-f407-transport-car/blob/90b4cff4d59f3d055a75d0f5a2c148ac452afb65/evidence/m5/buffer-stack.json"
+    },
+    "evidence/m5-carrier-batch.json": {
+      "repo": "smartlotus/k230-f407-transport-car",
+      "commit": "de62259f6fd9fc04837cdf5b7b677d9c125849b3",
+      "path": "evidence/m5/carrier-batch.json",
+      "url": "https://github.com/smartlotus/k230-f407-transport-car/blob/de62259f6fd9fc04837cdf5b7b677d9c125849b3/evidence/m5/carrier-batch.json"
+    },
+    "evidence/r34-final-delivery.json": {
+      "repo": "smartlotus/k230-continuous-sim",
+      "commit": "8cf978d7c82f1431ed2fdb9e9ef0fc9f042b070c",
+      "path": "research/car_sim/evidence/r34-final-delivery.json",
+      "url": "https://github.com/smartlotus/k230-continuous-sim/blob/8cf978d7c82f1431ed2fdb9e9ef0fc9f042b070c/research/car_sim/evidence/r34-final-delivery.json"
+    },
+    "evidence/r37-field-keypoints.md": {
+      "repo": "smartlotus/k230-continuous-sim",
+      "commit": "160f8b37f50d1593e70d67445879862b3180b98d",
+      "path": "research/field_keypoints/README.md",
+      "url": "https://github.com/smartlotus/k230-continuous-sim/blob/160f8b37f50d1593e70d67445879862b3180b98d/research/field_keypoints/README.md"
+    },
+    "evidence/r38-full-fusion.md": {
+      "repo": "smartlotus/k230-continuous-sim",
+      "commit": "5a64aa0a6d9c878270a47f386e58c159ddd7bd38",
+      "path": "research/car_sim/evidence/r38-full-fusion-report.md",
+      "url": "https://github.com/smartlotus/k230-continuous-sim/blob/5a64aa0a6d9c878270a47f386e58c159ddd7bd38/research/car_sim/evidence/r38-full-fusion-report.md"
+    },
+    "evidence/camera-observability.md": {
+      "repo": "smartlotus/k230-vision-optimized",
+      "commit": "666bf36384883164f55992de6d20dc316ac61d49",
+      "path": "docs/temporal_camera/map-correction/OBSERVABILITY_AND_MOTION.md",
+      "url": "https://github.com/smartlotus/k230-vision-optimized/blob/666bf36384883164f55992de6d20dc316ac61d49/docs/temporal_camera/map-correction/OBSERVABILITY_AND_MOTION.md"
+    },
+    "evidence/camera-semantic-symmetry.json": {
+      "repo": "smartlotus/k230-vision-optimized",
+      "commit": "666bf36384883164f55992de6d20dc316ac61d49",
+      "path": "docs/temporal_camera/map-correction/SEMANTIC_SYMMETRY.json",
+      "url": "https://github.com/smartlotus/k230-vision-optimized/blob/666bf36384883164f55992de6d20dc316ac61d49/docs/temporal_camera/map-correction/SEMANTIC_SYMMETRY.json"
+    },
+    "evidence/topface-board-status.md": {
+      "repo": "smartlotus/k230-vision-optimized",
+      "commit": "b38864cf0fc11638a1943da17c98dfa878e0128e",
+      "path": "docs/STATUS.md",
+      "url": "https://github.com/smartlotus/k230-vision-optimized/blob/b38864cf0fc11638a1943da17c98dfa878e0128e/docs/STATUS.md"
+    },
+    "evidence/b04/m5-round-b04-dwell.json": {
+      "local_source": "D:\\k230-f407-task-artifacts\\2026-11-24\\m5-round-b04-dwell\\result.json"
+    },
+    "evidence/b04/m5-round-b04-missing.json": {
+      "local_source": "D:\\k230-f407-task-artifacts\\2026-11-24\\m5-round-b04-missing\\result.json"
+    },
+    "evidence/b04/m5-round-b04-r37.json": {
+      "local_source": "D:\\k230-f407-task-artifacts\\2026-11-24\\m5-round-b04-r37\\result.json"
+    },
+    "evidence/b04/m5-round-b04-z1-task1.json": {
+      "local_source": "D:\\k230-f407-task-artifacts\\2026-11-24\\m5-round-b04-z1-task1\\result.json"
+    },
+    "evidence/b04/m5-round-b04-z1-task2.json": {
+      "local_source": "D:\\k230-f407-task-artifacts\\2026-11-24\\m5-round-b04-z1-task2\\result.json"
+    },
+    "evidence/b04/m5-round-b04-z2-task1.json": {
+      "local_source": "D:\\k230-f407-task-artifacts\\2026-11-24\\m5-round-b04-z2-task1\\result.json"
+    },
+    "evidence/b04/m5-round-b04-z2-task2.json": {
+      "local_source": "D:\\k230-f407-task-artifacts\\2026-11-24\\m5-round-b04-z2-task2\\result.json"
+    },
+    "evidence/samples/qr-confirmed.png": {
+      "local_source": "D:\\k230-f407-task-artifacts\\2026-11-24\\m5-round-b04-z1-task1\\qr-confirmed.png",
+      "scope": "Blender render"
+    },
+    "evidence/samples/36-ring-done.png": {
+      "local_source": "D:\\k230-f407-task-artifacts\\2026-11-24\\m5-round-b04-z1-task1\\36-ring-done.png",
+      "scope": "Blender render"
+    },
+    "evidence/samples/37-pick-done.png": {
+      "local_source": "D:\\k230-f407-task-artifacts\\2026-11-24\\m5-round-b04-z1-task1\\37-pick-done.png",
+      "scope": "Blender render"
+    },
+    "evidence/m5-matrix-handoff.md": {
+      "repo": "smartlotus/k230-f407-transport-car",
+      "commit": "d13a9705fefa179631e6ce1d82cf5078d08f5f11",
+      "path": ".ops/handoffs/m5-round-acceptance/20261125T030450-051fbc21.md",
+      "url": "https://github.com/smartlotus/k230-f407-transport-car/blob/d13a9705fefa179631e6ce1d82cf5078d08f5f11/.ops/handoffs/m5-round-acceptance/20261125T030450-051fbc21.md"
+    },
+    "evidence/m5-portability-handoff.md": {
+      "repo": "smartlotus/k230-f407-transport-car",
+      "commit": "99f29401f87ff447d56cbfefd17a116f4648b674",
+      "path": ".ops/handoffs/m5-host-portability/20261125T031207-1990ae12.md",
+      "url": "https://github.com/smartlotus/k230-f407-transport-car/blob/99f29401f87ff447d56cbfefd17a116f4648b674/.ops/handoffs/m5-host-portability/20261125T031207-1990ae12.md"
+    }
+  },
+  "files": {
+    "00_交付入口.md": {
+      "sha256": "7256c50204c1596f19671619211ade9becefe95d4cdf6edc5edffc52c592a701",
+      "bytes": 5437
+    },
+    "01_完整项目与研究报告.md": {
+      "sha256": "033a6f63f8a07f8a4ccc3f5ea5edd75b642520fc2c5283165d7751aa850ca719",
+      "bytes": 29259
+    },
+    "02_GitHub与资料索引.md": {
+      "sha256": "1b8f1c6485dd1955a0cab808cf8cb0534fcb111f4af19cf196b5d04e29810abf",
+      "bytes": 40949
+    },
+    "03_实验记录.json": {
+      "sha256": "1efdaf123169a00b2be31c91136ac2c02dcd8d0e6661776fdc07184aa336c726",
+      "bytes": 13388
+    },
+    "04_本地资料清单.csv": {
+      "sha256": "17e7f7e8f4cb64383c4363d12dc8d4490783a7d3622607f691b2fc2281685fef",
+      "bytes": 58701
+    },
+    "05_仓库分支与目标索引.json": {
+      "sha256": "cd295048dcb67ec51621a9c3eb11b2420efdaadb3f7378228543008957f37fc7",
+      "bytes": 77792
+    },
+    "06_固定提交文件目录.tsv": {
+      "sha256": "1b1cc48b15daccdfa5c4c6f30a101f685db023b553849f38cc455ee58ce20b5b",
+      "bytes": 29763062
+    },
+    "evidence/20261125-1052-experiment-ledger.json": {
+      "sha256": "9011e66bb486e8ab87baae1f0910a1d9370aae0116070db4df68507231c78701",
+      "bytes": 43249
+    },
+    "evidence/README.md": {
+      "sha256": "1a40d62ce4f9a7ea0190a8c4a502ad405c73b66a2ff0ef316cbe49284c3b8e9d",
+      "bytes": 990
+    },
+    "evidence/archive/SUMMARY.json": {
+      "sha256": "3ca6622ce86aa330ba20582e9142bf8d26902517ff32437dc0451acec2c033a3",
+      "bytes": 2332
+    },
+    "evidence/archive/TRAINED_KMODELS.json": {
+      "sha256": "a669233f3c1b24a14d00fb23fcf91cc174b132c920fefa2f2dc03af7523d853c",
+      "bytes": 20998
+    },
+    "evidence/b04/m5-round-b04-dwell.json": {
+      "sha256": "446a21466f1cfbdd0b0d249581367e9c2346fc3c4126b720faf49caabd1c19b6",
+      "bytes": 17718
+    },
+    "evidence/b04/m5-round-b04-missing.json": {
+      "sha256": "ee6e92cd25d284446d2be3ea64fdcbdc864b7fad46349bc2b7d8d181e2df7a69",
+      "bytes": 255467
+    },
+    "evidence/b04/m5-round-b04-r37.json": {
+      "sha256": "dc8c233dd65eaa876cc0af29700644741226c1392be06d9b0f93cfabeee3b053",
+      "bytes": 2672
+    },
+    "evidence/b04/m5-round-b04-z1-task1.json": {
+      "sha256": "b72e8e67892bcbb4695ae670f338f31765cfcc005bb68b8125fe37ad960d1c5c",
+      "bytes": 227988
+    },
+    "evidence/b04/m5-round-b04-z1-task2.json": {
+      "sha256": "d0221a8560f29e95f4dc912e3e6228d5e74b8c24baf8b3be8ff7989d954990e0",
+      "bytes": 212251
+    },
+    "evidence/b04/m5-round-b04-z2-task1.json": {
+      "sha256": "4b6cf28b527ef149900c11b9ec344b10cf1a02396776269857b407b354e3e692",
+      "bytes": 227949
+    },
+    "evidence/b04/m5-round-b04-z2-task2.json": {
+      "sha256": "554cf027d7caa0a0e3d81cc4d51306099f1c39743c41e28f0f177eb58d5a247a",
+      "bytes": 276365
+    },
+    "evidence/blender-workcell-runbook.md": {
+      "sha256": "859bce55ded8ff18e69d34ead780d4877a48802665e2b4686533b145fc47ff2d",
+      "bytes": 17313
+    },
+    "evidence/camera-observability.md": {
+      "sha256": "42c4a6361c29dc7ae40e365a4659b6a894364eacbf8a74915e87ea3123a378bb",
+      "bytes": 3472
+    },
+    "evidence/camera-semantic-symmetry.json": {
+      "sha256": "fd15dae26f2d02ad5c4294cfb06a214cfbc4e006b368341a84ce814bdcca110f",
+      "bytes": 4343
+    },
+    "evidence/cloud-locators.json": {
+      "sha256": "c2d46e69e29aa13ee75a01afdece5c9c9f5906f114449e8d87bcf334aba122b3",
+      "bytes": 2758
+    },
+    "evidence/hardware-facts.md": {
+      "sha256": "54ebd0fff45ec305e61449cf2c8f3235f07a32d4f93ced9ee36dd681331ab717",
+      "bytes": 5502
+    },
+    "evidence/m3-3-display.json": {
+      "sha256": "30f31567625206ddcaf0be8b300dbdc298a814e4c027701661f3b9995ecbeb55",
+      "bytes": 5401
+    },
+    "evidence/m5-buffer-stack.json": {
+      "sha256": "f4603146d64f45e5b14fa178d22c710714633e44ae6cf44a5705f82c9be7f37c",
+      "bytes": 81036
+    },
+    "evidence/m5-carrier-batch.json": {
+      "sha256": "7463bdf50b3c5091c49e60acef8cb5a4ccbc04cd785bed54160345edde20da76",
+      "bytes": 45597
+    },
+    "evidence/m5-close-view-reaim.json": {
+      "sha256": "4b86058f3c6f678426ca65b380f7f409ca8ce61a33f4d286ac30ebfbd4524042",
+      "bytes": 9444
+    },
+    "evidence/m5-matrix-handoff.md": {
+      "sha256": "af5ae7bedd8eb9c5d00e5a2508a6896f5d75b5afae1e5b39a9a28074589c4155",
+      "bytes": 2556
+    },
+    "evidence/m5-portability-handoff.md": {
+      "sha256": "507d9919bdf1ab50c79cdb090244d5f0697361fce155609ad3fca344d1620ade",
+      "bytes": 1971
+    },
+    "evidence/m5-view-diagnostics.json": {
+      "sha256": "629a2fb1544e1d61954512087e5dace4e242fb2de4be34e69072f9db29e56563",
+      "bytes": 5896
+    },
+    "evidence/protocol-v2.md": {
+      "sha256": "e7e70f933f1003b6eb5b582d1f450b313f405fbb01269ea7afac11d37ea0e305",
+      "bytes": 11148
+    },
+    "evidence/r34-final-delivery.json": {
+      "sha256": "da10ae88a104676cc0028ed1e60817672379d31e4b9a0ba2c18c9e0c63e47d1b",
+      "bytes": 7410
+    },
+    "evidence/r37-field-keypoints.md": {
+      "sha256": "d17ec85e58859c05d8dd428355a4eb19369b563a9629a47b77cf3623b1c01a98",
+      "bytes": 5868
+    },
+    "evidence/r38-full-fusion.md": {
+      "sha256": "dce58f9aef167ba52137003a30a91a2f0679e30ae76b27028bfbde1022f2eab2",
+      "bytes": 4596
+    },
+    "evidence/r41-lcd-701f58ce.json": {
+      "sha256": "cd55031f1af837b2b760c9b0da3dccbffd8ced3b4ef1f1df17a1bc929ba8a91e",
+      "bytes": 6160
+    },
+    "evidence/r41-lcd-8fe71167.json": {
+      "sha256": "5fe236a90b97be62911e39b7a4843edd1085409a550c4f2648e50cdf2c031785",
+      "bytes": 5945
+    },
+    "evidence/rules/2027-attachment-2-1-competition-task-and-operation.pdf": {
+      "sha256": "1ac7fa340193591874e3ec84f9427567864c16ab39fb500db814a4d2cfc000e4",
+      "bytes": 645562
+    },
+    "evidence/rules/2027-attachment-2-2-scoring-and-rules.pdf": {
+      "sha256": "5da7fe1dbc1442b3dee738e36c979bdde4f2eae59c49677b70d4de69d26f86c7",
+      "bytes": 1367744
+    },
+    "evidence/rules/2027-competition-briefing-slides.pdf": {
+      "sha256": "8037efb99dba5185f11b9b0cba30f71025b77fba2d3a7f875d6e0fa9aeccd498",
+      "bytes": 1785298
+    },
+    "evidence/rules/field-reference.png": {
+      "sha256": "cf8281cb98cdace8662bacd04ed5008df8b2f2630d1d0c40c2a5332af21b5335",
+      "bytes": 27144
+    },
+    "evidence/rules/rules-digest.md": {
+      "sha256": "1e26f176752c29df6fea1a4b11f1ce77d1611687217d022a7f0d3a9c29de3771",
+      "bytes": 6657
+    },
+    "evidence/samples/36-ring-done.png": {
+      "sha256": "5826551f243812aa9ce239d70995b99baf05e4c5e9e90b8fdc90a67be539f658",
+      "bytes": 192660
+    },
+    "evidence/samples/37-pick-done.png": {
+      "sha256": "d4c710ab604fd9999e69fee79752a5f9538279971f613458a5085ad0bec98156",
+      "bytes": 146924
+    },
+    "evidence/samples/qr-confirmed.png": {
+      "sha256": "38688b47332ff2f55825e506af1f1a2523b8bfe0f4b5d70eb5b5eaab886b95bd",
+      "bytes": 188604
+    },
+    "evidence/topface-board-status.md": {
+      "sha256": "1309d281fe667653ca175369b11e173f7488f39839378421f24274abddf007fc",
+      "bytes": 6700
+    }
+  },
+  "repo_ref_supplement_at_local": "2026-11-25T11:17:01+08:00"
+}

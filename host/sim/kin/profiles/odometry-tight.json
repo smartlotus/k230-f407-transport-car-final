@@ -1,0 +1,22 @@
+{
+ "name": "odometry-tight",
+ "note": "ASSUMED: calibrated-car ranges, tighter than odometry.json; same sources. Start offsets stay strictly inside the 300 mm zone at the sampled yaw spread (x +-5 mm, y +-1 mm); base.start_delay_ms=5000 gives the IMU bias learner a stationary window.",
+ "base": {"start_delay_ms": 5000},
+ "vary": {
+  "plant.radius_scale_common": ["uniform", 0.997, 1.003],
+  "plant.radius_scale_wheel": ["uniform", 0.999, 1.001],
+  "plant.half_span_scale": ["uniform", 0.995, 1.005],
+  "plant.lateral_eff": ["uniform", 0.97, 1.00],
+  "plant.forward_eff": ["uniform", 0.995, 1.00],
+  "imu.bias_dps": ["uniform", -1.0, 1.0],
+  "imu.residual_bias_dps": ["uniform", -0.05, 0.05],
+  "imu.scale": ["uniform", 0.998, 1.002],
+  "imu.noise_dps": ["const", 0.05],
+  "start.dx_mm": ["uniform", -5.0, 5.0],
+  "start.dy_mm": ["uniform", -1.0, 1.0],
+  "start.dyaw_deg": ["uniform", -0.5, 0.5],
+  "plant.command_delay_ms": ["uniform", 10.0, 40.0],
+  "zone": ["choice", [1, 2]],
+  "grids": ["choice", [[], [3], [3, 7]]]
+ }
+}

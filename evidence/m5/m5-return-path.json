@@ -1,0 +1,56 @@
+{
+  "task": "m5-return-path",
+  "date": "2026-11-24",
+  "git": "9cef2ba27d5a9cf48f6dbe74b2420fa53987ad94",
+  "config_id": "c478259b",
+  "environment": "Ubuntu 24.04 WSL2, GCC, C navigation and follower, ideal integrated body twist and independent mask judge",
+  "runs": [
+    {
+      "name": "return-geometry-follower-and-faults",
+      "command": "python -B tools/run.py test --suite firmware --pattern test_return_path.py",
+      "exit_code": 0,
+      "metrics": {
+        "tests_passed": 4,
+        "dock_route_combinations": 42,
+        "raw_offset_cases": 1,
+        "refusal_cases": 12,
+        "follower_runs": 6,
+        "footprint_sampling_ms": 50
+      }
+    },
+    {
+      "name": "field-geometry-audit",
+      "command": "python -B -m host.tools.lane_audit --check",
+      "exit_code": 0,
+      "metrics": {"edges": 12, "turn_nodes": 9, "clearance_tolerance_mm": 0.5}
+    }
+  ],
+  "summary": {
+    "policy": "Replay the traversed stages in reverse. Reverse each translation at its outbound heading, then undo the original turn at its audited position. Finish at the unchanged start/park pose.",
+    "nominal_budget_settings": {
+      "speed_mm_s": 200,
+      "accel_mm_s2": 400,
+      "turn_deg_s": 45,
+      "turn_accel_deg_s2": 135,
+      "waypoint_allowance_ms": 300,
+      "segment_allowance_ms": 2000,
+      "reserve_ms": 3000
+    },
+    "stage_6_follower_runs": [
+      {"zone": 1, "grids": [], "elapsed_ms": 86920, "eta_ms": 106228, "lane_clearance_mm": 51.146, "park_margin_mm": 2.029},
+      {"zone": 1, "grids": [3], "elapsed_ms": 97440, "eta_ms": 116828, "lane_clearance_mm": 51.146, "park_margin_mm": 2.033},
+      {"zone": 1, "grids": [3, 7], "elapsed_ms": 115960, "eta_ms": 137028, "lane_clearance_mm": 51.146, "park_margin_mm": 2.033},
+      {"zone": 2, "grids": [], "elapsed_ms": 86910, "eta_ms": 106217, "lane_clearance_mm": 51.146, "park_margin_mm": 2.021},
+      {"zone": 2, "grids": [3], "elapsed_ms": 86910, "eta_ms": 106217, "lane_clearance_mm": 51.146, "park_margin_mm": 2.021},
+      {"zone": 2, "grids": [3, 7], "elapsed_ms": 96170, "eta_ms": 116317, "lane_clearance_mm": 51.146, "park_margin_mm": 2.021}
+    ],
+    "all_follower_runs_inside_lane_under_nominal_eta": true,
+    "rejected": [
+      "wrong-dock", "moving-heading", "nonfinite", "missing-stage", "distinct-park", "wrong-zone",
+      "zero-speed", "overflow", "half-turn", "finished", "stale-route", "unaudited"
+    ]
+  },
+  "verdict": "PASS",
+  "scope": "Pure navigation route generation, follower compatibility and nominal fallback ETA.",
+  "limits": "The helper accepts only a proven stopped dock on the exact traversed route and the original start profile with identical start and park poses. It rejects fallback turns. The caller must enforce time, arm clearance, load, localization, radar and motion interlocks. Exact retracing may exceed the remaining time, especially late in the round. Full deadline state-machine execution and real-world motion were not tested by this task."
+}

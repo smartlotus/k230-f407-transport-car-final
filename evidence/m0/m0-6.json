@@ -1,0 +1,125 @@
+{
+  "task": "M0-6",
+  "commit": "bf48f3780c4a53b1e9c824cc1098337377602c3f plus working tree",
+  "config_id": "81a046b0",
+  "runs": [
+    {
+      "name": "host-tests-macos-clang",
+      "command": "python -B tools/run.py test",
+      "exit_code": 0,
+      "metrics": {
+        "suites": [
+          {
+            "suite": "firmware",
+            "tests": 18,
+            "result": "OK"
+          },
+          {
+            "suite": "firmware-legacy",
+            "tests": 12,
+            "result": "OK"
+          },
+          {
+            "suite": "k230",
+            "tests": 86,
+            "result": "OK (skipped=2)"
+          },
+          {
+            "suite": "host",
+            "tests": 9,
+            "result": "OK"
+          }
+        ]
+      }
+    },
+    {
+      "name": "generated-files-current",
+      "command": "python -B tools/run.py gen-config --check",
+      "exit_code": 0,
+      "metrics": {
+        "output": "config_id 81a046b0, 78 values, 22 UNKNOWN"
+      }
+    },
+    {
+      "name": "vehicle-target-blocked-by-unknown",
+      "command": "python -B tools/run.py gen-config --target vehicle --check",
+      "exit_code": 1,
+      "metrics": {
+        "expected_exit_code": 1,
+        "blocking_values": [
+          "  vehicle.wheels.pulses_per_rev",
+          "  camera_arm.device",
+          "  camera_arm.fx_px",
+          "  camera_arm.fy_px",
+          "  camera_arm.cx_px",
+          "  camera_arm.cy_px",
+          "  camera_arm.k1",
+          "  camera_arm.k2",
+          "  camera_arm.mount",
+          "  camera_arm.latency_ms",
+          "  camera_qr.device",
+          "  board.k230_uart_id",
+          "  board.k230_tx_pin",
+          "  board.k230_rx_pin",
+          "  board.radar_uart",
+          "  board.imu_uart",
+          "  board.wheel_bus",
+          "  board.start_button_pin",
+          "  board.zone_switch_pin"
+        ]
+      }
+    },
+    {
+      "name": "host-tests-linux-gcc",
+      "command": "docker python:3.11-slim-bookworm: gen-config --check; python -B tools/run.py test",
+      "exit_code": 0,
+      "metrics": {
+        "output": [
+          "config_id 81a046b0, 78 values, 22 UNKNOWN",
+          "[firmware] firmware/tests/test_*.py",
+          "Ran 18 tests in 0.423s",
+          "OK",
+          "[firmware-legacy] firmware/legacy/Transport_car/tests/verify*.py",
+          "Ran 12 tests in 0.547s",
+          "OK",
+          "[k230] k230/tests/test_*.py",
+          "Ran 86 tests in 0.067s",
+          "OK (skipped=2)",
+          "[host] host/tests/test_*.py",
+          "Ran 9 tests in 0.153s",
+          "OK",
+          "ALL SUITES PASSED"
+        ]
+      }
+    }
+  ],
+  "summary": {
+    "values": 78,
+    "unknown": [
+      "board.estop_pin",
+      "board.imu_uart",
+      "board.k230_rx_pin",
+      "board.k230_tx_pin",
+      "board.k230_uart_id",
+      "board.radar_uart",
+      "board.start_button_pin",
+      "board.telemetry_uart",
+      "board.wheel_bus",
+      "board.zone_switch_pin",
+      "camera_arm.cx_px",
+      "camera_arm.cy_px",
+      "camera_arm.device",
+      "camera_arm.fx_px",
+      "camera_arm.fy_px",
+      "camera_arm.k1",
+      "camera_arm.k2",
+      "camera_arm.latency_ms",
+      "camera_arm.mount",
+      "camera_qr.device",
+      "mission.time_limit_s",
+      "vehicle.wheels.pulses_per_rev"
+    ]
+  },
+  "verdict": "PASS",
+  "limits": "All geometry values are legacy or assumed numbers, none measured for this task. The landmark and edge map comes from the R37 rendered field and has not been surveyed on a real field. 22 values are UNKNOWN until RB-1, RB-3, RB-5 and RB-6."
+}

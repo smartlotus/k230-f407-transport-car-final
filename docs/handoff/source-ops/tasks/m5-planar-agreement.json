@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "project_id": "f9f5f3430f774db6835f4996693126e6",
+  "id": "m5-planar-agreement",
+  "title": "Support an explicit contact-plane residual in the aligner",
+  "paths": [
+    "firmware/core/manip/aligner.c",
+    "firmware/core/manip/aligner.h",
+    "firmware/tests/c/aligner_host.c",
+    "firmware/tests/test_aligner.py",
+    "host/ref/aligner.py",
+    "docs/contracts/aligner.md"
+  ],
+  "lane": "parallel",
+  "resources": [],
+  "depends": [
+    "m4-3"
+  ],
+  "acceptance": [
+    "An explicitly enabled planar tolerance produces equivalent decisions at different camera heights. The default pixel mode remains unchanged."
+  ],
+  "branch": "ops/m5-planar-agreement",
+  "state": "ready",
+  "claimed": false,
+  "agent": "codex",
+  "session": "codex-planar-agreement-20261124",
+  "revision": 4,
+  "handoff": ".ops/handoffs/m5-planar-agreement/20261124T143955-aad23eba.json",
+  "updated_at": "2026-11-24T14:39:59+00:00"
+}

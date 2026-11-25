@@ -1,0 +1,47 @@
+{
+  "bytes": 2574048,
+  "commit": "66db705c7e7b541a409bc7742a9bd434ac087eba",
+  "config_id": "6C56A38F",
+  "configure": {
+    "telemetry_level": 2
+  },
+  "drill": 0,
+  "frames": 30731,
+  "parse_errors": 0,
+  "scenario": {
+    "fault": "",
+    "grids": [],
+    "imu": {
+      "bias_dps": -0.5319908618523523,
+      "noise_dps": 0.05,
+      "residual_bias_dps": 0.47296029575599186,
+      "scale": 1.0059858227728882
+    },
+    "max_ms": 400000,
+    "plant": {
+      "command_delay_ms": 19.216352065561743,
+      "forward_eff": 0.9858339673279197,
+      "half_span_scale": 0.9959962553715601,
+      "lateral_eff": 0.966823899744716,
+      "radius_scale_common": 0.9737444466164253,
+      "radius_scale_wheel": [
+        0.9958961689019881,
+        0.9976259629065198,
+        0.9962275262079165,
+        1.0039026606521217
+      ]
+    },
+    "seed": 2791857979,
+    "start": [
+      -5.973056008658024,
+      1.729930840736519,
+      0.693361595976997
+    ],
+    "start_delay_ms": 5000,
+    "task": "521+231+125+312",
+    "zone": 1
+  },
+  "sha256": "865d6394aed75b8594dfde1c84a8b78cc60488203cf1cd8f2fbb2c0a20cba3b1",
+  "source": "host",
+  "telemetry_level": 2
+}

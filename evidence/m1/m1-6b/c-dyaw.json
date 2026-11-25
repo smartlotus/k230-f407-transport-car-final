@@ -1,0 +1,110 @@
+[
+ {
+  "clean": false,
+  "elapsed_ms": 125420,
+  "error_final_mm": 0.042,
+  "error_max_deg": 2.003,
+  "error_max_mm": 75.258,
+  "first_out": {
+   "group": "yellow",
+   "ms": 43140,
+   "stage": 2
+  },
+  "lane_min_clearance_mm": -4.816,
+  "loc_at_first_out": "OK",
+  "mission_fault": null,
+  "outcome": "DONE",
+  "park_margin_mm": -2.35,
+  "value": -2,
+  "zone_edge_min_mm": -3.159,
+  "zone_edge_ticks": 139
+ },
+ {
+  "clean": true,
+  "elapsed_ms": 125420,
+  "error_final_mm": 0.042,
+  "error_max_deg": 1.003,
+  "error_max_mm": 37.664,
+  "first_out": null,
+  "lane_min_clearance_mm": 18.562,
+  "loc_at_first_out": null,
+  "mission_fault": null,
+  "outcome": "DONE",
+  "park_margin_mm": 0.025,
+  "value": -1,
+  "zone_edge_min_mm": -0.805,
+  "zone_edge_ticks": 29
+ },
+ {
+  "clean": true,
+  "elapsed_ms": 125420,
+  "error_final_mm": 0.042,
+  "error_max_deg": 0.503,
+  "error_max_mm": 18.866,
+  "first_out": null,
+  "lane_min_clearance_mm": 14.866,
+  "loc_at_first_out": null,
+  "mission_fault": null,
+  "outcome": "DONE",
+  "park_margin_mm": 1.229,
+  "value": -0.5,
+  "zone_edge_min_mm": null,
+  "zone_edge_ticks": 0
+ },
+ {
+  "clean": true,
+  "elapsed_ms": 125420,
+  "error_final_mm": 0.042,
+  "error_max_deg": 0.501,
+  "error_max_mm": 18.804,
+  "first_out": null,
+  "lane_min_clearance_mm": 3.953,
+  "loc_at_first_out": null,
+  "mission_fault": null,
+  "outcome": "DONE",
+  "park_margin_mm": 1.246,
+  "value": 0.5,
+  "zone_edge_min_mm": null,
+  "zone_edge_ticks": 0
+ },
+ {
+  "clean": false,
+  "elapsed_ms": 125420,
+  "error_final_mm": 0.043,
+  "error_max_deg": 1.001,
+  "error_max_mm": 37.603,
+  "first_out": {
+   "group": "station",
+   "ms": 45380,
+   "stage": 2
+  },
+  "lane_min_clearance_mm": -3.282,
+  "loc_at_first_out": "OK",
+  "mission_fault": null,
+  "outcome": "DONE",
+  "park_margin_mm": 0.041,
+  "value": 1,
+  "zone_edge_min_mm": -0.746,
+  "zone_edge_ticks": 29
+ },
+ {
+  "clean": false,
+  "elapsed_ms": 125420,
+  "error_final_mm": 0.043,
+  "error_max_deg": 2.001,
+  "error_max_mm": 75.199,
+  "first_out": {
+   "group": "yellow",
+   "ms": 42960,
+   "stage": 2
+  },
+  "lane_min_clearance_mm": -19.609,
+  "loc_at_first_out": "OK",
+  "mission_fault": null,
+  "outcome": "DONE",
+  "park_margin_mm": -2.334,
+  "value": 2,
+  "zone_edge_min_mm": -3.142,
+  "zone_edge_ticks": 137
+ }
+]

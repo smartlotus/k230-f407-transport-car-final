@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "project_id": "f9f5f3430f774db6835f4996693126e6",
+  "task": "m5-blender-round",
+  "created_at": "2026-11-25T02:23:00+00:00",
+  "agent": "codex",
+  "session": "codex-round-20261125",
+  "branch": "ops/m5-blender-round",
+  "head": "90b4cff4d59f3d055a75d0f5a2c148ac452afb65",
+  "state": "paused",
+  "files": {
+    "docs/runbooks/RB-Blender-workcell.md": "8018e7889d6acbf33cb9a58366998fb835e6f85be58b4421c6db580b1444b448",
+    "evidence/m5/blender-round-traces/b03-dwell.zip": "fad86eddc18c8f121e9a3a10e0d2e79fd6700732bdd8519a4cc625a0c0e4c77b",
+    "evidence/m5/blender-round-traces/b03-r37.zip": "783277dc667f208ab422f4c999a14bc7bdf7c9a22e0b4c64ababda47c97d26ac",
+    "evidence/m5/blender-round-traces/b03-z2-task1-ring-stop.zip": "6e0c4fa80f31fe6e74b6f467b3a15b392fe583cc361b0a70bd0d86c3f5aff6ea",
+    "evidence/m5/blender-round.json": "5b2a629205a3a94af23a17ac150049c1d62310717cba6546f42b7bdb517e7271",
+    "host/sim/blender/process_batch.py": "75e14aa330edd7857c10c44303f92a0c5bdb94f78d864982086569b1474ee5d8",
+    "host/sim/blender/qr_board.py": "72b61f8fc6f894c91d5dc937eb6af32d09f0b21820018147ce8fb4f7b371e206",
+    "host/sim/blender/render_drive.py": "a16f616c49bf8604c78a8bfd60ca72d0959cbf3f4c0da20508cb172227aafa30"
+  },
+  "git_blob_oids": {
+    "docs/runbooks/RB-Blender-workcell.md": "8c3a87914708966078bf312604ca70004a2b1153",
+    "evidence/m5/blender-round-traces/b03-dwell.zip": "ed2225f1705bd43b83e5a11361792c352e784cf0",
+    "evidence/m5/blender-round-traces/b03-r37.zip": "339182aa7a2d6e09d1ae45952be662485e9a97b5",
+    "evidence/m5/blender-round-traces/b03-z2-task1-ring-stop.zip": "fbd60df901a0dc2b9d00a03e232bf81a824af3b2",
+    "evidence/m5/blender-round.json": "db95309f8b230c187a1f97f766360f14b935711a",
+    "host/sim/blender/process_batch.py": "a0960c3eab7e2d2888d094934c05ecf6568b83a7",
+    "host/sim/blender/qr_board.py": "46be3fcff7d43ac895bbe2be4632dfdca1131bad",
+    "host/sim/blender/render_drive.py": "44d3d37483044e692617e371cd5c968e97d0512f"
+  },
+  "scope_git_blob_oids": {
+    "docs/runbooks/RB-Blender-workcell.md": "8c3a87914708966078bf312604ca70004a2b1153",
+    "evidence/m5/blender-round-traces/b03-dwell.zip": "ed2225f1705bd43b83e5a11361792c352e784cf0",
+    "evidence/m5/blender-round-traces/b03-r37.zip": "339182aa7a2d6e09d1ae45952be662485e9a97b5",
+    "evidence/m5/blender-round-traces/b03-z2-task1-ring-stop.zip": "fbd60df901a0dc2b9d00a03e232bf81a824af3b2",
+    "evidence/m5/blender-round.json": "db95309f8b230c187a1f97f766360f14b935711a",
+    "host/sim/blender/process_batch.py": "a0960c3eab7e2d2888d094934c05ecf6568b83a7",
+    "host/sim/blender/qr_board.py": "46be3fcff7d43ac895bbe2be4632dfdca1131bad",
+    "host/sim/blender/render_drive.py": "44d3d37483044e692617e371cd5c968e97d0512f"
+  },
+  "scope_fingerprints": {
+    "docs/runbooks/RB-Blender-workcell.md": "8018e7889d6acbf33cb9a58366998fb835e6f85be58b4421c6db580b1444b448",
+    "evidence/m5/blender-round-traces/b03-dwell.zip": "fad86eddc18c8f121e9a3a10e0d2e79fd6700732bdd8519a4cc625a0c0e4c77b",
+    "evidence/m5/blender-round-traces/b03-r37.zip": "783277dc667f208ab422f4c999a14bc7bdf7c9a22e0b4c64ababda47c97d26ac",
+    "evidence/m5/blender-round-traces/b03-z2-task1-ring-stop.zip": "6e0c4fa80f31fe6e74b6f467b3a15b392fe583cc361b0a70bd0d86c3f5aff6ea",
+    "evidence/m5/blender-round.json": "5b2a629205a3a94af23a17ac150049c1d62310717cba6546f42b7bdb517e7271",
+    "host/sim/blender/process_batch.py": "75e14aa330edd7857c10c44303f92a0c5bdb94f78d864982086569b1474ee5d8",
+    "host/sim/blender/qr_board.py": "72b61f8fc6f894c91d5dc937eb6af32d09f0b21820018147ce8fb4f7b371e206",
+    "host/sim/blender/render_drive.py": "a16f616c49bf8604c78a8bfd60ca72d0959cbf3f4c0da20508cb172227aafa30"
+  },
+  "report": {
+    "completed": [
+      "Added rendered QR input through the K230 runtime, task parser and consecutive-frame tracker. F407 latched both task codes from both starts.",
+      "R37 blackout and short RAW dwell controls passed independent safety and exact replay audits."
+    ],
+    "remaining": [
+      "The required seven-case matrix remains incomplete. Zone 2 task 1 is stopped at PROCESS ring identification. Older no-rendered-QR portions pass but do not satisfy this matrix."
+    ],
+    "decisions": [
+      "Used a separate simulated side-view optical profile to read the rule-sized board through OpenCV. The real arm camera readout pose remains unresolved.",
+      "Used the 175 mm fallback at PROCESS and first-layer BUFFER after recovering failed black workpiece frames in both stations."
+    ],
+    "risks": [
+      "The emergency stop result is a host simulation. Radar and actuator acknowledgements are host models."
+    ],
+    "next_steps": [
+      "Refine subpixel sampling of genuine visible ink in ProcessFrame. Retain the concentric stroke, ring ID, freshness and placement gates. Re-run all required cases."
+    ],
+    "verification": [
+      {
+        "command": "process_batch --render-drive --render-buffer --render-qr --case drive-blackout and --case raw-short-dwell",
+        "exit_code": 0,
+        "summary": "Observed pose safety stop before departure and RAW stop before clamp. Telemetry replay compared exactly.",
+        "evidence": [
+          "evidence/m5/blender-round.json"
+        ]
+      },
+      {
+        "command": "43 K230 vision, wire and protocol host tests",
+        "exit_code": 0,
+        "summary": "All passed on Python 3.12 in WSL.",
+        "evidence": []
+      },
+      {
+        "command": "process_batch --zone 2 --task 152+312+215+123 --render-drive --render-buffer --render-qr",
+        "exit_code": 1,
+        "summary": "Genuine QR decode and raw pickups completed, then transfer 10 was stopped before release when the ring detector did not find an identifiable group. The trace and failing image are archived.",
+        "evidence": [
+          "evidence/m5/blender-round-traces/b03-z2-task1-ring-stop.zip"
+        ]
+      }
+    ]
+  }
+}

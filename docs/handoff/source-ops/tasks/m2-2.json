@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "project_id": "f9f5f3430f774db6835f4996693126e6",
+  "id": "m2-2",
+  "title": "相机模型（C+Python参照）和标定工具（主机部分）",
+  "paths": [
+    "firmware/core/geom",
+    "firmware/core/app",
+    "firmware/board",
+    "firmware/host",
+    "firmware/port/stm32/CMakeLists.txt",
+    "firmware/tests",
+    "host/ref",
+    "host/tools",
+    "host/tests",
+    "host/sim/kin",
+    "config",
+    "docs/contracts",
+    "docs/plan",
+    "AGENTS.md",
+    "evidence/m2/m2-2.json",
+    "evidence/m2/m2-2",
+    "k230/app/config_gen.py"
+  ],
+  "lane": "serial",
+  "resources": [],
+  "depends": [
+    "m1-7c"
+  ],
+  "acceptance": [
+    "契约 camera-model.md 落地；C/Python 差分>=2000 例；回代/手算点/失败条件通过；外参内标定合成回代达标；七项变异检出；config_id 更新；六组 trace_sha256 不变；九场景重录重放一致；证据 evidence/m2/m2-2.json"
+  ],
+  "branch": "ops/m2-2",
+  "state": "integrated",
+  "claimed": false,
+  "agent": "devin",
+  "session": "s-m2-2-1",
+  "revision": 7,
+  "handoff": ".ops/handoffs/m2-2/20261123T214916-af47199d.json",
+  "updated_at": "2026-11-23T21:50:47+00:00",
+  "integrated_commit": "9138255cba67f9a9ce5c610c478f2f1b919a985f",
+  "source_commit": "f7d2a9c4ce6b4221e422695377b52911decaf48f",
+  "integration_evidence": "evidence/m2/m2-2.json"
+}

@@ -1,0 +1,181 @@
+{
+  "schema_version": 1,
+  "project_id": "f9f5f3430f774db6835f4996693126e6",
+  "task": "m5-close-confirmation",
+  "created_at": "2026-11-25T04:50:53+00:00",
+  "agent": "codex",
+  "session": "codex-close-confirm-20261125",
+  "branch": "ops/m5-close-confirmation",
+  "head": "721cdda5a40b5ac6a76c237789fef6b308790a2d",
+  "state": "ready",
+  "files": {
+    "docs/handoff/HANDOFF.md": "a4a48df467c9c4b0a7d442f092dc28ec4b571d57c3c22868afffdb2b22cd4414",
+    "docs/runbooks/RB-Blender-workcell.md": "26b21b8e93200aa3060dbce281f832350e07691c335c4a880ab1c767f0144bf7",
+    "evidence/m5/blender-round-traces/close-confirmation-build.json": "2fc2b2da1b853f690716473d63b508ffcd97236d7ca6f8f146b26001741866f9",
+    "evidence/m5/blender-round-traces/dwell.zip": "9b91bf09749a291e7be0bbdf9f86035292d6373eaef9e7667d7d00bc68c5d8e6",
+    "evidence/m5/blender-round-traces/host-suite.log": "c39efd5b8b113646d0639e555b3c0917e3f5f4d8cadd85d820d11a9ff593727b",
+    "evidence/m5/blender-round-traces/missing.zip": "6e9bc4e1b3588d87d5e37832a8406b8da3f55c2e4327a8166568bc73d4989b8f",
+    "evidence/m5/blender-round-traces/r37.zip": "817cdc61fa9dd6ff61de720ad103633a37e123823b69a513bb1e58926b0437fd",
+    "evidence/m5/blender-round-traces/z1-task1.zip": "10135128d7140bc979d914f222a8e348fa78414a188a33b3fc2df8b359aa9172",
+    "evidence/m5/blender-round-traces/z1-task2.zip": "c4ba605d3ccd6c0ca50cebede459f810f38ab33b2fe5fadba4e56f14f7437056",
+    "evidence/m5/blender-round-traces/z2-task1.zip": "c7cbbf9fe9a6049a908b59fb9cc9e7bad2c956977c0509eb2dd65abe1c1b22c1",
+    "evidence/m5/blender-round-traces/z2-task2.zip": "5a034b1ec916c4fd97200a493873053aee4f37752aaceb0e2d4c921bfde11e7b",
+    "evidence/m5/blender-round.json": "9983f5ace3c8546bae83dc03132466530df482e8bb7c1932710c336a1b3e18da",
+    "firmware/core/app/car.c": "6bd83990c8daa42f92f9c18c3c660c3fb7680f4ea2741e35199be8f4cd6b3cdd",
+    "firmware/core/app/car.h": "9604dfbd68e51f773b214a299506b9d111ef5068fcec0e38c22d8e17911dc4e2",
+    "firmware/core/manip/Gripper.c": "f810d50bd3af38c8c35c74503ccffdbe8a4168b915f8776c1092272de6729d63",
+    "firmware/core/manip/Gripper.h": "bd0484b70c1a32e86fa9dd57d7c10820500f8e364515b3176716e9501dfef57f",
+    "firmware/host/host_car.c": "3a420ba57a0b5ad813869fa0451f48efe9161d37ac7ea6af5c79680af0ee585d",
+    "firmware/tests/c/gripper_host.c": "bf8f2c995fa68f3629c0ad54d5d08ce25a0850c4b8320a4b0016b4c33d2d57cf",
+    "firmware/tests/test_gripper.py": "16efc6122712bd70321657cb45988d048a06fc7edda2a615902d6092833009d8",
+    "host/sim/blender/process_batch.py": "8a5c8539cce90b8734293ec61d1945415ee415dc143746c7b06435791048bf3d"
+  },
+  "git_blob_oids": {
+    "docs/handoff/HANDOFF.md": "3909bc787c8f698e16d9eb9addad38142a9b4067",
+    "docs/runbooks/RB-Blender-workcell.md": "b320b3289fec91c6a4e7dd79d6b94c7423d02e0f",
+    "evidence/m5/blender-round-traces/close-confirmation-build.json": "a882696a5b8b434ed4df07c1e4a32e55f4d51028",
+    "evidence/m5/blender-round-traces/dwell.zip": "301cfd69859a39c68b7fe3bd5f567659cef1f799",
+    "evidence/m5/blender-round-traces/host-suite.log": "e8708fd008d85bd5cacd3091a752bf55ae321af8",
+    "evidence/m5/blender-round-traces/missing.zip": "1521ec13c49aa61c46fcdb3bd6cc2ae5a40269ad",
+    "evidence/m5/blender-round-traces/r37.zip": "5ae33afc68e7f20feed2a9118da1a4b1d8a6a33c",
+    "evidence/m5/blender-round-traces/z1-task1.zip": "9f83439a847e8e73ec35519fb738265d93e8f5cc",
+    "evidence/m5/blender-round-traces/z1-task2.zip": "26d9bfab55c9e5276d4db40cb5937774ecb8f2c2",
+    "evidence/m5/blender-round-traces/z2-task1.zip": "2f3952d88264e13bf89d96d2dc5deaf2ce27026c",
+    "evidence/m5/blender-round-traces/z2-task2.zip": "43e1a6cea917fa37b5b5cffd4e047da53e8ba935",
+    "evidence/m5/blender-round.json": "f334bdb23a7ff4240aca033d83d0a79ba5934aea",
+    "firmware/core/app/car.c": "cfe13ca1e7090268181726ab979e1fae59a3f363",
+    "firmware/core/app/car.h": "157cedcbba402b2f19739aa54db72db650446136",
+    "firmware/core/manip/Gripper.c": "3c8240324f59b0704b94f2f135b70788fe937aba",
+    "firmware/core/manip/Gripper.h": "d2880e4e0d731ee2b7ce91cdfd39b84b8fcceec0",
+    "firmware/host/host_car.c": "35eee9ebf38dc34c1882cdf6dfbb6ca3ea49c230",
+    "firmware/tests/c/gripper_host.c": "205eb60e2b06f5ad4c923a0e4cfe82215f10b80a",
+    "firmware/tests/test_gripper.py": "e412a6fc4fcfd5bef37e3c3c13f5c4f462ace522",
+    "host/sim/blender/process_batch.py": "b6fe1ef1d2c2b9df4e14bce3c2b10a61205c363a"
+  },
+  "scope_git_blob_oids": {
+    "docs/handoff/HANDOFF.md": "3909bc787c8f698e16d9eb9addad38142a9b4067",
+    "docs/runbooks/RB-Blender-workcell.md": "b320b3289fec91c6a4e7dd79d6b94c7423d02e0f",
+    "evidence/m5/blender-round-traces/b03-dwell.zip": "ed2225f1705bd43b83e5a11361792c352e784cf0",
+    "evidence/m5/blender-round-traces/b03-r37.zip": "339182aa7a2d6e09d1ae45952be662485e9a97b5",
+    "evidence/m5/blender-round-traces/b03-z2-task1-ring-stop.zip": "fbd60df901a0dc2b9d00a03e232bf81a824af3b2",
+    "evidence/m5/blender-round-traces/b04-dwell.zip": "b050a1767ff43b3474396513992c353307d58b80",
+    "evidence/m5/blender-round-traces/b04-missing.zip": "dfaef3ccec412a454ea6f0d9f86c95aebf201d04",
+    "evidence/m5/blender-round-traces/b04-r37.zip": "b586889c5a825e03f2a18c0ff735b16d8c9c6db2",
+    "evidence/m5/blender-round-traces/b04-z1-task1-stop.zip": "f314bfd398a1ac57d3ba3a8a261c86aef07f0049",
+    "evidence/m5/blender-round-traces/b04-z1-task2-stop.zip": "145bec1912339405907ca1821fb66b5bbd88136a",
+    "evidence/m5/blender-round-traces/b04-z2-task1.zip": "caadc50525923532d28bf8733f0a3024ba418a21",
+    "evidence/m5/blender-round-traces/b04-z2-task2-stop.zip": "1009dd7e9086ceb57e2534c77548b34c09268590",
+    "evidence/m5/blender-round-traces/b06-z1-task2.zip": "2cc53849f7c9c06eb763c988eb6646f0f6811207",
+    "evidence/m5/blender-round-traces/close-confirmation-build.json": "a882696a5b8b434ed4df07c1e4a32e55f4d51028",
+    "evidence/m5/blender-round-traces/dwell.zip": "301cfd69859a39c68b7fe3bd5f567659cef1f799",
+    "evidence/m5/blender-round-traces/host-suite.log": "e8708fd008d85bd5cacd3091a752bf55ae321af8",
+    "evidence/m5/blender-round-traces/missing.zip": "1521ec13c49aa61c46fcdb3bd6cc2ae5a40269ad",
+    "evidence/m5/blender-round-traces/r37.zip": "5ae33afc68e7f20feed2a9118da1a4b1d8a6a33c",
+    "evidence/m5/blender-round-traces/view-diagnostics.json": "e311680b2ff3385a799e4a606432ad1dbe5e05cf",
+    "evidence/m5/blender-round-traces/z1-task1.zip": "9f83439a847e8e73ec35519fb738265d93e8f5cc",
+    "evidence/m5/blender-round-traces/z1-task2.zip": "26d9bfab55c9e5276d4db40cb5937774ecb8f2c2",
+    "evidence/m5/blender-round-traces/z2-task1.zip": "2f3952d88264e13bf89d96d2dc5deaf2ce27026c",
+    "evidence/m5/blender-round-traces/z2-task2.zip": "43e1a6cea917fa37b5b5cffd4e047da53e8ba935",
+    "evidence/m5/blender-round.json": "f334bdb23a7ff4240aca033d83d0a79ba5934aea",
+    "firmware/core/app/car.c": "cfe13ca1e7090268181726ab979e1fae59a3f363",
+    "firmware/core/app/car.h": "157cedcbba402b2f19739aa54db72db650446136",
+    "firmware/core/manip/Gripper.c": "3c8240324f59b0704b94f2f135b70788fe937aba",
+    "firmware/core/manip/Gripper.h": "d2880e4e0d731ee2b7ce91cdfd39b84b8fcceec0",
+    "firmware/host/host_car.c": "35eee9ebf38dc34c1882cdf6dfbb6ca3ea49c230",
+    "firmware/tests/c/gripper_host.c": "205eb60e2b06f5ad4c923a0e4cfe82215f10b80a",
+    "firmware/tests/test_gripper.py": "e412a6fc4fcfd5bef37e3c3c13f5c4f462ace522",
+    "host/sim/blender/buffer_batch.py": "eedb8b888288e04ac332e517543aa3369ae15536",
+    "host/sim/blender/process_batch.py": "b6fe1ef1d2c2b9df4e14bce3c2b10a61205c363a"
+  },
+  "scope_fingerprints": {
+    "docs/handoff/HANDOFF.md": "a4a48df467c9c4b0a7d442f092dc28ec4b571d57c3c22868afffdb2b22cd4414",
+    "docs/runbooks/RB-Blender-workcell.md": "26b21b8e93200aa3060dbce281f832350e07691c335c4a880ab1c767f0144bf7",
+    "evidence/m5/blender-round-traces/b03-dwell.zip": "fad86eddc18c8f121e9a3a10e0d2e79fd6700732bdd8519a4cc625a0c0e4c77b",
+    "evidence/m5/blender-round-traces/b03-r37.zip": "783277dc667f208ab422f4c999a14bc7bdf7c9a22e0b4c64ababda47c97d26ac",
+    "evidence/m5/blender-round-traces/b03-z2-task1-ring-stop.zip": "6e0c4fa80f31fe6e74b6f467b3a15b392fe583cc361b0a70bd0d86c3f5aff6ea",
+    "evidence/m5/blender-round-traces/b04-dwell.zip": "59a101674d18c1ff824d0e080d9295d881d6e5a1f14dce67aa29422b7a9dc03b",
+    "evidence/m5/blender-round-traces/b04-missing.zip": "5ddff3c46cff45d904786b28a39c4eadb5b2186a0b8023aaefd5ac5c7c934d04",
+    "evidence/m5/blender-round-traces/b04-r37.zip": "8a0f9cddb375aea732f2badfd44d3e0a087f76bf846f73ffa5116aa7d6fb33b7",
+    "evidence/m5/blender-round-traces/b04-z1-task1-stop.zip": "17590435099d3c09b03ef2126eaead8529023d72b1aab3f6c8409d6335ded2c4",
+    "evidence/m5/blender-round-traces/b04-z1-task2-stop.zip": "13cc5bba443ab31ef758580188df6962185e152f47d71ca92b3a7648ea40114d",
+    "evidence/m5/blender-round-traces/b04-z2-task1.zip": "ee2db17a427f0294c259cf8b5e277fecd4e91817f958780d486242895c3cad19",
+    "evidence/m5/blender-round-traces/b04-z2-task2-stop.zip": "5bc6af9da70cae1e2414fa57c787de756042221c499eb9fe161ba1cc81cf2995",
+    "evidence/m5/blender-round-traces/b06-z1-task2.zip": "93d8fba80dd4b8ee7f46d4066b5454f2cdcedb2517cff6923b5cb9476687c363",
+    "evidence/m5/blender-round-traces/close-confirmation-build.json": "2fc2b2da1b853f690716473d63b508ffcd97236d7ca6f8f146b26001741866f9",
+    "evidence/m5/blender-round-traces/dwell.zip": "9b91bf09749a291e7be0bbdf9f86035292d6373eaef9e7667d7d00bc68c5d8e6",
+    "evidence/m5/blender-round-traces/host-suite.log": "c39efd5b8b113646d0639e555b3c0917e3f5f4d8cadd85d820d11a9ff593727b",
+    "evidence/m5/blender-round-traces/missing.zip": "6e9bc4e1b3588d87d5e37832a8406b8da3f55c2e4327a8166568bc73d4989b8f",
+    "evidence/m5/blender-round-traces/r37.zip": "817cdc61fa9dd6ff61de720ad103633a37e123823b69a513bb1e58926b0437fd",
+    "evidence/m5/blender-round-traces/view-diagnostics.json": "d11d48091253bc78b55daed5e6b899718ef0d31940e7c1dd19c4343a0c6537c4",
+    "evidence/m5/blender-round-traces/z1-task1.zip": "10135128d7140bc979d914f222a8e348fa78414a188a33b3fc2df8b359aa9172",
+    "evidence/m5/blender-round-traces/z1-task2.zip": "c4ba605d3ccd6c0ca50cebede459f810f38ab33b2fe5fadba4e56f14f7437056",
+    "evidence/m5/blender-round-traces/z2-task1.zip": "c7cbbf9fe9a6049a908b59fb9cc9e7bad2c956977c0509eb2dd65abe1c1b22c1",
+    "evidence/m5/blender-round-traces/z2-task2.zip": "5a034b1ec916c4fd97200a493873053aee4f37752aaceb0e2d4c921bfde11e7b",
+    "evidence/m5/blender-round.json": "9983f5ace3c8546bae83dc03132466530df482e8bb7c1932710c336a1b3e18da",
+    "firmware/core/app/car.c": "6bd83990c8daa42f92f9c18c3c660c3fb7680f4ea2741e35199be8f4cd6b3cdd",
+    "firmware/core/app/car.h": "9604dfbd68e51f773b214a299506b9d111ef5068fcec0e38c22d8e17911dc4e2",
+    "firmware/core/manip/Gripper.c": "f810d50bd3af38c8c35c74503ccffdbe8a4168b915f8776c1092272de6729d63",
+    "firmware/core/manip/Gripper.h": "bd0484b70c1a32e86fa9dd57d7c10820500f8e364515b3176716e9501dfef57f",
+    "firmware/host/host_car.c": "3a420ba57a0b5ad813869fa0451f48efe9161d37ac7ea6af5c79680af0ee585d",
+    "firmware/tests/c/gripper_host.c": "bf8f2c995fa68f3629c0ad54d5d08ce25a0850c4b8320a4b0016b4c33d2d57cf",
+    "firmware/tests/test_gripper.py": "16efc6122712bd70321657cb45988d048a06fc7edda2a615902d6092833009d8",
+    "host/sim/blender/buffer_batch.py": "45c390d69a96163c18be5b698ab3f15a0c8458abf46466c2d3e4daee086ee2f7",
+    "host/sim/blender/process_batch.py": "8a5c8539cce90b8734293ec61d1945415ee415dc143746c7b06435791048bf3d"
+  },
+  "report": {
+    "completed": [
+      "M5-2 passed: two starts and two task codes, four successful rendered rounds under the same configuration. All used the actual F407 Car_Step core, K230 runtime and UART contract, frozen TopFace/R37 models, and rendered task-board decode.",
+      "Round elapsed times were 177.34, 178.25, 172.19 and 171.38 seconds. The independent arbiters verified 12 external pickups and 12 external placements per round, six RAW lifts, six PROCESS deposits and retrievals, twelve carrier loads and regrips, two BUFFER layers, no footprint violation and park containment.",
+      "All three final fault controls passed: driving vision blackout, 925 ms RAW turntable dwell and removed BUFFER support. The gripper remained closed on the carried block in the missing-support case.",
+      "A bounded PROCESS close-view correction remains in force after the acknowledged lift and safe horizontal realignment. The archived witness proves three distinct qualified new clamp frames after descent before each of the six observed corrected closures.",
+      "Each of the seven final archives passed ZIP and SHA-256 checks and was exactly replayed after independent extraction. ARM release build and all four WSL test suites passed."
+    ],
+    "remaining": [
+      "Hardware-dependent M5-3 and field acceptance require the real vehicle, measured geometry and input timing, board UART logs and the radar source headers or a bidirectional capture. Main integration is pending separate approval."
+    ],
+    "decisions": [
+      "Use a fixed 130 mm/s simulated docking profile, 175 mm close release confirmation, 200/185 mm slot 1 search and aim, 190 mm slot 2 search, and 275 mm BUFFER survey. Keep board opt-ins disabled pending physical commissioning.",
+      "Keep all model weights frozen. The board image is rendered using an assumed QR side profile. The host QR decoder feeds the K230 task parser and tracker."
+    ],
+    "risks": [
+      "The minimum simulated parking margin was 2.24 mm and the minimum time margin was 1.75 seconds. Real speed without slip, field boundary geometry, actuator motion, camera frame capture age, barcode visibility, and hardware radar interoperation still require measurement."
+    ],
+    "next_steps": [
+      "At the vehicle collect RB-1 hardware facts, execute the motor-off board handshake in RB-2, and measure the loaded chassis in RB-3. Then run M5-3 in empty, single-batch and two-batch order before the ten-run scoring gate."
+    ],
+    "verification": [
+      {
+        "command": "python -B -m host.sim.blender.process_batch --render-drive --render-buffer --render-qr, four nominal cases and three fault controls",
+        "exit_code": 0,
+        "summary": "4 of 4 nominal cases and 3 of 3 injected faults passed the independent round audit.",
+        "evidence": [
+          "evidence/m5/blender-round.json"
+        ]
+      },
+      {
+        "command": "host.tools.replay on all seven extracted ZIP records; SHA-256 integrity; per-correction optical checks",
+        "exit_code": 0,
+        "summary": "Seven byte-exact replays and six lift, correction, descent and three-frame close sequences were verified.",
+        "evidence": [
+          "evidence/m5/blender-round.json"
+        ]
+      },
+      {
+        "command": "python -B tools/run.py test",
+        "exit_code": 0,
+        "summary": "576 tests passed under Ubuntu 24.04 WSL: 257 firmware, 12 frozen legacy, 135 K230, 172 host.",
+        "evidence": [
+          "evidence/m5/blender-round-traces/host-suite.log"
+        ]
+      },
+      {
+        "command": "python3 -B tools/run.py build arm",
+        "exit_code": 0,
+        "summary": "ARM GCC Release built and hashed. Text/data 111112 bytes and RAM 48184 bytes. The binary was not flashed.",
+        "evidence": [
+          "evidence/m5/blender-round-traces/close-confirmation-build.json"
+        ]
+      }
+    ]
+  }
+}

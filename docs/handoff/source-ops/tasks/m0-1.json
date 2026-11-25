@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "project_id": "f9f5f3430f774db6835f4996693126e6",
+  "id": "m0-1",
+  "title": "建仓和骨架",
+  "paths": [
+    "README.md",
+    ".gitattributes",
+    "tools",
+    "host",
+    "docs/hardware",
+    "k230/bench",
+    "evidence/m0/m0-1.json"
+  ],
+  "lane": "serial",
+  "resources": [],
+  "depends": [],
+  "acceptance": [
+    "全新克隆后 doctor 输出环境报告；run.py test 成功退出；ops.py status 健康"
+  ],
+  "branch": "ops/m0-1",
+  "state": "integrated",
+  "claimed": false,
+  "agent": "devin",
+  "session": "s-m0-1-1",
+  "revision": 5,
+  "handoff": ".ops/handoffs/m0-1/20261121T083030-e98fb580.json",
+  "updated_at": "2026-11-21T08:30:31+00:00",
+  "integrated_commit": "d63a9863c8f4a3d9227cd291adf1fff9bfb84f5c",
+  "source_commit": "768c81ccf7289b8967dd8616781065595e523a16",
+  "integration_evidence": "evidence/m0/m0-1.json"
+}

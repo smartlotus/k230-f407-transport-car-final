@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "project_id": "f9f5f3430f774db6835f4996693126e6",
+  "id": "vehicle-photo-handoff",
+  "title": "Restore original vehicle photos and record optical alignment observation",
+  "paths": [
+    "docs/hardware/FACTS.md",
+    "docs/hardware/photos",
+    "IMPORT_MANIFEST.json",
+    "tools/import_legacy.py"
+  ],
+  "lane": "parallel",
+  "resources": [],
+  "depends": [],
+  "acceptance": [
+    "Recover all 14 photos byte-for-byte and document the observed gripper/camera alignment alongside the existing 3D assets."
+  ],
+  "branch": "ops/vehicle-photo-handoff",
+  "state": "ready",
+  "claimed": false,
+  "agent": "codex",
+  "session": "codex-vehicle-photos-20261124",
+  "revision": 4,
+  "handoff": ".ops/handoffs/vehicle-photo-handoff/20261124T131529-f0a71d36.json",
+  "updated_at": "2026-11-24T13:15:51+00:00"
+}

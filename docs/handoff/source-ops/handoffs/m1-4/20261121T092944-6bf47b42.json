@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "project_id": "f9f5f3430f774db6835f4996693126e6",
+  "task": "m1-4",
+  "created_at": "2026-11-21T09:29:44+00:00",
+  "agent": "devin",
+  "session": "s-m1-4-1",
+  "branch": "ops/m1-4",
+  "head": "3c3380224bc89a86b5950c481cce50515bf7695a",
+  "state": "ready",
+  "files": {
+    "evidence/m1/m1-4.json": "8037124e49cd0cca75411288eb3678c5eb21192e18f63a1ff27bbd427822d753",
+    "firmware/core/est/localizer.c": "e0e8e7c179996e1455422b0e6120028974035aa9d63256962966c1adff4fb286",
+    "firmware/core/est/localizer.h": "7b5064197d32fe8883bea42edd7c2892e36534081108586ddb1de766f09777a1",
+    "firmware/core/est/odometry.c": "dbd8ed840697a931cce0504809f83fca70ac7c659328f4574a45b8a8d8c07466",
+    "firmware/core/est/odometry.h": "3618965417eb1ab9c5128e86193aa883acb47de820221003d681fe753635fb40",
+    "firmware/tests/c/localizer_host.c": "7773dda57105f5400c00ce4c2981cd7125b3d84276c6b4db755802bef2899b5a",
+    "firmware/tests/test_localizer.py": "227883cce6a7fa9c24c149d0eda74993dd7d4d4840cf7ddf223aa304319fc415"
+  },
+  "git_blob_oids": {
+    "evidence/m1/m1-4.json": "8d294d8f5692e0deef59cf54cfa15f74d94278f9",
+    "firmware/core/est/localizer.c": "d5d27c86901e5cfd240561b372a846432888f172",
+    "firmware/core/est/localizer.h": "70da9ff8ec83cdde0e6dfee3935d3e6a4ce675e4",
+    "firmware/core/est/odometry.c": "ff249ff87667188ba8a2feeaac1597413f5eb2f2",
+    "firmware/core/est/odometry.h": "743d7c5a29d915d8635dd3c945145877e41caef4",
+    "firmware/tests/c/localizer_host.c": "39cbc509b0229f9cdc1570a5f4e52e68383bca11",
+    "firmware/tests/test_localizer.py": "c8e16cfeb0b71c9432dbb3ebf7926dc20dd24178"
+  },
+  "scope_git_blob_oids": {
+    "evidence/m1/m1-4.json": "8d294d8f5692e0deef59cf54cfa15f74d94278f9",
+    "firmware/core/est/imu_convert.c": "56c387123140970e2e7aee7f40fce49bb0b8ac81",
+    "firmware/core/est/imu_convert.h": "aa7a1452a8e36acc267094003a9db88498cec37d",
+    "firmware/core/est/imu_sample.h": "28435efd66086e3ce4493b4308be32715bdfa148",
+    "firmware/core/est/localizer.c": "d5d27c86901e5cfd240561b372a846432888f172",
+    "firmware/core/est/localizer.h": "70da9ff8ec83cdde0e6dfee3935d3e6a4ce675e4",
+    "firmware/core/est/odometry.c": "ff249ff87667188ba8a2feeaac1597413f5eb2f2",
+    "firmware/core/est/odometry.h": "743d7c5a29d915d8635dd3c945145877e41caef4",
+    "firmware/tests/c/chassis_host.c": "2d6cde95e4e39ceb4889988e7c2707277a749804",
+    "firmware/tests/c/link_host.c": "8ec9675e4a89767fe9b257c65fc2851406bd30b6",
+    "firmware/tests/c/localizer_host.c": "39cbc509b0229f9cdc1570a5f4e52e68383bca11",
+    "firmware/tests/c/protocol_vectors_host.c": "8800fd216ded209d52daa5849be87ab374e31320",
+    "firmware/tests/c/test_yahboom.c": "430bc077ff32a30ccab1b930734e4dda8a00c1c3",
+    "firmware/tests/corepaths.py": "54eb3c385c8a42e1a0053e3a7b5de9f567c18cd2",
+    "firmware/tests/test_chassis.py": "39c849c589afd8c8a3dc790068b9fc9547322ebb",
+    "firmware/tests/test_imported_core.py": "6cd76f283935dd336f4e8cdd8f7b9b12195e9712",
+    "firmware/tests/test_localizer.py": "c8e16cfeb0b71c9432dbb3ebf7926dc20dd24178",
+    "firmware/tests/test_protocol_vectors.py": "fd285e6e342fb2732821aa49443b50e0f870888f",
+    "firmware/tests/test_vision_link.py": "59fca747401a60385f1407967a2ad306300cdd74"
+  },
+  "scope_fingerprints": {
+    "evidence/m1/m1-4.json": "8037124e49cd0cca75411288eb3678c5eb21192e18f63a1ff27bbd427822d753",
+    "firmware/core/est/imu_convert.c": "43fc63414143bbce3b3f3db0e5b9ad72b87db57a8e46ae216554c664eeaef613",
+    "firmware/core/est/imu_convert.h": "36ed2b75f2498af1459aacdf898b875ee1b83164283cdc23878bae0c0426066e",
+    "firmware/core/est/imu_sample.h": "76b04827622dc113df61b483c45ba3ba9811b6ba6e3624f77c9bdcf4ce34f3c6",
+    "firmware/core/est/localizer.c": "e0e8e7c179996e1455422b0e6120028974035aa9d63256962966c1adff4fb286",
+    "firmware/core/est/localizer.h": "7b5064197d32fe8883bea42edd7c2892e36534081108586ddb1de766f09777a1",
+    "firmware/core/est/odometry.c": "dbd8ed840697a931cce0504809f83fca70ac7c659328f4574a45b8a8d8c07466",
+    "firmware/core/est/odometry.h": "3618965417eb1ab9c5128e86193aa883acb47de820221003d681fe753635fb40",
+    "firmware/tests/c/chassis_host.c": "c83dc4ff9b92f1cd653b0b0745ae485423833aebb050e80c2479197c21ec006b",
+    "firmware/tests/c/link_host.c": "96e39dd42fe6ed716081552e4b03f87d0ef5cad08e7c230c356e8057ce7e835d",
+    "firmware/tests/c/localizer_host.c": "7773dda57105f5400c00ce4c2981cd7125b3d84276c6b4db755802bef2899b5a",
+    "firmware/tests/c/protocol_vectors_host.c": "327443da9388a33396bb3294dbd9dc20cb78d75382b39eea97bef51950598765",
+    "firmware/tests/c/test_yahboom.c": "643bcf20069a598692889c279bbf16512c3028513cf0c3a463116df3940aa9d7",
+    "firmware/tests/corepaths.py": "beeaa15159c103475978332f06142929b2aa8989de37871d035561b9028b2df4",
+    "firmware/tests/test_chassis.py": "514db82b9be0c8c3a399724b62a5ce2ae0aef78cc226bd5a65bf38e6afab4f00",
+    "firmware/tests/test_imported_core.py": "e76a0a17860c1e7120792ad5fae4d0a2e3e0b805845fb95bacf0b54cabb59da0",
+    "firmware/tests/test_localizer.py": "227883cce6a7fa9c24c149d0eda74993dd7d4d4840cf7ddf223aa304319fc415",
+    "firmware/tests/test_protocol_vectors.py": "0b5365a5cdff8aacb91828004dd6a2e09e14997709226956d384fd6824c35a24",
+    "firmware/tests/test_vision_link.py": "7911e968b509a4901ce7f5f58118e04699cf8b6149a050e791bb6de8b682637a"
+  },
+  "report": {
+    "completed": [
+      "firmware/core/est/odometry：四轮累计脉冲到车体位移增量，丢弃跳变，支持计数回绕",
+      "firmware/core/est/localizer：轮式平移加陀螺航向的预测、3x3 协方差、64 项位姿历史、有效性状态机、静止冻结和陀螺零偏估计"
+    ],
+    "remaining": [
+      "特征更新（M2-3）",
+      "噪声系数用实车数据辨识（M1-8）",
+      "亚博驱动到 Loc_Gyro 的接线在 M1-1 的周期函数里做"
+    ],
+    "decisions": [
+      "位置不确定度按行驶距离线性增长，与采样率无关",
+      "静止判定只用轮速和陀螺角速度，不用加速度计",
+      "陀螺断流时航向暂用轮式增量，同时状态报 LOST"
+    ],
+    "risks": [
+      "系数是规划里的初值"
+    ],
+    "next_steps": [
+      "M1-5 路径跟随",
+      "M1-1 把各模块接进 Car_Step"
+    ],
+    "verification": [
+      {
+        "command": "python -B tools/run.py test（macOS clang 和 Linux GCC 容器）；6 个故障注入",
+        "exit_code": 0,
+        "summary": "固件套件 31 项通过；6 个注入的故障都被发现",
+        "evidence": [
+          "evidence/m1/m1-4.json"
+        ]
+      }
+    ]
+  }
+}

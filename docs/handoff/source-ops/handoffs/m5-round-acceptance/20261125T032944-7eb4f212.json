@@ -1,0 +1,106 @@
+{
+  "schema_version": 1,
+  "project_id": "f9f5f3430f774db6835f4996693126e6",
+  "task": "m5-round-acceptance",
+  "created_at": "2026-11-25T03:29:44+00:00",
+  "agent": "codex",
+  "session": "codex-matrix-resume-20261125",
+  "branch": "ops/m5-round-acceptance",
+  "head": "7644d1ebfbca678dc801e532bebd7cf46301ce62",
+  "state": "paused",
+  "files": {
+    "docs/runbooks/RB-Blender-workcell.md": "d15a71a23673601ba776c1943c678a1de20562e5fff5929e24f5a86b1f4b750c",
+    "evidence/m5/blender-round-traces/b06-z1-task2.zip": "93d8fba80dd4b8ee7f46d4066b5454f2cdcedb2517cff6923b5cb9476687c363",
+    "evidence/m5/blender-round-traces/view-diagnostics.json": "d11d48091253bc78b55daed5e6b899718ef0d31940e7c1dd19c4343a0c6537c4",
+    "evidence/m5/blender-round.json": "f50f23a5d646b2324a68053043bdf5954def7a21ef1ba67b651b4c9f317f6775"
+  },
+  "git_blob_oids": {
+    "docs/runbooks/RB-Blender-workcell.md": "603f6d161ff284b6051ed4a7affbf05ea78a4db7",
+    "evidence/m5/blender-round-traces/b06-z1-task2.zip": "2cc53849f7c9c06eb763c988eb6646f0f6811207",
+    "evidence/m5/blender-round-traces/view-diagnostics.json": "e311680b2ff3385a799e4a606432ad1dbe5e05cf",
+    "evidence/m5/blender-round.json": "091e2b04f5d02458ee6b733bcf270edc32d228aa"
+  },
+  "scope_git_blob_oids": {
+    "docs/handoff/HANDOFF.md": "18c1afdee98e9c570a61eb30cd600765c2f4ed8f",
+    "docs/runbooks/RB-Blender-workcell.md": "603f6d161ff284b6051ed4a7affbf05ea78a4db7",
+    "evidence/m5/blender-round-traces/b03-dwell.zip": "ed2225f1705bd43b83e5a11361792c352e784cf0",
+    "evidence/m5/blender-round-traces/b03-r37.zip": "339182aa7a2d6e09d1ae45952be662485e9a97b5",
+    "evidence/m5/blender-round-traces/b03-z2-task1-ring-stop.zip": "fbd60df901a0dc2b9d00a03e232bf81a824af3b2",
+    "evidence/m5/blender-round-traces/b04-dwell.zip": "b050a1767ff43b3474396513992c353307d58b80",
+    "evidence/m5/blender-round-traces/b04-missing.zip": "dfaef3ccec412a454ea6f0d9f86c95aebf201d04",
+    "evidence/m5/blender-round-traces/b04-r37.zip": "b586889c5a825e03f2a18c0ff735b16d8c9c6db2",
+    "evidence/m5/blender-round-traces/b04-z1-task1-stop.zip": "f314bfd398a1ac57d3ba3a8a261c86aef07f0049",
+    "evidence/m5/blender-round-traces/b04-z1-task2-stop.zip": "145bec1912339405907ca1821fb66b5bbd88136a",
+    "evidence/m5/blender-round-traces/b04-z2-task1.zip": "caadc50525923532d28bf8733f0a3024ba418a21",
+    "evidence/m5/blender-round-traces/b04-z2-task2-stop.zip": "1009dd7e9086ceb57e2534c77548b34c09268590",
+    "evidence/m5/blender-round-traces/b06-z1-task2.zip": "2cc53849f7c9c06eb763c988eb6646f0f6811207",
+    "evidence/m5/blender-round-traces/view-diagnostics.json": "e311680b2ff3385a799e4a606432ad1dbe5e05cf",
+    "evidence/m5/blender-round.json": "091e2b04f5d02458ee6b733bcf270edc32d228aa",
+    "host/sim/blender/process_batch.py": "a0960c3eab7e2d2888d094934c05ecf6568b83a7",
+    "host/sim/blender/process_closed_loop.py": "8b24dffc6288a08f29aae096c354fd7617cd542f"
+  },
+  "scope_fingerprints": {
+    "docs/handoff/HANDOFF.md": "707c2bff853ca14b106c6902ce7f0b2842dade07ba12b51220ab6488c5b61d48",
+    "docs/runbooks/RB-Blender-workcell.md": "d15a71a23673601ba776c1943c678a1de20562e5fff5929e24f5a86b1f4b750c",
+    "evidence/m5/blender-round-traces/b03-dwell.zip": "fad86eddc18c8f121e9a3a10e0d2e79fd6700732bdd8519a4cc625a0c0e4c77b",
+    "evidence/m5/blender-round-traces/b03-r37.zip": "783277dc667f208ab422f4c999a14bc7bdf7c9a22e0b4c64ababda47c97d26ac",
+    "evidence/m5/blender-round-traces/b03-z2-task1-ring-stop.zip": "6e0c4fa80f31fe6e74b6f467b3a15b392fe583cc361b0a70bd0d86c3f5aff6ea",
+    "evidence/m5/blender-round-traces/b04-dwell.zip": "59a101674d18c1ff824d0e080d9295d881d6e5a1f14dce67aa29422b7a9dc03b",
+    "evidence/m5/blender-round-traces/b04-missing.zip": "5ddff3c46cff45d904786b28a39c4eadb5b2186a0b8023aaefd5ac5c7c934d04",
+    "evidence/m5/blender-round-traces/b04-r37.zip": "8a0f9cddb375aea732f2badfd44d3e0a087f76bf846f73ffa5116aa7d6fb33b7",
+    "evidence/m5/blender-round-traces/b04-z1-task1-stop.zip": "17590435099d3c09b03ef2126eaead8529023d72b1aab3f6c8409d6335ded2c4",
+    "evidence/m5/blender-round-traces/b04-z1-task2-stop.zip": "13cc5bba443ab31ef758580188df6962185e152f47d71ca92b3a7648ea40114d",
+    "evidence/m5/blender-round-traces/b04-z2-task1.zip": "ee2db17a427f0294c259cf8b5e277fecd4e91817f958780d486242895c3cad19",
+    "evidence/m5/blender-round-traces/b04-z2-task2-stop.zip": "5bc6af9da70cae1e2414fa57c787de756042221c499eb9fe161ba1cc81cf2995",
+    "evidence/m5/blender-round-traces/b06-z1-task2.zip": "93d8fba80dd4b8ee7f46d4066b5454f2cdcedb2517cff6923b5cb9476687c363",
+    "evidence/m5/blender-round-traces/view-diagnostics.json": "d11d48091253bc78b55daed5e6b899718ef0d31940e7c1dd19c4343a0c6537c4",
+    "evidence/m5/blender-round.json": "f50f23a5d646b2324a68053043bdf5954def7a21ef1ba67b651b4c9f317f6775",
+    "host/sim/blender/process_batch.py": "75e14aa330edd7857c10c44303f92a0c5bdb94f78d864982086569b1474ee5d8",
+    "host/sim/blender/process_closed_loop.py": "7ed82840e6205718424f47cc92528da4040235d707bd62dfaf4ad8120fbf04c7"
+  },
+  "report": {
+    "completed": [
+      "B04 zone 2 task 1 passed all rendered inputs, independent gates and exact replay in 173.73 seconds. All three B04 fault controls stopped safely and replayed exactly.",
+      "B06 zone 1 task 2 passed the same gates in 179.25 seconds with the alternate simulated optics and docking speed. This is 0.75 seconds within the limit.",
+      "Exact plant reconstruction identified an accurate near image and a biased higher image in both remaining scenarios. The current gripper retry can overwrite that close target when it re-raises.",
+      "The portable host patch passed all 172 WSL host tests. The branch inherits the prior firmware, frozen legacy and K230 suites from unchanged sources."
+    ],
+    "remaining": [
+      "The M5-2 common-profile matrix remains open. Both remaining starts/task combinations stopped safely in the second PROCESS retrieval. The two successful cases used different profiles."
+    ],
+    "decisions": [
+      "Preserve the 2.4 mm close gate, the fresh three-frame proof and the one optical retry. Assess a strict same-slot reacquisition followed by a locked bounded close correction."
+    ],
+    "risks": [
+      "The current shortest margin is a host fixture result. Real turntable timing, actuator feedback, side QR optics and radar remain unverified."
+    ],
+    "next_steps": [
+      "Claim the new close-confirmation task with its firmware files. Verify the safe target change, then re-run the four-plus-three matrix."
+    ],
+    "verification": [
+      {
+        "command": "Independent audit of B04 and B06 rendered recordings",
+        "exit_code": 0,
+        "summary": "Two nominal case combinations, three B04 fault cases, and exact replay for the recorded results.",
+        "evidence": [
+          "evidence/m5/blender-round.json",
+          "evidence/m5/blender-round-traces/b06-z1-task2.zip"
+        ]
+      },
+      {
+        "command": "Replay frozen TopFace on the captured B06 alignment and clamp frames",
+        "exit_code": 0,
+        "summary": "Close center estimates were 0.32 and 0.72 mm from truth. The mid-height estimates differed by 3.96 and 4.70 mm.",
+        "evidence": [
+          "evidence/m5/blender-round-traces/view-diagnostics.json"
+        ]
+      },
+      {
+        "command": "python -B tools/run.py test --suite host",
+        "exit_code": 0,
+        "summary": "172 tests passed on the portability branch, fast-forwarded into this branch without further test or firmware edits.",
+        "evidence": []
+      }
+    ]
+  }
+}

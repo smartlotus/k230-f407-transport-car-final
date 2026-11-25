@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "project_id": "f9f5f3430f774db6835f4996693126e6",
+  "task": "arm-tcp-height",
+  "created_at": "2026-11-24T13:11:13+00:00",
+  "agent": "codex",
+  "session": "codex-tcp-height-20261124",
+  "branch": "ops/arm-tcp-height",
+  "head": "88a4bef01d88c3418193320c49a3bea094fadafa",
+  "state": "ready",
+  "files": {
+    "config/vehicle.json": "6df26bc229f6090ef7b498e71dd673994931761c291da067ab66bfa010241e19",
+    "docs/hardware/FACTS.md": "d35a09c1ccf15708e271865f2b2f0fc9d02b5c454123bf8b2c636ec5724d71a7",
+    "firmware/board/config_gen.h": "47d79c82939b1cd6baafb4867394d7d0f7158517675812ca7242c145ee7cbf85",
+    "k230/app/config_gen.py": "8a9738468aec760e13249e76dd40325b3f2bca6b9856e6ed7accf2b071a4b1c8"
+  },
+  "git_blob_oids": {
+    "config/vehicle.json": "32c3a23dfb600a7785e17ebf91b99b8722515e87",
+    "docs/hardware/FACTS.md": "c16e2f560047e63a327a324ca8ffab3ae8e2b608",
+    "firmware/board/config_gen.h": "4a936aa20afcfa4822e496f881dcc65764765c7f",
+    "k230/app/config_gen.py": "2f99eb635314c8dd8273ed007239ea9ef4ff95b3"
+  },
+  "scope_git_blob_oids": {
+    "config/vehicle.json": "32c3a23dfb600a7785e17ebf91b99b8722515e87",
+    "docs/hardware/FACTS.md": "c16e2f560047e63a327a324ca8ffab3ae8e2b608",
+    "firmware/board/config_gen.h": "4a936aa20afcfa4822e496f881dcc65764765c7f",
+    "k230/app/config_gen.py": "2f99eb635314c8dd8273ed007239ea9ef4ff95b3"
+  },
+  "scope_fingerprints": {
+    "config/vehicle.json": "6df26bc229f6090ef7b498e71dd673994931761c291da067ab66bfa010241e19",
+    "docs/hardware/FACTS.md": "d35a09c1ccf15708e271865f2b2f0fc9d02b5c454123bf8b2c636ec5724d71a7",
+    "firmware/board/config_gen.h": "47d79c82939b1cd6baafb4867394d7d0f7158517675812ca7242c145ee7cbf85",
+    "k230/app/config_gen.py": "8a9738468aec760e13249e76dd40325b3f2bca6b9856e6ed7accf2b071a4b1c8"
+  },
+  "report": {
+    "completed": [
+      "Recorded the vertical distance from the camera lens centre to the closed-jaw centre as 100 mm, supplied by the user on 2026-11-24.",
+      "Regenerated the F407 header and K230 app config with the same config ID c478259b."
+    ],
+    "remaining": [
+      "Measure the horizontal projection, station work surfaces and carrier slot heights before the hardware manipulation acceptance."
+    ],
+    "decisions": [
+      "Used the hardware facts convention MEASURED with the user explicitly credited as the source and the measurement method pending."
+    ],
+    "risks": [
+      "When this config is deployed, flash the matching F407 and K230 versions together so v2 HELLO accepts the config ID."
+    ],
+    "next_steps": [
+      "Review and integrate the task branch before board use. Use the 100 mm vertical offset when computing the M5-1 camera height for each verified work surface."
+    ],
+    "verification": [
+      {
+        "command": "python -B tools/run.py gen-config --check",
+        "exit_code": 0,
+        "summary": "Both generated files are current, using c478259b and the same 21 pre-existing UNKNOWN fields.",
+        "evidence": [
+          "docs/hardware/FACTS.md",
+          "config/vehicle.json",
+          "firmware/board/config_gen.h",
+          "k230/app/config_gen.py"
+        ]
+      },
+      {
+        "command": "Read baseline/current JSON and compare the two generated config ID fields",
+        "exit_code": 0,
+        "summary": "The only hardware value changed was the vertical jaw offset from 80 to 100 mm.",
+        "evidence": [
+          "docs/hardware/FACTS.md",
+          "config/vehicle.json",
+          "firmware/board/config_gen.h",
+          "k230/app/config_gen.py"
+        ]
+      },
+      {
+        "command": "python -B tools/run.py test --suite k230",
+        "exit_code": 0,
+        "summary": "127 tests passed.",
+        "evidence": [
+          "k230/app/config_gen.py"
+        ]
+      }
+    ]
+  }
+}

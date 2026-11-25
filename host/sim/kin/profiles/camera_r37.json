@@ -1,0 +1,12 @@
+{
+ "name": "camera_r37",
+ "note": "R37 渲染相机（320×180、f=164、高 0.4 m，research/field_keypoints/evidence/r37-results.json）换算到 640×360；仅供仿真，ASSUMED",
+ "source": "ASSUMED",
+ "fx": 328.0,
+ "fy": 328.0,
+ "cx": 319.5,
+ "cy": 179.5,
+ "k1": 0.0,
+ "k2": 0.0,
+ "mount": [1.0, 0.0, 0.0, 0.0, -1.0, 0.0, 0.0, 0.0, -1.0]
+}

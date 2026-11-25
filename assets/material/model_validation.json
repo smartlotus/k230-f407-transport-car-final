@@ -1,0 +1,88 @@
+{
+  "units": "mm",
+  "source": "user-supplied engineering drawing",
+  "geometry": {
+    "top_cylinder": {
+      "diameter": 30.0,
+      "height": 8.0,
+      "z_range": [
+        52.0,
+        60.0
+      ]
+    },
+    "middle_frustum": {
+      "bottom_diameter": 50.0,
+      "top_diameter": 30.0,
+      "height": 44.0,
+      "z_range": [
+        8.0,
+        52.0
+      ]
+    },
+    "bottom_cylinder": {
+      "diameter": 50.0,
+      "height": 8.0,
+      "z_range": [
+        0.0,
+        8.0
+      ]
+    },
+    "overall_height": 60.0
+  },
+  "topology": {
+    "solid_count": 1,
+    "is_valid": true
+  },
+  "bounding_box_mm": {
+    "x": [
+      -25.04238990440653,
+      25.04238990440653
+    ],
+    "y": [
+      -25.03461945442694,
+      25.034619454426934
+    ],
+    "z": [
+      -0.0077705499795966936,
+      60.00466236998776
+    ],
+    "size": [
+      50.08477980881306,
+      50.069238908853876,
+      60.01243291996736
+    ]
+  },
+  "volume_mm3": {
+    "analytic": 77806.77805390721,
+    "cadquery_brep": 77806.77805390723,
+    "absolute_difference": 1.4551915228366852e-11
+  },
+  "step_reimport_validation": {
+    "is_valid": true,
+    "solid_count": 1,
+    "volume_mm3": 77806.77805387367
+  },
+  "stl_mesh_validation": {
+    "is_watertight": true,
+    "connected_components": 1,
+    "bounds_mm": [
+      [
+        -24.99968910217285,
+        -24.999921798706055,
+        0.0
+      ],
+      [
+        25.0,
+        24.999921798706055,
+        60.0
+      ]
+    ],
+    "volume_mm3": 77802.83501459379
+  },
+  "glb": {
+    "file": "material_block.glb",
+    "unit_convention": "meters",
+    "overall_height_m": 0.06,
+    "maximum_diameter_m": 0.05
+  }
+}

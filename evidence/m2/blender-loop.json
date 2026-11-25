@@ -1,0 +1,785 @@
+{
+  "task": "m2-4-blender",
+  "date": "2026-11-24",
+  "tested_firmware_base": "43f30d3678f38bd1ac8d37b0b475c6c5ef77d6b5",
+  "reviewed_handoff_main": "0582384403d3b6e0fb02a15037b72103c4e0cb09",
+  "config_id": "A602C499",
+  "sha256": {
+    "assets/field/field_gray_v1.blend": "b5bea8c6738bc7ebd8d57cdae34af99d1cf10b3fc782ea9c6c986e8802441e95",
+    "assets/models/field_heatmap.onnx": "adc397fb5e96472a6750c9dbf2928c0a455bcb4d27a01559383d9794ae7a73c2"
+  },
+  "environment": {
+    "host": "Ubuntu 24.04 on WSL2",
+    "python": "3.12",
+    "gcc": "13.3",
+    "blender": "5.3.0 Windows CPU Cycles",
+    "opencv": "4.13.0.92",
+    "numpy": "2.2.6",
+    "onnxruntime": "1.24.4",
+    "pillow": "12.3.0"
+  },
+  "rendering": {
+    "samples": 4,
+    "exposure_ev": -2.6,
+    "period_ms": 100,
+    "frame_age_ms": 90
+  },
+  "archive": {
+    "path": "evidence/m2/blender-loop-traces.zip",
+    "sha256": "f92d524ceb44033ba55b02134161e224cf31b39f327344ab6996d5b9b344a213",
+    "bytes": 11235234
+  },
+  "results": {
+    "z1-a01": {
+      "spec": {
+        "zone": 1,
+        "grids": [
+          3
+        ],
+        "task": "521+231+125+312",
+        "seed": 0,
+        "fault": "",
+        "configure": {},
+        "plant": {},
+        "imu": {},
+        "vision": {
+          "enabled": true,
+          "pixel_sigma": 0.0,
+          "period_ms": 100
+        },
+        "site": {},
+        "start": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "start_delay_ms": 0,
+        "stop_at_stage": null,
+        "max_ms": 400000
+      },
+      "outcome": "DONE",
+      "fault": null,
+      "stage": 7,
+      "elapsed_ms": 77640,
+      "lane_gate": true,
+      "lane_clearance_min_mm": 48.529,
+      "parking_margin_mm": -0.017,
+      "violation": false,
+      "out_ticks": 0,
+      "stop_pose": [
+        150.413,
+        147.63,
+        -0.06
+      ],
+      "rendered_frames": 700,
+      "blackout_ms": null,
+      "blackout_frames": 0,
+      "image_sha256": "99f8506863d8330da3908aef08d7258c2f320b9d14a8f99506dba8b13ebe756c",
+      "projection_max_px": 6.111147698391102e-05,
+      "accepted_visual_fixes": {
+        "pose": 326,
+        "point": 156,
+        "accepts": 482,
+        "rejected": 122,
+        "dropped": 13,
+        "edge": 0,
+        "shift_mm": 596.171
+      },
+      "max_truth_error": {
+        "max_mm": 8.088,
+        "max_deg": 0.828
+      },
+      "scored_picks": null,
+      "scored_places": null,
+      "trace_sha256": "8944a31d91b3ec86877063378b45119e50bbde83a6e0732a6e286872fc49571c",
+      "telemetry_sha256": "21bb138f53ae94ba8592d7321940f083fc5609983f87ff9896e99880923b86f2",
+      "exact_replay_steps": 8092,
+      "exact_replay_frames": 28933
+    },
+    "z1-all-a01": {
+      "spec": {
+        "zone": 1,
+        "grids": [
+          3
+        ],
+        "task": "521+231+125+312",
+        "seed": 0,
+        "fault": "",
+        "configure": {
+          "ignore_lane_clearance": false,
+          "locu.enabled_edge_kinds": 3,
+          "locu.all_kinds": true
+        },
+        "plant": {},
+        "imu": {},
+        "vision": {
+          "enabled": true,
+          "pixel_sigma": 0.0,
+          "period_ms": 100,
+          "edges": true
+        },
+        "site": {},
+        "start": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "start_delay_ms": 0,
+        "stop_at_stage": null,
+        "max_ms": 400000
+      },
+      "outcome": "DONE",
+      "fault": null,
+      "stage": 7,
+      "elapsed_ms": 76050,
+      "lane_gate": true,
+      "lane_clearance_min_mm": 47.871,
+      "parking_margin_mm": 1.817,
+      "violation": false,
+      "out_ticks": 0,
+      "stop_pose": [
+        150.323,
+        149.372,
+        -0.023
+      ],
+      "rendered_frames": 684,
+      "blackout_ms": null,
+      "blackout_frames": 0,
+      "image_sha256": "93883427dd00ee4a3933ef534c49e4f0e8b5181a9997c152fc8e2db8213e4f7b",
+      "projection_max_px": 6.111147698391102e-05,
+      "accepted_visual_fixes": {
+        "pose": 399,
+        "point": 168,
+        "accepts": 567,
+        "rejected": 83,
+        "dropped": 14,
+        "edge": 1078,
+        "shift_mm": 805.748
+      },
+      "max_truth_error": {
+        "max_mm": 6.481,
+        "max_deg": 0.414
+      },
+      "scored_picks": 12,
+      "scored_places": 12,
+      "trace_sha256": "d87c54e25754c8532e9aa5eef95c32406c851a8228495cd6b9839b525573accf",
+      "telemetry_sha256": "cb4a7bce450cdbf0379f0ee5d2f13db1de78e2884a0216351c3f41a097dce045",
+      "exact_replay_steps": 7933,
+      "exact_replay_frames": 28799
+    },
+    "z1-all-blackout-a01": {
+      "spec": {
+        "zone": 1,
+        "grids": [
+          3
+        ],
+        "task": "521+231+125+312",
+        "seed": 0,
+        "fault": "",
+        "configure": {
+          "ignore_lane_clearance": false,
+          "locu.enabled_edge_kinds": 3,
+          "locu.all_kinds": true
+        },
+        "plant": {},
+        "imu": {},
+        "vision": {
+          "enabled": true,
+          "pixel_sigma": 0.0,
+          "period_ms": 100,
+          "edges": true
+        },
+        "site": {},
+        "start": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "start_delay_ms": 0,
+        "stop_at_stage": null,
+        "max_ms": 400000
+      },
+      "outcome": "FAULT",
+      "fault": "POSE",
+      "stage": 0,
+      "elapsed_ms": 6820,
+      "lane_gate": true,
+      "lane_clearance_min_mm": 62.476,
+      "parking_margin_mm": -715.707,
+      "violation": false,
+      "out_ticks": 0,
+      "stop_pose": [
+        850.248,
+        341.036,
+        -0.095
+      ],
+      "rendered_frames": 30,
+      "blackout_ms": 6300,
+      "blackout_frames": 32,
+      "image_sha256": "ac5cee5c997b035952318a543f7d64f472dff86e9ee09d775e7f9c93188558ba",
+      "projection_max_px": 6.111147698391102e-05,
+      "accepted_visual_fixes": {
+        "pose": 5,
+        "point": 17,
+        "accepts": 22,
+        "rejected": 12,
+        "dropped": 2,
+        "edge": 50,
+        "shift_mm": 43.513
+      },
+      "max_truth_error": {
+        "max_mm": 6.481,
+        "max_deg": 0.174
+      },
+      "scored_picks": 0,
+      "scored_places": 0,
+      "trace_sha256": "f7c5ba2d5849bd031659c4aa2e6448d815c79cfb466e2c91e8734d8b961c7875",
+      "telemetry_sha256": "021b9cefd2e922aed0ad147fa87acbb569eef12df7098de31cbfdbfc6c46c771",
+      "exact_replay_steps": 1010,
+      "exact_replay_frames": 3349
+    },
+    "z1-blackout-a01": {
+      "spec": {
+        "zone": 1,
+        "grids": [
+          3
+        ],
+        "task": "521+231+125+312",
+        "seed": 0,
+        "fault": "",
+        "configure": {
+          "ignore_lane_clearance": false
+        },
+        "plant": {},
+        "imu": {},
+        "vision": {
+          "enabled": true,
+          "pixel_sigma": 0.0,
+          "period_ms": 100
+        },
+        "site": {},
+        "start": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "start_delay_ms": 0,
+        "stop_at_stage": null,
+        "max_ms": 400000
+      },
+      "outcome": "FAULT",
+      "fault": "POSE",
+      "stage": 0,
+      "elapsed_ms": 7020,
+      "lane_gate": true,
+      "lane_clearance_min_mm": null,
+      "parking_margin_mm": -329.279,
+      "violation": false,
+      "out_ticks": 0,
+      "stop_pose": [
+        431.169,
+        339.392,
+        0.076
+      ],
+      "rendered_frames": 30,
+      "blackout_ms": 6300,
+      "blackout_frames": 34,
+      "image_sha256": "13994c47ee17cbff14849f64e1bc9df90cddd48bf0e3b431187a3a6ac4221410",
+      "projection_max_px": 6.111147698391102e-05,
+      "accepted_visual_fixes": {
+        "pose": 6,
+        "point": 7,
+        "accepts": 13,
+        "rejected": 21,
+        "dropped": 2,
+        "edge": 0,
+        "shift_mm": 13.194
+      },
+      "max_truth_error": {
+        "max_mm": 2.943,
+        "max_deg": 0.203
+      },
+      "scored_picks": 0,
+      "scored_places": 0,
+      "trace_sha256": "e03a15069c067cf3e1bca3f1ca139febc38d3c33f58e7e9130f7f0fd999c2db1",
+      "telemetry_sha256": "986c894620b102d6ac2a3ed184d44a6d79f04ac5efd729565e13bd4825f34b7b",
+      "exact_replay_steps": 1030,
+      "exact_replay_frames": 3408
+    },
+    "z1-edges-a01": {
+      "spec": {
+        "zone": 1,
+        "grids": [
+          3
+        ],
+        "task": "521+231+125+312",
+        "seed": 0,
+        "fault": "",
+        "configure": {
+          "ignore_lane_clearance": false,
+          "locu.enabled_edge_kinds": 3
+        },
+        "plant": {},
+        "imu": {},
+        "vision": {
+          "enabled": true,
+          "pixel_sigma": 0.0,
+          "period_ms": 100,
+          "edges": true
+        },
+        "site": {},
+        "start": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "start_delay_ms": 0,
+        "stop_at_stage": null,
+        "max_ms": 400000
+      },
+      "outcome": "FAULT",
+      "fault": "POSE",
+      "stage": 3,
+      "elapsed_ms": 35030,
+      "lane_gate": true,
+      "lane_clearance_min_mm": 50.142,
+      "parking_margin_mm": -2017.5,
+      "violation": false,
+      "out_ticks": 0,
+      "stop_pose": [
+        1201.157,
+        1883.637,
+        89.92
+      ],
+      "rendered_frames": 318,
+      "blackout_ms": null,
+      "blackout_frames": 0,
+      "image_sha256": "622bfbbcb0f2575ca8c5e29e34970ecb7241e7c15fd883a7d1ef3bcb0b975a02",
+      "projection_max_px": 6.111147698391102e-05,
+      "accepted_visual_fixes": {
+        "pose": 138,
+        "point": 81,
+        "accepts": 219,
+        "rejected": 88,
+        "dropped": 6,
+        "edge": 478,
+        "shift_mm": 287.329
+      },
+      "max_truth_error": {
+        "max_mm": 6.481,
+        "max_deg": 0.226
+      },
+      "scored_picks": 6,
+      "scored_places": 3,
+      "trace_sha256": "e323b0ac7c86e740b2a2edd41c52f495dfba2219069b0a362ae57679591e4964",
+      "telemetry_sha256": "6d0c03f997ee811a071361cc1a1a9fb5ffeea5271964510376ba5d2c0431fb69",
+      "exact_replay_steps": 3831,
+      "exact_replay_frames": 13685
+    },
+    "z1-gate-a01": {
+      "spec": {
+        "zone": 1,
+        "grids": [
+          3
+        ],
+        "task": "521+231+125+312",
+        "seed": 0,
+        "fault": "",
+        "configure": {
+          "ignore_lane_clearance": false
+        },
+        "plant": {},
+        "imu": {},
+        "vision": {
+          "enabled": true,
+          "pixel_sigma": 0.0,
+          "period_ms": 100
+        },
+        "site": {},
+        "start": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "start_delay_ms": 0,
+        "stop_at_stage": null,
+        "max_ms": 400000
+      },
+      "outcome": "FAULT",
+      "fault": "POSE",
+      "stage": 1,
+      "elapsed_ms": 22910,
+      "lane_gate": true,
+      "lane_clearance_min_mm": 49.151,
+      "parking_margin_mm": -1062.442,
+      "violation": false,
+      "out_ticks": 0,
+      "stop_pose": [
+        1198.758,
+        342.812,
+        -90.17
+      ],
+      "rendered_frames": 223,
+      "blackout_ms": null,
+      "blackout_frames": 0,
+      "image_sha256": "d6a0397374715b4a23daea4d4c75e438b8cf13680d3c3fccb2874f6fb1d79524",
+      "projection_max_px": 6.111147698391102e-05,
+      "accepted_visual_fixes": {
+        "pose": 94,
+        "point": 68,
+        "accepts": 162,
+        "rejected": 23,
+        "dropped": 2,
+        "edge": 0,
+        "shift_mm": 185.751
+      },
+      "max_truth_error": {
+        "max_mm": 8.064,
+        "max_deg": 0.475
+      },
+      "scored_picks": 0,
+      "scored_places": 0,
+      "trace_sha256": "5eeaf40c5e84737f3048c4e9a24c2726e1e5e1c4b8303bc0176c4bade7934ec7",
+      "telemetry_sha256": "e4e2832f37b237ec8ec0f822561903dca7f9a7920d73bd6bde03720d515d662e",
+      "exact_replay_steps": 2619,
+      "exact_replay_frames": 8718
+    },
+    "z2-all-a01": {
+      "spec": {
+        "zone": 2,
+        "grids": [
+          3
+        ],
+        "task": "521+231+125+312",
+        "seed": 0,
+        "fault": "",
+        "configure": {
+          "ignore_lane_clearance": false,
+          "locu.enabled_edge_kinds": 3,
+          "locu.all_kinds": true
+        },
+        "plant": {},
+        "imu": {},
+        "vision": {
+          "enabled": true,
+          "pixel_sigma": 0.0,
+          "period_ms": 100,
+          "edges": true
+        },
+        "site": {},
+        "start": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "start_delay_ms": 0,
+        "stop_at_stage": null,
+        "max_ms": 400000
+      },
+      "outcome": "DONE",
+      "fault": null,
+      "stage": 7,
+      "elapsed_ms": 70140,
+      "lane_gate": true,
+      "lane_clearance_min_mm": 48.915,
+      "parking_margin_mm": 1.358,
+      "violation": false,
+      "out_ticks": 0,
+      "stop_pose": [
+        150.197,
+        2250.96,
+        -0.075
+      ],
+      "rendered_frames": 623,
+      "blackout_ms": null,
+      "blackout_frames": 0,
+      "image_sha256": "1375641ea460a1c6750e9630e4263015b4d3b04bd689431a09e2273176555890",
+      "projection_max_px": 0.00012010239786664144,
+      "accepted_visual_fixes": {
+        "pose": 378,
+        "point": 128,
+        "accepts": 506,
+        "rejected": 84,
+        "dropped": 14,
+        "edge": 972,
+        "shift_mm": 729.086
+      },
+      "max_truth_error": {
+        "max_mm": 5.967,
+        "max_deg": 0.349
+      },
+      "scored_picks": 12,
+      "scored_places": 12,
+      "trace_sha256": "5dc3e5444600643943a76f6ac0d08796148230bddd4127d92bdad8adc92ca44b",
+      "telemetry_sha256": "fe0d2249fe9c56650f2efb8d8d7d43598a4d41156d1222a859b4a699b5e09d9f",
+      "exact_replay_steps": 7341,
+      "exact_replay_frames": 26808
+    },
+    "z2-edges-a01": {
+      "spec": {
+        "zone": 2,
+        "grids": [
+          3
+        ],
+        "task": "521+231+125+312",
+        "seed": 0,
+        "fault": "",
+        "configure": {
+          "ignore_lane_clearance": false,
+          "locu.enabled_edge_kinds": 3
+        },
+        "plant": {},
+        "imu": {},
+        "vision": {
+          "enabled": true,
+          "pixel_sigma": 0.0,
+          "period_ms": 100,
+          "edges": true
+        },
+        "site": {},
+        "start": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "start_delay_ms": 0,
+        "stop_at_stage": null,
+        "max_ms": 400000
+      },
+      "outcome": "FAULT",
+      "fault": "POSE",
+      "stage": 3,
+      "elapsed_ms": 28850,
+      "lane_gate": true,
+      "lane_clearance_min_mm": 50.058,
+      "parking_margin_mm": -1106.469,
+      "violation": false,
+      "out_ticks": 0,
+      "stop_pose": [
+        1200.539,
+        1884.996,
+        89.958
+      ],
+      "rendered_frames": 256,
+      "blackout_ms": null,
+      "blackout_frames": 0,
+      "image_sha256": "8aeb645016fc1d8cce81a60d77dac6b4f57d403397a9eef597fbebba87e3c974",
+      "projection_max_px": 0.00012010239786664144,
+      "accepted_visual_fixes": {
+        "pose": 105,
+        "point": 60,
+        "accepts": 165,
+        "rejected": 79,
+        "dropped": 6,
+        "edge": 353,
+        "shift_mm": 206.115
+      },
+      "max_truth_error": {
+        "max_mm": 5.192,
+        "max_deg": 0.212
+      },
+      "scored_picks": 6,
+      "scored_places": 3,
+      "trace_sha256": "f525a9272ab1a3183cea19d3769f86b84c8f0a14153c2dd66d89811e8eec1145",
+      "telemetry_sha256": "560a49d7c3e83882ac8309dbbff642cec6ff9a15b96da9edd6fa8ce815e14ae9",
+      "exact_replay_steps": 3212,
+      "exact_replay_frames": 11583
+    },
+    "z2-gate-a01": {
+      "spec": {
+        "zone": 2,
+        "grids": [
+          3
+        ],
+        "task": "521+231+125+312",
+        "seed": 0,
+        "fault": "",
+        "configure": {
+          "ignore_lane_clearance": false
+        },
+        "plant": {},
+        "imu": {},
+        "vision": {
+          "enabled": true,
+          "pixel_sigma": 0.0,
+          "period_ms": 100
+        },
+        "site": {},
+        "start": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "start_delay_ms": 0,
+        "stop_at_stage": null,
+        "max_ms": 400000
+      },
+      "outcome": "FAULT",
+      "fault": "POSE",
+      "stage": 1,
+      "elapsed_ms": 17060,
+      "lane_gate": true,
+      "lane_clearance_min_mm": 50.132,
+      "parking_margin_mm": -2167.296,
+      "violation": false,
+      "out_ticks": 0,
+      "stop_pose": [
+        1200.12,
+        342.847,
+        -90.102
+      ],
+      "rendered_frames": 165,
+      "blackout_ms": null,
+      "blackout_frames": 0,
+      "image_sha256": "4c0cc6fed776742b5db67cf71fb7d875837352b959d692c63a799d9dc1e1c11b",
+      "projection_max_px": 0.00012010239786664144,
+      "accepted_visual_fixes": {
+        "pose": 63,
+        "point": 43,
+        "accepts": 106,
+        "rejected": 24,
+        "dropped": 2,
+        "edge": 0,
+        "shift_mm": 107.827
+      },
+      "max_truth_error": {
+        "max_mm": 4.962,
+        "max_deg": 0.39
+      },
+      "scored_picks": 0,
+      "scored_places": 0,
+      "trace_sha256": "36a6e892f08681296fafdbcad1808699feee5085e060a33711e5a461ae990ff3",
+      "telemetry_sha256": "5fe5bc338bcf13fd376c8d171e23a079078dcdb5dc3d5c08e9d5fdc939ffbf06",
+      "exact_replay_steps": 2033,
+      "exact_replay_frames": 6780
+    },
+    "z2-open-a01": {
+      "spec": {
+        "zone": 2,
+        "grids": [
+          3
+        ],
+        "task": "521+231+125+312",
+        "seed": 0,
+        "fault": "",
+        "configure": {
+          "ignore_lane_clearance": true
+        },
+        "plant": {},
+        "imu": {},
+        "vision": {
+          "enabled": true,
+          "pixel_sigma": 0.0,
+          "period_ms": 100,
+          "edges": false
+        },
+        "site": {},
+        "start": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "start_delay_ms": 0,
+        "stop_at_stage": null,
+        "max_ms": 400000
+      },
+      "outcome": "DONE",
+      "fault": null,
+      "stage": 7,
+      "elapsed_ms": 71940,
+      "lane_gate": false,
+      "lane_clearance_min_mm": 48.646,
+      "parking_margin_mm": -0.986,
+      "violation": false,
+      "out_ticks": 0,
+      "stop_pose": [
+        151.213,
+        2252.848,
+        -0.262
+      ],
+      "rendered_frames": 642,
+      "blackout_ms": null,
+      "blackout_frames": 0,
+      "image_sha256": "75be55c520c96f6accf24592686f30ff65ab909a747b326e1eba89ff4c73d737",
+      "projection_max_px": 0.00012010239786664144,
+      "accepted_visual_fixes": {
+        "pose": 287,
+        "point": 138,
+        "accepts": 425,
+        "rejected": 122,
+        "dropped": 12,
+        "edge": 0,
+        "shift_mm": 517.894
+      },
+      "max_truth_error": {
+        "max_mm": 6.25,
+        "max_deg": 0.582
+      },
+      "scored_picks": 12,
+      "scored_places": 12,
+      "trace_sha256": "6a249b26d736adf897db465c98a783cbbadc2e0170628a44bcd0ed22d2c98696",
+      "telemetry_sha256": "441fde1186b731fc5dcc4f34a7f77218acf313241dabd165bd0c548b94a124bf",
+      "exact_replay_steps": 7521,
+      "exact_replay_frames": 27040
+    }
+  },
+  "synthetic_point_controls": {
+    "oracle-1": {
+      "outcome": "FAULT",
+      "elapsed_ms": 35190,
+      "violation": false,
+      "trace_sha256": "21f99dbe4a4e09bd2033e3709ea57578c8b9e76e8e2f3a76df28b7424589ad3d"
+    },
+    "oracle-2": {
+      "outcome": "FAULT",
+      "elapsed_ms": 29340,
+      "violation": false,
+      "trace_sha256": "23d6f814a85f43d2282623d09526225220f2765369297cd2cf24f01581293a0b"
+    },
+    "oracle-all-1": {
+      "outcome": "DONE",
+      "elapsed_ms": 76470,
+      "violation": false,
+      "trace_sha256": "e09a9ff9975e9a55a8c5c584496b0c683f979bdf9d707f163c43de9cffbfdc66"
+    },
+    "oracle-all-2": {
+      "outcome": "DONE",
+      "elapsed_ms": 70580,
+      "violation": false,
+      "trace_sha256": "89a6c9e5b28ceaaf797786afacbd3846628333d74a676cbddad9219321e6a35e"
+    }
+  },
+  "verification": {
+    "targeted_blender_tests": {
+      "passed": 3
+    },
+    "firmware": {
+      "passed": 252
+    },
+    "firmware_legacy": {
+      "passed": 12
+    },
+    "k230": {
+      "passed": 127
+    },
+    "host": {
+      "passed": 152,
+      "total": 155,
+      "baseline_failures_reproduced_at": "0582384",
+      "failures": [
+        "test_camera_calib.IntrinsicCalibTests.test_intrinsics_640x360",
+        "test_camera_calib.IntrinsicCalibTests.test_intrinsics_1280x720_scaled",
+        "test_kin_core.PlantImuTests.test_default_step_sequence_unchanged"
+      ]
+    },
+    "config_current": true,
+    "imported_asset_hashes_verified": true
+  },
+  "limits": [
+    "RGB edge classification and all-landmark selection are host experiments for the frozen Blender field and have no board or real-camera validation.",
+    "Arm, QR, workcell detector and radar use host fixtures. Training obstacles are hidden and grid 3 is represented only by the host route selection.",
+    "R37 float ONNX uses the production Python decoder and v2 protocol. Board KPU execution is not part of this test.",
+    "The two gate-off cases are diagnostic. Both have a negative final parking margin.",
+    "This verifies rendered driving feedback for the two nominal starts with the experiment flags. It does not verify M5-2 manipulation or a four-round final gate."
+  ]
+}

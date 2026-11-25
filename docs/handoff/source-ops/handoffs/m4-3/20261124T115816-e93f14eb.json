@@ -1,0 +1,205 @@
+{
+  "schema_version": 1,
+  "project_id": "f9f5f3430f774db6835f4996693126e6",
+  "task": "m4-3",
+  "created_at": "2026-11-24T11:58:16+00:00",
+  "agent": "sidekick",
+  "session": "m4-3-sidekick",
+  "branch": "ops/m4-3",
+  "head": "743b98f168a08d68daf38b001b4ec296f737973c",
+  "state": "ready",
+  "files": {
+    "config/mission.json": "5a29a97c4d746603c76b0f33bbd14eb7cc1189dbd7676074a9cc00c66f7e6999",
+    "docs/contracts/aligner.md": "8a5a4e300ecf9a202e2f8d8003e50f75635b9d93099b5386da82d5b9f60587fc",
+    "docs/plan/07-revisions.md": "b1983af10982f722550d4f4ad7957ece1cf0dfbd53614e8f269d39eb7d957aaa",
+    "evidence/m4/m4-3.json": "0ec57b25df5d1a7b39b4bd0403352a4d1a949bce7bea9872154cf387065d8936",
+    "evidence/m4/m4-3/audit_nominal.json": "842cd90303b4c965f6a14759f0fdae9c7e56bb79961b4d3655a9e2a20b6fb89e",
+    "firmware/board/car_config.c": "51aa67d05181283dd3287a68a281c60d828d46d4be6c516e0ab00ae0cb1fed5a",
+    "firmware/board/config_gen.h": "8d46f1a7d5d07683114852886900f8a0dfdc5289730fa163b108357794b74a5c",
+    "firmware/core/app/car.h": "8bbe862a76c657ce4cca0bed25867c7b1cefd2b962df7ec566f783d7f9c7153b",
+    "firmware/core/manip/aligner.c": "77b08c8f2d300f1238046356c25a1ce2a5656178818c4d7dd7ba256cd46d7339",
+    "firmware/core/manip/aligner.h": "207bc477f4a0386b0b33a85d04a3de73cf8e3cc7b824993e95fcbc7b7cf0afa2",
+    "firmware/host/host_car.c": "ee4c1322a014f9e1516abac53903eaeb4f0747b923dba8b0424ab664d3a7058f",
+    "firmware/port/stm32/CMakeLists.txt": "49360f9b63ae4b184e871bfe1fefbb7ec44f82c3cc7c971bf15f4be54bad1b7a",
+    "firmware/tests/c/aligner_host.c": "4e743aa42ba78fe2624d769684ddd6302114629fcd49e42eff4a9c278440aaa4",
+    "firmware/tests/test_aligner.py": "bece7abf091b7074628d71e6a12758c3605e5a3138fc2c983558f0f6d24782aa",
+    "host/ref/aligner.py": "20e367fae079cd0d40296d0d1ae5801dac8f650c804ff6605fdf5952e4aa1b0e",
+    "host/sim/kin/binding.py": "381c933ec7dd9f52f0739b62f55451e72281cb1a03df8edbddd9ba6d23b3dd3c",
+    "k230/app/config_gen.py": "7c68cb681b8c08f954c83c56ac563fda4473bfa217083a0f2bc129c2f9458b4f"
+  },
+  "git_blob_oids": {
+    "config/mission.json": "4b8e0ae429d69aef7b00d2a4bcb786cd770c4ad4",
+    "docs/contracts/aligner.md": "a63fe3786fc4fc45ae5c9c15059a7170851258a4",
+    "docs/plan/07-revisions.md": "dddb92820abef77f89cb2159c4273d5fd5abb1e0",
+    "evidence/m4/m4-3.json": "b82b4d74765206e42e7f724f0b541b37f2fab107",
+    "evidence/m4/m4-3/audit_nominal.json": "d686095b7ed92df0a0f27c315cadc0d9a792d02f",
+    "firmware/board/car_config.c": "da4984e03e15b71c717eda52a4cf409904f8ffd8",
+    "firmware/board/config_gen.h": "a0328b75da0a1f4f7bcac72a78fe11b7cfa9054a",
+    "firmware/core/app/car.h": "407083969992e878c6db235121db5633d3c220d6",
+    "firmware/core/manip/aligner.c": "cbb6a18e5e56065a22e6d72736ab125c55b21993",
+    "firmware/core/manip/aligner.h": "66f94bb068f4a3e90cbc118bb572eafc9c9b91ba",
+    "firmware/host/host_car.c": "628bf1409e01d805f1e6c06a83efa98bdc3e03e9",
+    "firmware/port/stm32/CMakeLists.txt": "f3d833b45de673920ce4ac9997cea529a320ae03",
+    "firmware/tests/c/aligner_host.c": "e7dd9e3e27052597f018c81bb661f7cc4df62657",
+    "firmware/tests/test_aligner.py": "2b32b1436b440076846f202b9181f0ecd5b8f526",
+    "host/ref/aligner.py": "504d4df1754d70b1824c8fe33f582d29d3875cf0",
+    "host/sim/kin/binding.py": "46b86d3ddec9f790ba2cb335f951911ff5b722cf",
+    "k230/app/config_gen.py": "f839067a181f71f068351666185cd202909f7c37"
+  },
+  "scope_git_blob_oids": {
+    "AGENTS.md": "2fffa51b48747dd36091b01c9733776b17a6320c",
+    "config/mission.json": "4b8e0ae429d69aef7b00d2a4bcb786cd770c4ad4",
+    "docs/contracts/aligner.md": "a63fe3786fc4fc45ae5c9c15059a7170851258a4",
+    "docs/plan/07-revisions.md": "dddb92820abef77f89cb2159c4273d5fd5abb1e0",
+    "evidence/m4/m4-2.json": "9334052cf568f0c7a19152dd583807307309d196",
+    "evidence/m4/m4-2/audit_baseline_d2b1e8c.json": "d686095b7ed92df0a0f27c315cadc0d9a792d02f",
+    "evidence/m4/m4-2/audit_nominal.json": "d686095b7ed92df0a0f27c315cadc0d9a792d02f",
+    "evidence/m4/m4-3.json": "b82b4d74765206e42e7f724f0b541b37f2fab107",
+    "evidence/m4/m4-3/audit_nominal.json": "d686095b7ed92df0a0f27c315cadc0d9a792d02f",
+    "firmware/board/car_config.c": "da4984e03e15b71c717eda52a4cf409904f8ffd8",
+    "firmware/board/config_gen.h": "a0328b75da0a1f4f7bcac72a78fe11b7cfa9054a",
+    "firmware/core/app/car.h": "407083969992e878c6db235121db5633d3c220d6",
+    "firmware/core/manip/aligner.c": "cbb6a18e5e56065a22e6d72736ab125c55b21993",
+    "firmware/core/manip/aligner.h": "66f94bb068f4a3e90cbc118bb572eafc9c9b91ba",
+    "firmware/host/host_car.c": "628bf1409e01d805f1e6c06a83efa98bdc3e03e9",
+    "firmware/port/stm32/CMakeLists.txt": "f3d833b45de673920ce4ac9997cea529a320ae03",
+    "firmware/tests/c/aligner_host.c": "e7dd9e3e27052597f018c81bb661f7cc4df62657",
+    "firmware/tests/test_aligner.py": "2b32b1436b440076846f202b9181f0ecd5b8f526",
+    "host/ref/aligner.py": "504d4df1754d70b1824c8fe33f582d29d3875cf0",
+    "host/sim/kin/binding.py": "46b86d3ddec9f790ba2cb335f951911ff5b722cf",
+    "k230/app/config_gen.py": "f839067a181f71f068351666185cd202909f7c37"
+  },
+  "scope_fingerprints": {
+    "AGENTS.md": "a823579eabcef53ef845ba4ce604d89651d2f03b2133409ad55838a2829fc824",
+    "config/mission.json": "5a29a97c4d746603c76b0f33bbd14eb7cc1189dbd7676074a9cc00c66f7e6999",
+    "docs/contracts/aligner.md": "8a5a4e300ecf9a202e2f8d8003e50f75635b9d93099b5386da82d5b9f60587fc",
+    "docs/plan/07-revisions.md": "b1983af10982f722550d4f4ad7957ece1cf0dfbd53614e8f269d39eb7d957aaa",
+    "evidence/m4/m4-2.json": "6bc17cab8bc799d96d4ecd582cd0e8555a17509b5e90e5dc66e713d7ef6a2398",
+    "evidence/m4/m4-2/audit_baseline_d2b1e8c.json": "842cd90303b4c965f6a14759f0fdae9c7e56bb79961b4d3655a9e2a20b6fb89e",
+    "evidence/m4/m4-2/audit_nominal.json": "842cd90303b4c965f6a14759f0fdae9c7e56bb79961b4d3655a9e2a20b6fb89e",
+    "evidence/m4/m4-3.json": "0ec57b25df5d1a7b39b4bd0403352a4d1a949bce7bea9872154cf387065d8936",
+    "evidence/m4/m4-3/audit_nominal.json": "842cd90303b4c965f6a14759f0fdae9c7e56bb79961b4d3655a9e2a20b6fb89e",
+    "firmware/board/car_config.c": "51aa67d05181283dd3287a68a281c60d828d46d4be6c516e0ab00ae0cb1fed5a",
+    "firmware/board/config_gen.h": "8d46f1a7d5d07683114852886900f8a0dfdc5289730fa163b108357794b74a5c",
+    "firmware/core/app/car.h": "8bbe862a76c657ce4cca0bed25867c7b1cefd2b962df7ec566f783d7f9c7153b",
+    "firmware/core/manip/aligner.c": "77b08c8f2d300f1238046356c25a1ce2a5656178818c4d7dd7ba256cd46d7339",
+    "firmware/core/manip/aligner.h": "207bc477f4a0386b0b33a85d04a3de73cf8e3cc7b824993e95fcbc7b7cf0afa2",
+    "firmware/host/host_car.c": "ee4c1322a014f9e1516abac53903eaeb4f0747b923dba8b0424ab664d3a7058f",
+    "firmware/port/stm32/CMakeLists.txt": "49360f9b63ae4b184e871bfe1fefbb7ec44f82c3cc7c971bf15f4be54bad1b7a",
+    "firmware/tests/c/aligner_host.c": "4e743aa42ba78fe2624d769684ddd6302114629fcd49e42eff4a9c278440aaa4",
+    "firmware/tests/test_aligner.py": "bece7abf091b7074628d71e6a12758c3605e5a3138fc2c983558f0f6d24782aa",
+    "host/ref/aligner.py": "20e367fae079cd0d40296d0d1ae5801dac8f650c804ff6605fdf5952e4aa1b0e",
+    "host/sim/kin/binding.py": "381c933ec7dd9f52f0739b62f55451e72281cb1a03df8edbddd9ba6d23b3dd3c",
+    "k230/app/config_gen.py": "7c68cb681b8c08f954c83c56ac563fda4473bfa217083a0f2bc129c2f9458b4f"
+  },
+  "report": {
+    "completed": [
+      "docs/contracts/aligner.md written from brief contract text",
+      "firmware/core/manip/aligner.{h,c}: pure per-cycle evidence module, single-precision no-HAL no-dynamic-mem; usability gate -> Cam_PixelToBody -> Arm_Solve -> Arm_TcpPixel error -> distinct-frame streak with tol/age/jump/stable/moving gates -> AlignResult",
+      "host/ref/aligner.py independent double-precision reference (dict API mirroring C)",
+      "firmware/tests/c/aligner_host.c stdin/stdout binary fixture + host/sim/kin binding sources updated",
+      "mission.json manip group: align_tol_px=2.5, align_frames=3, obs_max_age_ms=175, align_max_step_px=40 (all ASSUMED); CarConfig.align + manip.* host configure keys; config_id 3777f6d4->a602c499 (178->182)",
+      "07-revisions.md section 16 (G-01 module-only/M5-1 wiring, G-02 Blender bench deferred, G-03 plane_z/grip_lift are caller-supplied hardware facts)",
+      "firmware/tests/test_aligner.py 10 tests: differential over 2000 sequences (1500 uniform-random + 500 guided good-frame-biased, 16844 cycles, 0 field mismatches) + 9 manual cases",
+      "guided batch added after mutations c/e/f initially escaped uniform random data (good frames ~never occur); covers dup frame_ids, stale/invalid/simulated obs, boundary unreachable, neighbor jumps",
+      "mutations a-f all caught and reverted (a,b,d differential; c differential+manual both impls; e,f manual)",
+      "six nominal trace_sha256 identical to a4e3cf8 baseline, elapsed_ms identical"
+    ],
+    "remaining": [
+      "lead integrates to main and finishes OPS task",
+      "M5-1 wires the aligner into the mission state machine (re-aim loop, chassis micro-move, onboard magazine)",
+      "Blender workcell bench deferred until environment available",
+      "plane_z_mm / grip_lift_mm per-station values still UNKNOWN - caller supplies until hardware facts table exists"
+    ],
+    "decisions": [
+      "TOO_CLOSE manual case uses tcp_lat_mm=8 geom: nominal lat=0 makes rho^2<=lat^2 measure-zero and fp noise flips it to SLIDE_SHORT",
+      "jump reference = last distinct frame_id's pixel; last_* updates on every new frame_id even when the frame fails good/stable ('last counted' read as last processed)",
+      "mutation a injected as view height from task->grip_lift_mm (only non-feedback height in inputs)",
+      "calibration-bias test starts off-pose so re-aims change the view; slide-only corrections converge in one step since view is unchanged",
+      "Aligner_Step/Reset compiled but GC'd from ARM ELF (unreferenced until M5-1); size delta is CarConfig.align plumbing only",
+      "Xcode license shim still broken: PATH shim to CommandLineTools clang+SDK for all C builds (env-only)"
+    ],
+    "risks": [
+      "aligner untested against real camera/arm (synthetic obs only, per brief); Blender bench pending",
+      "streak semantics assume obs frame_id is monotonic per camera; wraparound behaviour inherits uint32 semantics"
+    ],
+    "verification": [
+      {
+        "command": "python -B tools/run.py test --suite firmware (macOS)",
+        "exit_code": 0,
+        "summary": "252 tests OK (191.5s) ALL SUITES PASSED; +10 test_aligner (reachable test refined post-run, re-verified 10/10 standalone)",
+        "evidence": [
+          "evidence/m4/m4-3.json"
+        ]
+      },
+      {
+        "command": "python -B tools/run.py test --suite host (macOS)",
+        "exit_code": 0,
+        "summary": "150 tests OK +2 dep skips (169.9s)",
+        "evidence": [
+          "evidence/m4/m4-3.json"
+        ]
+      },
+      {
+        "command": "python -B tools/run.py test --suite k230 (macOS)",
+        "exit_code": 0,
+        "summary": "107 tests OK +2 dep skips",
+        "evidence": [
+          "evidence/m4/m4-3.json"
+        ]
+      },
+      {
+        "command": "python -B tools/run.py test --suite firmware-legacy (macOS)",
+        "exit_code": 0,
+        "summary": "ALL SUITES PASSED (12)",
+        "evidence": [
+          "evidence/m4/m4-3.json"
+        ]
+      },
+      {
+        "command": "docker python:3.11-slim-bookworm+gcc: test --suite firmware && --suite host",
+        "exit_code": 0,
+        "summary": "Linux GCC: firmware 252 OK (190.0s), host 150 OK +2 skips (170.3s), ALL SUITES PASSED",
+        "evidence": [
+          "evidence/m4/m4-3.json"
+        ]
+      },
+      {
+        "command": "python -B tools/run.py gen-config --check",
+        "exit_code": 0,
+        "summary": "clean, config_id a602c499, 182 values, 21 UNKNOWN",
+        "evidence": [
+          "evidence/m4/m4-3.json"
+        ]
+      },
+      {
+        "command": "python -B tools/import_legacy.py --verify",
+        "exit_code": 0,
+        "summary": "errors[]",
+        "evidence": [
+          "evidence/m4/m4-3.json"
+        ]
+      },
+      {
+        "command": "python -B tools/run.py build arm",
+        "exit_code": 0,
+        "summary": "Release: FLASH 98712 (+32 vs 98680), RAM 44592 (+32 vs 44560); text 98168 data 544 bss 44048; Aligner/ArmKin symbols GC'd (unreferenced until M5-1)",
+        "evidence": [
+          "evidence/m4/m4-3.json"
+        ]
+      },
+      {
+        "command": "sim audit six nominal vs a4e3cf8 baseline hashes",
+        "exit_code": 0,
+        "summary": "all 6 trace_sha256 identical, elapsed_ms identical",
+        "evidence": [
+          "evidence/m4/m4-3/audit_nominal.json"
+        ]
+      }
+    ],
+    "next_steps": [
+      "lead review + integrate + finish",
+      "M5-1 consumes Aligner in mission state machine"
+    ]
+  }
+}

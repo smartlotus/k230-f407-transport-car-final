@@ -1,0 +1,871 @@
+{
+  "schema_version": 1,
+  "date": "2026-11-21",
+  "source_paths": "Paths relative to the Windows K230 project hub before packaging.",
+  "files": [
+    {
+      "path": "00_START_HERE.md",
+      "bytes": 2295,
+      "sha256": "76d10d6116a2c8d97cf310739b44d3a829af336fbc6b9ffdbae6a4e989ada2c4",
+      "source": "Handoff note prepared on 2026-11-21"
+    },
+    {
+      "path": "01_MESSAGE_TO_DEVIN.md",
+      "bytes": 2390,
+      "sha256": "aa9e88914301f81a6b4df86ae02cb0f71f13216b1bad746cb31b8d33dd717aa7",
+      "source": "Handoff note prepared on 2026-11-21"
+    },
+    {
+      "path": "02_VEHICLE_GEOMETRY.md",
+      "bytes": 3836,
+      "sha256": "6241a93bc9c665c362e6da581a10bb2c1bc48b7e632e132a3ea2790b7e66f8fc",
+      "source": "Handoff note prepared on 2026-11-21"
+    },
+    {
+      "path": "03_vehicle/car_photos/IMG_20261118_210201.jpg",
+      "bytes": 2613922,
+      "sha256": "fc38c4a7dcbc671503390025b7ae308dafb352456ee1344e2182f1e7bd155aaf",
+      "source": "models/carphoto/IMG_20261118_210201.jpg"
+    },
+    {
+      "path": "03_vehicle/car_photos/IMG_20261118_210205.jpg",
+      "bytes": 2525226,
+      "sha256": "c3074efd74b9c22731bd7d690da49ff13401ca22df091bbf8cd85b1d203b7a99",
+      "source": "models/carphoto/IMG_20261118_210205.jpg"
+    },
+    {
+      "path": "03_vehicle/car_photos/IMG_20261118_210209.jpg",
+      "bytes": 2489041,
+      "sha256": "624d41bd6d3a8e62647576ff6f09236e070f52792196537adc1ccd7057b5f8c6",
+      "source": "models/carphoto/IMG_20261118_210209.jpg"
+    },
+    {
+      "path": "03_vehicle/car_photos/IMG_20261118_210212.jpg",
+      "bytes": 2639644,
+      "sha256": "cb1284db7eda21a70653fa4c5f802588b792e31daddcf86c73f0b60dac53e0e3",
+      "source": "models/carphoto/IMG_20261118_210212.jpg"
+    },
+    {
+      "path": "03_vehicle/car_photos/IMG_20261118_210217.jpg",
+      "bytes": 2514426,
+      "sha256": "ef95123f34784b1625a48d308c0adada2a950d7f74f2da0fc8a6af92c69dcdb4",
+      "source": "models/carphoto/IMG_20261118_210217.jpg"
+    },
+    {
+      "path": "03_vehicle/car_photos/IMG_20261118_210220.jpg",
+      "bytes": 2571443,
+      "sha256": "98bb509b3ef0eda84282c0448062eaa19bef108f6d8b90b1496b2abdf4b2e654",
+      "source": "models/carphoto/IMG_20261118_210220.jpg"
+    },
+    {
+      "path": "03_vehicle/car_photos/IMG_20261118_210223.jpg",
+      "bytes": 2374232,
+      "sha256": "3218e89c5a65679a2c0676d42325a094af5236d28b06783b279e74ed2f74e07e",
+      "source": "models/carphoto/IMG_20261118_210223.jpg"
+    },
+    {
+      "path": "03_vehicle/car_photos/IMG_20261118_210234.jpg",
+      "bytes": 2170035,
+      "sha256": "24487eb9554cc8f0889ec7176519931202ff60d24b33ea65b0b222ea6267db64",
+      "source": "models/carphoto/IMG_20261118_210234.jpg"
+    },
+    {
+      "path": "03_vehicle/car_photos/IMG_20261118_210238.jpg",
+      "bytes": 2227254,
+      "sha256": "b051a4977754986643ca0b6ddfe8c992d828923380fc20a7ec33e3daea4c8478",
+      "source": "models/carphoto/IMG_20261118_210238.jpg"
+    },
+    {
+      "path": "03_vehicle/car_photos/IMG_20261118_210241.jpg",
+      "bytes": 2481309,
+      "sha256": "ecc1e105ac4cdfbdc920334735715a1e686847a0772ac2e45e22e93fb458bebb",
+      "source": "models/carphoto/IMG_20261118_210241.jpg"
+    },
+    {
+      "path": "03_vehicle/car_photos/IMG_20261118_210246.jpg",
+      "bytes": 1853778,
+      "sha256": "f1becb3995f0c408f9b2a6c77a48a4fb8d3a264aaaec6612f6ae0ae16d10f31a",
+      "source": "models/carphoto/IMG_20261118_210246.jpg"
+    },
+    {
+      "path": "03_vehicle/car_photos/IMG_20261118_210250.jpg",
+      "bytes": 2328956,
+      "sha256": "b64203b056d250f0bab8e1ee37dd5151e8466f6415eb50d5c5008fc2618774bb",
+      "source": "models/carphoto/IMG_20261118_210250.jpg"
+    },
+    {
+      "path": "03_vehicle/car_photos/IMG_20261118_210257.jpg",
+      "bytes": 3499545,
+      "sha256": "64ea14887c215be620ead67609f63b726551c28f535951a96ce1f1be07e9ee94",
+      "source": "models/carphoto/IMG_20261118_210257.jpg"
+    },
+    {
+      "path": "03_vehicle/car_photos/IMG_20261118_210357.jpg",
+      "bytes": 2646155,
+      "sha256": "216122e1c3dd5586d595ddf3e6b6804e5bf69d16b4e101d709a31ba5b000135e",
+      "source": "models/carphoto/IMG_20261118_210357.jpg"
+    },
+    {
+      "path": "03_vehicle/competition_round.blend",
+      "bytes": 742715,
+      "sha256": "7245f7936ee841efabf8aaf56d2f395fed3b410375e66771ac54a6d943c6e45d",
+      "source": "worktrees/r40-board-integration/assets/r2/replay/competition_round.blend"
+    },
+    {
+      "path": "03_vehicle/drawings/chassis_axes_top_view.png",
+      "bytes": 248470,
+      "sha256": "45daf09f8ab8d614e86d9d30cd3976eb3d4c12944682b69b7ebd3d0a895c1909",
+      "source": "models/carphoto/04f5cacd719fd8edf62d7147753e2a51.png"
+    },
+    {
+      "path": "03_vehicle/drawings/chassis_dimension_sketch.png",
+      "bytes": 900041,
+      "sha256": "480605db9f2794ff89cd858db978ca6dec5c2c494919b45afae66fd08ea48774",
+      "source": "models/carphoto/ed4cfaa356f0c513ff18d348dea4cdb5.png"
+    },
+    {
+      "path": "03_vehicle/gripper_dimensions.json",
+      "bytes": 669,
+      "sha256": "522e8ae457fd019d0a33c069624658074258cfe3d720876b876ff1af7d983d93",
+      "source": "worktrees/r40-board-integration/research/car_sim/gripper_dimensions.json"
+    },
+    {
+      "path": "03_vehicle/previews/plan_deployed.png",
+      "bytes": 485643,
+      "sha256": "a909ea10ac31fd686c164d207cbb495639569e7bb4d070a8803a11a9a3220148",
+      "source": "worktrees/r40-board-integration/assets/r2/replay/plan_deployed.png"
+    },
+    {
+      "path": "03_vehicle/previews/plan_stowed.png",
+      "bytes": 483437,
+      "sha256": "015916f6ed840009e315e2ad4365fd3dd7dc593c32ee7ce687fe5656fb5becec",
+      "source": "worktrees/r40-board-integration/assets/r2/replay/plan_stowed.png"
+    },
+    {
+      "path": "03_vehicle/previews/simulation_round.mp4",
+      "bytes": 721586,
+      "sha256": "b774512de40b366e70d9d0dd41bbaa9ea5e60236d3412f8d41791692ffe0785b",
+      "source": "worktrees/r40-board-integration/assets/r2/replay/整轮回放.mp4"
+    },
+    {
+      "path": "03_vehicle/previews/vehicle_right_camera.png",
+      "bytes": 651451,
+      "sha256": "20931eeb41f410723c06afc4ae3920fbb36ecb56067f8500fc773c3535e25f2a",
+      "source": "worktrees/r40-board-integration/assets/r2/replay/车体右侧相机.png"
+    },
+    {
+      "path": "03_vehicle/previews/workstation_camera.png",
+      "bytes": 311504,
+      "sha256": "16dfa8b1dfd9db32b840fb313e5c258debae9883996a4299531e9c964761ad97",
+      "source": "worktrees/r40-board-integration/assets/r2/replay/工位相机.png"
+    },
+    {
+      "path": "03_vehicle/R2_HISTORICAL_NOTES.md",
+      "bytes": 10677,
+      "sha256": "cbd9fac965eeb2595e73d9f02f6d50d91a3a1403eb186588078f248268be0d49",
+      "source": "worktrees/car-blender-1118/research/car_sim/README.md"
+    },
+    {
+      "path": "03_vehicle/rig_check.json",
+      "bytes": 1908,
+      "sha256": "0f72dbbea939d98e3497a31c3fb89980af0a4005e7adacf3adde7485c65f19c5",
+      "source": "worktrees/r40-board-integration/assets/r2/replay/rig_check.json"
+    },
+    {
+      "path": "03_vehicle/vehicle.blend",
+      "bytes": 175689,
+      "sha256": "6b5113db96934795d1511ce3e1168f20c1cfa7ad4d2b53f6a8148b7b3a90b917",
+      "source": "worktrees/r40-board-integration/assets/r2/replay/vehicle.blend"
+    },
+    {
+      "path": "03_vehicle/vehicle_dimensions.json",
+      "bytes": 2286,
+      "sha256": "66c011db08e02d8933986b3d004d1bae22f43499d60a93af97a9f696e7179620",
+      "source": "worktrees/r40-board-integration/research/car_sim/vehicle_dimensions.json"
+    },
+    {
+      "path": "04_HARDWARE_FACTS.md",
+      "bytes": 4388,
+      "sha256": "08c041423c256d7c98b16cfe2d979d51a16e89418a3875d3bdf84644d7df346f",
+      "source": "Handoff note prepared on 2026-11-21"
+    },
+    {
+      "path": "05_INPUTS_AND_BASELINE.md",
+      "bytes": 5046,
+      "sha256": "7e0984f4489e1ac2107ae7440329e760b4c27365a0df0b84a17441f51c6ace2b",
+      "source": "Handoff note prepared on 2026-11-21"
+    },
+    {
+      "path": "06_field/field_gray_v1.blend",
+      "bytes": 173426,
+      "sha256": "b5bea8c6738bc7ebd8d57cdae34af99d1cf10b3fc782ea9c6c986e8802441e95",
+      "source": "worktrees/r40-board-integration/assets/r2/field/field_gray_v1.blend"
+    },
+    {
+      "path": "06_field/field_mask.png",
+      "bytes": 9545,
+      "sha256": "fa5f526d741e27af830cc4b5a6c3e945ef48442670db3aabd12bd642def6f8d2",
+      "source": "worktrees/r40-board-integration/assets/r2/field/field_mask.png"
+    },
+    {
+      "path": "06_field/material_block.glb",
+      "bytes": 391660,
+      "sha256": "99c4fa89054623b3d870d594ceb735cd78515389e58dd6339d9b59e97a381858",
+      "source": "worktrees/r40-board-integration/assets/r2/material/material_block.glb"
+    },
+    {
+      "path": "06_field/official-2027-task.pdf",
+      "bytes": 645562,
+      "sha256": "1ac7fa340193591874e3ec84f9427567864c16ab39fb500db814a4d2cfc000e4",
+      "source": "worktrees/r40-board-integration/assets/r2/rules/official-2027-task.pdf"
+    },
+    {
+      "path": "07_legacy_reference/R40_board_integration_original.zip",
+      "bytes": 79668124,
+      "sha256": "adf03b111ce32c5886640e2f6c5dee6b38a33286e46e1cc33687f46976c993b2",
+      "source": "deliverables/K230_STM32F407_R40_联调与赛事资料_20261120.zip"
+    },
+    {
+      "path": "07_legacy_reference/R40_original_receipt.json",
+      "bytes": 269,
+      "sha256": "4702dd7edc84325dcccf526b66091ce13cfaa3c9a24c7d6f1a4272a53265d738",
+      "source": "deliverables/K230_STM32F407_R40_联调与赛事资料_20261120.sha256.json"
+    },
+    {
+      "path": "07_legacy_reference/r41_display/.ops/handoffs/r41-canmv-display/20261120T133533-ed550eeb.json",
+      "bytes": 5061,
+      "sha256": "4c080f394f67f548d38dc974bf905bc4eab811c109832f4fabb090b8b28fe0e7",
+      "source": "worktrees/r41-mission-display/.ops/handoffs/r41-canmv-display/20261120T133533-ed550eeb.json"
+    },
+    {
+      "path": "07_legacy_reference/r41_display/.ops/handoffs/r41-canmv-display/20261120T133533-ed550eeb.md",
+      "bytes": 3453,
+      "sha256": "089fe75e21be988b39be0b93b1d496546e7cf679ba385688f716392fe973fa78",
+      "source": "worktrees/r41-mission-display/.ops/handoffs/r41-canmv-display/20261120T133533-ed550eeb.md"
+    },
+    {
+      "path": "07_legacy_reference/r41_display/k230_transport_mvp/ports/display_port.py",
+      "bytes": 3633,
+      "sha256": "9a2afbfae8cebc9a545d223ed685075aace020a4e9d76f537b23852b89a5601f",
+      "source": "worktrees/r41-mission-display/k230_transport_mvp/ports/display_port.py"
+    },
+    {
+      "path": "07_legacy_reference/r41_display/k230_transport_mvp/run_mission_display.py",
+      "bytes": 1132,
+      "sha256": "337fab01b7d5701cfccee541b9a592364526004c04b4c559f06e038728e40080",
+      "source": "worktrees/r41-mission-display/k230_transport_mvp/run_mission_display.py"
+    },
+    {
+      "path": "07_legacy_reference/r41_display/k230_transport_mvp/tests/test_mission_display.py",
+      "bytes": 2851,
+      "sha256": "5d57af9379a49267f8329f95431acff22c7800d7f8c743952a3b2d924d259ec5",
+      "source": "worktrees/r41-mission-display/k230_transport_mvp/tests/test_mission_display.py"
+    },
+    {
+      "path": "07_legacy_reference/Transport_car_original.zip",
+      "bytes": 26834196,
+      "sha256": "b6d8dbe34058460b50a6f3dea9d513a43b7872428f346a5d8ea3bb9c4d9b2bbb",
+      "source": "stm32/Transport_car.zip"
+    },
+    {
+      "path": "08_inputs/board_reference/COMMUNICATION_PROTOCOL.md",
+      "bytes": 15852,
+      "sha256": "664cff76d7aca1a057f4292fb26a525c4c65a28082d3ea2ecd38c848721f1b0e",
+      "source": "worktrees/r40-board-integration/firmware/stm32/Transport_car/COMMUNICATION_PROTOCOL.md"
+    },
+    {
+      "path": "08_inputs/board_reference/imu/yahboom_imu.c",
+      "bytes": 4210,
+      "sha256": "1510fed0ea52daad5c6332da0778c54acab6b701f5de0f664a151fc75ca90785",
+      "source": "worktrees/r40-board-integration/research/field_keypoints/yahboom_imu.c"
+    },
+    {
+      "path": "08_inputs/board_reference/imu/yahboom_imu.h",
+      "bytes": 631,
+      "sha256": "0891744e295fe4f9b01cc331f61e836e41e3df6314080248e17530a1b7ecdc44",
+      "source": "worktrees/r40-board-integration/research/field_keypoints/yahboom_imu.h"
+    },
+    {
+      "path": "08_inputs/board_reference/imu/YAHBOOM_IMU.md",
+      "bytes": 2711,
+      "sha256": "b8bc4a45cb1e00f7b43f08370e525b301e9553336d0292bb6c27592419815d8b",
+      "source": "worktrees/r40-board-integration/research/field_keypoints/YAHBOOM_IMU.md"
+    },
+    {
+      "path": "08_inputs/board_reference/r40_evidence/native-witness.json",
+      "bytes": 5729,
+      "sha256": "e02af6cf5b86b67f5eba7a68506d9acb7949c66103153e40c52e5337f187a1a3",
+      "source": "worktrees/r40-board-integration/docs/r40-board-integration/native-witness.json"
+    },
+    {
+      "path": "08_inputs/board_reference/r40_evidence/verification.json",
+      "bytes": 2483,
+      "sha256": "04123e5716054019aa2a491f95a3cfecaa631f2a0c9691dbd710956c536d671c",
+      "source": "worktrees/r40-board-integration/docs/r40-board-integration/verification.json"
+    },
+    {
+      "path": "08_inputs/board_reference/Transport_car.ioc",
+      "bytes": 11670,
+      "sha256": "a3b0d4d9d922e4bad66af17cf891a02a6c2114b2ddd4816aecb38b4310a381e1",
+      "source": "worktrees/r40-board-integration/firmware/stm32/Transport_car/Transport_car.ioc"
+    },
+    {
+      "path": "08_inputs/r37/assets/field_keypoints/field_preview.png",
+      "bytes": 426666,
+      "sha256": "0f146c274c99b2277ebdbdc747e8c9215bf06295623761da8abaf67992b56c9e",
+      "source": "deliverables/K230_R37_赛道关键点训练与仿真_20261120.zip!assets/field_keypoints/field_preview.png"
+    },
+    {
+      "path": "08_inputs/r37/models/field_heatmap.kmodel",
+      "bytes": 51376,
+      "sha256": "2a3825cc6059cc7ce676497923f6253b30a8f7b94c5fb6abc6a866c02d27d26e",
+      "source": "deliverables/K230_R37_赛道关键点训练与仿真_20261120.zip!models/field_heatmap.kmodel"
+    },
+    {
+      "path": "08_inputs/r37/models/field_heatmap.onnx",
+      "bytes": 149477,
+      "sha256": "adc397fb5e96472a6750c9dbf2928c0a455bcb4d27a01559383d9794ae7a73c2",
+      "source": "deliverables/K230_R37_赛道关键点训练与仿真_20261120.zip!models/field_heatmap.onnx"
+    },
+    {
+      "path": "08_inputs/r37/models/field_heatmap_uint8.onnx",
+      "bytes": 149921,
+      "sha256": "2b0da213d011322f479b0a289a3acdecc68affe9847c3cfbd023277bed4044a1",
+      "source": "deliverables/K230_R37_赛道关键点训练与仿真_20261120.zip!models/field_heatmap_uint8.onnx"
+    },
+    {
+      "path": "08_inputs/r37/models/kmodel-evaluation.json",
+      "bytes": 2999,
+      "sha256": "e9205c7a1729ffb49407b8bda30dcfa9ea0fdff3cc0cee59e90e1685039faa22",
+      "source": "deliverables/K230_R37_赛道关键点训练与仿真_20261120.zip!models/kmodel-evaluation.json"
+    },
+    {
+      "path": "08_inputs/r37/models/onnx-export.json",
+      "bytes": 354,
+      "sha256": "8a372edd204dff75b499563447fbd7c99c85c4a15348374ed39b285629ab9fe4",
+      "source": "deliverables/K230_R37_赛道关键点训练与仿真_20261120.zip!models/onnx-export.json"
+    },
+    {
+      "path": "08_inputs/r37/models/training-evaluation.json",
+      "bytes": 3458,
+      "sha256": "7b7e9ce19b42acfebe5fa3674371ef7ed16decde38c113713ee9dc67672218c0",
+      "source": "deliverables/K230_R37_赛道关键点训练与仿真_20261120.zip!models/training-evaluation.json"
+    },
+    {
+      "path": "08_inputs/r37/r37-delivery.json",
+      "bytes": 1131,
+      "sha256": "9bad0c3b2b37cbf10fcf228b1946734c0b9711f2ce7acd5f6b7cc7fae0c61d11",
+      "source": "worktrees/r40-board-integration/research/field_keypoints/evidence/r37-delivery.json"
+    },
+    {
+      "path": "08_inputs/r37/R37_original_receipt.json",
+      "bytes": 1131,
+      "sha256": "9bad0c3b2b37cbf10fcf228b1946734c0b9711f2ce7acd5f6b7cc7fae0c61d11",
+      "source": "deliverables/K230_R37_赛道关键点训练与仿真_20261120.sha256.json"
+    },
+    {
+      "path": "08_inputs/r37/research/field_keypoints/data.py",
+      "bytes": 9511,
+      "sha256": "db90d49546107e334ddba17521d8c6773a56f5f05f9b22527484390c1c558a00",
+      "source": "deliverables/K230_R37_赛道关键点训练与仿真_20261120.zip!research/field_keypoints/data.py"
+    },
+    {
+      "path": "08_inputs/r37/START_HERE.md",
+      "bytes": 5893,
+      "sha256": "52b4fc8a2843a10fb3c612a200a2e36bfdf9a4764bcba09ee738b9a82701b878",
+      "source": "deliverables/K230_R37_赛道关键点训练与仿真_20261120.zip!START_HERE.md"
+    },
+    {
+      "path": "08_inputs/radar/original_source/fzq/path_plan.c",
+      "bytes": 20887,
+      "sha256": "0a19c271b6097248cc4cf922e407aad375cd01154cf8206b737d74b8d2408dd9",
+      "source": "stm32/rador.zip!fzq/path_plan.c"
+    },
+    {
+      "path": "08_inputs/radar/original_source/fzq/radar_startup.c",
+      "bytes": 6729,
+      "sha256": "4f26824e5a180e01c8fd946ae57de619071fbfb26214aaf648f8cf6003cf0e45",
+      "source": "stm32/rador.zip!fzq/radar_startup.c"
+    },
+    {
+      "path": "08_inputs/radar/original_source/fzq/radar_v6.c",
+      "bytes": 61172,
+      "sha256": "92d1d8c918c0098358c38ac36a6314d943885735cfbc1784592bc1d86e80efab",
+      "source": "stm32/rador.zip!fzq/radar_v6.c"
+    },
+    {
+      "path": "08_inputs/radar/r40_f407_side/Radar.c",
+      "bytes": 9226,
+      "sha256": "2b9ed1abcf0f761fc09541d23a4c8c34a042b45481bfdd19d32c297694aba3ad",
+      "source": "worktrees/r40-board-integration/firmware/stm32/Transport_car/Application/src/Radar.c"
+    },
+    {
+      "path": "08_inputs/radar/r40_f407_side/Radar.h",
+      "bytes": 1451,
+      "sha256": "6a5fda09a6184f49522d933655b0aa3eb2235e8c7f99cf060523ceaba98bedff",
+      "source": "worktrees/r40-board-integration/firmware/stm32/Transport_car/Application/inc/Radar.h"
+    },
+    {
+      "path": "08_inputs/radar/rador.zip",
+      "bytes": 22080,
+      "sha256": "2cca6691bb6690d22e6894c07335ac8b4a9263f0ef06535dd57e57291eba5293",
+      "source": "stm32/rador.zip"
+    },
+    {
+      "path": "08_inputs/topface/historical_evidence/FINAL_SOURCE_MANIFEST.json",
+      "bytes": 11698,
+      "sha256": "e3da7373a92074cb05f9b850669de72de4629bcab5261d470dfda12427037816",
+      "source": "worktrees/ops-topface-production/docs/validation/topface-production-fps-20261116/FINAL_SOURCE_MANIFEST.json"
+    },
+    {
+      "path": "08_inputs/topface/historical_evidence/README.md",
+      "bytes": 3607,
+      "sha256": "5d8982cfc3b4d62ef00a95fab09c4aa1194ee25b7255f829cecf7c86fb846d97",
+      "source": "worktrees/ops-topface-production/docs/validation/topface-production-fps-20261116/README.md"
+    },
+    {
+      "path": "08_inputs/topface/historical_evidence/USER_ACCEPTANCE.json",
+      "bytes": 761,
+      "sha256": "2ee0768dddefbbfec003844ed8d8b0e7054acf5fcd78158f33a48062d5e95ad3",
+      "source": "worktrees/ops-topface-production/docs/validation/topface-production-fps-20261116/USER_ACCEPTANCE.json"
+    },
+    {
+      "path": "08_inputs/topface/tfp1116/core/__init__.py",
+      "bytes": 55,
+      "sha256": "5533fcbd179607900b6e03a776cc0fe9e0d7dfd1007179d4b8346113c212d86e",
+      "source": "sdcard/sdcard/tfp1116/core/__init__.py"
+    },
+    {
+      "path": "08_inputs/topface/tfp1116/core/mission_state.py",
+      "bytes": 10839,
+      "sha256": "d2ef2d1ce532621a09dde5db9bad381f19c48a913725b630f129981d23f4a0fc",
+      "source": "sdcard/sdcard/tfp1116/core/mission_state.py"
+    },
+    {
+      "path": "08_inputs/topface/tfp1116/core/stats.py",
+      "bytes": 347,
+      "sha256": "9907c4a618b6c7e58d98821a4cf52e35a9f1ba6fd775c5b4b8e3734f23e929a3",
+      "source": "sdcard/sdcard/tfp1116/core/stats.py"
+    },
+    {
+      "path": "08_inputs/topface/tfp1116/core/task_parser.py",
+      "bytes": 1461,
+      "sha256": "43fc285963a5b28a0332f0fd5deaab3331e810ec94f7651dd921106d3479d303",
+      "source": "sdcard/sdcard/tfp1116/core/task_parser.py"
+    },
+    {
+      "path": "08_inputs/topface/tfp1116/core/task_planner.py",
+      "bytes": 2313,
+      "sha256": "19974e4107b87b3b93efb0b14ff18b4b480251b2550e8baf8bf883a01b90b631",
+      "source": "sdcard/sdcard/tfp1116/core/task_planner.py"
+    },
+    {
+      "path": "08_inputs/topface/tfp1116/core/types.py",
+      "bytes": 1617,
+      "sha256": "5d51cddf0069e1d38efb5e1867c63c1e1a62203fa8f764aa496ab762be22a3cb",
+      "source": "sdcard/sdcard/tfp1116/core/types.py"
+    },
+    {
+      "path": "08_inputs/topface/tfp1116/core/workflow_session.py",
+      "bytes": 25790,
+      "sha256": "5eb8d20d3dd8176c24630bbf7c876c4c93707578a2499a9e045f960ddd8e11d3",
+      "source": "sdcard/sdcard/tfp1116/core/workflow_session.py"
+    },
+    {
+      "path": "08_inputs/topface/tfp1116/k230/__init__.py",
+      "bytes": 82,
+      "sha256": "029f15f87852624a1b839814f97df73bf8d107b2f14c65259ed671d97ec3126b",
+      "source": "sdcard/sdcard/tfp1116/k230/__init__.py"
+    },
+    {
+      "path": "08_inputs/topface/tfp1116/k230/block_profile.py",
+      "bytes": 4216,
+      "sha256": "0657236cf7d05dac2c82caf22513256d8733c699a88c9bc47a56fee04ba56c99",
+      "source": "sdcard/sdcard/tfp1116/k230/block_profile.py"
+    },
+    {
+      "path": "08_inputs/topface/tfp1116/k230/camera_manager.py",
+      "bytes": 7700,
+      "sha256": "1d2af875633959f777fac53bd3b950fa50399bca98b036a46c9ac6ee7d8c5ac3",
+      "source": "sdcard/sdcard/tfp1116/k230/camera_manager.py"
+    },
+    {
+      "path": "08_inputs/topface/tfp1116/k230/camera_roles.py",
+      "bytes": 256,
+      "sha256": "715627d248be0f64a5ccd3f6087d1aa74cffa0aff827746df9874fa7106d579a",
+      "source": "sdcard/sdcard/tfp1116/k230/camera_roles.py"
+    },
+    {
+      "path": "08_inputs/topface/tfp1116/k230/capture_health.py",
+      "bytes": 1346,
+      "sha256": "09c00cb2d360413804b3f18a4566ebb2d4f2e0878ef399196420c636430d628c",
+      "source": "sdcard/sdcard/tfp1116/k230/capture_health.py"
+    },
+    {
+      "path": "08_inputs/topface/tfp1116/k230/capture_io.py",
+      "bytes": 3548,
+      "sha256": "720135b0f09bff87a44ced6088f2949db31dacdd5c07a0c33515ff22393903b6",
+      "source": "sdcard/sdcard/tfp1116/k230/capture_io.py"
+    },
+    {
+      "path": "08_inputs/topface/tfp1116/k230/config.py",
+      "bytes": 2685,
+      "sha256": "10c5ddab62cc22217d2a6b94d9204776a5fa3580f56270a544f02a8b9136ccef",
+      "source": "sdcard/sdcard/tfp1116/k230/config.py"
+    },
+    {
+      "path": "08_inputs/topface/tfp1116/k230/exposure_control.py",
+      "bytes": 1091,
+      "sha256": "1bc2b220a1fd502ffb04d704759a48c48d83b0f68960f57b05557be0f48d07dc",
+      "source": "sdcard/sdcard/tfp1116/k230/exposure_control.py"
+    },
+    {
+      "path": "08_inputs/topface/tfp1116/k230/main.py",
+      "bytes": 6481,
+      "sha256": "8591af18506d1427ac7504066908ec55a90480e82404fbde7786dfa10aed5e31",
+      "source": "sdcard/sdcard/tfp1116/k230/main.py"
+    },
+    {
+      "path": "08_inputs/topface/tfp1116/k230/main_optimized.py",
+      "bytes": 1007,
+      "sha256": "f1ec3fb8aa81c127c0dd88e46543b500550102d3f3847ac130cfb5cea83d4f74",
+      "source": "sdcard/sdcard/tfp1116/k230/main_optimized.py"
+    },
+    {
+      "path": "08_inputs/topface/tfp1116/k230/main_vision_optimized.py",
+      "bytes": 931,
+      "sha256": "0c4be9e584fcb831354d8ab84cf52c45b40ebf1107fec43f8f5d3233aff56b78",
+      "source": "sdcard/sdcard/tfp1116/k230/main_vision_optimized.py"
+    },
+    {
+      "path": "08_inputs/topface/tfp1116/k230/preview_metrics.py",
+      "bytes": 2180,
+      "sha256": "0cc0fe23ea13840c2f4ecb5dd0c0baa2abe5b6bb62b1e41ba0ef496663bff3c7",
+      "source": "sdcard/sdcard/tfp1116/k230/preview_metrics.py"
+    },
+    {
+      "path": "08_inputs/topface/tfp1116/k230/topface_adapter.py",
+      "bytes": 5531,
+      "sha256": "e013797c0b0a38f9a270bba24364f33e3d4bb5c75726807549d63e86f33603da",
+      "source": "sdcard/sdcard/tfp1116/k230/topface_adapter.py"
+    },
+    {
+      "path": "08_inputs/topface/tfp1116/k230/topface_service.py",
+      "bytes": 7413,
+      "sha256": "f322928a5596377279e9cf750840441ffee6477f372f8465c334b8b162c7ab12",
+      "source": "sdcard/sdcard/tfp1116/k230/topface_service.py"
+    },
+    {
+      "path": "08_inputs/topface/tfp1116/k230/tuning/__init__.py",
+      "bytes": 65,
+      "sha256": "38f19f78ca0f1b428c9ac217342a2ae30fe321b30e1ac60f21fc105d05df396c",
+      "source": "sdcard/sdcard/tfp1116/k230/tuning/__init__.py"
+    },
+    {
+      "path": "08_inputs/topface/tfp1116/k230/tuning/geometry.py",
+      "bytes": 2144,
+      "sha256": "a0cbdb22f3c78dcc0cd450ebe7935615aa75a473937262dd4c6f45ec9a95fc8c",
+      "source": "sdcard/sdcard/tfp1116/k230/tuning/geometry.py"
+    },
+    {
+      "path": "08_inputs/topface/tfp1116/k230/tuning/integration.py",
+      "bytes": 782,
+      "sha256": "4ea278502c398b35d0fd04e6c5983bf1f78b48e3e2529f7d02ce50899d5271f4",
+      "source": "sdcard/sdcard/tfp1116/k230/tuning/integration.py"
+    },
+    {
+      "path": "08_inputs/topface/tfp1116/k230/tuning/live.py",
+      "bytes": 48387,
+      "sha256": "52a59b0646a02db37d655dea3bad2b81457aa5d3c517a0c47e266ecce71bb562",
+      "source": "sdcard/sdcard/tfp1116/k230/tuning/live.py"
+    },
+    {
+      "path": "08_inputs/topface/tfp1116/k230/tuning/live_optimized.py",
+      "bytes": 52226,
+      "sha256": "77e5af3e1f1307c0716388071ac99c63e8c3ebb2411cf9f588c0f4cc5dfe5e20",
+      "source": "sdcard/sdcard/tfp1116/k230/tuning/live_optimized.py"
+    },
+    {
+      "path": "08_inputs/topface/tfp1116/k230/tuning/material.py",
+      "bytes": 10807,
+      "sha256": "02264673b6ad732f9d03e4aa088f55debda1f07f0ccd56cedb4027da94d4edef",
+      "source": "sdcard/sdcard/tfp1116/k230/tuning/material.py"
+    },
+    {
+      "path": "08_inputs/topface/tfp1116/k230/tuning/model.py",
+      "bytes": 5544,
+      "sha256": "ce34ac983cd4071423b3b0e0e586420c2f9b384af545ec0d95d0f79e9be56ffd",
+      "source": "sdcard/sdcard/tfp1116/k230/tuning/model.py"
+    },
+    {
+      "path": "08_inputs/topface/tfp1116/k230/tuning/panel.py",
+      "bytes": 20874,
+      "sha256": "ad4c498dfbf70bfd6b9a8f9ec3130010f36da79d92a87960c906d5a2c028c41b",
+      "source": "sdcard/sdcard/tfp1116/k230/tuning/panel.py"
+    },
+    {
+      "path": "08_inputs/topface/tfp1116/k230/tuning/resources.py",
+      "bytes": 1407,
+      "sha256": "59518a1eef58213419653413ca485c5cae5e2c70e38090c7943bdcedfc68f9f4",
+      "source": "sdcard/sdcard/tfp1116/k230/tuning/resources.py"
+    },
+    {
+      "path": "08_inputs/topface/tfp1116/k230/tuning/runtime.py",
+      "bytes": 9483,
+      "sha256": "a928c8e8790e4bc1d3d2e8cd61fc7bd48cfc05a7202891ce50033022edc78cf7",
+      "source": "sdcard/sdcard/tfp1116/k230/tuning/runtime.py"
+    },
+    {
+      "path": "08_inputs/topface/tfp1116/k230/tuning/sampling.py",
+      "bytes": 2391,
+      "sha256": "9f71891095caf851c2c263bcbb4026a6dcdb1a3393be79305f2d8e7c443943a9",
+      "source": "sdcard/sdcard/tfp1116/k230/tuning/sampling.py"
+    },
+    {
+      "path": "08_inputs/topface/tfp1116/k230/tuning/schema.py",
+      "bytes": 11917,
+      "sha256": "88ac8e6604b56fb20016a92097eadde6197e7237cf2c02a800bc9bc6187df38e",
+      "source": "sdcard/sdcard/tfp1116/k230/tuning/schema.py"
+    },
+    {
+      "path": "08_inputs/topface/tfp1116/k230/tuning/store.py",
+      "bytes": 5086,
+      "sha256": "eec0b8af4007e450cf3d9caec82d24f78493b22feb529caac440d6d85c2046b6",
+      "source": "sdcard/sdcard/tfp1116/k230/tuning/store.py"
+    },
+    {
+      "path": "08_inputs/topface/tfp1116/k230/uart_adapter.py",
+      "bytes": 6386,
+      "sha256": "e21c491d895b8fa14d10f61afc03b3193f9579ee2e005bd7827754fdb9552e8e",
+      "source": "sdcard/sdcard/tfp1116/k230/uart_adapter.py"
+    },
+    {
+      "path": "08_inputs/topface/tfp1116/k230/uart_adapter_optimized.py",
+      "bytes": 3294,
+      "sha256": "e393a2dd7e614c63a7ed29f26f17f38c95160b9394554ebeeeb0c69f78026317",
+      "source": "sdcard/sdcard/tfp1116/k230/uart_adapter_optimized.py"
+    },
+    {
+      "path": "08_inputs/topface/tfp1116/k230/vision_adapter.py",
+      "bytes": 20422,
+      "sha256": "b0de624382e6bd94a6e61d1c2110e10ac66a1cc5436ecfe0bb2fb4ad80a4cd77",
+      "source": "sdcard/sdcard/tfp1116/k230/vision_adapter.py"
+    },
+    {
+      "path": "08_inputs/topface/tfp1116/k230/vision_adapter_optimized.py",
+      "bytes": 1186,
+      "sha256": "7d5dbf4613563c2be969555fbd722917940eda35f2888fc7b5363758265c54bd",
+      "source": "sdcard/sdcard/tfp1116/k230/vision_adapter_optimized.py"
+    },
+    {
+      "path": "08_inputs/topface/tfp1116/k230/visual_inspector.py",
+      "bytes": 6800,
+      "sha256": "179bc146eadaea756afbd979ddf8d214c41a74e3765b310c6116951be5e33d93",
+      "source": "sdcard/sdcard/tfp1116/k230/visual_inspector.py"
+    },
+    {
+      "path": "08_inputs/topface/tfp1116/model/identity.json",
+      "bytes": 528,
+      "sha256": "a62c9e5526217edbc8df8f83857eb9e065a9f3aae0e634b05f6e8e5d6cd68d47",
+      "source": "sdcard/sdcard/tfp1116/model/identity.json"
+    },
+    {
+      "path": "08_inputs/topface/tfp1116/model/output_contract.json",
+      "bytes": 3734,
+      "sha256": "c49c560cfce764bb0d84b5b992918644596e8c150f6793e78da138b9a6c1f94a",
+      "source": "sdcard/sdcard/tfp1116/model/output_contract.json"
+    },
+    {
+      "path": "08_inputs/topface/tfp1116/model/topface.kmodel",
+      "bytes": 1611824,
+      "sha256": "f9bb4021ec0ca812e2dca333953ba72ca775b1c8a18fccf0f9ac0ec87f241f88",
+      "source": "sdcard/sdcard/tfp1116/model/topface.kmodel"
+    },
+    {
+      "path": "08_inputs/topface/tfp1116/ports/__init__.py",
+      "bytes": 72,
+      "sha256": "069ab34a7cdf417a60f8c88a9a72ec4023f010e7e69bc5caff0bf6160e63cc32",
+      "source": "sdcard/sdcard/tfp1116/ports/__init__.py"
+    },
+    {
+      "path": "08_inputs/topface/tfp1116/ports/display_port.py",
+      "bytes": 921,
+      "sha256": "b67422b261966feb5f137d0dfbd13d319eb80f69735f3adf7c9e179c2e1db9ba",
+      "source": "sdcard/sdcard/tfp1116/ports/display_port.py"
+    },
+    {
+      "path": "08_inputs/topface/tfp1116/ports/event_logger.py",
+      "bytes": 1428,
+      "sha256": "16f56c6fffd02671567c9d36cf0ae1430fd771021272c0c3940c41749c86d91c",
+      "source": "sdcard/sdcard/tfp1116/ports/event_logger.py"
+    },
+    {
+      "path": "08_inputs/topface/tfp1116/ports/motion_port.py",
+      "bytes": 15402,
+      "sha256": "f09daf2cf0d948a76a61f246d9756dc0635ed00ab786b98121b61d00b1fc95a7",
+      "source": "sdcard/sdcard/tfp1116/ports/motion_port.py"
+    },
+    {
+      "path": "08_inputs/topface/tfp1116/ports/protocol.py",
+      "bytes": 17628,
+      "sha256": "000a64cdcae0fbf8c524feeecddfa7ddc93032e4e1a4b1364999a0c665b6b008",
+      "source": "sdcard/sdcard/tfp1116/ports/protocol.py"
+    },
+    {
+      "path": "08_inputs/topface/tfp1116/run_topface_service.py",
+      "bytes": 570,
+      "sha256": "1ce0ae136cef8ebc48dce44df44fc8bf4b19daec30b6db1d567d8876927d008a",
+      "source": "sdcard/sdcard/tfp1116/run_topface_service.py"
+    },
+    {
+      "path": "08_inputs/topface/tfp1116/vision/__init__.py",
+      "bytes": 85,
+      "sha256": "da29e53ac65e45322fac959b3946702ddb6c68acb022ab76630ce0920d476483",
+      "source": "sdcard/sdcard/tfp1116/vision/__init__.py"
+    },
+    {
+      "path": "08_inputs/topface/tfp1116/vision/alignment.py",
+      "bytes": 3644,
+      "sha256": "7a6e8df6c488aa3169f5a1a105f0cd71a624414f6b72dce9fcaa11778940e0ad",
+      "source": "sdcard/sdcard/tfp1116/vision/alignment.py"
+    },
+    {
+      "path": "08_inputs/topface/tfp1116/vision/block_detector.py",
+      "bytes": 5412,
+      "sha256": "bc758145f2729eab4f21f69bdc6c1ffddb1e0a8517dd8e7742e9a7c1faab820a",
+      "source": "sdcard/sdcard/tfp1116/vision/block_detector.py"
+    },
+    {
+      "path": "08_inputs/topface/tfp1116/vision/block_detector_optimized.py",
+      "bytes": 2957,
+      "sha256": "e29054e96b9b465bb4438a54074dc2d898b338c42a095e6b5ee67a1a58d8c471",
+      "source": "sdcard/sdcard/tfp1116/vision/block_detector_optimized.py"
+    },
+    {
+      "path": "08_inputs/topface/tfp1116/vision/color.py",
+      "bytes": 1373,
+      "sha256": "bdfb4b3d66776de5c35dca2a44b4d7e7b597a5533268dc10d05ef65b1ffb4cbf",
+      "source": "sdcard/sdcard/tfp1116/vision/color.py"
+    },
+    {
+      "path": "08_inputs/topface/tfp1116/vision/common.py",
+      "bytes": 1676,
+      "sha256": "9944e8fbd50cff44321ca72a4c43940b023e6c5211c3fed6df2e21085e3d4312",
+      "source": "sdcard/sdcard/tfp1116/vision/common.py"
+    },
+    {
+      "path": "08_inputs/topface/tfp1116/vision/ellipse.py",
+      "bytes": 4845,
+      "sha256": "7afd9b74777d7a7db690a1de41ef28cc5bcb615924735780b14e411e00a56f5e",
+      "source": "sdcard/sdcard/tfp1116/vision/ellipse.py"
+    },
+    {
+      "path": "08_inputs/topface/tfp1116/vision/ellipse_edges.py",
+      "bytes": 6218,
+      "sha256": "d0454be8c06ddc10848c1308e0b94cec6d2c50417e6ae9256310ae5c1056b0de",
+      "source": "sdcard/sdcard/tfp1116/vision/ellipse_edges.py"
+    },
+    {
+      "path": "08_inputs/topface/tfp1116/vision/ellipse_native.py",
+      "bytes": 8597,
+      "sha256": "8292ba7e7e450c94acaba11736fa54e75f01a6313f6a35899c942e63bf98d538",
+      "source": "sdcard/sdcard/tfp1116/vision/ellipse_native.py"
+    },
+    {
+      "path": "08_inputs/topface/tfp1116/vision/ellipse_native_optimized.py",
+      "bytes": 9559,
+      "sha256": "6327cba6bd4f8ed8976036dd21fd8d3e191cf92b8036c9a34a66048aa556aefe",
+      "source": "sdcard/sdcard/tfp1116/vision/ellipse_native_optimized.py"
+    },
+    {
+      "path": "08_inputs/topface/tfp1116/vision/ellipse_segmentation.py",
+      "bytes": 6764,
+      "sha256": "c4684a2498f1082f0d8fd0471ca65da1af494b3117a6f60d76c6ce3e66b57cdc",
+      "source": "sdcard/sdcard/tfp1116/vision/ellipse_segmentation.py"
+    },
+    {
+      "path": "08_inputs/topface/tfp1116/vision/lane.py",
+      "bytes": 1319,
+      "sha256": "d2f24399f9f8ca41dbcf680befcf6c8f255417068ad571081d085b1f72f091e9",
+      "source": "sdcard/sdcard/tfp1116/vision/lane.py"
+    },
+    {
+      "path": "08_inputs/topface/tfp1116/vision/mapping.py",
+      "bytes": 2881,
+      "sha256": "d96b2cc3d43f8e3302ca624d0025149a5ffb0cb4fe02b4f62c91c167dd4e6676",
+      "source": "sdcard/sdcard/tfp1116/vision/mapping.py"
+    },
+    {
+      "path": "08_inputs/topface/tfp1116/vision/material_tracker.py",
+      "bytes": 3852,
+      "sha256": "d690cb44a0e972b28c052e07019361756737b8c8cd34e66d8e3c6db596622633",
+      "source": "sdcard/sdcard/tfp1116/vision/material_tracker.py"
+    },
+    {
+      "path": "08_inputs/topface/tfp1116/vision/placement_demo.py",
+      "bytes": 5290,
+      "sha256": "e14af8d8b7a659c61721912b7237d90b88d6bd87c6af6176f7c7b9efb837997b",
+      "source": "sdcard/sdcard/tfp1116/vision/placement_demo.py"
+    },
+    {
+      "path": "08_inputs/topface/tfp1116/vision/placement_geometry.py",
+      "bytes": 2719,
+      "sha256": "9f896a3daab31797df86c21fa7238cc1f8a5cb93b6b3259b4dc46f4d3748e167",
+      "source": "sdcard/sdcard/tfp1116/vision/placement_geometry.py"
+    },
+    {
+      "path": "08_inputs/topface/tfp1116/vision/placement_score.py",
+      "bytes": 4829,
+      "sha256": "f56cb83a6e79418ad3897a3904c800d25256b0dfa8b24801b841d0394d5e5ee5",
+      "source": "sdcard/sdcard/tfp1116/vision/placement_score.py"
+    },
+    {
+      "path": "08_inputs/topface/tfp1116/vision/qr.py",
+      "bytes": 2953,
+      "sha256": "e4aa46be4d7b1e2c4a2a3b5ecd8653b7144538e6fe3ab61588983f615fc9c540",
+      "source": "sdcard/sdcard/tfp1116/vision/qr.py"
+    },
+    {
+      "path": "08_inputs/topface/tfp1116/vision/ring.py",
+      "bytes": 4347,
+      "sha256": "04cb8bfde9fd94831ce62a08b83bd8eee1e1f747009f598336a347c5aecfa6e2",
+      "source": "sdcard/sdcard/tfp1116/vision/ring.py"
+    },
+    {
+      "path": "08_inputs/topface/tfp1116/vision/ring_native.py",
+      "bytes": 9027,
+      "sha256": "28e57001b06baa64972491ddda343dc0a3785f0b1b440f51c36e0cabac35dd80",
+      "source": "sdcard/sdcard/tfp1116/vision/ring_native.py"
+    },
+    {
+      "path": "08_inputs/topface/tfp1116/vision/task_preview.py",
+      "bytes": 3784,
+      "sha256": "78bd8261237939e9e027d6cf7843928b8b579f478f27e355666a6fa55faedd23",
+      "source": "sdcard/sdcard/tfp1116/vision/task_preview.py"
+    },
+    {
+      "path": "08_inputs/topface/tfp1116/vision/top.py",
+      "bytes": 5544,
+      "sha256": "e594fd02349c246728affab6b40c31e50fd69729b0c6b50fd96ca4488b745164",
+      "source": "sdcard/sdcard/tfp1116/vision/top.py"
+    },
+    {
+      "path": "08_inputs/topface/tfp1116/vision/topface_decode.py",
+      "bytes": 6383,
+      "sha256": "191cc98381d2934c26f6d73bbf1f2ce036f1479ac063f6d8f3faefa901c958a4",
+      "source": "sdcard/sdcard/tfp1116/vision/topface_decode.py"
+    },
+    {
+      "path": "08_inputs/topface/tfp1116/vision/tracker.py",
+      "bytes": 2907,
+      "sha256": "b3fc712fc5e111ca1c97f6f75e03bd46be810904925e6e2c333be17fc5887aae",
+      "source": "sdcard/sdcard/tfp1116/vision/tracker.py"
+    },
+    {
+      "path": "08_inputs/topface/tfp1116/vision/yolo_candidates.py",
+      "bytes": 6980,
+      "sha256": "e6afa031052d86da67275c5bcf6e31bf82ea195d0d9ae7de6362059d0347b347",
+      "source": "sdcard/sdcard/tfp1116/vision/yolo_candidates.py"
+    }
+  ]
+}

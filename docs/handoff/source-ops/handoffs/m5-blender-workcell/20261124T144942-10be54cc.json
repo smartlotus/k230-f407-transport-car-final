@@ -1,0 +1,108 @@
+{
+  "schema_version": 1,
+  "project_id": "f9f5f3430f774db6835f4996693126e6",
+  "task": "m5-blender-workcell",
+  "created_at": "2026-11-24T14:49:42+00:00",
+  "agent": "codex",
+  "session": "codex-blender-pickup-20261124",
+  "branch": "ops/m5-blender-workcell",
+  "head": "1a681edf95e65448e9d83ff6fdf9fa0ee392d57e",
+  "state": "ready",
+  "files": {
+    "docs/runbooks/RB-Blender-workcell.md": "a291f05295213de51c6acb0d4a8db25af3ddd75893fc59e68e10ec792113012d",
+    "evidence/m5/blender-pickup-traces.zip": "7cba15ba63ea934908203694f5900275d65b014c469e4a0a3b0a885e3a67bf48",
+    "evidence/m5/blender-pickup.json": "cc2376a1c001c37b9109aa34ba9a104eebdac5081b30de39dda22eebc2b6fcfa",
+    "firmware/core/app/car.c": "2bb0f29936deef1ef7236de8f3d16223d001cbe85fe8c77f6937b5bfb3955e6d",
+    "firmware/core/app/car.h": "902cee46f7017d02c4427c3915e91b8a22030b4136f0989c141a2a98a8989542",
+    "firmware/host/host_car.c": "df23cc3f65fab2a03d7f31737919e704528d56249ef6c5078ca206706435911d",
+    "host/sim/blender/render_drive.py": "1b37e604d41f89cf63f240b5fa6cd499093f5e26328181441e3b40d8c8f474fa",
+    "host/sim/blender/workcell_closed_loop.py": "733ad843fdf5d0ed42e2f07d1534c11f6905ffa5117f59f93f26bed7e95ff76a",
+    "host/tests/test_workcell_integration.py": "57787938bb12c9c8ae2a14aae68027ec13e695e7012061fb09f8d04d39bb3f62"
+  },
+  "git_blob_oids": {
+    "docs/runbooks/RB-Blender-workcell.md": "46b3e3d1eb4ce1f6fe53258dcb5ef363676d11cd",
+    "evidence/m5/blender-pickup-traces.zip": "bd3731736c198b8d905c768d3f5dfb46e331f1dd",
+    "evidence/m5/blender-pickup.json": "5be657a9e84229f07a82c4190bead51645c0b0e0",
+    "firmware/core/app/car.c": "ab77a5d8b5fec8f1ab5a3edeaa7dc21c4787bfa2",
+    "firmware/core/app/car.h": "f86a3a8d3082c1b941117884efd99880b2012f01",
+    "firmware/host/host_car.c": "f13867a1d5f0cf3cafbd24ce6f90f36de9c73e71",
+    "host/sim/blender/render_drive.py": "9d9c7147fcec0f78d4466405cfa2c179b60312a3",
+    "host/sim/blender/workcell_closed_loop.py": "792381f4e27ee8b7534a7f6853ea5d13ac180a22",
+    "host/tests/test_workcell_integration.py": "d3fa136bc15223ea224fc1e0d39a4def56c1afea"
+  },
+  "scope_git_blob_oids": {
+    "docs/runbooks/RB-Blender-workcell.md": "46b3e3d1eb4ce1f6fe53258dcb5ef363676d11cd",
+    "evidence/m5/blender-pickup-traces.zip": "bd3731736c198b8d905c768d3f5dfb46e331f1dd",
+    "evidence/m5/blender-pickup.json": "5be657a9e84229f07a82c4190bead51645c0b0e0",
+    "firmware/core/app/car.c": "ab77a5d8b5fec8f1ab5a3edeaa7dc21c4787bfa2",
+    "firmware/core/app/car.h": "f86a3a8d3082c1b941117884efd99880b2012f01",
+    "firmware/host/host_car.c": "f13867a1d5f0cf3cafbd24ce6f90f36de9c73e71",
+    "host/sim/blender/render_drive.py": "9d9c7147fcec0f78d4466405cfa2c179b60312a3",
+    "host/sim/blender/workcell_closed_loop.py": "792381f4e27ee8b7534a7f6853ea5d13ac180a22",
+    "host/tests/test_workcell_integration.py": "d3fa136bc15223ea224fc1e0d39a4def56c1afea"
+  },
+  "scope_fingerprints": {
+    "docs/runbooks/RB-Blender-workcell.md": "a291f05295213de51c6acb0d4a8db25af3ddd75893fc59e68e10ec792113012d",
+    "evidence/m5/blender-pickup-traces.zip": "7cba15ba63ea934908203694f5900275d65b014c469e4a0a3b0a885e3a67bf48",
+    "evidence/m5/blender-pickup.json": "cc2376a1c001c37b9109aa34ba9a104eebdac5081b30de39dda22eebc2b6fcfa",
+    "firmware/core/app/car.c": "2bb0f29936deef1ef7236de8f3d16223d001cbe85fe8c77f6937b5bfb3955e6d",
+    "firmware/core/app/car.h": "902cee46f7017d02c4427c3915e91b8a22030b4136f0989c141a2a98a8989542",
+    "firmware/host/host_car.c": "df23cc3f65fab2a03d7f31737919e704528d56249ef6c5078ca206706435911d",
+    "host/sim/blender/render_drive.py": "1b37e604d41f89cf63f240b5fa6cd499093f5e26328181441e3b40d8c8f474fa",
+    "host/sim/blender/workcell_closed_loop.py": "733ad843fdf5d0ed42e2f07d1534c11f6905ffa5117f59f93f26bed7e95ff76a",
+    "host/tests/test_workcell_integration.py": "57787938bb12c9c8ae2a14aae68027ec13e695e7012061fb09f8d04d39bb3f62"
+  },
+  "report": {
+    "completed": [
+      "Blender CG field and material RGB drive frozen R37 and TopFace through the production K230 codecs into the shared F407 core.",
+      "The composed zone-2 run reached the raw station, gated lowering and clamping, checked opposite-jaw contact and the 10 mm proof lift and recorded one successful pickup. The empty scene produced no arm descent or score and stopped on timeout.",
+      "The isolated planar residual check is opt-in after descent. An integration test then ran the raw and process gates in the same mission for both starts, with independent replay."
+    ],
+    "remaining": [
+      "Validate all raw colors and contact under varied lighting, render workcell placement, implement carrier/stack/return flows, and pass the complete M5-2 scenario matrix."
+    ],
+    "decisions": [
+      "Use a physically expressed 2 mm clamping residual for the experimental host, with 2.5 px still required before descent. Scene geometry sets the near-coaxial pickup posture reported by the user."
+    ],
+    "risks": [
+      "Frozen TopFace missed black material in the measured scene condition. The rendered bench uses host QR/radar and carrier fixtures; the independent proof is geometric, not a physical or MuJoCo validation."
+    ],
+    "next_steps": [
+      "Integrate the return path helper and run both combined mission gates and time-budget faults. Bind rendered placement and stress the remaining colors as the next sim tranche."
+    ],
+    "verification": [
+      {
+        "command": "python -B -m host.sim.blender.workcell_closed_loop --render-drive --zone 2 --task 152+312+215+123 --clamp-tolerance-mm 2",
+        "exit_code": 0,
+        "summary": "123 live drive frames, 107 point and 221 edge fixes, one scored pickup, 1.71 mm contact error, 1749 identical replay steps.",
+        "evidence": [
+          "evidence/m5/blender-pickup.json",
+          "evidence/m5/blender-pickup-traces.zip"
+        ]
+      },
+      {
+        "command": "python -B -m host.sim.blender.workcell_closed_loop --zone 2 --omit-block --clamp-tolerance-mm 2",
+        "exit_code": 0,
+        "summary": "Black/empty negative coverage retained, explicit empty control had 120 rendered observations, stopped before lowering and replayed exactly.",
+        "evidence": [
+          "evidence/m5/blender-pickup.json"
+        ]
+      },
+      {
+        "command": "python -B tools/run.py test --suite host --pattern test_workcell_integration.py",
+        "exit_code": 0,
+        "summary": "Two rounds, six RAW visual pickups and six PROCESS confirmations in each, both 12/12, 8307 and 7848 steps exact.",
+        "evidence": [
+          "host/tests/test_workcell_integration.py",
+          "evidence/m5/blender-pickup.json"
+        ]
+      },
+      {
+        "command": "python -B tools/run.py test --suite host --pattern test_visual_*.py",
+        "exit_code": 0,
+        "summary": "8 targeted pickup and placement tests passed.",
+        "evidence": []
+      }
+    ]
+  }
+}

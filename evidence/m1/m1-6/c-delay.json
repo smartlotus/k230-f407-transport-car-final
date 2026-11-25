@@ -1,0 +1,587 @@
+[
+  {
+    "clean": true,
+    "elapsed_ms": 125390,
+    "error": {
+      "docks": [
+        [
+          0,
+          0.011,
+          0.0
+        ],
+        [
+          1,
+          0.049,
+          0.0
+        ],
+        [
+          2,
+          0.039,
+          0.0
+        ],
+        [
+          3,
+          0.064,
+          0.001
+        ],
+        [
+          4,
+          0.023,
+          0.001
+        ],
+        [
+          5,
+          0.058,
+          0.001
+        ],
+        [
+          6,
+          0.059,
+          0.002
+        ],
+        [
+          7,
+          0.029,
+          0.002
+        ]
+      ],
+      "drive_max_deg": 0.003,
+      "drive_max_mm": 0.083,
+      "final_deg": 0.002,
+      "final_mm": 0.029,
+      "max_deg": 0.003,
+      "max_mm": 212.132
+    },
+    "first_degraded": null,
+    "first_lost": {
+      "ms": 60,
+      "stage": 0,
+      "travelled_mm": 0.0
+    },
+    "judge": {
+      "first_out": null,
+      "lane_min_at": {
+        "clearance_mm": 11.306,
+        "group": "yellow",
+        "ms": 110870,
+        "pose": [
+          2000.056,
+          415.95,
+          180.0
+        ],
+        "stage": 7
+      },
+      "lane_min_clearance_mm": 11.306,
+      "other_zone_px_max": 0,
+      "out_px_max": 0,
+      "out_ticks": 0,
+      "park_margin_mm": 2.397,
+      "stage_min_clearance_mm": [
+        29.737,
+        29.728,
+        16.57,
+        16.615,
+        35.991,
+        16.547,
+        16.6,
+        11.306
+      ],
+      "violation": false,
+      "zone_min_at": {
+        "clearance_mm": 2.397,
+        "group": "outside",
+        "ms": 124630,
+        "pose": [
+          149.85,
+          149.903,
+          -0.002
+        ],
+        "stage": 7
+      },
+      "zone_min_clearance_mm": 2.397
+    },
+    "loc_at_first_out": null,
+    "loc_final": "OK",
+    "loc_ms": {
+      "DEGRADED": 0,
+      "LOST": 10,
+      "OK": 125390
+    },
+    "mission_fault": null,
+    "outcome": "DONE",
+    "picks": 24,
+    "places": 24,
+    "relative_moves": 0,
+    "spec": {
+      "configure": {
+        "ignore_lane_clearance": 1
+      },
+      "fault": "",
+      "grids": [
+        3
+      ],
+      "imu": {},
+      "max_ms": 400000,
+      "plant": {
+        "command_delay_ms": 0
+      },
+      "seed": 0,
+      "start": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "task": "521+231+125+312",
+      "zone": 1
+    },
+    "state": "DONE",
+    "timing": {
+      "drive_ms": 117340,
+      "follow_ms": {
+        "FINE": 0,
+        "MOVE": 72030,
+        "SETTLE": 1730,
+        "TURN": 43500
+      },
+      "stage_ms": [
+        20940,
+        13650,
+        11160,
+        13210,
+        13320,
+        11160,
+        13210,
+        20690
+      ]
+    },
+    "trace_sha256": "e9c17f9caa310d86d1a09444cdf7fb566298eb9c98d1ab97ce061cf8e8318921",
+    "waypoints": 28,
+    "within_time_limit": true
+  },
+  {
+    "clean": true,
+    "elapsed_ms": 125420,
+    "error": {
+      "docks": [
+        [
+          0,
+          0.024,
+          0.0
+        ],
+        [
+          1,
+          0.025,
+          0.0
+        ],
+        [
+          2,
+          0.006,
+          0.0
+        ],
+        [
+          3,
+          0.016,
+          0.001
+        ],
+        [
+          4,
+          0.012,
+          0.002
+        ],
+        [
+          5,
+          0.057,
+          0.001
+        ],
+        [
+          6,
+          0.037,
+          0.002
+        ],
+        [
+          7,
+          0.042,
+          0.002
+        ]
+      ],
+      "drive_max_deg": 0.003,
+      "drive_max_mm": 0.084,
+      "final_deg": 0.002,
+      "final_mm": 0.042,
+      "max_deg": 0.003,
+      "max_mm": 212.132
+    },
+    "first_degraded": null,
+    "first_lost": {
+      "ms": 60,
+      "stage": 0,
+      "travelled_mm": 0.0
+    },
+    "judge": {
+      "first_out": null,
+      "lane_min_at": {
+        "clearance_mm": 11.299,
+        "group": "yellow",
+        "ms": 110740,
+        "pose": [
+          2000.043,
+          410.921,
+          179.998
+        ],
+        "stage": 7
+      },
+      "lane_min_clearance_mm": 11.299,
+      "other_zone_px_max": 0,
+      "out_px_max": 0,
+      "out_ticks": 0,
+      "park_margin_mm": 2.445,
+      "stage_min_clearance_mm": [
+        29.889,
+        29.83,
+        16.075,
+        16.487,
+        35.84,
+        16.067,
+        16.488,
+        11.299
+      ],
+      "violation": false,
+      "zone_min_at": {
+        "clearance_mm": 1.595,
+        "group": "outside",
+        "ms": 124430,
+        "pose": [
+          148.839,
+          149.145,
+          -0.021
+        ],
+        "stage": 7
+      },
+      "zone_min_clearance_mm": 1.595
+    },
+    "loc_at_first_out": null,
+    "loc_final": "OK",
+    "loc_ms": {
+      "DEGRADED": 0,
+      "LOST": 10,
+      "OK": 125420
+    },
+    "mission_fault": null,
+    "outcome": "DONE",
+    "picks": 24,
+    "places": 24,
+    "relative_moves": 1,
+    "spec": {
+      "configure": {
+        "ignore_lane_clearance": 1
+      },
+      "fault": "",
+      "grids": [
+        3
+      ],
+      "imu": {},
+      "max_ms": 400000,
+      "plant": {
+        "command_delay_ms": 20
+      },
+      "seed": 0,
+      "start": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "task": "521+231+125+312",
+      "zone": 1
+    },
+    "state": "DONE",
+    "timing": {
+      "drive_ms": 117360,
+      "follow_ms": {
+        "FINE": 20,
+        "MOVE": 71820,
+        "SETTLE": 2120,
+        "TURN": 43320
+      },
+      "stage_ms": [
+        20890,
+        13630,
+        11150,
+        13180,
+        13300,
+        11150,
+        13180,
+        20880
+      ]
+    },
+    "trace_sha256": "289140d50dad511030496d4bf97d2cc59f5b75a6134b20c12199a86a39c5f3f8",
+    "waypoints": 28,
+    "within_time_limit": true
+  },
+  {
+    "clean": true,
+    "elapsed_ms": 127750,
+    "error": {
+      "docks": [
+        [
+          0,
+          0.022,
+          0.0
+        ],
+        [
+          1,
+          0.021,
+          0.0
+        ],
+        [
+          2,
+          0.017,
+          0.0
+        ],
+        [
+          3,
+          0.031,
+          0.001
+        ],
+        [
+          4,
+          0.015,
+          0.002
+        ],
+        [
+          5,
+          0.054,
+          0.002
+        ],
+        [
+          6,
+          0.024,
+          0.003
+        ],
+        [
+          7,
+          0.03,
+          0.002
+        ]
+      ],
+      "drive_max_deg": 0.003,
+      "drive_max_mm": 0.073,
+      "final_deg": 0.002,
+      "final_mm": 0.03,
+      "max_deg": 0.003,
+      "max_mm": 212.132
+    },
+    "first_degraded": null,
+    "first_lost": {
+      "ms": 60,
+      "stage": 0,
+      "travelled_mm": 0.0
+    },
+    "judge": {
+      "first_out": null,
+      "lane_min_at": {
+        "clearance_mm": 11.305,
+        "group": "yellow",
+        "ms": 110890,
+        "pose": [
+          2000.106,
+          896.935,
+          -179.972
+        ],
+        "stage": 7
+      },
+      "lane_min_clearance_mm": 11.305,
+      "other_zone_px_max": 0,
+      "out_px_max": 0,
+      "out_ticks": 0,
+      "park_margin_mm": 1.938,
+      "stage_min_clearance_mm": [
+        29.541,
+        29.626,
+        16.068,
+        16.585,
+        36.193,
+        16.022,
+        16.581,
+        11.305
+      ],
+      "violation": false,
+      "zone_min_at": {
+        "clearance_mm": 0.246,
+        "group": "outside",
+        "ms": 126730,
+        "pose": [
+          147.96,
+          147.82,
+          0.03
+        ],
+        "stage": 7
+      },
+      "zone_min_clearance_mm": 0.246
+    },
+    "loc_at_first_out": null,
+    "loc_final": "OK",
+    "loc_ms": {
+      "DEGRADED": 0,
+      "LOST": 10,
+      "OK": 127750
+    },
+    "mission_fault": null,
+    "outcome": "DONE",
+    "picks": 24,
+    "places": 24,
+    "relative_moves": 4,
+    "spec": {
+      "configure": {
+        "ignore_lane_clearance": 1
+      },
+      "fault": "",
+      "grids": [
+        3
+      ],
+      "imu": {},
+      "max_ms": 400000,
+      "plant": {
+        "command_delay_ms": 40
+      },
+      "seed": 0,
+      "start": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "task": "521+231+125+312",
+      "zone": 1
+    },
+    "state": "DONE",
+    "timing": {
+      "drive_ms": 119700,
+      "follow_ms": {
+        "FINE": 110,
+        "MOVE": 71660,
+        "SETTLE": 2900,
+        "TURN": 44950
+      },
+      "stage_ms": [
+        21380,
+        14110,
+        11280,
+        13360,
+        13720,
+        11290,
+        13360,
+        21200
+      ]
+    },
+    "trace_sha256": "d4c420a4296515c2fba30cf774065299de48752e181217465d12376f5a0c6ddc",
+    "waypoints": 28,
+    "within_time_limit": true
+  },
+  {
+    "clean": false,
+    "elapsed_ms": 21940,
+    "error": {
+      "docks": [],
+      "drive_max_deg": 0.0,
+      "drive_max_mm": 0.028,
+      "final_deg": 0.0,
+      "final_mm": 0.025,
+      "max_deg": 0.0,
+      "max_mm": 212.132
+    },
+    "first_degraded": null,
+    "first_lost": {
+      "ms": 60,
+      "stage": 0,
+      "travelled_mm": 0.0
+    },
+    "judge": {
+      "first_out": null,
+      "lane_min_at": null,
+      "lane_min_clearance_mm": null,
+      "other_zone_px_max": 0,
+      "out_px_max": 0,
+      "out_ticks": 0,
+      "park_margin_mm": -203.37,
+      "stage_min_clearance_mm": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "violation": false,
+      "zone_min_at": {
+        "clearance_mm": 2.5,
+        "group": "outside",
+        "ms": 10,
+        "pose": [
+          150.0,
+          150.0,
+          0.0
+        ],
+        "stage": 0
+      },
+      "zone_min_clearance_mm": 2.5
+    },
+    "loc_at_first_out": null,
+    "loc_final": "OK",
+    "loc_ms": {
+      "DEGRADED": 0,
+      "LOST": 10,
+      "OK": 21940
+    },
+    "mission_fault": "TIMEOUT",
+    "outcome": "FAULT",
+    "picks": 0,
+    "places": 0,
+    "relative_moves": 0,
+    "spec": {
+      "configure": {
+        "ignore_lane_clearance": 1
+      },
+      "fault": "",
+      "grids": [
+        3
+      ],
+      "imu": {},
+      "max_ms": 400000,
+      "plant": {
+        "command_delay_ms": 80
+      },
+      "seed": 0,
+      "start": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "task": "521+231+125+312",
+      "zone": 1
+    },
+    "state": "FAULT",
+    "timing": {
+      "drive_ms": 21340,
+      "follow_ms": {
+        "FINE": 0,
+        "MOVE": 1320,
+        "SETTLE": 0,
+        "TURN": 20020
+      },
+      "stage_ms": [
+        21340,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "trace_sha256": "0c35937bcd900e96a784d7160933c341166db3ca91fbb8c320efd5f633ee2148",
+    "waypoints": 1,
+    "within_time_limit": true
+  }
+]

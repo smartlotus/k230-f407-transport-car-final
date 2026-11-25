@@ -1,0 +1,719 @@
+{
+ "note": "m1-5c delay matrix: zone1 grids[3]; g1=(250,500,60,180) g4=(500,1000,120,360); cruise set at mission cap AND follower",
+ "rows": [
+  {
+   "group": "g1",
+   "delay_ms": 0,
+   "wall_s": 4.3,
+   "outcome": "DONE",
+   "elapsed_ms": 139010,
+   "picks": 24,
+   "places": 24,
+   "follow_ms": {
+    "TURN": 49680,
+    "MOVE": 76940,
+    "SETTLE": 4070,
+    "FINE": 170
+   },
+   "drive_ms": 130940,
+   "stage_ms": [
+    23310,
+    15430,
+    12190,
+    14980,
+    15090,
+    12410,
+    14760,
+    22770
+   ],
+   "turn_total_deg": 2163.705,
+   "turn_net_peak_deg": 1259.996,
+   "lane_min_clearance_mm": 10.955,
+   "lane_min_at": {
+    "ms": 121460,
+    "stage": 7,
+    "pose": [
+     1999.793,
+     714.901,
+     179.966
+    ],
+    "group": "yellow",
+    "clearance_mm": 10.955
+   },
+   "violation": false,
+   "zone_edge_ticks": 0,
+   "relative_moves": 11,
+   "loc_lost_all": 0,
+   "first_lost_any_ms": null,
+   "docks_max_mm": 0.104,
+   "docks_max_deg": 0.003,
+   "error_max_mm": 0.129,
+   "error_max_deg": 0.003,
+   "mission_fault": null,
+   "clean": true
+  },
+  {
+   "group": "g1",
+   "delay_ms": 20,
+   "wall_s": 3.9,
+   "outcome": "DONE",
+   "elapsed_ms": 135710,
+   "picks": 24,
+   "places": 24,
+   "follow_ms": {
+    "TURN": 48310,
+    "MOVE": 75780,
+    "SETTLE": 3390,
+    "FINE": 70
+   },
+   "drive_ms": 127630,
+   "stage_ms": [
+    22830,
+    14920,
+    12020,
+    14470,
+    14590,
+    12010,
+    14460,
+    22330
+   ],
+   "turn_total_deg": 2161.807,
+   "turn_net_peak_deg": 1259.995,
+   "lane_min_clearance_mm": 10.987,
+   "lane_min_at": {
+    "ms": 118640,
+    "stage": 7,
+    "pose": [
+     1999.814,
+     697.477,
+     179.97
+    ],
+    "group": "yellow",
+    "clearance_mm": 10.987
+   },
+   "violation": false,
+   "zone_edge_ticks": 0,
+   "relative_moves": 7,
+   "loc_lost_all": 0,
+   "first_lost_any_ms": null,
+   "docks_max_mm": 0.058,
+   "docks_max_deg": 0.003,
+   "error_max_mm": 0.078,
+   "error_max_deg": 0.003,
+   "mission_fault": null,
+   "clean": true
+  },
+  {
+   "group": "g1",
+   "delay_ms": 40,
+   "wall_s": 3.79,
+   "outcome": "DONE",
+   "elapsed_ms": 131510,
+   "picks": 24,
+   "places": 24,
+   "follow_ms": {
+    "TURN": 46780,
+    "MOVE": 74510,
+    "SETTLE": 2080,
+    "FINE": 0
+   },
+   "drive_ms": 123450,
+   "stage_ms": [
+    22090,
+    14390,
+    11620,
+    13920,
+    14060,
+    11610,
+    13930,
+    21830
+   ],
+   "turn_total_deg": 2161.417,
+   "turn_net_peak_deg": 1079.808,
+   "lane_min_clearance_mm": 11.31,
+   "lane_min_at": {
+    "ms": 114240,
+    "stage": 7,
+    "pose": [
+     2000.128,
+     859.554,
+     -179.972
+    ],
+    "group": "yellow",
+    "clearance_mm": 11.31
+   },
+   "violation": false,
+   "zone_edge_ticks": 0,
+   "relative_moves": 0,
+   "loc_lost_all": 0,
+   "first_lost_any_ms": null,
+   "docks_max_mm": 0.047,
+   "docks_max_deg": 0.002,
+   "error_max_mm": 0.081,
+   "error_max_deg": 0.003,
+   "mission_fault": null,
+   "clean": true
+  },
+  {
+   "group": "g1",
+   "delay_ms": 60,
+   "wall_s": 3.88,
+   "outcome": "DONE",
+   "elapsed_ms": 127720,
+   "picks": 24,
+   "places": 24,
+   "follow_ms": {
+    "TURN": 44620,
+    "MOVE": 72720,
+    "SETTLE": 2240,
+    "FINE": 0
+   },
+   "drive_ms": 119660,
+   "stage_ms": [
+    21340,
+    13940,
+    11360,
+    13470,
+    13600,
+    11360,
+    13460,
+    21130
+   ],
+   "turn_total_deg": 2161.668,
+   "turn_net_peak_deg": 1079.919,
+   "lane_min_clearance_mm": 11.324,
+   "lane_min_at": {
+    "ms": 111080,
+    "stage": 7,
+    "pose": [
+     2000.126,
+     859.689,
+     -179.979
+    ],
+    "group": "yellow",
+    "clearance_mm": 11.324
+   },
+   "violation": false,
+   "zone_edge_ticks": 0,
+   "relative_moves": 0,
+   "loc_lost_all": 0,
+   "first_lost_any_ms": null,
+   "docks_max_mm": 0.05,
+   "docks_max_deg": 0.002,
+   "error_max_mm": 0.074,
+   "error_max_deg": 0.003,
+   "mission_fault": null,
+   "clean": true
+  },
+  {
+   "group": "g1",
+   "delay_ms": 80,
+   "wall_s": 3.67,
+   "outcome": "DONE",
+   "elapsed_ms": 126890,
+   "picks": 24,
+   "places": 24,
+   "follow_ms": {
+    "TURN": 43220,
+    "MOVE": 71300,
+    "SETTLE": 4070,
+    "FINE": 160
+   },
+   "drive_ms": 118830,
+   "stage_ms": [
+    21040,
+    13850,
+    11410,
+    13380,
+    13510,
+    11410,
+    13380,
+    20850
+   ],
+   "turn_total_deg": 2180.039,
+   "turn_net_peak_deg": 1080.372,
+   "lane_min_clearance_mm": 11.031,
+   "lane_min_at": {
+    "ms": 111220,
+    "stage": 7,
+    "pose": [
+     1999.848,
+     677.535,
+     179.969
+    ],
+    "group": "yellow",
+    "clearance_mm": 11.031
+   },
+   "violation": false,
+   "zone_edge_ticks": 0,
+   "relative_moves": 8,
+   "loc_lost_all": 0,
+   "first_lost_any_ms": null,
+   "docks_max_mm": 0.054,
+   "docks_max_deg": 0.002,
+   "error_max_mm": 0.083,
+   "error_max_deg": 0.002,
+   "mission_fault": null,
+   "clean": true
+  },
+  {
+   "group": "g1",
+   "delay_ms": 100,
+   "wall_s": 3.63,
+   "outcome": "DONE",
+   "elapsed_ms": 126570,
+   "picks": 24,
+   "places": 24,
+   "follow_ms": {
+    "TURN": 42960,
+    "MOVE": 70840,
+    "SETTLE": 4220,
+    "FINE": 400
+   },
+   "drive_ms": 118500,
+   "stage_ms": [
+    20960,
+    13820,
+    11410,
+    13340,
+    13470,
+    11410,
+    13340,
+    20750
+   ],
+   "turn_total_deg": 2219.331,
+   "turn_net_peak_deg": 1081.204,
+   "lane_min_clearance_mm": 10.806,
+   "lane_min_at": {
+    "ms": 109120,
+    "stage": 7,
+    "pose": [
+     2000.118,
+     1148.21,
+     179.781
+    ],
+    "group": "yellow",
+    "clearance_mm": 10.806
+   },
+   "violation": false,
+   "zone_edge_ticks": 24,
+   "relative_moves": 8,
+   "loc_lost_all": 0,
+   "first_lost_any_ms": null,
+   "docks_max_mm": 0.055,
+   "docks_max_deg": 0.006,
+   "error_max_mm": 0.069,
+   "error_max_deg": 0.006,
+   "mission_fault": null,
+   "clean": true
+  },
+  {
+   "group": "g1",
+   "delay_ms": 120,
+   "wall_s": 3.77,
+   "outcome": "DONE",
+   "elapsed_ms": 127140,
+   "picks": 24,
+   "places": 24,
+   "follow_ms": {
+    "TURN": 43100,
+    "MOVE": 70800,
+    "SETTLE": 4360,
+    "FINE": 730
+   },
+   "drive_ms": 119070,
+   "stage_ms": [
+    21020,
+    13880,
+    11480,
+    13420,
+    13550,
+    11470,
+    13420,
+    20830
+   ],
+   "turn_total_deg": 2268.243,
+   "turn_net_peak_deg": 1082.223,
+   "lane_min_clearance_mm": 10.738,
+   "lane_min_at": {
+    "ms": 109630,
+    "stage": 7,
+    "pose": [
+     2000.299,
+     1148.242,
+     179.683
+    ],
+    "group": "yellow",
+    "clearance_mm": 10.738
+   },
+   "violation": false,
+   "zone_edge_ticks": 35,
+   "relative_moves": 8,
+   "loc_lost_all": 0,
+   "first_lost_any_ms": null,
+   "docks_max_mm": 0.047,
+   "docks_max_deg": 0.002,
+   "error_max_mm": 0.078,
+   "error_max_deg": 0.002,
+   "mission_fault": null,
+   "clean": true
+  },
+  {
+   "group": "g4",
+   "delay_ms": 0,
+   "wall_s": 2.54,
+   "outcome": "DONE",
+   "elapsed_ms": 89440,
+   "picks": 24,
+   "places": 24,
+   "follow_ms": {
+    "TURN": 32320,
+    "MOVE": 45350,
+    "SETTLE": 3440,
+    "FINE": 170
+   },
+   "drive_ms": 81360,
+   "stage_ms": [
+    14690,
+    9560,
+    7340,
+    9340,
+    9390,
+    7340,
+    9340,
+    14360
+   ],
+   "turn_total_deg": 2161.881,
+   "turn_net_peak_deg": 1259.998,
+   "lane_min_clearance_mm": 10.73,
+   "lane_min_at": {
+    "ms": 76970,
+    "stage": 7,
+    "pose": [
+     1999.977,
+     1147.214,
+     179.807
+    ],
+    "group": "yellow",
+    "clearance_mm": 10.73
+   },
+   "violation": false,
+   "zone_edge_ticks": 0,
+   "relative_moves": 8,
+   "loc_lost_all": 0,
+   "first_lost_any_ms": null,
+   "docks_max_mm": 0.032,
+   "docks_max_deg": 0.0,
+   "error_max_mm": 0.047,
+   "error_max_deg": 0.001,
+   "mission_fault": null,
+   "clean": true
+  },
+  {
+   "group": "g4",
+   "delay_ms": 20,
+   "wall_s": 2.47,
+   "outcome": "DONE",
+   "elapsed_ms": 87000,
+   "picks": 24,
+   "places": 24,
+   "follow_ms": {
+    "TURN": 30900,
+    "MOVE": 44180,
+    "SETTLE": 3600,
+    "FINE": 160
+   },
+   "drive_ms": 78920,
+   "stage_ms": [
+    14230,
+    9280,
+    7180,
+    9030,
+    9090,
+    7180,
+    9040,
+    13890
+   ],
+   "turn_total_deg": 2161.851,
+   "turn_net_peak_deg": 1260.0,
+   "lane_min_clearance_mm": 10.85,
+   "lane_min_at": {
+    "ms": 74950,
+    "stage": 7,
+    "pose": [
+     2000.009,
+     1147.208,
+     179.841
+    ],
+    "group": "yellow",
+    "clearance_mm": 10.85
+   },
+   "violation": false,
+   "zone_edge_ticks": 0,
+   "relative_moves": 8,
+   "loc_lost_all": 0,
+   "first_lost_any_ms": null,
+   "docks_max_mm": 0.023,
+   "docks_max_deg": 0.0,
+   "error_max_mm": 0.047,
+   "error_max_deg": 0.001,
+   "mission_fault": null,
+   "clean": true
+  },
+  {
+   "group": "g4",
+   "delay_ms": 40,
+   "wall_s": 2.41,
+   "outcome": "DONE",
+   "elapsed_ms": 84510,
+   "picks": 24,
+   "places": 24,
+   "follow_ms": {
+    "TURN": 29170,
+    "MOVE": 42840,
+    "SETTLE": 4180,
+    "FINE": 180
+   },
+   "drive_ms": 76450,
+   "stage_ms": [
+    13640,
+    8920,
+    6970,
+    8900,
+    8760,
+    7190,
+    8680,
+    13390
+   ],
+   "turn_total_deg": 2163.007,
+   "turn_net_peak_deg": 1260.001,
+   "lane_min_clearance_mm": 10.984,
+   "lane_min_at": {
+    "ms": 72910,
+    "stage": 7,
+    "pose": [
+     2000.035,
+     1147.241,
+     179.883
+    ],
+    "group": "yellow",
+    "clearance_mm": 10.984
+   },
+   "violation": false,
+   "zone_edge_ticks": 0,
+   "relative_moves": 10,
+   "loc_lost_all": 0,
+   "first_lost_any_ms": null,
+   "docks_max_mm": 0.016,
+   "docks_max_deg": 0.0,
+   "error_max_mm": 0.039,
+   "error_max_deg": 0.001,
+   "mission_fault": null,
+   "clean": true
+  },
+  {
+   "group": "g4",
+   "delay_ms": 60,
+   "wall_s": 2.31,
+   "outcome": "DONE",
+   "elapsed_ms": 78370,
+   "picks": 24,
+   "places": 24,
+   "follow_ms": {
+    "TURN": 26940,
+    "MOVE": 41040,
+    "SETTLE": 2240,
+    "FINE": 0
+   },
+   "drive_ms": 70300,
+   "stage_ms": [
+    12640,
+    8220,
+    6470,
+    8000,
+    8050,
+    6470,
+    8000,
+    12450
+   ],
+   "turn_total_deg": 2161.848,
+   "turn_net_peak_deg": 1079.871,
+   "lane_min_clearance_mm": 11.172,
+   "lane_min_at": {
+    "ms": 67910,
+    "stage": 7,
+    "pose": [
+     1999.919,
+     1022.562,
+     -179.991
+    ],
+    "group": "yellow",
+    "clearance_mm": 11.172
+   },
+   "violation": false,
+   "zone_edge_ticks": 0,
+   "relative_moves": 0,
+   "loc_lost_all": 0,
+   "first_lost_any_ms": null,
+   "docks_max_mm": 0.023,
+   "docks_max_deg": 0.001,
+   "error_max_mm": 0.048,
+   "error_max_deg": 0.001,
+   "mission_fault": null,
+   "clean": true
+  },
+  {
+   "group": "g4",
+   "delay_ms": 80,
+   "wall_s": 2.24,
+   "outcome": "DONE",
+   "elapsed_ms": 77460,
+   "picks": 24,
+   "places": 24,
+   "follow_ms": {
+    "TURN": 25340,
+    "MOVE": 39680,
+    "SETTLE": 4070,
+    "FINE": 240
+   },
+   "drive_ms": 69410,
+   "stage_ms": [
+    12340,
+    8130,
+    6520,
+    7890,
+    7940,
+    6520,
+    7890,
+    12180
+   ],
+   "turn_total_deg": 2197.187,
+   "turn_net_peak_deg": 1080.761,
+   "lane_min_clearance_mm": 10.694,
+   "lane_min_at": {
+    "ms": 66950,
+    "stage": 7,
+    "pose": [
+     2000.075,
+     1147.202,
+     179.755
+    ],
+    "group": "yellow",
+    "clearance_mm": 10.694
+   },
+   "violation": false,
+   "zone_edge_ticks": 0,
+   "relative_moves": 8,
+   "loc_lost_all": 0,
+   "first_lost_any_ms": null,
+   "docks_max_mm": 0.033,
+   "docks_max_deg": 0.001,
+   "error_max_mm": 0.051,
+   "error_max_deg": 0.001,
+   "mission_fault": null,
+   "clean": true
+  },
+  {
+   "group": "g4",
+   "delay_ms": 100,
+   "wall_s": 2.21,
+   "outcome": "DONE",
+   "elapsed_ms": 77370,
+   "picks": 24,
+   "places": 24,
+   "follow_ms": {
+    "TURN": 24950,
+    "MOVE": 39230,
+    "SETTLE": 4240,
+    "FINE": 800
+   },
+   "drive_ms": 69300,
+   "stage_ms": [
+    12250,
+    8110,
+    6550,
+    7880,
+    7950,
+    6550,
+    7880,
+    12130
+   ],
+   "turn_total_deg": 2275.839,
+   "turn_net_peak_deg": 1082.423,
+   "lane_min_clearance_mm": 9.881,
+   "lane_min_at": {
+    "ms": 66910,
+    "stage": 7,
+    "pose": [
+     2000.436,
+     1147.263,
+     179.294
+    ],
+    "group": "yellow",
+    "clearance_mm": 9.881
+   },
+   "violation": false,
+   "zone_edge_ticks": 36,
+   "relative_moves": 8,
+   "loc_lost_all": 0,
+   "first_lost_any_ms": null,
+   "docks_max_mm": 0.044,
+   "docks_max_deg": 0.009,
+   "error_max_mm": 0.072,
+   "error_max_deg": 0.009,
+   "mission_fault": null,
+   "clean": true
+  },
+  {
+   "group": "g4",
+   "delay_ms": 120,
+   "wall_s": 2.35,
+   "outcome": "DONE",
+   "elapsed_ms": 82260,
+   "picks": 24,
+   "places": 24,
+   "follow_ms": {
+    "TURN": 27610,
+    "MOVE": 39210,
+    "SETTLE": 6770,
+    "FINE": 540
+   },
+   "drive_ms": 74210,
+   "stage_ms": [
+    12900,
+    8750,
+    7180,
+    8530,
+    8580,
+    7180,
+    8520,
+    12570
+   ],
+   "turn_total_deg": 2387.678,
+   "turn_net_peak_deg": 1264.452,
+   "lane_min_clearance_mm": 10.044,
+   "lane_min_at": {
+    "ms": 71710,
+    "stage": 7,
+    "pose": [
+     1998.79,
+     1002.522,
+     -179.775
+    ],
+    "group": "yellow",
+    "clearance_mm": 10.044
+   },
+   "violation": false,
+   "zone_edge_ticks": 46,
+   "relative_moves": 8,
+   "loc_lost_all": 0,
+   "first_lost_any_ms": null,
+   "docks_max_mm": 0.043,
+   "docks_max_deg": 0.002,
+   "error_max_mm": 0.063,
+   "error_max_deg": 0.002,
+   "mission_fault": null,
+   "clean": true
+  }
+ ]
+}

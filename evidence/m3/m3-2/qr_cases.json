@@ -1,0 +1,94 @@
+{
+ "0.0": {
+  "state": "RUN",
+  "stage": 1,
+  "qr_enter_ms": 13830,
+  "qr_last_ms": 13840,
+  "qr_span_ms": 10,
+  "visited_offsets": [],
+  "max_abs_dy": 0.03
+ },
+ "50.0": {
+  "state": "RUN",
+  "stage": 1,
+  "qr_enter_ms": 13830,
+  "qr_last_ms": 13840,
+  "qr_span_ms": 10,
+  "visited_offsets": [],
+  "max_abs_dy": 0.03
+ },
+ "-50.0": {
+  "state": "RUN",
+  "stage": 1,
+  "qr_enter_ms": 13830,
+  "qr_last_ms": 13840,
+  "qr_span_ms": 10,
+  "visited_offsets": [],
+  "max_abs_dy": 0.03
+ },
+ "100.0": {
+  "state": "RUN",
+  "stage": 1,
+  "qr_enter_ms": 13830,
+  "qr_last_ms": 16820,
+  "qr_span_ms": 2990,
+  "visited_offsets": [
+   60.0
+  ],
+  "max_abs_dy": 34.08
+ },
+ "-100.0": {
+  "state": "RUN",
+  "stage": 1,
+  "qr_enter_ms": 13830,
+  "qr_last_ms": 20290,
+  "qr_span_ms": 6460,
+  "visited_offsets": [
+   60.0,
+   -60.0
+  ],
+  "max_abs_dy": 60.01
+ },
+ "130.0": {
+  "state": "RUN",
+  "stage": 1,
+  "qr_enter_ms": 13830,
+  "qr_last_ms": 17840,
+  "qr_span_ms": 4010,
+  "visited_offsets": [
+   60.0
+  ],
+  "max_abs_dy": 60.01
+ },
+ "-130.0": {
+  "state": "RUN",
+  "stage": 1,
+  "qr_enter_ms": 13830,
+  "qr_last_ms": 28990,
+  "qr_span_ms": 15160,
+  "visited_offsets": [
+   60.0,
+   -60.0,
+   120.0,
+   -120.0
+  ],
+  "max_abs_dy": 120.02
+ },
+ "250_timeout": {
+  "state": "FAULT",
+  "fault": "TIMEOUT",
+  "qr_span_ms": 24990,
+  "max_abs_dy": 120.06
+ },
+ "180_view100_midmove": {
+  "state": "RUN",
+  "stage": 1,
+  "detect_y": 1280.84,
+  "detect_follow": "MOVE",
+  "visited_offsets": [
+   60.0,
+   -60.0,
+   120.0
+  ]
+ }
+}

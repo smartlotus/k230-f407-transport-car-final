@@ -1,0 +1,36 @@
+[
+ {
+  "clean": true,
+  "elapsed_ms": 76460,
+  "error_final_mm": 8.998,
+  "error_max_deg": 0.0,
+  "error_max_mm": 13.852,
+  "first_out": null,
+  "lane_min_clearance_mm": 40.416,
+  "loc_at_first_out": null,
+  "mission_fault": null,
+  "other_zone_px_max": 0,
+  "outcome": "DONE",
+  "park_margin_mm": 0.693,
+  "value": 0.99,
+  "zone_edge_min_mm": null,
+  "zone_edge_ticks": 0
+ },
+ {
+  "clean": true,
+  "elapsed_ms": 76460,
+  "error_final_mm": 17.985,
+  "error_max_deg": 0.0,
+  "error_max_mm": 27.687,
+  "first_out": null,
+  "lane_min_clearance_mm": 29.919,
+  "loc_at_first_out": null,
+  "mission_fault": null,
+  "other_zone_px_max": 0,
+  "outcome": "DONE",
+  "park_margin_mm": -8.294,
+  "value": 0.98,
+  "zone_edge_min_mm": -8.294,
+  "zone_edge_ticks": 142
+ }
+]

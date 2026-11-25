@@ -1,0 +1,916 @@
+{
+  "task": "m5-process-retrieval",
+  "base": "3ce8a3ca2075d581f6e31ae97b2c49ea557a6984",
+  "state": "partial",
+  "scope": [
+    "Persistent CAD staging for PROCESS; production TopFace adapter, firmware state machine and wire contract",
+    "The host still supplies actuator, carrier/RAW/BUFFER, radar/QR and driving-feature inputs",
+    "The test fixture proves modeled grasp and landing geometry without motor dynamics"
+  ],
+  "arm": {
+    "flash_text_and_data_bytes": 108232,
+    "ram_bytes": 47608,
+    "hashes": {
+      "elf": "8316c12bae6a6156f8571104ba0f97b0321eb39ed0ce431bd304a0b87c5e66de",
+      "hex": "e26ef9e70959a44828e8fdfba23071119a3c42734c52ce8dcb8314b1bc4b5d5c",
+      "bin": "0a060e23efff27bb87e77948901652dfc58273ca3583b7ea08ef44ff588b3447"
+    }
+  },
+  "host_regressions_passed": 14,
+  "remaining": [
+    "Resolve the first yellow pickup of batch 2 in zone2 baseline and black placement proof in zone1.",
+    "Qualify bounded camera view changes on all cases before M5-2 end-to-end integration."
+  ],
+  "cases": {
+    "zone2-baseline": {
+      "case": "nominal",
+      "zone": 2,
+      "task": "152+312+215+123",
+      "status": {
+        "state": "FAULT",
+        "stage": 5,
+        "mission_fault": "TIMEOUT",
+        "grip_fault": null,
+        "elapsed_ms": 102830,
+        "picks": 9,
+        "places": 9,
+        "transfer": [
+          37,
+          2,
+          2,
+          2,
+          1,
+          1,
+          1,
+          0
+        ],
+        "operation": 6
+      },
+      "votes": {
+        "placement": [
+          8,
+          10,
+          12,
+          32,
+          34,
+          36
+        ],
+        "retrieval": [
+          13,
+          15,
+          17
+        ]
+      },
+      "exact_replay": true,
+      "steps": 10610,
+      "passed": false,
+      "minimum_dock_clearance_mm": 19.765415334717545,
+      "scores": {
+        "8": {
+          "target_slot": 3,
+          "observed_slot": 3,
+          "scoring_zone": 1,
+          "placement_state": "IN_RING",
+          "stable": true,
+          "tilted": false,
+          "calibrated": true,
+          "official_points": 15,
+          "status": "SCORED",
+          "reason": "MATCHING_SLOT_AND_ZONE",
+          "center_error_mm": 0.07208972658194747,
+          "fully_visible_ring_numbers": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "block_diameter_mm": 50.0
+        },
+        "10": {
+          "target_slot": 1,
+          "observed_slot": 1,
+          "scoring_zone": 1,
+          "placement_state": "IN_RING",
+          "stable": true,
+          "tilted": false,
+          "calibrated": true,
+          "official_points": 15,
+          "status": "SCORED",
+          "reason": "MATCHING_SLOT_AND_ZONE",
+          "center_error_mm": 0.38217526092664905,
+          "fully_visible_ring_numbers": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "block_diameter_mm": 50.0
+        },
+        "12": {
+          "target_slot": 2,
+          "observed_slot": 2,
+          "scoring_zone": 1,
+          "placement_state": "IN_RING",
+          "stable": true,
+          "tilted": false,
+          "calibrated": true,
+          "official_points": 15,
+          "status": "SCORED",
+          "reason": "MATCHING_SLOT_AND_ZONE",
+          "center_error_mm": 0.5881612524398483,
+          "fully_visible_ring_numbers": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "block_diameter_mm": 50.0
+        },
+        "32": {
+          "target_slot": 1,
+          "observed_slot": 1,
+          "scoring_zone": 1,
+          "placement_state": "IN_RING",
+          "stable": true,
+          "tilted": false,
+          "calibrated": true,
+          "official_points": 15,
+          "status": "SCORED",
+          "reason": "MATCHING_SLOT_AND_ZONE",
+          "center_error_mm": 0.6288631190814465,
+          "fully_visible_ring_numbers": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "block_diameter_mm": 50.0
+        },
+        "34": {
+          "target_slot": 2,
+          "observed_slot": 2,
+          "scoring_zone": 1,
+          "placement_state": "IN_RING",
+          "stable": true,
+          "tilted": false,
+          "calibrated": true,
+          "official_points": 15,
+          "status": "SCORED",
+          "reason": "MATCHING_SLOT_AND_ZONE",
+          "center_error_mm": 0.5415795494096279,
+          "fully_visible_ring_numbers": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "block_diameter_mm": 50.0
+        },
+        "36": {
+          "target_slot": 3,
+          "observed_slot": 3,
+          "scoring_zone": 1,
+          "placement_state": "IN_RING",
+          "stable": true,
+          "tilted": false,
+          "calibrated": true,
+          "official_points": 15,
+          "status": "SCORED",
+          "reason": "MATCHING_SLOT_AND_ZONE",
+          "center_error_mm": 0.08888068674749541,
+          "fully_visible_ring_numbers": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "block_diameter_mm": 50.0
+        }
+      },
+      "retrievals": {
+        "13": {
+          "holding": true,
+          "reason": "HELD_AFTER_TRIAL_LIFT",
+          "lift_mm": 10.0,
+          "slot": 3,
+          "batch": 1,
+          "color": 1,
+          "contact_error_mm": 1.6901273566243173
+        },
+        "15": {
+          "holding": true,
+          "reason": "HELD_AFTER_TRIAL_LIFT",
+          "lift_mm": 10.0,
+          "slot": 1,
+          "batch": 1,
+          "color": 5,
+          "contact_error_mm": 1.606531008790289
+        },
+        "17": {
+          "holding": true,
+          "reason": "HELD_AFTER_TRIAL_LIFT",
+          "lift_mm": 10.0,
+          "slot": 2,
+          "batch": 1,
+          "color": 2,
+          "contact_error_mm": 3.6882394599314967
+        }
+      },
+      "removed_for_fault": null,
+      "final_vision": {
+        "frame_id": 254,
+        "status": "NOT_FOUND",
+        "stable": false,
+        "u_px": null,
+        "v_px": null,
+        "reason": "NO_VISIBLE_COMPLETE_TOPFACE",
+        "ring_support": null,
+        "ring_reference_distance_px": null,
+        "mode": "COLOR",
+        "grip": "37-PICK-DONE",
+        "lift_mm": 400.0,
+        "ms": 105480,
+        "command_id": 261,
+        "transfer": 37,
+        "slot": 1,
+        "detected_colors": [
+          2,
+          1
+        ]
+      },
+      "files": {
+        "zone2-baseline/08-color-verify.png": {
+          "sha256": "35644121ff02b73af65542e6d1700acdcbd638faa229b8269a88b8790586c2d7",
+          "bytes": 158278
+        },
+        "zone2-baseline/08-ring-done.png": {
+          "sha256": "cc851ea94ef0b6bfdc1dc1ad3158eb811dd9c3a393479ddd52ab46bffef0cffe",
+          "bytes": 188609
+        },
+        "zone2-baseline/10-color-verify.png": {
+          "sha256": "773894b51704522fc3459348f58cca3e3a01cd04474227733cd87098a0a29a31",
+          "bytes": 103779
+        },
+        "zone2-baseline/10-ring-done.png": {
+          "sha256": "6ccaac6882892c956c43986adc32d7d7844393c6d506ff513643215cfb97afdd",
+          "bytes": 147532
+        },
+        "zone2-baseline/12-color-verify.png": {
+          "sha256": "c4f0fb6ad160e5b605fce6b0d8d3d15e9634550e8e9687625eafd985ca08e41f",
+          "bytes": 144302
+        },
+        "zone2-baseline/12-ring-done.png": {
+          "sha256": "1828595011d91e262243dc92da2dc982353ce840d9845256b4d929c2f04e8fdf",
+          "bytes": 162561
+        },
+        "zone2-baseline/13-pick-aim.png": {
+          "sha256": "1aed5c4fc2abec58b449fea6bfd4c7eeb85ff82feb69549b15c8ca685c68a970",
+          "bytes": 186251
+        },
+        "zone2-baseline/13-pick-clamp.png": {
+          "sha256": "49ec8a6bc826a8a12780ca2d0031c53b2dedf2a300260e8d094be6ab1b9197f0",
+          "bytes": 128117
+        },
+        "zone2-baseline/13-pick-done.png": {
+          "sha256": "ae1483fb3f8514d44e7e80747a62c9fd758159ba1647f8654fd6b90da17a35d6",
+          "bytes": 190612
+        },
+        "zone2-baseline/13-pick-open.png": {
+          "sha256": "1aed5c4fc2abec58b449fea6bfd4c7eeb85ff82feb69549b15c8ca685c68a970",
+          "bytes": 186251
+        },
+        "zone2-baseline/15-pick-aim.png": {
+          "sha256": "b3d48268393f231a81f6dfee8818d6852c1c81395e5de117064b16fe16e8b45e",
+          "bytes": 120517
+        },
+        "zone2-baseline/15-pick-clamp.png": {
+          "sha256": "c949ccb01dc18dfba5b5d6651701422b99477c111603ee5b7367cf70776aa889",
+          "bytes": 98474
+        },
+        "zone2-baseline/15-pick-done.png": {
+          "sha256": "1c197ed08f538d46b46d52287353cf96b60814bbc53c3e8a4d64d034ab4f9116",
+          "bytes": 144446
+        },
+        "zone2-baseline/15-pick-open.png": {
+          "sha256": "b3d48268393f231a81f6dfee8818d6852c1c81395e5de117064b16fe16e8b45e",
+          "bytes": 120517
+        },
+        "zone2-baseline/17-pick-aim.png": {
+          "sha256": "0ed37bda2221f8bd7db23537fa728998890deb313e464ee5f5f7daf141b6da46",
+          "bytes": 150494
+        },
+        "zone2-baseline/17-pick-clamp.png": {
+          "sha256": "83a6ea852b7ff4ecfa3b9f4fffb3ee079e217dc323781f57d0d8d65903dde2b9",
+          "bytes": 104196
+        },
+        "zone2-baseline/17-pick-done.png": {
+          "sha256": "4d502c4ac0dbedd984104959da99788349eba418dc53f333dfb65b9354968d32",
+          "bytes": 157599
+        },
+        "zone2-baseline/17-pick-open.png": {
+          "sha256": "0ed37bda2221f8bd7db23537fa728998890deb313e464ee5f5f7daf141b6da46",
+          "bytes": 150494
+        },
+        "zone2-baseline/32-color-verify.png": {
+          "sha256": "dddbc4d9b17e02f13e5763ebcfdefc85464ecc2487d623b1612e3dd9584aecc9",
+          "bytes": 101762
+        },
+        "zone2-baseline/32-ring-done.png": {
+          "sha256": "bf9d7f038730530954e017f5a22565a0c6b0032d5c1505c3f602a1b2c3b18253",
+          "bytes": 142128
+        },
+        "zone2-baseline/34-color-verify.png": {
+          "sha256": "ede62fe55a9833099e92aadb6e096ca0a379b2bb8ed0681f3bed6807365fc957",
+          "bytes": 137157
+        },
+        "zone2-baseline/34-ring-done.png": {
+          "sha256": "deac2ca1732ee9cfde5ec2506b47fc182b4b38c5515bafd0efaf29404c74c94d",
+          "bytes": 161682
+        },
+        "zone2-baseline/36-color-verify.png": {
+          "sha256": "762db649fd5143cda78b7a13b87dcb5cec13a8aceb493bafa3e6de2b91ae627e",
+          "bytes": 164586
+        },
+        "zone2-baseline/36-ring-done.png": {
+          "sha256": "54845e0fc37be155190da4c253091850e87fe5087296a906729e96d69ede2006",
+          "bytes": 192831
+        },
+        "zone2-baseline/37-pick-done.png": {
+          "sha256": "755878915519131cc7dd3a6726816aee4550d6d48a1bbac7a39a7388f6ee5ffe",
+          "bytes": 146900
+        },
+        "zone2-baseline/current.png": {
+          "sha256": "755878915519131cc7dd3a6726816aee4550d6d48a1bbac7a39a7388f6ee5ffe",
+          "bytes": 146900
+        },
+        "zone2-baseline/replay.json": {
+          "sha256": "483a8553a9a1c4777f0017c3f081d6e19e64a5b3bc7b9a292805af2bcb3c5d3a",
+          "bytes": 437
+        },
+        "zone2-baseline/result.json": {
+          "sha256": "5869f2bbbfdf26b3e5afe7c4990713ca2d6fa76047306aa941428795a69af8f9",
+          "bytes": 112299
+        },
+        "zone2-baseline/round.tlm": {
+          "sha256": "cd4f8c54ad56b09cbd5f898fe9ab017f637eb48ce3d79cb91abb9733dee0b5fa",
+          "bytes": 3351599
+        },
+        "zone2-baseline/round.tlm.json": {
+          "sha256": "f87303ec2d6324e2207437b9d1c3e5fed25abb433aa2d4e7536a5fc9180fa9b2",
+          "bytes": 1859
+        }
+      }
+    },
+    "missing-first-retrieval": {
+      "case": "missing-retrieval",
+      "zone": 2,
+      "task": "152+312+215+123",
+      "status": {
+        "state": "FAULT",
+        "stage": 2,
+        "mission_fault": "TIMEOUT",
+        "grip_fault": null,
+        "elapsed_ms": 50120,
+        "picks": 3,
+        "places": 3,
+        "transfer": [
+          13,
+          2,
+          1,
+          1,
+          3,
+          1,
+          1,
+          0
+        ],
+        "operation": 6
+      },
+      "votes": {
+        "placement": [
+          8,
+          10,
+          12
+        ],
+        "retrieval": []
+      },
+      "exact_replay": true,
+      "steps": 5339,
+      "passed": true,
+      "minimum_dock_clearance_mm": 19.765415334717545,
+      "scores": {
+        "8": {
+          "target_slot": 3,
+          "observed_slot": 3,
+          "scoring_zone": 1,
+          "placement_state": "IN_RING",
+          "stable": true,
+          "tilted": false,
+          "calibrated": true,
+          "official_points": 15,
+          "status": "SCORED",
+          "reason": "MATCHING_SLOT_AND_ZONE",
+          "center_error_mm": 0.07208972658194747,
+          "fully_visible_ring_numbers": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "block_diameter_mm": 50.0
+        },
+        "10": {
+          "target_slot": 1,
+          "observed_slot": 1,
+          "scoring_zone": 1,
+          "placement_state": "IN_RING",
+          "stable": true,
+          "tilted": false,
+          "calibrated": true,
+          "official_points": 15,
+          "status": "SCORED",
+          "reason": "MATCHING_SLOT_AND_ZONE",
+          "center_error_mm": 0.38217526092664905,
+          "fully_visible_ring_numbers": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "block_diameter_mm": 50.0
+        },
+        "12": {
+          "target_slot": 2,
+          "observed_slot": 2,
+          "scoring_zone": 1,
+          "placement_state": "IN_RING",
+          "stable": true,
+          "tilted": false,
+          "calibrated": true,
+          "official_points": 15,
+          "status": "SCORED",
+          "reason": "MATCHING_SLOT_AND_ZONE",
+          "center_error_mm": 0.5881612524398483,
+          "fully_visible_ring_numbers": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "block_diameter_mm": 50.0
+        }
+      },
+      "retrievals": {},
+      "removed_for_fault": {
+        "id": 13,
+        "slot": 3,
+        "color": 1
+      },
+      "final_vision": {
+        "frame_id": 156,
+        "status": "NOT_FOUND",
+        "stable": false,
+        "u_px": null,
+        "v_px": null,
+        "reason": "NO_VISIBLE_COMPLETE_TOPFACE",
+        "ring_support": null,
+        "ring_reference_distance_px": null,
+        "mode": "COLOR",
+        "grip": "13-PICK-DONE",
+        "lift_mm": 400.0,
+        "ms": 52740,
+        "command_id": 87,
+        "transfer": 13,
+        "slot": 3,
+        "detected_colors": [
+          2,
+          5
+        ]
+      },
+      "files": {
+        "missing-first-retrieval/08-color-verify.png": {
+          "sha256": "953041f28ebf6076007ad7b4cd9e07499feef9ef0f85ec35a3c5bc6bd8603563",
+          "bytes": 158278
+        },
+        "missing-first-retrieval/08-ring-done.png": {
+          "sha256": "aadb8ecba04d59af4b6a77629a94a3083a00e93536e9f203c854e62752ed1769",
+          "bytes": 188609
+        },
+        "missing-first-retrieval/10-color-verify.png": {
+          "sha256": "bade2f59396ad14a29a85a6819d1f635df96bd66c6b5c030ce0bbdafaecc83e6",
+          "bytes": 103779
+        },
+        "missing-first-retrieval/10-ring-done.png": {
+          "sha256": "1bbcd4ee8d3d7d825ba6025dd257cc2c537968a5c334fd8f859c1d921365bd74",
+          "bytes": 147532
+        },
+        "missing-first-retrieval/12-color-verify.png": {
+          "sha256": "f0e4ebecaf579a9d460c8f1e02cc6760f13dee331ab4607574b1b97aa607cded",
+          "bytes": 144302
+        },
+        "missing-first-retrieval/12-ring-done.png": {
+          "sha256": "438bbd83a533e349b42af9df6294cbb70da3a37b87d1fe99863e43bb8a31d31a",
+          "bytes": 162561
+        },
+        "missing-first-retrieval/13-pick-done.png": {
+          "sha256": "5d6f30bed8cd5eb5231fe7205fe74c40cb58492df21cadffbc7cc6ebce6c7667",
+          "bytes": 188108
+        },
+        "missing-first-retrieval/current.png": {
+          "sha256": "5d6f30bed8cd5eb5231fe7205fe74c40cb58492df21cadffbc7cc6ebce6c7667",
+          "bytes": 188108
+        },
+        "missing-first-retrieval/replay.json": {
+          "sha256": "048c4619f47c6e3fdbcccaeda1f8da88f6fae1753dc04d269a5615dedbea267e",
+          "bytes": 443
+        },
+        "missing-first-retrieval/result.json": {
+          "sha256": "b7edcc958a180979d0e79294718d8037906cfc8cb9130e210b88043ce7c96c5b",
+          "bytes": 70928
+        },
+        "missing-first-retrieval/round.tlm": {
+          "sha256": "b9207a7e42d1f23bf7c93cfd7e137d7966aff480b3023d4201802145c9da209f",
+          "bytes": 1663626
+        },
+        "missing-first-retrieval/round.tlm.json": {
+          "sha256": "f87303ec2d6324e2207437b9d1c3e5fed25abb433aa2d4e7536a5fc9180fa9b2",
+          "bytes": 1859
+        }
+      }
+    },
+    "zone1-baseline": {
+      "case": "nominal",
+      "zone": 1,
+      "task": "521+231+125+312",
+      "status": {
+        "state": "FAULT",
+        "stage": 2,
+        "mission_fault": "TOOL",
+        "grip_fault": "TIMEOUT",
+        "elapsed_ms": 33700,
+        "picks": 3,
+        "places": 0,
+        "transfer": [
+          8,
+          2,
+          1,
+          5,
+          2,
+          1,
+          0,
+          0
+        ],
+        "operation": 1
+      },
+      "votes": {
+        "placement": [],
+        "retrieval": []
+      },
+      "exact_replay": true,
+      "steps": 3698,
+      "passed": false,
+      "minimum_dock_clearance_mm": 36.3837786191184,
+      "scores": {
+        "8": {
+          "target_slot": 2,
+          "observed_slot": 2,
+          "scoring_zone": 1,
+          "placement_state": "IN_RING",
+          "stable": true,
+          "tilted": false,
+          "calibrated": true,
+          "official_points": 15,
+          "status": "SCORED",
+          "reason": "MATCHING_SLOT_AND_ZONE",
+          "center_error_mm": 0.5316585324552213,
+          "fully_visible_ring_numbers": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "block_diameter_mm": 50.0
+        }
+      },
+      "retrievals": {},
+      "removed_for_fault": null,
+      "final_vision": {
+        "frame_id": 41,
+        "status": "UNCALIBRATED",
+        "stable": false,
+        "u_px": null,
+        "v_px": null,
+        "reason": "COLOR_PARAMETERS_REQUIRED",
+        "ring_support": null,
+        "ring_reference_distance_px": null,
+        "mode": "COLOR",
+        "grip": "08-COLOR-VERIFY",
+        "lift_mm": 235.0,
+        "ms": 36290,
+        "command_id": 55,
+        "transfer": 8,
+        "slot": 2,
+        "detected_colors": []
+      },
+      "files": {
+        "zone1-baseline/08-color-verify.png": {
+          "sha256": "f30f3dad1cd388b1f239fed70f7d2933d6bb9b5d77e82b02797a6dfea21cff85",
+          "bytes": 132426
+        },
+        "zone1-baseline/08-ring-done.png": {
+          "sha256": "9e948af984b497b5ace9f6ea87bb6ecb948d6bfa9a4db676e49fa73030c8379a",
+          "bytes": 160577
+        },
+        "zone1-baseline/current.png": {
+          "sha256": "f30f3dad1cd388b1f239fed70f7d2933d6bb9b5d77e82b02797a6dfea21cff85",
+          "bytes": 132426
+        },
+        "zone1-baseline/replay.json": {
+          "sha256": "c6aefdca5fca3be433742ad9a44cbf8496478f17342237c26fabf3ce4c19513f",
+          "bytes": 441
+        },
+        "zone1-baseline/result.json": {
+          "sha256": "1b82233832def8faafe73cc0d51aa710691eeeeee62baf63ae47fac65be47e19",
+          "bytes": 16493
+        },
+        "zone1-baseline/round.tlm": {
+          "sha256": "58e7b870cf5c8055afa40d4f5c605990c4fd0d7f5b39ce548e8416f08431e75e",
+          "bytes": 1071949
+        },
+        "zone1-baseline/round.tlm.json": {
+          "sha256": "f87303ec2d6324e2207437b9d1c3e5fed25abb433aa2d4e7536a5fc9180fa9b2",
+          "bytes": 1859
+        }
+      }
+    },
+    "zone2-darker": {
+      "case": "nominal",
+      "zone": 2,
+      "task": "152+312+215+123",
+      "status": {
+        "state": "FAULT",
+        "stage": 2,
+        "mission_fault": "TOOL",
+        "grip_fault": "TIMEOUT",
+        "elapsed_ms": 33510,
+        "picks": 3,
+        "places": 1,
+        "transfer": [
+          10,
+          2,
+          1,
+          5,
+          1,
+          1,
+          0,
+          0
+        ],
+        "operation": 3
+      },
+      "votes": {
+        "placement": [
+          8
+        ],
+        "retrieval": []
+      },
+      "exact_replay": true,
+      "steps": 3678,
+      "passed": false,
+      "minimum_dock_clearance_mm": 19.79638735911294,
+      "scores": {
+        "8": {
+          "target_slot": 3,
+          "observed_slot": 3,
+          "scoring_zone": 1,
+          "placement_state": "IN_RING",
+          "stable": true,
+          "tilted": false,
+          "calibrated": true,
+          "official_points": 15,
+          "status": "SCORED",
+          "reason": "MATCHING_SLOT_AND_ZONE",
+          "center_error_mm": 0.07208972658194747,
+          "fully_visible_ring_numbers": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "block_diameter_mm": 50.0
+        },
+        "10": {
+          "target_slot": 1,
+          "observed_slot": 1,
+          "scoring_zone": 1,
+          "placement_state": "IN_RING",
+          "stable": true,
+          "tilted": false,
+          "calibrated": true,
+          "official_points": 15,
+          "status": "SCORED",
+          "reason": "MATCHING_SLOT_AND_ZONE",
+          "center_error_mm": 0.0916010705800342,
+          "fully_visible_ring_numbers": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "block_diameter_mm": 50.0
+        }
+      },
+      "retrievals": {},
+      "removed_for_fault": null,
+      "final_vision": {
+        "frame_id": 51,
+        "status": "UNCALIBRATED",
+        "stable": false,
+        "u_px": null,
+        "v_px": null,
+        "reason": "COLOR_PARAMETERS_REQUIRED",
+        "ring_support": null,
+        "ring_reference_distance_px": null,
+        "mode": "COLOR",
+        "grip": "10-COLOR-VERIFY",
+        "lift_mm": 235.0,
+        "ms": 36090,
+        "command_id": 70,
+        "transfer": 10,
+        "slot": 1,
+        "detected_colors": []
+      },
+      "files": {
+        "zone2-darker/08-color-verify.png": {
+          "sha256": "bb1d07c584eeb37fa2727345b6f29b11731f2909b8249ea034569298108835c4",
+          "bytes": 183800
+        },
+        "zone2-darker/08-ring-done.png": {
+          "sha256": "4a27ed3d0e5ea67260cd43ace36dc48de9692306059207645a597e55244f8d8c",
+          "bytes": 214198
+        },
+        "zone2-darker/10-color-verify.png": {
+          "sha256": "269f26d57bdd4ff448475766bd2b47b15a0f66fd8ac98404435591e120269956",
+          "bytes": 176920
+        },
+        "zone2-darker/10-ring-done.png": {
+          "sha256": "94e2960eb9714c704e56df22e79e6af552dd0ad68f9d5fe52a5408192bddbe41",
+          "bytes": 198256
+        },
+        "zone2-darker/current.png": {
+          "sha256": "269f26d57bdd4ff448475766bd2b47b15a0f66fd8ac98404435591e120269956",
+          "bytes": 176920
+        },
+        "zone2-darker/replay.json": {
+          "sha256": "4a178e792bcd94dd0d2d9ecdfcd63402682d86ebeeaae6dd4a4a992efff9679e",
+          "bytes": 442
+        },
+        "zone2-darker/result.json": {
+          "sha256": "0f64b1b9568c6b67f82a9d2d8b305068c4af8ead323c4d51d671fb645c0d356e",
+          "bytes": 21607
+        },
+        "zone2-darker/round.tlm": {
+          "sha256": "f88aa44eee6b61a47d4c8197833376a1495b2444fdb44ba80b62f16bb77db402",
+          "bytes": 1086647
+        },
+        "zone2-darker/round.tlm.json": {
+          "sha256": "f87303ec2d6324e2207437b9d1c3e5fed25abb433aa2d4e7536a5fc9180fa9b2",
+          "bytes": 1859
+        }
+      }
+    },
+    "zone1-darker": {
+      "case": "nominal",
+      "zone": 1,
+      "task": "521+231+125+312",
+      "status": {
+        "state": "FAULT",
+        "stage": 2,
+        "mission_fault": "TOOL",
+        "grip_fault": "TIMEOUT",
+        "elapsed_ms": 33700,
+        "picks": 3,
+        "places": 0,
+        "transfer": [
+          8,
+          2,
+          1,
+          5,
+          2,
+          1,
+          0,
+          0
+        ],
+        "operation": 1
+      },
+      "votes": {
+        "placement": [],
+        "retrieval": []
+      },
+      "exact_replay": true,
+      "steps": 3698,
+      "passed": false,
+      "minimum_dock_clearance_mm": 36.3837786191184,
+      "scores": {
+        "8": {
+          "target_slot": 2,
+          "observed_slot": 2,
+          "scoring_zone": 1,
+          "placement_state": "IN_RING",
+          "stable": true,
+          "tilted": false,
+          "calibrated": true,
+          "official_points": 15,
+          "status": "SCORED",
+          "reason": "MATCHING_SLOT_AND_ZONE",
+          "center_error_mm": 0.23226874583425677,
+          "fully_visible_ring_numbers": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "block_diameter_mm": 50.0
+        }
+      },
+      "retrievals": {},
+      "removed_for_fault": null,
+      "final_vision": {
+        "frame_id": 41,
+        "status": "UNCALIBRATED",
+        "stable": false,
+        "u_px": null,
+        "v_px": null,
+        "reason": "COLOR_PARAMETERS_REQUIRED",
+        "ring_support": null,
+        "ring_reference_distance_px": null,
+        "mode": "COLOR",
+        "grip": "08-COLOR-VERIFY",
+        "lift_mm": 235.0,
+        "ms": 36290,
+        "command_id": 55,
+        "transfer": 8,
+        "slot": 2,
+        "detected_colors": []
+      },
+      "files": {
+        "zone1-darker/08-color-verify.png": {
+          "sha256": "5b61801368ffbc6959baf65efdb27f47672732ccce25c3c0dcd114fa2d96d8b1",
+          "bytes": 170818
+        },
+        "zone1-darker/08-ring-done.png": {
+          "sha256": "d51a59d6a61dd5fb15c0987e319bd3544755a36051ec5b3eff8290866062c40d",
+          "bytes": 205987
+        },
+        "zone1-darker/current.png": {
+          "sha256": "5b61801368ffbc6959baf65efdb27f47672732ccce25c3c0dcd114fa2d96d8b1",
+          "bytes": 170818
+        },
+        "zone1-darker/replay.json": {
+          "sha256": "a2e0503492da64b49307294b38519b68650866ad68efc853a7cebdfecfaddc19",
+          "bytes": 442
+        },
+        "zone1-darker/result.json": {
+          "sha256": "aae8d985eca8a78270bf85598e3721cbd789410940e9ffa782d10234c08643b6",
+          "bytes": 16618
+        },
+        "zone1-darker/round.tlm": {
+          "sha256": "1494694b11dfeab7288a8bd1af181207abcb04cb8fa461fe6c7b9597bdee0168",
+          "bytes": 1072199
+        },
+        "zone1-darker/round.tlm.json": {
+          "sha256": "f87303ec2d6324e2207437b9d1c3e5fed25abb433aa2d4e7536a5fc9180fa9b2",
+          "bytes": 1859
+        }
+      }
+    }
+  },
+  "archive": {
+    "path": "evidence/m5/process-batch-traces.zip",
+    "sha256": "dd989a44a2702a09783b7664e72df255c51719470dff92d96897c171e5648d24"
+  }
+}

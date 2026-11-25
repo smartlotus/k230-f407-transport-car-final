@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "project_id": "f818296770cd4102b9a77d863a44722b",
+  "task": "r41-canmv-display",
+  "created_at": "2026-11-20T13:35:33+00:00",
+  "agent": "codex",
+  "session": "r41-lcd-20261120",
+  "branch": "ops/r41-mission-display",
+  "head": "d224cacb24849e2ebea8981077447c0ba9e4389b",
+  "state": "ready",
+  "files": {
+    "k230_transport_mvp/ports/display_port.py": "9a2afbfae8cebc9a545d223ed685075aace020a4e9d76f537b23852b89a5601f",
+    "k230_transport_mvp/run_mission_display.py": "337fab01b7d5701cfccee541b9a592364526004c04b4c559f06e038728e40080",
+    "k230_transport_mvp/tests/test_mission_display.py": "5d57af9379a49267f8329f95431acff22c7800d7f8c743952a3b2d924d259ec5"
+  },
+  "git_blob_oids": {
+    "k230_transport_mvp/ports/display_port.py": "d7743114b23f0107951afb3a26562c9e18c7c0c2",
+    "k230_transport_mvp/run_mission_display.py": "42effa2156da8cfd7ffdacce05838d987374678a",
+    "k230_transport_mvp/tests/test_mission_display.py": "768a6e016a11590abd73a18132e26c446a23ec03"
+  },
+  "scope_git_blob_oids": {
+    "k230_transport_mvp/ports/display_port.py": "d7743114b23f0107951afb3a26562c9e18c7c0c2",
+    "k230_transport_mvp/run_mission_display.py": "42effa2156da8cfd7ffdacce05838d987374678a",
+    "k230_transport_mvp/tests/test_mission_display.py": "768a6e016a11590abd73a18132e26c446a23ec03"
+  },
+  "scope_fingerprints": {
+    "k230_transport_mvp/ports/display_port.py": "9a2afbfae8cebc9a545d223ed685075aace020a4e9d76f537b23852b89a5601f",
+    "k230_transport_mvp/run_mission_display.py": "337fab01b7d5701cfccee541b9a592364526004c04b4c559f06e038728e40080",
+    "k230_transport_mvp/tests/test_mission_display.py": "5d57af9379a49267f8329f95431acff22c7800d7f8c743952a3b2d924d259ec5"
+  },
+  "report": {
+    "completed": [
+      "Added reusable MissionLCD to the existing display port. It presents all four validated task-code groups and controller-confirmed pick and placement totals, redraws only when the snapshot changes, and resets for a new round.",
+      "Added a standalone 800x480 ST7701 CanMV preview with example data and no motion or UART access.",
+      "Verified one end-to-end workflow through MissionEngine on START_2 with task 651+312+165+213, plus a lost completion acknowledgment, partial reconnect snapshot and task reset."
+    ],
+    "remaining": [
+      "The active R40 integration owns firmware/stm32/Transport_car. Connect the display to its confirmed mission feed after that owner releases or includes the integration, and verify on the physical display and simultaneous camera operation.",
+      "On F407 expose task code after parse_qr accepts it, plus authoritative progress derived from finish_transfer: count a site pickup after its matching carrier load succeeds, and count placement after the destination transfer has confirmed completion. Do not count the internal carrier pickup or release as another competition operation. Send absolute state tagged with a round ID and sequence over the agreed status transport. On K230 forward the validated latest snapshot to MissionLCD.show_summary. Preserve results after return or fault."
+    ],
+    "decisions": [
+      "Implemented a separately owned display port while R40 modifies the production bridge. Reused the board project's ST7701 800x480 profile, with the full QR payload wrapped across two lines and both counts visible at once.",
+      "The board caller provides the canvas and present function so the production camera and LCD can share a single MediaManager lifecycle."
+    ],
+    "risks": [
+      "Actual screen type, mounting and minimum 12 mm visible glyph height require on-car check. The preview is only a hardware bring-up entry; official runtime integration and real serial exchange have no result yet.",
+      "The MinGW host compile for the legacy protocol vector test returns code 1 on the unchanged R39 checkout too; Ubuntu 24.04 GCC full replay passes."
+    ],
+    "next_steps": [
+      "Use commit from this checkpoint when extending R40. Keep presentation outside the 1 ms control path. Test duplicated and dropped status messages, reconnection, same-task new round, final 12/12 and a real partial run. Measure the displayed glyph height and check that it stays in view."
+    ],
+    "verification": [
+      {
+        "command": "Windows: python -B -m unittest discover -s tests -p 'test_mission*.py'; python -B -m unittest discover -s tests -p 'test_workflow_session.py'; import standalone entry; git diff --check",
+        "exit_code": 0,
+        "summary": "34 mission tests including 3 new display tests and 12 workflow tests passed.",
+        "evidence": [
+          "k230_transport_mvp/tests/test_mission_display.py"
+        ]
+      },
+      {
+        "command": "wsl -d Ubuntu-24.04 -- python3 -B -m unittest discover -s tests -p test_protocol.py",
+        "exit_code": 0,
+        "summary": "11 protocol tests passed, including Python/C vector agreement.",
+        "evidence": [
+          "k230_transport_mvp/tests/test_protocol.py"
+        ]
+      }
+    ]
+  }
+}

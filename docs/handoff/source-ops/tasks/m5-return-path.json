@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "project_id": "f9f5f3430f774db6835f4996693126e6",
+  "id": "m5-return-path",
+  "title": "Build and audit a return path over completed mission stages",
+  "paths": [
+    "firmware/core/nav/Navigation.c",
+    "firmware/core/nav/Navigation.h",
+    "firmware/tests/test_return_path.py",
+    "firmware/tests/c/return_host.c",
+    "evidence/m5/m5-return-path.json"
+  ],
+  "lane": "parallel",
+  "resources": [],
+  "depends": [
+    "m1-9"
+  ],
+  "acceptance": [
+    "Build a deadline-aware static route to the original zone from a proven stopped dock; reject unaudited turns and malformed routes."
+  ],
+  "branch": "ops/m5-return-path",
+  "state": "ready",
+  "claimed": false,
+  "agent": "codex-m4",
+  "session": "20261124-m5-return-path",
+  "revision": 4,
+  "handoff": ".ops/handoffs/m5-return-path/20261124T145134-43abc90a.json",
+  "updated_at": "2026-11-24T14:51:36+00:00"
+}

@@ -1,0 +1,818 @@
+{
+ "task": "m2-6a",
+ "note": "Gray-lane edge observations: contract section 7 (edge endpoint order = gray side), Loc_UpdateEdges (2-DOF per edge, unique candidate, history-ring deltas, skipped during RELOC), telemetry fix_edge, kin-simulator edge synthesis + vision.edges/vision.points, MC variants G-N x200 same seeds.",
+ "commits": [
+  "e336de8 step1 contract/protocol/edge_audit/kind-1",
+  "437a827 step2 Loc_UpdateEdges C+ref+fixture",
+  "0470899 step2b differential 1600 + manual cases",
+  "76b3470 step3 config+Car_Step+fix_edge telemetry",
+  "26719ae telemetry parser tolerates shorter S frames",
+  "2d0e71f step4 edge synthesis + closed-loop gate-ON"
+ ],
+ "contract": {
+  "localizer_update_md": "section 7 appended verbatim",
+  "protocol_v2": "section 6 edge endpoint order",
+  "edge_audit": "host/tools/edge_audit.py --check: kind0 gray 1.000/color 0.978, kind1 gray 0.635 (workstation breaks, reference only), kind2 1.000/0.968; enabled kinds >=95% gate",
+  "field_json": "kind-1 four outer edges endpoint-swapped so n_N points to gray"
+ },
+ "differential": {
+  "scenarios": 1600,
+  "robust": 1599,
+  "boundary": 1,
+  "boundary_pct": 0.06,
+  "status_distribution": {
+   "ACCEPTED": 1197,
+   "SKIPPED": 111,
+   "NO_CANDIDATE": 271,
+   "GATE": 21
+  },
+  "max_delta_mm": 0.05,
+  "max_delta_deg": 0.005,
+  "P_criterion": "M2-3 final (diagonal rel diff + off-diag corr diff) <=1e-3",
+  "manual_cases": "~20: AMBIGUOUS(gate_mm=250), gate_mm both sides, SKIPPED score/occluded/trusted-radius, point-reject+edge-accept, two perpendicular edges, history-ring delta, reject-no-state-change",
+  "reference": "host/ref/loc_update.py update_edges verified vs lead prototype: 5000 scenarios, delta <=1e-12 mm, P <=1e-15"
+ },
+ "closed_loop_gate_on": {
+  "description": "6 nominal scenarios x 4 configs, ideal synth, lane gate ON. Hard reqs: zero violations, every stop HOLD/RELOC timeout - MET everywhere. points-only baseline also HOLD-faults at same poses -> edges are not the cause.",
+  "table": {
+   "edges-only": {
+    "z1-g0": {
+     "outcome": "FAULT",
+     "hold": "15/12340ms",
+     "stop": [
+      298.1,
+      337.6,
+      0.0
+     ],
+     "fix_edge": 137
+    },
+    "z1-g3": {
+     "outcome": "FAULT",
+     "hold": "15/12340ms",
+     "stop": [
+      298.1,
+      337.6,
+      0.0
+     ],
+     "fix_edge": 137
+    },
+    "z1-g37": {
+     "outcome": "FAULT",
+     "hold": "15/12340ms",
+     "stop": [
+      298.1,
+      337.6,
+      0.0
+     ],
+     "fix_edge": 137
+    },
+    "z2-g0": {
+     "outcome": "FAULT",
+     "hold": "14/10370ms",
+     "stop": [
+      295.1,
+      2056.6,
+      0.0
+     ],
+     "fix_edge": 116
+    },
+    "z2-g3": {
+     "outcome": "FAULT",
+     "hold": "14/10370ms",
+     "stop": [
+      295.1,
+      2056.6,
+      0.0
+     ],
+     "fix_edge": 116
+    },
+    "z2-g37": {
+     "outcome": "FAULT",
+     "hold": "14/10370ms",
+     "stop": [
+      295.1,
+      2056.6,
+      0.0
+     ],
+     "fix_edge": 116
+    }
+   },
+   "edges-only-cal": {
+    "z1-g0": {
+     "outcome": "FAULT",
+     "hold": "1/3610ms",
+     "stop": [
+      300.0,
+      762.8,
+      -90.0
+     ],
+     "fix_edge": 130
+    },
+    "z1-g3": {
+     "outcome": "FAULT",
+     "hold": "1/3610ms",
+     "stop": [
+      465.2,
+      339.6,
+      0.0
+     ],
+     "fix_edge": 60
+    },
+    "z1-g37": {
+     "outcome": "FAULT",
+     "hold": "1/3610ms",
+     "stop": [
+      465.2,
+      339.6,
+      0.0
+     ],
+     "fix_edge": 60
+    },
+    "z2-g0": {
+     "outcome": "FAULT",
+     "hold": "1/3610ms",
+     "stop": [
+      300.0,
+      759.9,
+      -90.0
+     ],
+     "fix_edge": 123
+    },
+    "z2-g3": {
+     "outcome": "FAULT",
+     "hold": "1/3610ms",
+     "stop": [
+      2050.5,
+      1777.7,
+      0.0
+     ],
+     "fix_edge": 785
+    },
+    "z2-g37": {
+     "outcome": "FAULT",
+     "hold": "1/3610ms",
+     "stop": [
+      300.1,
+      2048.9,
+      -90.0
+     ],
+     "fix_edge": 159
+    }
+   },
+   "points+edges": {
+    "z1-g0": {
+     "outcome": "FAULT",
+     "hold": "1/3610ms",
+     "stop": [
+      1018.4,
+      340.0,
+      -90.0
+     ],
+     "fix_edge": 113
+    },
+    "z1-g3": {
+     "outcome": "FAULT",
+     "hold": "1/3610ms",
+     "stop": [
+      1200.0,
+      341.1,
+      -90.0
+     ],
+     "fix_edge": 280
+    },
+    "z1-g37": {
+     "outcome": "FAULT",
+     "hold": "1/3610ms",
+     "stop": [
+      1200.0,
+      341.1,
+      -90.0
+     ],
+     "fix_edge": 414
+    },
+    "z2-g0": {
+     "outcome": "FAULT",
+     "hold": "1/3610ms",
+     "stop": [
+      1022.3,
+      339.8,
+      -90.0
+     ],
+     "fix_edge": 111
+    },
+    "z2-g3": {
+     "outcome": "FAULT",
+     "hold": "1/3610ms",
+     "stop": [
+      1199.9,
+      341.1,
+      -90.0
+     ],
+     "fix_edge": 189
+    },
+    "z2-g37": {
+     "outcome": "FAULT",
+     "hold": "1/3610ms",
+     "stop": [
+      1199.9,
+      341.0,
+      -90.0
+     ],
+     "fix_edge": 259
+    }
+   },
+   "points+edges-cal": {
+    "z1-g0": {
+     "outcome": "DONE",
+     "clean": true,
+     "hold": "0",
+     "stop": [
+      149.7,
+      149.6,
+      0.0
+     ],
+     "fix_edge": 809
+    },
+    "z1-g3": {
+     "outcome": "FAULT",
+     "hold": "1/3610ms",
+     "stop": [
+      2050.0,
+      580.8,
+      0.0
+     ],
+     "fix_edge": 834
+    },
+    "z1-g37": {
+     "outcome": "FAULT",
+     "hold": "1/3610ms",
+     "stop": [
+      2050.1,
+      580.8,
+      0.0
+     ],
+     "fix_edge": 959
+    },
+    "z2-g0": {
+     "outcome": "FAULT",
+     "hold": "1/3610ms",
+     "stop": [
+      2050.3,
+      1816.7,
+      0.0
+     ],
+     "fix_edge": 661
+    },
+    "z2-g3": {
+     "outcome": "FAULT",
+     "hold": "1/3610ms",
+     "stop": [
+      2050.2,
+      1816.7,
+      0.0
+     ],
+     "fix_edge": 739
+    },
+    "z2-g37": {
+     "outcome": "FAULT",
+     "hold": "1/3610ms",
+     "stop": [
+      2050.3,
+      1816.7,
+      0.0
+     ],
+     "fix_edge": 809
+    }
+   },
+   "points-only-baseline": {
+    "z1-g3": {
+     "outcome": "FAULT",
+     "hold": "1/3610ms",
+     "stop": [
+      1200.0,
+      341.1,
+      -90.0
+     ]
+    },
+    "z1-g37": {
+     "outcome": "FAULT",
+     "hold": "1/3610ms",
+     "stop": [
+      1200.0,
+      341.1,
+      -90.0
+     ]
+    }
+   },
+   "points-only-cal-baseline": {
+    "z1-g0": {
+     "outcome": "FAULT",
+     "hold": "1/3610ms",
+     "stop": [
+      2050.5,
+      642.2
+     ]
+    },
+    "note": "points-only-cal stops ~(2050,x); points+edges-cal z1-g0 DONE"
+   }
+  }
+ },
+ "montecarlo": {
+  "profile": "vision.json + odometry-tight.json for calibrated variants; seed 20261124; 200 runs/variant; calibrated = tight odometry vary + k_cross=0.01 + k_strafe=0.03",
+  "variants": {
+   "G": {
+    "clean": 199,
+    "stopped": 0,
+    "violation": 1,
+    "hold_timeout": 0,
+    "reloc_timeout": 0,
+    "pose_direct": 0,
+    "drive_err_mm": {
+     "p50": 26.061,
+     "p95": 45.492,
+     "max": 455.954
+    },
+    "dock_err_mm": {
+     "p50": null,
+     "p95": null,
+     "max": null
+    },
+    "point_accepts_total": 69243,
+    "edge_accepts_total": 130102,
+    "point_accepts_per_run": 346.2,
+    "suspicious_accepts": {
+     "per_accept_ratio": 7.2e-05,
+     "runs_affected": 3,
+     "total": 5
+    },
+    "suspicious_edge_events": 0,
+    "digest": "7ea3a33375409db47ecc694926102fdcdad584385cd68085dd5c488a5f823e3b",
+    "edge_accepts_per_run": 650.5
+   },
+   "H": {
+    "clean": 0,
+    "stopped": 200,
+    "violation": 0,
+    "hold_timeout": 200,
+    "reloc_timeout": 0,
+    "pose_direct": 0,
+    "drive_err_mm": {
+     "p50": 16.654,
+     "p95": 31.217,
+     "max": 42.415
+    },
+    "dock_err_mm": {
+     "p50": null,
+     "p95": null,
+     "max": null
+    },
+    "point_accepts_total": 20346,
+    "edge_accepts_total": 34623,
+    "point_accepts_per_run": 101.7,
+    "suspicious_accepts": {
+     "per_accept_ratio": 0.0,
+     "runs_affected": 0,
+     "total": 0
+    },
+    "suspicious_edge_events": 0,
+    "digest": "6732ed0b0d74a4db13a293e6f1738961c584adde967441484856d943f7211917",
+    "edge_accepts_per_run": 173.1
+   },
+   "I": {
+    "clean": 20,
+    "stopped": 180,
+    "violation": 0,
+    "hold_timeout": 180,
+    "reloc_timeout": 0,
+    "pose_direct": 0,
+    "drive_err_mm": {
+     "p50": 11.303,
+     "p95": 19.526,
+     "max": 24.991
+    },
+    "dock_err_mm": {
+     "p50": null,
+     "p95": null,
+     "max": null
+    },
+    "point_accepts_total": 56175,
+    "edge_accepts_total": 108483,
+    "point_accepts_per_run": 280.9,
+    "suspicious_accepts": {
+     "per_accept_ratio": 0.0,
+     "runs_affected": 0,
+     "total": 0
+    },
+    "suspicious_edge_events": 0,
+    "digest": "992735d35d8b3251c642eef1fc96e32f0d2d56d2ef17d48d88741b48d3132b0b",
+    "edge_accepts_per_run": 542.4
+   },
+   "J": {
+    "clean": 175,
+    "stopped": 25,
+    "violation": 0,
+    "hold_timeout": 25,
+    "reloc_timeout": 0,
+    "pose_direct": 0,
+    "drive_err_mm": {
+     "p50": 11.311,
+     "p95": 18.081,
+     "max": 23.796
+    },
+    "dock_err_mm": {
+     "p50": null,
+     "p95": null,
+     "max": null
+    },
+    "point_accepts_total": 73812,
+    "edge_accepts_total": 114489,
+    "point_accepts_per_run": 369.1,
+    "suspicious_accepts": {
+     "per_accept_ratio": 0.0,
+     "runs_affected": 0,
+     "total": 0
+    },
+    "suspicious_edge_events": 0,
+    "digest": "24a1fb0709c4e2ad6fbc1365989e8af9f4f4d0ce6c77017479edbeac62a1a603",
+    "edge_accepts_per_run": 572.4
+   },
+   "K": {
+    "clean": 199,
+    "stopped": 0,
+    "violation": 1,
+    "hold_timeout": 0,
+    "reloc_timeout": 0,
+    "pose_direct": 0,
+    "drive_err_mm": {
+     "p50": 32.269,
+     "p95": 57.309,
+     "max": 102.964
+    },
+    "dock_err_mm": {
+     "p50": null,
+     "p95": null,
+     "max": null
+    },
+    "point_accepts_total": 0,
+    "edge_accepts_total": 130564,
+    "point_accepts_per_run": 0.0,
+    "suspicious_accepts": {
+     "per_accept_ratio": null,
+     "runs_affected": 0,
+     "total": 0
+    },
+    "suspicious_edge_events": 0,
+    "digest": "e167728161b6f6f087d88ab957846a8d889928214ff1935947e2ea0fb89131e5",
+    "edge_accepts_per_run": 652.8
+   },
+   "L": {
+    "clean": 0,
+    "stopped": 200,
+    "violation": 0,
+    "hold_timeout": 200,
+    "reloc_timeout": 0,
+    "pose_direct": 0,
+    "drive_err_mm": {
+     "p50": 10.503,
+     "p95": 16.959,
+     "max": 24.145
+    },
+    "dock_err_mm": {
+     "p50": null,
+     "p95": null,
+     "max": null
+    },
+    "point_accepts_total": 0,
+    "edge_accepts_total": 92887,
+    "point_accepts_per_run": 0.0,
+    "suspicious_accepts": {
+     "per_accept_ratio": null,
+     "runs_affected": 0,
+     "total": 0
+    },
+    "suspicious_edge_events": 0,
+    "digest": "e3ce179cfd4476003bbe05a3fdbf9e38aa209edc7830ad256ae2a656d7d912d2",
+    "edge_accepts_per_run": 464.4
+   },
+   "M": {
+    "clean": 179,
+    "stopped": 21,
+    "violation": 0,
+    "hold_timeout": 21,
+    "reloc_timeout": 0,
+    "pose_direct": 0,
+    "drive_err_mm": {
+     "p50": 12.935,
+     "p95": 18.582,
+     "max": 23.169
+    },
+    "dock_err_mm": {
+     "p50": null,
+     "p95": null,
+     "max": null
+    },
+    "point_accepts_total": 75870,
+    "edge_accepts_total": 0,
+    "point_accepts_per_run": 379.4,
+    "suspicious_accepts": {
+     "per_accept_ratio": 2.6e-05,
+     "runs_affected": 2,
+     "total": 2
+    },
+    "suspicious_edge_events": 0,
+    "digest": "8cc78ba97ea8445916198f437ce6fef6d68cc56ea620105e338d98a546652abf",
+    "edge_accepts_per_run": 0.0
+   },
+   "N": {
+    "clean": 22,
+    "stopped": 178,
+    "violation": 0,
+    "hold_timeout": 178,
+    "reloc_timeout": 0,
+    "pose_direct": 0,
+    "drive_err_mm": {
+     "p50": 12.816,
+     "p95": 20.509,
+     "max": 23.581
+    },
+    "dock_err_mm": {
+     "p50": null,
+     "p95": null,
+     "max": null
+    },
+    "point_accepts_total": 57340,
+    "edge_accepts_total": 0,
+    "point_accepts_per_run": 286.7,
+    "suspicious_accepts": {
+     "per_accept_ratio": 1.7e-05,
+     "runs_affected": 1,
+     "total": 1
+    },
+    "suspicious_edge_events": 0,
+    "digest": "62ceb71385102aac7bfabe0c920afd29e49d916f95ca91b8f0430906068f6a70",
+    "edge_accepts_per_run": 0.0
+   }
+  },
+  "comparison_af_2004b": {
+   "A": {
+    "clean": 14,
+    "stopped": 0,
+    "violation": 186,
+    "hold_timeout": 0,
+    "reloc_timeout": 0,
+    "pose_direct": 0,
+    "drive_err_mm": {
+     "p50": 149.388,
+     "p95": 275.376,
+     "max": 439.616
+    },
+    "dock_err_mm": null,
+    "point_accepts_total": 0,
+    "edge_accepts_total": 0,
+    "point_accepts_per_run": {
+     "max": 0,
+     "min": 0,
+     "n": 200,
+     "p5": 0.0,
+     "p50": 0.0,
+     "p95": 0.0
+    },
+    "suspicious_accepts": {
+     "per_accept_ratio": null,
+     "runs_affected": 0,
+     "total": 0
+    },
+    "suspicious_edge_events": 0,
+    "digest": "22baf4fa7ed0"
+   },
+   "B": {
+    "clean": 200,
+    "stopped": 0,
+    "violation": 0,
+    "hold_timeout": 0,
+    "reloc_timeout": 0,
+    "pose_direct": 0,
+    "drive_err_mm": {
+     "p50": 27.579,
+     "p95": 47.08,
+     "max": 126.238
+    },
+    "dock_err_mm": null,
+    "point_accepts_total": 67741,
+    "edge_accepts_total": 0,
+    "point_accepts_per_run": {
+     "max": 551,
+     "min": 215,
+     "n": 200,
+     "p5": 242.0,
+     "p50": 330.5,
+     "p95": 473.05
+    },
+    "suspicious_accepts": {
+     "per_accept_ratio": 3e-05,
+     "runs_affected": 2,
+     "total": 2
+    },
+    "suspicious_edge_events": 0,
+    "digest": "e6e5e2dadf6f"
+   },
+   "C": {
+    "clean": 200,
+    "stopped": 0,
+    "violation": 0,
+    "hold_timeout": 0,
+    "reloc_timeout": 0,
+    "pose_direct": 0,
+    "drive_err_mm": {
+     "p50": 24.223,
+     "p95": 38.984,
+     "max": 62.373
+    },
+    "dock_err_mm": null,
+    "point_accepts_total": 83121,
+    "edge_accepts_total": 0,
+    "point_accepts_per_run": {
+     "max": 625,
+     "min": 273,
+     "n": 200,
+     "p5": 306.9,
+     "p50": 405.0,
+     "p95": 575.0
+    },
+    "suspicious_accepts": {
+     "per_accept_ratio": 2.4e-05,
+     "runs_affected": 2,
+     "total": 2
+    },
+    "suspicious_edge_events": 0,
+    "digest": "b7ef87b0c073"
+   },
+   "D": {
+    "clean": 0,
+    "stopped": 200,
+    "violation": 0,
+    "hold_timeout": 200,
+    "reloc_timeout": 0,
+    "pose_direct": 0,
+    "drive_err_mm": {
+     "p50": 18.775,
+     "p95": 34.983,
+     "max": 80.359
+    },
+    "dock_err_mm": null,
+    "point_accepts_total": 20116,
+    "edge_accepts_total": 0,
+    "point_accepts_per_run": {
+     "max": 239,
+     "min": 17,
+     "n": 200,
+     "p5": 57.0,
+     "p50": 88.0,
+     "p95": 185.05
+    },
+    "suspicious_accepts": {
+     "per_accept_ratio": 5e-05,
+     "runs_affected": 1,
+     "total": 1
+    },
+    "suspicious_edge_events": 0,
+    "digest": "0bcc406e81a5"
+   },
+   "E": {
+    "clean": 0,
+    "stopped": 200,
+    "violation": 0,
+    "hold_timeout": 200,
+    "reloc_timeout": 0,
+    "pose_direct": 0,
+    "drive_err_mm": {
+     "p50": 18.569,
+     "p95": 33.322,
+     "max": 63.242
+    },
+    "dock_err_mm": null,
+    "point_accepts_total": 20327,
+    "edge_accepts_total": 0,
+    "point_accepts_per_run": {
+     "max": 243,
+     "min": 17,
+     "n": 200,
+     "p5": 57.0,
+     "p50": 89.0,
+     "p95": 192.5
+    },
+    "suspicious_accepts": {
+     "per_accept_ratio": 0.0,
+     "runs_affected": 0,
+     "total": 0
+    },
+    "suspicious_edge_events": 0,
+    "digest": "448d543caa83"
+   },
+   "F": {
+    "clean": 0,
+    "stopped": 200,
+    "violation": 0,
+    "hold_timeout": 200,
+    "reloc_timeout": 0,
+    "pose_direct": 0,
+    "drive_err_mm": {
+     "p50": 19.712,
+     "p95": 34.852,
+     "max": 44.88
+    },
+    "dock_err_mm": null,
+    "point_accepts_total": 24492,
+    "edge_accepts_total": 0,
+    "point_accepts_per_run": {
+     "max": 298,
+     "min": 17,
+     "n": 200,
+     "p5": 56.0,
+     "p50": 103.0,
+     "p95": 247.2
+    },
+    "suspicious_accepts": {
+     "per_accept_ratio": 0.0,
+     "runs_affected": 0,
+     "total": 0
+    },
+    "suspicious_edge_events": 0,
+    "digest": "baaf4f074a47"
+   }
+  },
+  "variant_defs": {
+   "G": "gate off, 2-kind points+edges, uncal",
+   "H": "gate on, 2-kind points+edges, uncal",
+   "I": "gate on, 2-kind points+edges, CAL",
+   "J": "gate on, 4-kind points+edges, CAL",
+   "K": "gate off, points off, edges only, uncal",
+   "L": "gate on, points off, edges only, CAL",
+   "M": "gate on, 4-kind points only, CAL",
+   "N": "gate on, 2-kind points only, CAL"
+  },
+  "suspicious_accepts": {
+   "total_events_G-N": 8,
+   "edge_caused": 0,
+   "note": "all suspicious events have edge_accept=0; zero suspicious edge accepts across ~460k edge accepts in 1600 runs",
+   "G_run89": "3 point-channel wrong accepts (12->214->401->451mm) stage 7, preceded violation; same class as M2-4a B73/C125; edges active (667 accepts) could not recover because 400mm pose error >> edge_gate_mm=100mm",
+   "K_run109": "edges-only violation, 0 suspicious events: edges constrain lateral+heading only, along-track drift unobservable -> clipped yellow boundary -21mm at stage 1"
+  }
+ },
+ "mutations": {
+  "a": "drop k_strafe term -> test_strafe_growth_scales_with_k_strafe FAIL",
+  "b": "drop two-frame confirm -> 4/5 RelocConfirmTests FAIL",
+  "c": "drop confirm time window -> test_confirm_window_expires FAIL",
+  "d": "period_ms ineffective -> test_period_ms_gates_emission FAIL",
+  "e": "(step2) edge delta not applied to history ring -> history-ring assertion FAIL",
+  "f": "(step2) edge_gate_mm boundary handling -> gate-side test FAIL",
+  "g": "edge processing inside reloc_frame -> fix_edge 172->1674, test_edges_not_processed_during_reloc FAIL",
+  "h": "edge endpoint order ignores gray side -> test_endpoint_order_points_at_gray FAIL (dot=-5446 not >0)"
+ },
+ "config_id": {
+  "before": "23af1ff4",
+  "after": "e92c8439",
+  "values": 166,
+  "unknown": 21
+ },
+ "arm_release": {
+  "baseline": "92696 B flash / 43992 B RAM",
+  "after": "95864 B flash (9.15%) / 44080 B RAM",
+  "note": "built after step 3; firmware unchanged since"
+ },
+ "verification": {
+  "macos": {
+   "firmware": "179 tests OK",
+   "host": "141 tests OK, 1 skipped (cv2)",
+   "firmware-legacy": "ALL SUITES PASSED",
+   "k230": "86 tests OK, 2 skipped"
+  },
+  "linux_container": {
+   "image": "python:3.11-slim-bookworm+gcc",
+   "firmware": "179 tests OK (165s) ALL SUITES PASSED",
+   "host": "141 tests OK (361s, 1 skipped) ALL SUITES PASSED"
+  },
+  "gen_config_check": "clean, config_id e92c8439",
+  "import_legacy_verify": "errors []",
+  "lane_audit_check": "all <=0.5mm",
+  "edge_audit_check": "pass",
+  "nominal_trace_sha256": "6/6 match baseline (vision off)",
+  "edge_record_replay": "byte-identical"
+ },
+ "deviations": [
+  "Telemetry records must be replayed with the firmware version that produced them: post-fix_edge S frames cannot byte-replay pre-M2-6a records; parser now tolerates shorter S frames (65-71 fields -> old-version record, missing tail = None) per lead ruling.",
+  "Closed-loop: edges-only cannot complete gate-ON nominal routes even calibrated (L 0/200; nominal edges-only-cal all HOLD at 3610ms) - edges lack along-track observability, so covariance still exceeds 85% lane clearance on perpendicular-lane transitions.",
+  "points+edges-cal: only z1-g0 DONE; other 5 HOLD at ~(2050,580/1816) - 2-kind landmark coverage remains the bottleneck (compare N 22 clean).",
+  "MC G run89 violation preceded by point-channel wrong accepts; edge updates could not recover a ~400mm pose error because edge_gate_mm=100mm rejects all candidates - documented, thresholds NOT tuned.",
+  "MC K run109 (edges-only) violated yellow boundary -21mm with zero suspicious accepts: along-track unobservable drift, expected coverage gap.",
+  "Edges add ~0 net benefit at MC scale with ideal defects: J(175)~M(179), I(20)~N(22); edge accepts ~650/run show the channel is heavily exercised but landmark coverage, not lateral precision, gates completion.",
+  "macOS vs Linux closed-loop edges-only z1 hold count differs 15 vs 16 entries (FP nondeterminism); assertions are invariant-based and pass on both."
+ ],
+ "limits": "All edge thresholds (edge_min_score/len_mm/sigma_mm/sigma_rad/gate_rad/gate_mm/end_margin_mm/chi2) and synth defect params are ASSUMED pending M2-6b/M2-7; K230 edge detection algorithm out of scope (F407+sim half only); kind-1 edges parsed but gated off (enabled_edge_kinds=kind0 only), reference-only per edge_audit; edges provide no along-track observability - cannot replace point landmarks for gate-ON completion; old .tlm evidence untouched, replay requires producing firmware version.",
+ "observations_unasked": [
+  "Zero suspicious edge accepts in ~460k edge accepts / 1600 runs - the 2-DOF edge update with unique-candidate + chi2 gate is conservative in practice.",
+  "Edge accepts per run (~650) far exceed point accepts (~350): edges fire nearly every usable frame, yet MC outcomes track point-channel coverage - consistent with edges refining rather than rescuing.",
+  "k_cross=0.03 remains too tight for 10Hz gate-on even calibrated for 2-kind (I 20 clean); 4-kind is required (J 175).",
+  "edge_gate_mm=100mm means edges cannot recover large pose errors - they are a precision aid, not a RELOC substitute."
+ ]
+}

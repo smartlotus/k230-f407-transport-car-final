@@ -1,0 +1,70 @@
+[
+ {
+  "clean": true,
+  "elapsed_ms": 125420,
+  "error_final_mm": 0.042,
+  "error_max_deg": 0.003,
+  "error_max_mm": 0.084,
+  "first_out": null,
+  "lane_min_clearance_mm": 11.299,
+  "loc_at_first_out": null,
+  "mission_fault": null,
+  "outcome": "DONE",
+  "park_margin_mm": 2.445,
+  "value": 1.0,
+  "zone_edge_min_mm": null,
+  "zone_edge_ticks": 0
+ },
+ {
+  "clean": true,
+  "elapsed_ms": 125420,
+  "error_final_mm": 0.172,
+  "error_max_deg": 0.003,
+  "error_max_mm": 3.188,
+  "first_out": null,
+  "lane_min_clearance_mm": 8.149,
+  "loc_at_first_out": null,
+  "mission_fault": null,
+  "outcome": "DONE",
+  "park_margin_mm": 2.488,
+  "value": 0.98,
+  "zone_edge_min_mm": null,
+  "zone_edge_ticks": 0
+ },
+ {
+  "clean": true,
+  "elapsed_ms": 125420,
+  "error_final_mm": 0.421,
+  "error_max_deg": 0.003,
+  "error_max_mm": 7.913,
+  "first_out": null,
+  "lane_min_clearance_mm": 3.423,
+  "loc_at_first_out": null,
+  "mission_fault": null,
+  "outcome": "DONE",
+  "park_margin_mm": 2.43,
+  "value": 0.95,
+  "zone_edge_min_mm": null,
+  "zone_edge_ticks": 0
+ },
+ {
+  "clean": false,
+  "elapsed_ms": 125420,
+  "error_final_mm": 0.84,
+  "error_max_deg": 0.003,
+  "error_max_mm": 15.812,
+  "first_out": {
+   "group": "yellow",
+   "ms": 107780,
+   "stage": 7
+  },
+  "lane_min_clearance_mm": -4.454,
+  "loc_at_first_out": "OK",
+  "mission_fault": null,
+  "outcome": "DONE",
+  "park_margin_mm": 2.323,
+  "value": 0.9,
+  "zone_edge_min_mm": null,
+  "zone_edge_ticks": 0
+ }
+]

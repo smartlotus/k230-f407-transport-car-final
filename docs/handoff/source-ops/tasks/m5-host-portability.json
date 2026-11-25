@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "project_id": "f9f5f3430f774db6835f4996693126e6",
+  "id": "m5-host-portability",
+  "title": "Restore camera calibration and plant regression portability",
+  "paths": [
+    "host/tools/calib_camera.py",
+    "host/tests/test_kin_core.py"
+  ],
+  "lane": "serial",
+  "resources": [],
+  "depends": [],
+  "acceptance": [
+    "The pinned NumPy and OpenCV accept the calibration input. The existing 300-step plant fixture checks identical quantized states and exact pulses on Windows and Linux; no simulation behavior changes."
+  ],
+  "branch": "ops/m5-host-portability",
+  "state": "ready",
+  "claimed": false,
+  "agent": "codex",
+  "session": "codex-portability-20261125",
+  "revision": 4,
+  "handoff": ".ops/handoffs/m5-host-portability/20261125T031207-1990ae12.json",
+  "updated_at": "2026-11-25T03:13:03+00:00"
+}

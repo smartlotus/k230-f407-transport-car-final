@@ -1,0 +1,129 @@
+{
+ "clean": false,
+ "elapsed_ms": 6060,
+ "error": {
+  "docks": [],
+  "drive_max_deg": 0.0,
+  "drive_max_mm": 0.03,
+  "final_deg": 0.0,
+  "final_mm": 0.003,
+  "max_deg": 0.0,
+  "max_mm": 0.03
+ },
+ "first_degraded": {
+  "ms": 3390,
+  "stage": 0,
+  "travelled_mm": 225.3
+ },
+ "first_lost": {
+  "ms": 60,
+  "stage": 0,
+  "travelled_mm": 0.0
+ },
+ "judge": {
+  "first_out": null,
+  "first_zone_edge": null,
+  "lane_min_at": {
+   "clearance_mm": 95.353,
+   "group": "yellow",
+   "ms": 5540,
+   "pose": [
+    525.053,
+    309.724,
+    -87.552
+   ],
+   "stage": 0
+  },
+  "lane_min_clearance_mm": 95.353,
+  "other_zone_px_max": 0,
+  "out_px_max": 0,
+  "out_ticks": 0,
+  "park_margin_mm": -398.221,
+  "stage_min_clearance_mm": [
+   95.353,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "violation": false,
+  "zone_edge_min_mm": null,
+  "zone_edge_ticks": 0,
+  "zone_min_at": {
+   "clearance_mm": 2.5,
+   "group": "outside",
+   "ms": 10,
+   "pose": [
+    150.0,
+    150.0,
+    0.0
+   ],
+   "stage": 0
+  },
+  "zone_min_clearance_mm": 2.5
+ },
+ "loc_at_first_out": null,
+ "loc_final": "LOST",
+ "loc_ms": {
+  "DEGRADED": 2130,
+  "LOST": 620,
+  "OK": 3320
+ },
+ "mission_fault": "POSE",
+ "outcome": "FAULT",
+ "picks": 0,
+ "places": 0,
+ "relative_moves": 0,
+ "spec": {
+  "configure": {
+   "ignore_lane_clearance": 0,
+   "start_sigma_deg": 0.5,
+   "start_sigma_mm": 3.0
+  },
+  "fault": "",
+  "grids": [
+   3
+  ],
+  "imu": {},
+  "max_ms": 400000,
+  "plant": {},
+  "seed": 0,
+  "start": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "start_delay_ms": 0,
+  "task": "521+231+125+312",
+  "zone": 1
+ },
+ "start_ms": 60,
+ "state": "FAULT",
+ "timing": {
+  "drive_ms": 5460,
+  "follow_ms": {
+   "FINE": 0,
+   "MOVE": 3680,
+   "SETTLE": 0,
+   "TURN": 1780
+  },
+  "stage_ms": [
+   5460,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "turn_net_peak_deg": 87.775,
+  "turn_total_deg": 87.999
+ },
+ "trace_sha256": "b3424b9b804ae31fe135efd48368f84cd74f6ef1c48d42f735189c663f6e847e",
+ "waypoints": 1,
+ "within_time_limit": true
+}

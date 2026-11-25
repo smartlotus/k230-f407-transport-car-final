@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "project_id": "f9f5f3430f774db6835f4996693126e6",
+  "task": "m2-4-blender",
+  "created_at": "2026-11-24T12:58:10+00:00",
+  "agent": "codex",
+  "session": "codex-blender-20261124",
+  "branch": "ops/m2-4-blender",
+  "head": "c1851642fdedce91423363bf7801434d5f1b3f3a",
+  "state": "ready",
+  "files": {
+    "docs/runbooks/RB-Blender-closed-loop.md": "9e098db380923bc96a4c4b17111d5c9562f97f1615d89c915dc8272a2ddd15c1",
+    "evidence/m2/blender-loop-traces.zip": "f92d524ceb44033ba55b02134161e224cf31b39f327344ab6996d5b9b344a213",
+    "evidence/m2/blender-loop.json": "a7176b2c422603328fc6929e66e85e42bf4476567ae14f0b9e0b1fdecd04e9f0",
+    "host/sim/blender/closed_loop.py": "c247bf73ed55df0d9f5c5d14a3712fe3ab32416047b4ffaeb816eb46bdd12ad5",
+    "host/sim/blender/render_drive.py": "8b70cb6396b82dababb3bca373311255d588e8eb59d1f8d9c92a739d5c5b53d2",
+    "host/sim/kin/cli.py": "9b26ade51ef51dc3a530f8afdcdcb564ba84bd0c8d4ca2b614731d371a34d840",
+    "host/sim/kin/features.py": "bf9ceec86ac95e5ffe08368da4ebc42ded0c3f384877de3831f76873887d9812",
+    "host/sim/kin/scenario.py": "4f799e98bb49a7c95a0211f52d4a0a1936179d8c2ece535cc8d4560bf623c03e",
+    "host/tests/test_blender_loop.py": "45cdf4142790c1712049bdfbeebee531d54bf9892d29921c9626ef38929ad6c7"
+  },
+  "git_blob_oids": {
+    "docs/runbooks/RB-Blender-closed-loop.md": "2e65216d4344c903b0af80287a6438ca80f9f21a",
+    "evidence/m2/blender-loop-traces.zip": "02561542aa7a5cedb57eb3d402b04a3ad8d83c24",
+    "evidence/m2/blender-loop.json": "62e76714d78bf167bd6a3d83c5f7eb0c65008d04",
+    "host/sim/blender/closed_loop.py": "05aa07190e0c757e88de40c29e1eb1b17e978dd1",
+    "host/sim/blender/render_drive.py": "21d1c692f32114079344e8fb1a8c1db2105f9fd6",
+    "host/sim/kin/cli.py": "de7edae96cdc14b2e958d764201f8982a02e1b9e",
+    "host/sim/kin/features.py": "49ff2fccd82996993cde72bed7388056c1f7cb4c",
+    "host/sim/kin/scenario.py": "23fc1443b3c48a7f9d9cefc00355deb0891032f2",
+    "host/tests/test_blender_loop.py": "36c83e07ed8430370b9b7f681c190098a42a0934"
+  },
+  "scope_git_blob_oids": {
+    "docs/runbooks/RB-Blender-closed-loop.md": "2e65216d4344c903b0af80287a6438ca80f9f21a",
+    "evidence/m2/blender-loop-traces.zip": "02561542aa7a5cedb57eb3d402b04a3ad8d83c24",
+    "evidence/m2/blender-loop.json": "62e76714d78bf167bd6a3d83c5f7eb0c65008d04",
+    "host/sim/blender/closed_loop.py": "05aa07190e0c757e88de40c29e1eb1b17e978dd1",
+    "host/sim/blender/render_drive.py": "21d1c692f32114079344e8fb1a8c1db2105f9fd6",
+    "host/sim/kin/cli.py": "de7edae96cdc14b2e958d764201f8982a02e1b9e",
+    "host/sim/kin/features.py": "49ff2fccd82996993cde72bed7388056c1f7cb4c",
+    "host/sim/kin/scenario.py": "23fc1443b3c48a7f9d9cefc00355deb0891032f2",
+    "host/tests/test_blender_loop.py": "36c83e07ed8430370b9b7f681c190098a42a0934"
+  },
+  "scope_fingerprints": {
+    "docs/runbooks/RB-Blender-closed-loop.md": "9e098db380923bc96a4c4b17111d5c9562f97f1615d89c915dc8272a2ddd15c1",
+    "evidence/m2/blender-loop-traces.zip": "f92d524ceb44033ba55b02134161e224cf31b39f327344ab6996d5b9b344a213",
+    "evidence/m2/blender-loop.json": "a7176b2c422603328fc6929e66e85e42bf4476567ae14f0b9e0b1fdecd04e9f0",
+    "host/sim/blender/closed_loop.py": "c247bf73ed55df0d9f5c5d14a3712fe3ab32416047b4ffaeb816eb46bdd12ad5",
+    "host/sim/blender/render_drive.py": "8b70cb6396b82dababb3bca373311255d588e8eb59d1f8d9c92a739d5c5b53d2",
+    "host/sim/kin/cli.py": "9b26ade51ef51dc3a530f8afdcdcb564ba84bd0c8d4ca2b614731d371a34d840",
+    "host/sim/kin/features.py": "bf9ceec86ac95e5ffe08368da4ebc42ded0c3f384877de3831f76873887d9812",
+    "host/sim/kin/scenario.py": "4f799e98bb49a7c95a0211f52d4a0a1936179d8c2ece535cc8d4560bf623c03e",
+    "host/tests/test_blender_loop.py": "45cdf4142790c1712049bdfbeebee531d54bf9892d29921c9626ef38929ad6c7"
+  },
+  "report": {
+    "completed": [
+      "Live Blender arm-camera rendering and frozen R37 inference feed the production decode and v2 K frames into Car_Step.",
+      "With --edges --all-landmarks and the lane gate enabled, both starts reached DONE, remained in bounds and parked inside their start zone.",
+      "Ten rendered scenarios and their exact replays plus four oracle controls are archived."
+    ],
+    "remaining": [
+      "Validate RGB edges and extra landmarks using real camera recordings; complete M4-4/M4-5 and the full M5-2 judgement."
+    ],
+    "decisions": [
+      "Kept RGB edges and the all-landmark gate host-only and opt-in; left the vehicle calibration and thresholds unchanged."
+    ],
+    "risks": [
+      "Three host tests fail on unchanged main in the same WSL/Python environment: two OpenCV intrinsics tests and one platform fingerprint. See the evidence for names.",
+      "Workcell, QR, radar and actuators use fixtures."
+    ],
+    "next_steps": [
+      "Review the runbook and evidence; use this driving harness with the M5-1 provider and M4-4 workcell observations when integrated."
+    ],
+    "verification": [
+      {
+        "command": "python -B tools/run.py test --suite host --pattern test_blender_loop.py",
+        "exit_code": 0,
+        "summary": "3 targeted tests passed.",
+        "evidence": [
+          "evidence/m2/blender-loop.json"
+        ]
+      },
+      {
+        "command": "python -B -m host.tools.replay <case>/round.tlm (10 cases)",
+        "exit_code": 0,
+        "summary": "All ten recordings replay every step exactly. Both nominal starts returned. The gated blackout stopped the vehicle along the route without a violation.",
+        "evidence": [
+          "evidence/m2/blender-loop.json",
+          "evidence/m2/blender-loop-traces.zip"
+        ]
+      },
+      {
+        "command": "python -B tools/run.py gen-config --check; python -B tools/import_legacy.py --verify",
+        "exit_code": 0,
+        "summary": "The generated config and frozen asset hashes match.",
+        "evidence": [
+          "evidence/m2/blender-loop.json"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,113 @@
+{
+  "clean": false,
+  "elapsed_ms": 21340,
+  "error": {
+    "docks": [],
+    "drive_max_deg": 0.0,
+    "drive_max_mm": 0.038,
+    "final_deg": 0.0,
+    "final_mm": 0.018,
+    "max_deg": 0.0,
+    "max_mm": 212.132
+  },
+  "first_degraded": null,
+  "first_lost": {
+    "ms": 60,
+    "stage": 0,
+    "travelled_mm": 0.0
+  },
+  "judge": {
+    "first_out": null,
+    "lane_min_at": null,
+    "lane_min_clearance_mm": null,
+    "other_zone_px_max": 0,
+    "out_px_max": 0,
+    "out_ticks": 0,
+    "park_margin_mm": -203.403,
+    "stage_min_clearance_mm": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "violation": false,
+    "zone_min_at": {
+      "clearance_mm": 2.5,
+      "group": "outside",
+      "ms": 10,
+      "pose": [
+        150.0,
+        150.0,
+        0.0
+      ],
+      "stage": 0
+    },
+    "zone_min_clearance_mm": 2.5
+  },
+  "loc_at_first_out": null,
+  "loc_final": "OK",
+  "loc_ms": {
+    "DEGRADED": 0,
+    "LOST": 10,
+    "OK": 21340
+  },
+  "mission_fault": "TIMEOUT",
+  "outcome": "FAULT",
+  "picks": 0,
+  "places": 0,
+  "relative_moves": 0,
+  "spec": {
+    "configure": {
+      "cruise_mm_s": 800,
+      "follower.accel_mm_s2": 1500,
+      "follower.cruise_mm_s": 800,
+      "follower.turn_accel_deg_s2": 540,
+      "follower.turn_deg_s": 180
+    },
+    "fault": "",
+    "grids": [
+      3
+    ],
+    "imu": {},
+    "max_ms": 400000,
+    "plant": {
+      "command_delay_ms": 40,
+      "rpm_slew_per_s": 1000
+    },
+    "seed": 0,
+    "start": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "task": "521+231+125+312",
+    "zone": 1
+  },
+  "state": "FAULT",
+  "timing": {
+    "drive_ms": 20740,
+    "follow_ms": {
+      "FINE": 0,
+      "MOVE": 720,
+      "SETTLE": 0,
+      "TURN": 20020
+    },
+    "stage_ms": [
+      20740,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "trace_sha256": "5b071a614560feb6205d9dd664d7f9f453c52f30f9f70c91071f89d5bc727069",
+  "waypoints": 1,
+  "within_time_limit": true
+}

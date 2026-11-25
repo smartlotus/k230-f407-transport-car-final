@@ -1,0 +1,439 @@
+{
+ "note": "zone1 grids[3]; new=(400,800,90,270) old=(250,500,60,180); delay via plant.command_delay_ms",
+ "rows": [
+  {
+   "clean": true,
+   "delay_ms": 0,
+   "docks_max_deg": 0.004,
+   "docks_max_mm": 0.04,
+   "drive_ms": 69600,
+   "elapsed_ms": 77680,
+   "follow_ms": {
+    "FINE": 160,
+    "MOVE": 53230,
+    "SETTLE": 3440,
+    "TURN": 12690
+   },
+   "group": "new",
+   "lane_min_clearance_mm": 50.817,
+   "mission_fault": null,
+   "outcome": "DONE",
+   "picks": 24,
+   "places": 24,
+   "speed": {
+    "cruise_mm_s": 400,
+    "follower.accel_mm_s2": 800,
+    "follower.cruise_mm_s": 400,
+    "follower.turn_accel_deg_s2": 270,
+    "follower.turn_deg_s": 90
+   },
+   "turn_net_peak_deg": 90.0,
+   "turn_total_deg": 720.05,
+   "violation": false,
+   "zone_edge_ticks": 0
+  },
+  {
+   "clean": true,
+   "delay_ms": 20,
+   "docks_max_deg": 0.0,
+   "docks_max_mm": 0.019,
+   "drive_ms": 68390,
+   "elapsed_ms": 76460,
+   "follow_ms": {
+    "FINE": 130,
+    "MOVE": 52100,
+    "SETTLE": 3810,
+    "TURN": 12270
+   },
+   "group": "new",
+   "lane_min_clearance_mm": 50.881,
+   "mission_fault": null,
+   "outcome": "DONE",
+   "picks": 24,
+   "places": 24,
+   "speed": {
+    "cruise_mm_s": 400,
+    "follower.accel_mm_s2": 800,
+    "follower.cruise_mm_s": 400,
+    "follower.turn_accel_deg_s2": 270,
+    "follower.turn_deg_s": 90
+   },
+   "turn_net_peak_deg": 90.0,
+   "turn_total_deg": 720.0,
+   "violation": false,
+   "zone_edge_ticks": 0
+  },
+  {
+   "clean": true,
+   "delay_ms": 40,
+   "docks_max_deg": 0.0,
+   "docks_max_mm": 0.021,
+   "drive_ms": 64680,
+   "elapsed_ms": 72740,
+   "follow_ms": {
+    "FINE": 0,
+    "MOVE": 50830,
+    "SETTLE": 2060,
+    "TURN": 11710
+   },
+   "group": "new",
+   "lane_min_clearance_mm": 50.99,
+   "mission_fault": null,
+   "outcome": "DONE",
+   "picks": 24,
+   "places": 24,
+   "speed": {
+    "cruise_mm_s": 400,
+    "follower.accel_mm_s2": 800,
+    "follower.cruise_mm_s": 400,
+    "follower.turn_accel_deg_s2": 270,
+    "follower.turn_deg_s": 90
+   },
+   "turn_net_peak_deg": 90.002,
+   "turn_total_deg": 720.009,
+   "violation": false,
+   "zone_edge_ticks": 0
+  },
+  {
+   "clean": true,
+   "delay_ms": 60,
+   "docks_max_deg": 0.0,
+   "docks_max_mm": 0.024,
+   "drive_ms": 62440,
+   "elapsed_ms": 70510,
+   "follow_ms": {
+    "FINE": 0,
+    "MOVE": 49120,
+    "SETTLE": 2240,
+    "TURN": 11000
+   },
+   "group": "new",
+   "lane_min_clearance_mm": 51.144,
+   "mission_fault": null,
+   "outcome": "DONE",
+   "picks": 24,
+   "places": 24,
+   "speed": {
+    "cruise_mm_s": 400,
+    "follower.accel_mm_s2": 800,
+    "follower.cruise_mm_s": 400,
+    "follower.turn_accel_deg_s2": 270,
+    "follower.turn_deg_s": 90
+   },
+   "turn_net_peak_deg": 90.002,
+   "turn_total_deg": 720.014,
+   "violation": false,
+   "zone_edge_ticks": 0
+  },
+  {
+   "clean": true,
+   "delay_ms": 80,
+   "docks_max_deg": 0.009,
+   "docks_max_mm": 0.23,
+   "drive_ms": 62580,
+   "elapsed_ms": 70640,
+   "follow_ms": {
+    "FINE": 170,
+    "MOVE": 47890,
+    "SETTLE": 3940,
+    "TURN": 10500
+   },
+   "group": "new",
+   "lane_min_clearance_mm": 50.84,
+   "mission_fault": null,
+   "outcome": "DONE",
+   "picks": 24,
+   "places": 24,
+   "speed": {
+    "cruise_mm_s": 400,
+    "follower.accel_mm_s2": 800,
+    "follower.cruise_mm_s": 400,
+    "follower.turn_accel_deg_s2": 270,
+    "follower.turn_deg_s": 90
+   },
+   "turn_net_peak_deg": 90.559,
+   "turn_total_deg": 726.67,
+   "violation": false,
+   "zone_edge_ticks": 0
+  },
+  {
+   "clean": true,
+   "delay_ms": 100,
+   "docks_max_deg": 0.0,
+   "docks_max_mm": 0.029,
+   "drive_ms": 62570,
+   "elapsed_ms": 70630,
+   "follow_ms": {
+    "FINE": 500,
+    "MOVE": 47430,
+    "SETTLE": 4180,
+    "TURN": 10380
+   },
+   "group": "new",
+   "lane_min_clearance_mm": 49.95,
+   "mission_fault": null,
+   "outcome": "DONE",
+   "picks": 24,
+   "places": 24,
+   "speed": {
+    "cruise_mm_s": 400,
+    "follower.accel_mm_s2": 800,
+    "follower.cruise_mm_s": 400,
+    "follower.turn_accel_deg_s2": 270,
+    "follower.turn_deg_s": 90
+   },
+   "turn_net_peak_deg": 91.823,
+   "turn_total_deg": 741.84,
+   "violation": false,
+   "zone_edge_ticks": 32
+  },
+  {
+   "clean": true,
+   "delay_ms": 120,
+   "docks_max_deg": 0.002,
+   "docks_max_mm": 0.056,
+   "drive_ms": 64390,
+   "elapsed_ms": 72450,
+   "follow_ms": {
+    "FINE": 920,
+    "MOVE": 47360,
+    "SETTLE": 4370,
+    "TURN": 11660
+   },
+   "group": "new",
+   "lane_min_clearance_mm": 48.799,
+   "mission_fault": null,
+   "outcome": "DONE",
+   "picks": 24,
+   "places": 24,
+   "speed": {
+    "cruise_mm_s": 400,
+    "follower.accel_mm_s2": 800,
+    "follower.cruise_mm_s": 400,
+    "follower.turn_accel_deg_s2": 270,
+    "follower.turn_deg_s": 90
+   },
+   "turn_net_peak_deg": 93.353,
+   "turn_total_deg": 766.664,
+   "violation": false,
+   "zone_edge_ticks": 43
+  },
+  {
+   "clean": true,
+   "delay_ms": 0,
+   "docks_max_deg": 0.0,
+   "docks_max_mm": 0.034,
+   "drive_ms": 95720,
+   "elapsed_ms": 103790,
+   "follow_ms": {
+    "FINE": 0,
+    "MOVE": 77280,
+    "SETTLE": 1620,
+    "TURN": 16740
+   },
+   "group": "old",
+   "lane_min_clearance_mm": 50.951,
+   "mission_fault": null,
+   "outcome": "DONE",
+   "picks": 24,
+   "places": 24,
+   "speed": {
+    "cruise_mm_s": 250,
+    "follower.accel_mm_s2": 500,
+    "follower.cruise_mm_s": 250,
+    "follower.turn_accel_deg_s2": 180,
+    "follower.turn_deg_s": 60
+   },
+   "turn_net_peak_deg": 90.0,
+   "turn_total_deg": 720.0,
+   "violation": false,
+   "zone_edge_ticks": 0
+  },
+  {
+   "clean": true,
+   "delay_ms": 20,
+   "docks_max_deg": 0.0,
+   "docks_max_mm": 0.029,
+   "drive_ms": 94360,
+   "elapsed_ms": 102420,
+   "follow_ms": {
+    "FINE": 0,
+    "MOVE": 76250,
+    "SETTLE": 1770,
+    "TURN": 16260
+   },
+   "group": "old",
+   "lane_min_clearance_mm": 50.94,
+   "mission_fault": null,
+   "outcome": "DONE",
+   "picks": 24,
+   "places": 24,
+   "speed": {
+    "cruise_mm_s": 250,
+    "follower.accel_mm_s2": 500,
+    "follower.cruise_mm_s": 250,
+    "follower.turn_accel_deg_s2": 180,
+    "follower.turn_deg_s": 60
+   },
+   "turn_net_peak_deg": 90.0,
+   "turn_total_deg": 720.0,
+   "violation": false,
+   "zone_edge_ticks": 0
+  },
+  {
+   "clean": true,
+   "delay_ms": 40,
+   "docks_max_deg": 0.0,
+   "docks_max_mm": 0.023,
+   "drive_ms": 92750,
+   "elapsed_ms": 100820,
+   "follow_ms": {
+    "FINE": 0,
+    "MOVE": 75010,
+    "SETTLE": 1940,
+    "TURN": 15720
+   },
+   "group": "old",
+   "lane_min_clearance_mm": 50.923,
+   "mission_fault": null,
+   "outcome": "DONE",
+   "picks": 24,
+   "places": 24,
+   "speed": {
+    "cruise_mm_s": 250,
+    "follower.accel_mm_s2": 500,
+    "follower.cruise_mm_s": 250,
+    "follower.turn_accel_deg_s2": 180,
+    "follower.turn_deg_s": 60
+   },
+   "turn_net_peak_deg": 90.002,
+   "turn_total_deg": 720.009,
+   "violation": false,
+   "zone_edge_ticks": 0
+  },
+  {
+   "clean": true,
+   "delay_ms": 60,
+   "docks_max_deg": 0.0,
+   "docks_max_mm": 0.038,
+   "drive_ms": 90500,
+   "elapsed_ms": 98560,
+   "follow_ms": {
+    "FINE": 0,
+    "MOVE": 73340,
+    "SETTLE": 2100,
+    "TURN": 14980
+   },
+   "group": "old",
+   "lane_min_clearance_mm": 50.964,
+   "mission_fault": null,
+   "outcome": "DONE",
+   "picks": 24,
+   "places": 24,
+   "speed": {
+    "cruise_mm_s": 250,
+    "follower.accel_mm_s2": 500,
+    "follower.cruise_mm_s": 250,
+    "follower.turn_accel_deg_s2": 180,
+    "follower.turn_deg_s": 60
+   },
+   "turn_net_peak_deg": 90.002,
+   "turn_total_deg": 720.023,
+   "violation": false,
+   "zone_edge_ticks": 0
+  },
+  {
+   "clean": true,
+   "delay_ms": 80,
+   "docks_max_deg": 0.0,
+   "docks_max_mm": 0.046,
+   "drive_ms": 90890,
+   "elapsed_ms": 98950,
+   "follow_ms": {
+    "FINE": 160,
+    "MOVE": 72010,
+    "SETTLE": 4140,
+    "TURN": 14500
+   },
+   "group": "old",
+   "lane_min_clearance_mm": 50.988,
+   "mission_fault": null,
+   "outcome": "DONE",
+   "picks": 24,
+   "places": 24,
+   "speed": {
+    "cruise_mm_s": 250,
+    "follower.accel_mm_s2": 500,
+    "follower.cruise_mm_s": 250,
+    "follower.turn_accel_deg_s2": 180,
+    "follower.turn_deg_s": 60
+   },
+   "turn_net_peak_deg": 90.388,
+   "turn_total_deg": 724.567,
+   "violation": false,
+   "zone_edge_ticks": 0
+  },
+  {
+   "clean": true,
+   "delay_ms": 100,
+   "docks_max_deg": 0.018,
+   "docks_max_mm": 0.464,
+   "drive_ms": 90460,
+   "elapsed_ms": 98520,
+   "follow_ms": {
+    "FINE": 330,
+    "MOVE": 71540,
+    "SETTLE": 4130,
+    "TURN": 14380
+   },
+   "group": "old",
+   "lane_min_clearance_mm": 50.733,
+   "mission_fault": null,
+   "outcome": "DONE",
+   "picks": 24,
+   "places": 24,
+   "speed": {
+    "cruise_mm_s": 250,
+    "follower.accel_mm_s2": 500,
+    "follower.cruise_mm_s": 250,
+    "follower.turn_accel_deg_s2": 180,
+    "follower.turn_deg_s": 60
+   },
+   "turn_net_peak_deg": 91.219,
+   "turn_total_deg": 734.559,
+   "violation": false,
+   "zone_edge_ticks": 28
+  },
+  {
+   "clean": true,
+   "delay_ms": 120,
+   "docks_max_deg": 0.003,
+   "docks_max_mm": 0.072,
+   "drive_ms": 90950,
+   "elapsed_ms": 99020,
+   "follow_ms": {
+    "FINE": 590,
+    "MOVE": 71470,
+    "SETTLE": 4390,
+    "TURN": 14420
+   },
+   "group": "old",
+   "lane_min_clearance_mm": 50.457,
+   "mission_fault": null,
+   "outcome": "DONE",
+   "picks": 24,
+   "places": 24,
+   "speed": {
+    "cruise_mm_s": 250,
+    "follower.accel_mm_s2": 500,
+    "follower.cruise_mm_s": 250,
+    "follower.turn_accel_deg_s2": 180,
+    "follower.turn_deg_s": 60
+   },
+   "turn_net_peak_deg": 92.234,
+   "turn_total_deg": 746.836,
+   "violation": false,
+   "zone_edge_ticks": 36
+  }
+ ]
+}

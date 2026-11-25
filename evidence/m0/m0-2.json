@@ -1,0 +1,125 @@
+{
+  "task": "M0-2",
+  "commit": "168150ec363d392dbac96cb8eebb134c02d4d309 plus working tree",
+  "runs": [
+    {
+      "name": "manifest-verify",
+      "command": "python -B tools/import_legacy.py --verify",
+      "exit_code": 0,
+      "metrics": {
+        "frozen": 1450,
+        "derived_unchanged": 73,
+        "derived_changed": 0,
+        "derived_removed": 0,
+        "errors": [],
+        "missing_inputs": [
+          "TopFace board model directory (topface.kmodel, identity.json, output_contract.json)",
+          "R37 float ONNX field_heatmap.onnx",
+          "Radar peer headers radar_v6.h, radar_startup.h, path_plan.h or a wire capture"
+        ]
+      }
+    },
+    {
+      "name": "asset-hashes",
+      "command": "sha256 of imported assets against plan and assets/R2_SHA256.json",
+      "exit_code": 0,
+      "metrics": {
+        "plan_assets": {
+          "assets/rules/official-2027-task.pdf": {
+            "sha256": "1ac7fa340193591874e3ec84f9427567864c16ab39fb500db814a4d2cfc000e4",
+            "match": true
+          },
+          "assets/field/field_gray_v1.blend": {
+            "sha256": "b5bea8c6738bc7ebd8d57cdae34af99d1cf10b3fc782ea9c6c986e8802441e95",
+            "match": true
+          },
+          "assets/field/field_mask.png": {
+            "sha256": "fa5f526d741e27af830cc4b5a6c3e945ef48442670db3aabd12bd642def6f8d2",
+            "match": true
+          },
+          "k230/models/field_heatmap.kmodel": {
+            "sha256": "2a3825cc6059cc7ce676497923f6253b30a8f7b94c5fb6abc6a866c02d27d26e",
+            "match": true
+          }
+        },
+        "r2_manifest_entries_checked": 7,
+        "r2_manifest_all_match": true
+      }
+    },
+    {
+      "name": "host-tests-macos-clang",
+      "command": "python -B tools/run.py test",
+      "exit_code": 0,
+      "metrics": {
+        "suites": [
+          {
+            "suite": "firmware",
+            "tests": 2,
+            "result": "OK"
+          },
+          {
+            "suite": "firmware-legacy",
+            "tests": 12,
+            "result": "OK"
+          },
+          {
+            "suite": "k230",
+            "tests": 79,
+            "result": "OK (skipped=2)"
+          }
+        ],
+        "legacy_mission_lines": [
+          "PASS: motor UART backpressure, buffer lifetime, wheel/axis order and finite input",
+          "MODEL reached parking after 28 waypoints, 24 picks and 24 confirmed releases in 35925 virtual ms",
+          "VISION/IMU reached parking after 28 waypoints, 24 picks and 24 releases in 111100 virtual ms"
+        ]
+      }
+    },
+    {
+      "name": "host-tests-linux-gcc",
+      "command": "docker run python:3.11-slim-bookworm (gcc 12.2.0, Python 3.11.18): python -B tools/run.py test",
+      "exit_code": 0,
+      "metrics": {
+        "suites": [
+          {
+            "suite": "firmware",
+            "tests": 2,
+            "result": "OK"
+          },
+          {
+            "suite": "firmware-legacy",
+            "tests": 12,
+            "result": "OK"
+          },
+          {
+            "suite": "k230",
+            "tests": 79,
+            "result": "OK (skipped=2)"
+          }
+        ]
+      }
+    },
+    {
+      "name": "k230-tests-linux-with-numpy-opencv",
+      "command": "same image with numpy==2.2.6 opencv-python-headless==4.13.0.92: python -B tools/run.py test --suite k230",
+      "exit_code": 0,
+      "metrics": {
+        "tests": 99,
+        "result": "OK",
+        "note": "the two modules skipped without numpy and OpenCV run here"
+      }
+    }
+  ],
+  "summary": {
+    "imported_files": 1523,
+    "frozen": 1450,
+    "derived": 73,
+    "missing_inputs": [
+      "TopFace board model directory (topface.kmodel, identity.json, output_contract.json)",
+      "R37 float ONNX field_heatmap.onnx",
+      "Radar peer headers radar_v6.h, radar_startup.h, path_plan.h or a wire capture"
+    ]
+  },
+  "verdict": "PASS",
+  "limits": "TopFace KModel and the R37 float ONNX are not available yet and are recorded as MISSING, so their hashes are unchecked. The R41 display tests run against the imported host workflow engine, not against F407 status frames. ARM build of the imported Cube project was not run: no Arm toolchain on this machine."
+}

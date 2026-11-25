@@ -1,0 +1,320 @@
+{
+  "schema_version": 1,
+  "project_id": "f9f5f3430f774db6835f4996693126e6",
+  "task": "m3-3",
+  "created_at": "2026-11-24T06:43:19+00:00",
+  "agent": "sidekick",
+  "session": "m3-3-sidekick",
+  "branch": "ops/m3-3",
+  "head": "5ee546a1e0beee1d8d307ad2105264ed577c6860",
+  "state": "ready",
+  "files": {
+    "docs/contracts/telemetry.md": "851f4f857ab295facc22a698971b63f7653e61a73df65af5290d2b2f10dbeea7",
+    "evidence/m3/m3-3.json": "30f31567625206ddcaf0be8b300dbdc298a814e4c027701661f3b9995ecbeb55",
+    "firmware/core/app/car.c": "b13aad0768a47c76afcb9bc2567c7c7a3e867646c6620478f569fbd872a474f6",
+    "firmware/core/app/car.h": "481079280ab8e55fb2e603f7a08f8f3378b0fccf9130f8eb3425cfe2a5a4e185",
+    "firmware/core/app/telemetry.c": "dba4c5de41fbe087db01459b0fa0337fdb7ddd01277159b227fe68bf08722fc6",
+    "firmware/core/mission/TransportMission.c": "8c4d4106b845ba9ae983f8fa37fdf3fd746574e368b36466902914604e73f7ba",
+    "firmware/core/mission/status.c": "f390ac049aa28847e9a0c136af4ba59b42a168613c0d80c1b5d3da40a0182084",
+    "firmware/core/mission/status.h": "faeb652d53b301cc2c3455c34b29e393b25059cf7aa7d23c893b1c295e8c7ba7",
+    "firmware/host/host_car.c": "36d5a12b825efc43a98f6497c779b07d439f233fd6e7e0f2b2451064b9890ac4",
+    "firmware/host/host_workcell.c": "5954dfdef81eb1704cee7e22f0bc544ecb730a302ae5abb1b251bf7848b52ba2",
+    "firmware/host/host_workcell.h": "9a940226009d84f4ebf60b51f892f600fca0c1a51bb17cf313e424bf1a49fc8e",
+    "firmware/port/stm32/CMakeLists.txt": "781d0179834f10aa896a2c9ae2fd60edb29cb615a9d6bfe1980c9918e84ec36f",
+    "firmware/tests/test_mission_status.py": "ea2754bd5bd6791e0ddf1d6c314d65960a33b29b6b6424c564c88d6256ad6681",
+    "host/sim/kin/binding.py": "8631c8e5450d775fa4599363ef7a5fd39e87798c92f85a33983177d8d57713a8",
+    "host/sim/kin/rig.py": "6788a3d62865900c21d20699b574cc22bcef7418c61ad253bb34c2c8ddb801d4",
+    "host/tests/test_loc_update_edges_integration.py": "c6bca5bb4dcb5ce00a70139b351830528adff9a885f4d36f5df8d08d5355afd9",
+    "host/tests/test_mission_view_rig.py": "62d4d76f851aa866fb85cb2c7c7698ac28b1cd555a005534cb0b82e67253126d",
+    "host/tests/test_telemetry.py": "3a46309a044a2a4c5eeadeda7ac26274b9da6fafdf292acd206e9e31db59acc9",
+    "host/tools/telemetry.py": "9c7675ee39ab6ec4f2024d587866084b9ed1f3c0c0df174a5410179e44b73e14",
+    "k230/app/display/display_port.py": "8699c9c0c0a20f9dd8dd2aab476351d9decb4a88ec7e986e74f40e32f2e1b6bf",
+    "k230/app/display/mission_view.py": "ef93f7483083ac57696bc30efededb3e8712c67aabf7957f99968a1a9dec1526",
+    "k230/app/runtime.py": "ecf7c1098b59fdfd544c82d921cdb053da5df6f840648351a5eb66114dcf01ea",
+    "k230/bench/mission_service.py": "ab8a186e1559f2c372657d2ec85ec118aec535802d0f5e035d171909827f51fb",
+    "k230/tests/test_mission_view.py": "60d430b48af4535a27d5f0b0f0da135b91cdcd263bc2a8a33ae0c7e0894b4d9f"
+  },
+  "git_blob_oids": {
+    "docs/contracts/telemetry.md": "1740a377e39547d5672ec637216b4a5682f44245",
+    "evidence/m3/m3-3.json": "a8dd830066982788d720c3a26167ccaa7514b229",
+    "firmware/core/app/car.c": "dc592ce5ad60f0a9cf5856efe080fd94e0564f95",
+    "firmware/core/app/car.h": "27f6d98c34c1e9227a99c06d2b7a611ef68a7bd2",
+    "firmware/core/app/telemetry.c": "c307cda0829a8771544930f79832aaa1dd1fa822",
+    "firmware/core/mission/TransportMission.c": "a5c2c240aa8106b06b767798c3327fc509fd8873",
+    "firmware/core/mission/status.c": "a8bc2d358c889440bc04b8f9a524cf27e600c4c8",
+    "firmware/core/mission/status.h": "006b60269fcd0822ba0b4529c8eafe68e36b731a",
+    "firmware/host/host_car.c": "2144f641f749f0d7e082e3a6a49bac52c8121f4f",
+    "firmware/host/host_workcell.c": "2c563dc25067bf99bc47e0c8bdb14e6a97813f12",
+    "firmware/host/host_workcell.h": "227cfe4f8fb6713450b71b731e9e261683f390e5",
+    "firmware/port/stm32/CMakeLists.txt": "f80e4fe30a3d5478c34cf6e76b5dcf6ddf56eebe",
+    "firmware/tests/test_mission_status.py": "9f99a108ceae11b3709223318de23af85fc94cde",
+    "host/sim/kin/binding.py": "304e52bd3d040a8fa7ffed42f92c8c6a2d074919",
+    "host/sim/kin/rig.py": "7fd503206c3ad48119c8b9558a19f9aff6eeedc4",
+    "host/tests/test_loc_update_edges_integration.py": "e0fac4db31a59329e45bd172ac5ac35489cdc5d8",
+    "host/tests/test_mission_view_rig.py": "da139d9c149bfbaa303214303a53a8c8e437b43c",
+    "host/tests/test_telemetry.py": "e128d97285df12931ee6f6e0b56e47b8dc8c9f2b",
+    "host/tools/telemetry.py": "df0cc21acb7a35928cda550952e30ad01323d961",
+    "k230/app/display/display_port.py": "bc21f610da07b7c526cce2971db7f8005fee07f5",
+    "k230/app/display/mission_view.py": "bc0fc30824b64bef13ecb4c32fd910d3e4fa7778",
+    "k230/app/runtime.py": "9eea0ae55e8123da34e5a981fd0240dfe9cded1a",
+    "k230/bench/mission_service.py": "c6771b7c3bd93dc4c0e10e2a4ae42613c12fab1b",
+    "k230/tests/test_mission_view.py": "5eb74b3815fc23f017008218e29dbd14f10e82db"
+  },
+  "scope_git_blob_oids": {
+    "docs/contracts/protocol-v2.md": "e393a6584fa0aeac30a6306cc6ad38e7da54dbe2",
+    "docs/contracts/telemetry.md": "1740a377e39547d5672ec637216b4a5682f44245",
+    "evidence/m3/m3-3.json": "a8dd830066982788d720c3a26167ccaa7514b229",
+    "firmware/core/app/car.c": "dc592ce5ad60f0a9cf5856efe080fd94e0564f95",
+    "firmware/core/app/car.h": "27f6d98c34c1e9227a99c06d2b7a611ef68a7bd2",
+    "firmware/core/app/telemetry.c": "c307cda0829a8771544930f79832aaa1dd1fa822",
+    "firmware/core/mission/TransportMission.c": "a5c2c240aa8106b06b767798c3327fc509fd8873",
+    "firmware/core/mission/status.c": "a8bc2d358c889440bc04b8f9a524cf27e600c4c8",
+    "firmware/core/mission/status.h": "006b60269fcd0822ba0b4529c8eafe68e36b731a",
+    "firmware/host/host_car.c": "2144f641f749f0d7e082e3a6a49bac52c8121f4f",
+    "firmware/host/host_workcell.c": "2c563dc25067bf99bc47e0c8bdb14e6a97813f12",
+    "firmware/host/host_workcell.h": "227cfe4f8fb6713450b71b731e9e261683f390e5",
+    "firmware/port/stm32/CMakeLists.txt": "f80e4fe30a3d5478c34cf6e76b5dcf6ddf56eebe",
+    "firmware/tests/c/camera_host.c": "f265c75fac27316c5a5ff2168e37ed445a6c19ff",
+    "firmware/tests/c/camera_valid_host.c": "07a0a2669f18585aab4d56a64665e2ec1d767c15",
+    "firmware/tests/c/chassis_host.c": "2d6cde95e4e39ceb4889988e7c2707277a749804",
+    "firmware/tests/c/follower_host.c": "f0734cec21fa067798060852a3c2d7c99aa6d732",
+    "firmware/tests/c/gripper_host.c": "2ec1fb14f2ca8802287e77cc76754951af4e9ebf",
+    "firmware/tests/c/link_host.c": "8ec9675e4a89767fe9b257c65fc2851406bd30b6",
+    "firmware/tests/c/loc_update_host.c": "b4d3f3a3254d313774d8af00f149d7876a7a070e",
+    "firmware/tests/c/localizer_host.c": "685cb2a51a45cfd48220d61a81457fcf111fa0b1",
+    "firmware/tests/c/path_plan_host.c": "ac1c44ebe7fb5916e4a8f55b85e412b1012fe9c2",
+    "firmware/tests/c/profile_host.c": "088ded84992193b81e56e5f4a91463984d210450",
+    "firmware/tests/c/protocol_vectors_host.c": "8800fd216ded209d52daa5849be87ab374e31320",
+    "firmware/tests/c/telemetry_host.c": "c389e27259f5185c9b41b46ab44b92bebadd7f99",
+    "firmware/tests/c/test_yahboom.c": "430bc077ff32a30ccab1b930734e4dda8a00c1c3",
+    "firmware/tests/corepaths.py": "54eb3c385c8a42e1a0053e3a7b5de9f567c18cd2",
+    "firmware/tests/test_camera.py": "bb0063e0dd83bc4f0297830b770042be592a2532",
+    "firmware/tests/test_car_core.py": "329caff16777e8b8281b10bdd7ac08be2780202f",
+    "firmware/tests/test_car_mission.py": "4b81e8cbcb698c1a0a93b66ba9a6754edb1c07b3",
+    "firmware/tests/test_chassis.py": "39c849c589afd8c8a3dc790068b9fc9547322ebb",
+    "firmware/tests/test_follower.py": "948d27c2dd19ab4e91606c73a0d76cae4702c67c",
+    "firmware/tests/test_gripper.py": "ae72e859d9c5ae3fbe98aea4844f3b2ba3b141e4",
+    "firmware/tests/test_imported_core.py": "6cd76f283935dd336f4e8cdd8f7b9b12195e9712",
+    "firmware/tests/test_loc_update.py": "66d1013fe4bccbc6cb3571e00e7f4b4073fb5834",
+    "firmware/tests/test_loc_update_edges.py": "a29090f43adc7cfff6106f68d9e9481b6d16e17d",
+    "firmware/tests/test_localizer.py": "76e8843c76eb76844de66c38a0902b3d6676bc95",
+    "firmware/tests/test_mission_status.py": "9f99a108ceae11b3709223318de23af85fc94cde",
+    "firmware/tests/test_protocol_vectors.py": "fd285e6e342fb2732821aa49443b50e0f870888f",
+    "firmware/tests/test_telemetry.py": "02389efd64fd44804e340d973db7de77108d5b7f",
+    "firmware/tests/test_vision_link.py": "59fca747401a60385f1407967a2ad306300cdd74",
+    "host/sim/kin/binding.py": "304e52bd3d040a8fa7ffed42f92c8c6a2d074919",
+    "host/sim/kin/rig.py": "7fd503206c3ad48119c8b9558a19f9aff6eeedc4",
+    "host/tests/data/latency-true-0.tlm": "98afe57ddbcb9df3e35d73efa47ccdf6ce0c7c02",
+    "host/tests/data/latency-true-0.tlm.json": "cdce4c7f54a1739de5540310e939e22451f21eab",
+    "host/tests/data/latency-true-25.tlm": "dae823e1ec24ec93fa68425c830d29b2a17832a4",
+    "host/tests/data/latency-true-25.tlm.json": "e291e6c8904168258cdcea82aec0ff47db351bee",
+    "host/tests/data/latency-true-60.tlm": "f353993339cab9deb162f27261ba7d99c7745fbe",
+    "host/tests/data/latency-true-60.tlm.json": "8a7f0e8f51fef15519edee847386609a5e8a67af",
+    "host/tests/data/no-vision.tlm": "aa9b3e3be91815b77e246a3b80d6fe425217e328",
+    "host/tests/data/no-vision.tlm.json": "bb5a02d62fe3a48d83095e22c10de258d1d309ae",
+    "host/tests/test_board_pair_v2.py": "75dfa2d06ee3d385b69dcb9618b1cb60f629785b",
+    "host/tests/test_calib_latency.py": "72e074c7f977b55d37d59951bc67d1549e51eceb",
+    "host/tests/test_camera_calib.py": "8a62ca2255a8b24657f6f438d3fce0797f42d4ab",
+    "host/tests/test_edge_audit.py": "b44ea8cc21e4337dbbf39bf822fe698147b9d9f3",
+    "host/tests/test_gen_config.py": "2014150ba283af2071fc7e7babcac90f41884f39",
+    "host/tests/test_import_manifest.py": "ae6844aba6ea85bb0862637d87f671acf78da6f0",
+    "host/tests/test_kin_core.py": "2817ed7e627fd56299d9445a7611cc403d251562",
+    "host/tests/test_kin_runs.py": "bb5c4c6113481f1fcb28391de8299fe565d5cbde",
+    "host/tests/test_lane_audit.py": "bd883c3dc80aa16ce30d31b17af6787c93c3fea0",
+    "host/tests/test_loc_update_edges_integration.py": "e0fac4db31a59329e45bd172ac5ac35489cdc5d8",
+    "host/tests/test_loc_update_integration.py": "0c0cd03bfa7ee57e300db5a9ad23acb62df0d841",
+    "host/tests/test_m2_3_vision.py": "1377dd6f56d335fcff7e812ba98e8a7e55885589",
+    "host/tests/test_m2_6a_edges.py": "1ea00b0240d5515933a3de0ba2784d96a7c46f1b",
+    "host/tests/test_mission_view_rig.py": "da139d9c149bfbaa303214303a53a8c8e437b43c",
+    "host/tests/test_telemetry.py": "e128d97285df12931ee6f6e0b56e47b8dc8c9f2b",
+    "host/tests/test_vision_features.py": "783bfdaec2f8f2b769e384d7858aae7fdbf9a8e0",
+    "host/tests/test_wire_decode.py": "d317461ce19a90e2e24e9f2a5ebcfcda91eb01c0",
+    "host/tools/telemetry.py": "df0cc21acb7a35928cda550952e30ad01323d961",
+    "k230/app/display/display_port.py": "bc21f610da07b7c526cce2971db7f8005fee07f5",
+    "k230/app/display/mission_view.py": "bc0fc30824b64bef13ecb4c32fd910d3e4fa7778",
+    "k230/app/runtime.py": "9eea0ae55e8123da34e5a981fd0240dfe9cded1a",
+    "k230/bench/mission_service.py": "c6771b7c3bd93dc4c0e10e2a4ae42613c12fab1b",
+    "k230/tests/test_mission_view.py": "5eb74b3815fc23f017008218e29dbd14f10e82db"
+  },
+  "scope_fingerprints": {
+    "docs/contracts/protocol-v2.md": "4800a7aa8f5efef09466ec04d049d0fa4cb2a6b274e13d45deb2cc3fb94bcf14",
+    "docs/contracts/telemetry.md": "851f4f857ab295facc22a698971b63f7653e61a73df65af5290d2b2f10dbeea7",
+    "evidence/m3/m3-3.json": "30f31567625206ddcaf0be8b300dbdc298a814e4c027701661f3b9995ecbeb55",
+    "firmware/core/app/car.c": "b13aad0768a47c76afcb9bc2567c7c7a3e867646c6620478f569fbd872a474f6",
+    "firmware/core/app/car.h": "481079280ab8e55fb2e603f7a08f8f3378b0fccf9130f8eb3425cfe2a5a4e185",
+    "firmware/core/app/telemetry.c": "dba4c5de41fbe087db01459b0fa0337fdb7ddd01277159b227fe68bf08722fc6",
+    "firmware/core/mission/TransportMission.c": "8c4d4106b845ba9ae983f8fa37fdf3fd746574e368b36466902914604e73f7ba",
+    "firmware/core/mission/status.c": "f390ac049aa28847e9a0c136af4ba59b42a168613c0d80c1b5d3da40a0182084",
+    "firmware/core/mission/status.h": "faeb652d53b301cc2c3455c34b29e393b25059cf7aa7d23c893b1c295e8c7ba7",
+    "firmware/host/host_car.c": "36d5a12b825efc43a98f6497c779b07d439f233fd6e7e0f2b2451064b9890ac4",
+    "firmware/host/host_workcell.c": "5954dfdef81eb1704cee7e22f0bc544ecb730a302ae5abb1b251bf7848b52ba2",
+    "firmware/host/host_workcell.h": "9a940226009d84f4ebf60b51f892f600fca0c1a51bb17cf313e424bf1a49fc8e",
+    "firmware/port/stm32/CMakeLists.txt": "781d0179834f10aa896a2c9ae2fd60edb29cb615a9d6bfe1980c9918e84ec36f",
+    "firmware/tests/c/camera_host.c": "4ec11bc3dd9a7d583440708347e2cf0cf8f6ea9745c6163b05385063ac7347b8",
+    "firmware/tests/c/camera_valid_host.c": "50464abd8a6865e8dfb2a63fbe5b813aeb77aa2b1f6240b125b2d82c16952c77",
+    "firmware/tests/c/chassis_host.c": "c83dc4ff9b92f1cd653b0b0745ae485423833aebb050e80c2479197c21ec006b",
+    "firmware/tests/c/follower_host.c": "e000310a0054db434e57773f61b97fa77d525a9aaad0cd7fe29fdcdb1a840dda",
+    "firmware/tests/c/gripper_host.c": "a1fdaa3fd4ed46ce096b7d0498e6b3835e8b83a464b202f25442e8374fe29090",
+    "firmware/tests/c/link_host.c": "96e39dd42fe6ed716081552e4b03f87d0ef5cad08e7c230c356e8057ce7e835d",
+    "firmware/tests/c/loc_update_host.c": "ec741531cd2636548bba092aa071dc31332acd773164b9ca8244869c4e027bc2",
+    "firmware/tests/c/localizer_host.c": "d82ea5084c0cee4926202bdd82ec80ddc1b95868fb5f9e2eb0b9eed853f40f25",
+    "firmware/tests/c/path_plan_host.c": "d365da10a21099ea98a4c293dbf49a2e013eb6151d78d8138457188984d1af8d",
+    "firmware/tests/c/profile_host.c": "109e4aa692773648a38c1307930f9fc840a35b40f638c478ebca7851f9b0baa9",
+    "firmware/tests/c/protocol_vectors_host.c": "327443da9388a33396bb3294dbd9dc20cb78d75382b39eea97bef51950598765",
+    "firmware/tests/c/telemetry_host.c": "36a8ae5d206eecd9b6b5b9bcf305f9414c03b99531546ad2e6e0ad2eeb25cf62",
+    "firmware/tests/c/test_yahboom.c": "643bcf20069a598692889c279bbf16512c3028513cf0c3a463116df3940aa9d7",
+    "firmware/tests/corepaths.py": "beeaa15159c103475978332f06142929b2aa8989de37871d035561b9028b2df4",
+    "firmware/tests/test_camera.py": "e0aaf67f67cb6aaeba49cef986e2caae1eb37066cdc6935c864240f10700c460",
+    "firmware/tests/test_car_core.py": "f3958d7e7f8b0428c44a1c2a587be1f66e87c616000e4dd520899b7eeaf9cea3",
+    "firmware/tests/test_car_mission.py": "cba2f151a4ec256423781e2864bcb826fc4fe9b46eedd3e0addf1291fe1f4602",
+    "firmware/tests/test_chassis.py": "514db82b9be0c8c3a399724b62a5ce2ae0aef78cc226bd5a65bf38e6afab4f00",
+    "firmware/tests/test_follower.py": "fbe891ad328deef0f80371b89cfef92a2da2898994ce808e254b79de74f1ea10",
+    "firmware/tests/test_gripper.py": "37d32e657d88d0229c6cfbe310211ee13674ff97ee96bbb36f04b26409faf299",
+    "firmware/tests/test_imported_core.py": "e76a0a17860c1e7120792ad5fae4d0a2e3e0b805845fb95bacf0b54cabb59da0",
+    "firmware/tests/test_loc_update.py": "5a81e725360879ec0f8cff1dd1d4b8bc683efc9728aee158d173ca2734a401c4",
+    "firmware/tests/test_loc_update_edges.py": "120e835674a4eacac322fdf5a2f63ab1e29e53c51d3b4e8c9c652187b98023b7",
+    "firmware/tests/test_localizer.py": "e97eff04702d820a8d4faf5859e5d917103c9ea9b8e4cc82086cafe0444309a4",
+    "firmware/tests/test_mission_status.py": "ea2754bd5bd6791e0ddf1d6c314d65960a33b29b6b6424c564c88d6256ad6681",
+    "firmware/tests/test_protocol_vectors.py": "0b5365a5cdff8aacb91828004dd6a2e09e14997709226956d384fd6824c35a24",
+    "firmware/tests/test_telemetry.py": "ddd8a987dce133c6b5f7882ba969b983810815df6454bb596797f6f82c700336",
+    "firmware/tests/test_vision_link.py": "7911e968b509a4901ce7f5f58118e04699cf8b6149a050e791bb6de8b682637a",
+    "host/sim/kin/binding.py": "8631c8e5450d775fa4599363ef7a5fd39e87798c92f85a33983177d8d57713a8",
+    "host/sim/kin/rig.py": "6788a3d62865900c21d20699b574cc22bcef7418c61ad253bb34c2c8ddb801d4",
+    "host/tests/data/latency-true-0.tlm": "49b83b31718ded2d07d8788d1d0ab55067d325b0c992d0d82ced3bbb1d2793b9",
+    "host/tests/data/latency-true-0.tlm.json": "a366e4f37d7c2fc8d763577eab43d4adbc7b8065103d563fa5d0c2dba76bfe68",
+    "host/tests/data/latency-true-25.tlm": "caf0cf1af82c9c7dfeac6cf9d683e350aff72f546c3bde35c89f29e23c934bdd",
+    "host/tests/data/latency-true-25.tlm.json": "e71a258551e56dfd06b25ce12c28fd5523adaf2b0b6e639e18bc95d9e38b871d",
+    "host/tests/data/latency-true-60.tlm": "7c97f6b208bc396d167d186d6400bc09109b9a24af2e56103ae5d79c8b556314",
+    "host/tests/data/latency-true-60.tlm.json": "5da01bfd3e239af4ce979e0563b129ae33dd5af516d2270d681ee89461c2a460",
+    "host/tests/data/no-vision.tlm": "c906d3f281807d05d65a2347612a92797c4a562a66556a76e2422a69f02fc403",
+    "host/tests/data/no-vision.tlm.json": "fca2aa600805743cb3bf9d7bd6d0e3f4d1de9ce1db3625fc9f9e3247f35fd2c4",
+    "host/tests/test_board_pair_v2.py": "1240531f6ace267e13f5a35a6807c501ffe575e63efe0935c934ada143137d74",
+    "host/tests/test_calib_latency.py": "33273a641d7bfe050cd8707e5ef53ec38f83a08d2248b2914017dc32e2aec1fa",
+    "host/tests/test_camera_calib.py": "d0f44f5ff2f17b0c3fa66c3b58ae861e0fa0fd21f0eb9c1ce25b13d250ebf5ac",
+    "host/tests/test_edge_audit.py": "3bac5f74779ea63bf2332a19788c4830f95a5b9f748ae3481e4b42a87fc2f71c",
+    "host/tests/test_gen_config.py": "c71daa0604c162c91ef2773965a2e8a608feb00e39901e645ad3c9ee3392bbda",
+    "host/tests/test_import_manifest.py": "bb77731b0184733be41ec0687aa456417237a85c1e9b6a1fc82679dd334765b8",
+    "host/tests/test_kin_core.py": "e325c46caa75eb3130ca942974fc115fbed01c36500eace3811332593f298c7e",
+    "host/tests/test_kin_runs.py": "4416f14ac31a9053fa3c2bc38992d820d2d3eeb229cd8a2e0a45728741371fd5",
+    "host/tests/test_lane_audit.py": "645940fbd7f25a241a15e23f678e5e41def28c6328c064748c642c05fb582e92",
+    "host/tests/test_loc_update_edges_integration.py": "c6bca5bb4dcb5ce00a70139b351830528adff9a885f4d36f5df8d08d5355afd9",
+    "host/tests/test_loc_update_integration.py": "e992d1e608a9754340f3b1ed2c50509c578d1013e8f1143617227f431a4a753f",
+    "host/tests/test_m2_3_vision.py": "6c9d913da610f6ebc37892fb270edb49c5b7bf0c74511bed8b1bfd5814a49c40",
+    "host/tests/test_m2_6a_edges.py": "7752211c87177f023076218317c37dcfefbf373d8123d2f86bd6009eb80fece1",
+    "host/tests/test_mission_view_rig.py": "62d4d76f851aa866fb85cb2c7c7698ac28b1cd555a005534cb0b82e67253126d",
+    "host/tests/test_telemetry.py": "3a46309a044a2a4c5eeadeda7ac26274b9da6fafdf292acd206e9e31db59acc9",
+    "host/tests/test_vision_features.py": "f40595d7aab2fb175b631c128777b9faf873808472baa36967bed9a5aeebe2ef",
+    "host/tests/test_wire_decode.py": "3c5c9477dd161a65a04868a3dd07087bc1b19df77c3b366991d08f9e9067b7ad",
+    "host/tools/telemetry.py": "9c7675ee39ab6ec4f2024d587866084b9ed1f3c0c0df174a5410179e44b73e14",
+    "k230/app/display/display_port.py": "8699c9c0c0a20f9dd8dd2aab476351d9decb4a88ec7e986e74f40e32f2e1b6bf",
+    "k230/app/display/mission_view.py": "ef93f7483083ac57696bc30efededb3e8712c67aabf7957f99968a1a9dec1526",
+    "k230/app/runtime.py": "ecf7c1098b59fdfd544c82d921cdb053da5df6f840648351a5eb66114dcf01ea",
+    "k230/bench/mission_service.py": "ab8a186e1559f2c372657d2ec85ec118aec535802d0f5e035d171909827f51fb",
+    "k230/tests/test_mission_view.py": "60d430b48af4535a27d5f0b0f0da135b91cdcd263bc2a8a33ae0c7e0894b4d9f"
+  },
+  "report": {
+    "completed": [
+      "F407 mission/status.{c,h}: picks/places counters (cap 12, places<=picks, reset per round and Car_Init, held after fault); self_check first-failure reasons CONFIG,ESTOP,WHEEL,IMU,BIAS,ROUTE,VISION,ARM,TOOL (drill stops after BIAS)",
+      "CarStatus + M frame real picks/places and BOOT fault=reason name; telemetry S frame tail picks,places,selfcheck; contract telemetry.md, Python ReferenceEncoder, parser S_NAMES and Host_StatusLine synced",
+      "K230 MissionView(lcd,clock_ms): on_status/tick, round_id clears screen, >2000ms link-loss notice keeping task+counters, bottom status line, no redraw when unchanged; MissionLCD status line without moving task/counter layout; runtime tick each loop; k230/bench/mission_service.py wiring (unverified on hardware)",
+      "Tests: firmware/tests/test_mission_status.py (17), k230/tests/test_mission_view.py (10), host/tests/test_mission_view_rig.py (2); two host test expectations updated for the new S tail"
+    ],
+    "remaining": [],
+    "decisions": [
+      "selfcheck=VISION unreachable on the wire (needs the peer it checks) but reported in CarStatus/S telemetry - documented in evidence limits/observations",
+      "test_route is two-phase: BIAS precedes ROUTE and bias only learns after the route reset initialises the localizer, so a never-radar car reports BIAS; test reaches READY then kills radar mid-run",
+      "StatusCounters_TransferDone added to Car_Init reset after replay divergence showed cross-CarHost static leakage",
+      "mutation b: literal places<12 removal is an equivalent mutant (places<picks already bounds it); mutated places<picks instead - detected",
+      "k230/bench/mission_service.py added to task scope post-claim; DB record reconciled"
+    ],
+    "risks": [
+      "telemetry records must replay with producing firmware; S frames gained 3 tail fields - old records parse with None tails, cannot byte-replay",
+      "board wiring (mission_service.py) has no hardware verification"
+    ],
+    "verification": [
+      {
+        "command": "python3 -B tools/run.py test --suite firmware",
+        "exit_code": 0,
+        "summary": "195 tests OK (183 + 12 mission_status incl. 4 counter unit tests)",
+        "evidence": [
+          "evidence/m3/m3-3.json"
+        ]
+      },
+      {
+        "command": "python3 -B tools/run.py test --suite host",
+        "exit_code": 0,
+        "summary": "143 tests; 2 S-tail expectations updated and re-verified; 1 cv2 skip",
+        "evidence": [
+          "evidence/m3/m3-3.json"
+        ]
+      },
+      {
+        "command": "python3 -B tools/run.py test --suite k230",
+        "exit_code": 0,
+        "summary": "96 tests OK, 2 skipped",
+        "evidence": [
+          "evidence/m3/m3-3.json"
+        ]
+      },
+      {
+        "command": "python3 -B tools/run.py test --suite firmware-legacy",
+        "exit_code": 0,
+        "summary": "ALL SUITES PASSED",
+        "evidence": [
+          "evidence/m3/m3-3.json"
+        ]
+      },
+      {
+        "command": "docker python:3.11-slim-bookworm+gcc test --suite firmware && --suite host",
+        "exit_code": 0,
+        "summary": "firmware ALL SUITES PASSED; host ALL SUITES PASSED; 2 updated tests re-run targeted OK",
+        "evidence": [
+          "evidence/m3/m3-3.json"
+        ]
+      },
+      {
+        "command": "python3 -B -m host.tools.gen_config --check",
+        "exit_code": 0,
+        "summary": "clean; config_id 0ac6818c unchanged",
+        "evidence": [
+          "evidence/m3/m3-3.json"
+        ]
+      },
+      {
+        "command": "python3 -B tools/import_legacy.py --verify",
+        "exit_code": 0,
+        "summary": "errors[]",
+        "evidence": [
+          "evidence/m3/m3-3.json"
+        ]
+      },
+      {
+        "command": "lane_audit --check; edge_audit --check",
+        "exit_code": 0,
+        "summary": "lane <=0.5mm; enabled edge kinds >=95%",
+        "evidence": [
+          "evidence/m3/m3-3.json"
+        ]
+      },
+      {
+        "command": "sim audit vs a28b22e worktree",
+        "exit_code": 0,
+        "summary": "6/6 trace_sha256 identical vision-off",
+        "evidence": [
+          "evidence/m3/m3-3.json"
+        ]
+      },
+      {
+        "command": "python3 -B tools/run.py build arm",
+        "exit_code": 0,
+        "summary": "FLASH 96120->96468 (+348); RAM 44128 unchanged",
+        "evidence": [
+          "evidence/m3/m3-3.json"
+        ]
+      }
+    ],
+    "next_steps": [
+      "coordinator review, integrate ops/m3-3 into main, release+finish; then M3-4 launch flow on a new OPS task"
+    ]
+  }
+}

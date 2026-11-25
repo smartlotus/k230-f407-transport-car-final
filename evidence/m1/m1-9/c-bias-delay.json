@@ -1,0 +1,452 @@
+[
+ {
+  "bias_dps": -1.0,
+  "clean": true,
+  "elapsed_ms": 76190,
+  "error_max_deg": 0.058,
+  "error_max_mm": 1.302,
+  "first_out": null,
+  "loc_ms": {
+   "DEGRADED": 0,
+   "LOST": 0,
+   "OK": 76200
+  },
+  "mission_fault": null,
+  "outcome": "DONE",
+  "start_delay_ms": 0,
+  "violation": false,
+  "zone_edge_ticks": 0
+ },
+ {
+  "bias_dps": -1.0,
+  "clean": true,
+  "elapsed_ms": 76450,
+  "error_max_deg": 0.021,
+  "error_max_mm": 0.497,
+  "first_out": null,
+  "loc_ms": {
+   "DEGRADED": 0,
+   "LOST": 0,
+   "OK": 76460
+  },
+  "mission_fault": null,
+  "outcome": "DONE",
+  "start_delay_ms": 1000,
+  "violation": false,
+  "zone_edge_ticks": 0
+ },
+ {
+  "bias_dps": -1.0,
+  "clean": true,
+  "elapsed_ms": 76250,
+  "error_max_deg": 0.017,
+  "error_max_mm": 0.445,
+  "first_out": null,
+  "loc_ms": {
+   "DEGRADED": 0,
+   "LOST": 0,
+   "OK": 76260
+  },
+  "mission_fault": null,
+  "outcome": "DONE",
+  "start_delay_ms": 3000,
+  "violation": false,
+  "zone_edge_ticks": 0
+ },
+ {
+  "bias_dps": -1.0,
+  "clean": true,
+  "elapsed_ms": 76240,
+  "error_max_deg": 0.017,
+  "error_max_mm": 0.461,
+  "first_out": null,
+  "loc_ms": {
+   "DEGRADED": 0,
+   "LOST": 0,
+   "OK": 76250
+  },
+  "mission_fault": null,
+  "outcome": "DONE",
+  "start_delay_ms": 5000,
+  "violation": false,
+  "zone_edge_ticks": 0
+ },
+ {
+  "bias_dps": -1.0,
+  "clean": true,
+  "elapsed_ms": 76240,
+  "error_max_deg": 0.017,
+  "error_max_mm": 0.461,
+  "first_out": null,
+  "loc_ms": {
+   "DEGRADED": 0,
+   "LOST": 0,
+   "OK": 76250
+  },
+  "mission_fault": null,
+  "outcome": "DONE",
+  "start_delay_ms": 8000,
+  "violation": false,
+  "zone_edge_ticks": 0
+ },
+ {
+  "bias_dps": -0.5,
+  "clean": true,
+  "elapsed_ms": 76230,
+  "error_max_deg": 0.022,
+  "error_max_mm": 0.69,
+  "first_out": null,
+  "loc_ms": {
+   "DEGRADED": 0,
+   "LOST": 0,
+   "OK": 76240
+  },
+  "mission_fault": null,
+  "outcome": "DONE",
+  "start_delay_ms": 0,
+  "violation": false,
+  "zone_edge_ticks": 0
+ },
+ {
+  "bias_dps": -0.5,
+  "clean": true,
+  "elapsed_ms": 76450,
+  "error_max_deg": 0.019,
+  "error_max_mm": 0.428,
+  "first_out": null,
+  "loc_ms": {
+   "DEGRADED": 0,
+   "LOST": 0,
+   "OK": 76460
+  },
+  "mission_fault": null,
+  "outcome": "DONE",
+  "start_delay_ms": 1000,
+  "violation": false,
+  "zone_edge_ticks": 0
+ },
+ {
+  "bias_dps": -0.5,
+  "clean": true,
+  "elapsed_ms": 76440,
+  "error_max_deg": 0.018,
+  "error_max_mm": 0.441,
+  "first_out": null,
+  "loc_ms": {
+   "DEGRADED": 0,
+   "LOST": 0,
+   "OK": 76450
+  },
+  "mission_fault": null,
+  "outcome": "DONE",
+  "start_delay_ms": 3000,
+  "violation": false,
+  "zone_edge_ticks": 0
+ },
+ {
+  "bias_dps": -0.5,
+  "clean": true,
+  "elapsed_ms": 76210,
+  "error_max_deg": 0.0,
+  "error_max_mm": 0.063,
+  "first_out": null,
+  "loc_ms": {
+   "DEGRADED": 0,
+   "LOST": 0,
+   "OK": 76220
+  },
+  "mission_fault": null,
+  "outcome": "DONE",
+  "start_delay_ms": 5000,
+  "violation": false,
+  "zone_edge_ticks": 0
+ },
+ {
+  "bias_dps": -0.5,
+  "clean": true,
+  "elapsed_ms": 76210,
+  "error_max_deg": 0.0,
+  "error_max_mm": 0.063,
+  "first_out": null,
+  "loc_ms": {
+   "DEGRADED": 0,
+   "LOST": 0,
+   "OK": 76220
+  },
+  "mission_fault": null,
+  "outcome": "DONE",
+  "start_delay_ms": 8000,
+  "violation": false,
+  "zone_edge_ticks": 0
+ },
+ {
+  "bias_dps": 0.0,
+  "clean": true,
+  "elapsed_ms": 76460,
+  "error_max_deg": 0.0,
+  "error_max_mm": 0.038,
+  "first_out": null,
+  "loc_ms": {
+   "DEGRADED": 0,
+   "LOST": 0,
+   "OK": 76470
+  },
+  "mission_fault": null,
+  "outcome": "DONE",
+  "start_delay_ms": 0,
+  "violation": false,
+  "zone_edge_ticks": 0
+ },
+ {
+  "bias_dps": 0.0,
+  "clean": true,
+  "elapsed_ms": 76460,
+  "error_max_deg": 0.0,
+  "error_max_mm": 0.038,
+  "first_out": null,
+  "loc_ms": {
+   "DEGRADED": 0,
+   "LOST": 0,
+   "OK": 76470
+  },
+  "mission_fault": null,
+  "outcome": "DONE",
+  "start_delay_ms": 1000,
+  "violation": false,
+  "zone_edge_ticks": 0
+ },
+ {
+  "bias_dps": 0.0,
+  "clean": true,
+  "elapsed_ms": 76460,
+  "error_max_deg": 0.0,
+  "error_max_mm": 0.038,
+  "first_out": null,
+  "loc_ms": {
+   "DEGRADED": 0,
+   "LOST": 0,
+   "OK": 76470
+  },
+  "mission_fault": null,
+  "outcome": "DONE",
+  "start_delay_ms": 3000,
+  "violation": false,
+  "zone_edge_ticks": 0
+ },
+ {
+  "bias_dps": 0.0,
+  "clean": true,
+  "elapsed_ms": 76460,
+  "error_max_deg": 0.0,
+  "error_max_mm": 0.038,
+  "first_out": null,
+  "loc_ms": {
+   "DEGRADED": 0,
+   "LOST": 0,
+   "OK": 76470
+  },
+  "mission_fault": null,
+  "outcome": "DONE",
+  "start_delay_ms": 5000,
+  "violation": false,
+  "zone_edge_ticks": 0
+ },
+ {
+  "bias_dps": 0.0,
+  "clean": true,
+  "elapsed_ms": 76460,
+  "error_max_deg": 0.0,
+  "error_max_mm": 0.038,
+  "first_out": null,
+  "loc_ms": {
+   "DEGRADED": 0,
+   "LOST": 0,
+   "OK": 76470
+  },
+  "mission_fault": null,
+  "outcome": "DONE",
+  "start_delay_ms": 8000,
+  "violation": false,
+  "zone_edge_ticks": 0
+ },
+ {
+  "bias_dps": 0.5,
+  "clean": true,
+  "elapsed_ms": 76470,
+  "error_max_deg": 0.036,
+  "error_max_mm": 0.797,
+  "first_out": null,
+  "loc_ms": {
+   "DEGRADED": 0,
+   "LOST": 0,
+   "OK": 76480
+  },
+  "mission_fault": null,
+  "outcome": "DONE",
+  "start_delay_ms": 0,
+  "violation": false,
+  "zone_edge_ticks": 0
+ },
+ {
+  "bias_dps": 0.5,
+  "clean": true,
+  "elapsed_ms": 76680,
+  "error_max_deg": 0.051,
+  "error_max_mm": 1.08,
+  "first_out": null,
+  "loc_ms": {
+   "DEGRADED": 0,
+   "LOST": 0,
+   "OK": 76690
+  },
+  "mission_fault": null,
+  "outcome": "DONE",
+  "start_delay_ms": 1000,
+  "violation": false,
+  "zone_edge_ticks": 0
+ },
+ {
+  "bias_dps": 0.5,
+  "clean": true,
+  "elapsed_ms": 76240,
+  "error_max_deg": 0.016,
+  "error_max_mm": 0.47,
+  "first_out": null,
+  "loc_ms": {
+   "DEGRADED": 0,
+   "LOST": 0,
+   "OK": 76250
+  },
+  "mission_fault": null,
+  "outcome": "DONE",
+  "start_delay_ms": 3000,
+  "violation": false,
+  "zone_edge_ticks": 0
+ },
+ {
+  "bias_dps": 0.5,
+  "clean": true,
+  "elapsed_ms": 76230,
+  "error_max_deg": 0.0,
+  "error_max_mm": 0.05,
+  "first_out": null,
+  "loc_ms": {
+   "DEGRADED": 0,
+   "LOST": 0,
+   "OK": 76240
+  },
+  "mission_fault": null,
+  "outcome": "DONE",
+  "start_delay_ms": 5000,
+  "violation": false,
+  "zone_edge_ticks": 0
+ },
+ {
+  "bias_dps": 0.5,
+  "clean": true,
+  "elapsed_ms": 76230,
+  "error_max_deg": 0.0,
+  "error_max_mm": 0.05,
+  "first_out": null,
+  "loc_ms": {
+   "DEGRADED": 0,
+   "LOST": 0,
+   "OK": 76240
+  },
+  "mission_fault": null,
+  "outcome": "DONE",
+  "start_delay_ms": 8000,
+  "violation": false,
+  "zone_edge_ticks": 0
+ },
+ {
+  "bias_dps": 1.0,
+  "clean": true,
+  "elapsed_ms": 76890,
+  "error_max_deg": 0.147,
+  "error_max_mm": 3.359,
+  "first_out": null,
+  "loc_ms": {
+   "DEGRADED": 0,
+   "LOST": 0,
+   "OK": 76900
+  },
+  "mission_fault": null,
+  "outcome": "DONE",
+  "start_delay_ms": 0,
+  "violation": false,
+  "zone_edge_ticks": 0
+ },
+ {
+  "bias_dps": 1.0,
+  "clean": true,
+  "elapsed_ms": 76230,
+  "error_max_deg": 0.028,
+  "error_max_mm": 0.67,
+  "first_out": null,
+  "loc_ms": {
+   "DEGRADED": 0,
+   "LOST": 0,
+   "OK": 76240
+  },
+  "mission_fault": null,
+  "outcome": "DONE",
+  "start_delay_ms": 1000,
+  "violation": false,
+  "zone_edge_ticks": 0
+ },
+ {
+  "bias_dps": 1.0,
+  "clean": true,
+  "elapsed_ms": 76440,
+  "error_max_deg": 0.0,
+  "error_max_mm": 0.047,
+  "first_out": null,
+  "loc_ms": {
+   "DEGRADED": 0,
+   "LOST": 0,
+   "OK": 76450
+  },
+  "mission_fault": null,
+  "outcome": "DONE",
+  "start_delay_ms": 3000,
+  "violation": false,
+  "zone_edge_ticks": 0
+ },
+ {
+  "bias_dps": 1.0,
+  "clean": true,
+  "elapsed_ms": 76240,
+  "error_max_deg": 0.016,
+  "error_max_mm": 0.47,
+  "first_out": null,
+  "loc_ms": {
+   "DEGRADED": 0,
+   "LOST": 0,
+   "OK": 76250
+  },
+  "mission_fault": null,
+  "outcome": "DONE",
+  "start_delay_ms": 5000,
+  "violation": false,
+  "zone_edge_ticks": 0
+ },
+ {
+  "bias_dps": 1.0,
+  "clean": true,
+  "elapsed_ms": 76240,
+  "error_max_deg": 0.016,
+  "error_max_mm": 0.47,
+  "first_out": null,
+  "loc_ms": {
+   "DEGRADED": 0,
+   "LOST": 0,
+   "OK": 76250
+  },
+  "mission_fault": null,
+  "outcome": "DONE",
+  "start_delay_ms": 8000,
+  "violation": false,
+  "zone_edge_ticks": 0
+ }
+]

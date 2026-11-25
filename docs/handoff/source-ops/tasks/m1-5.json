@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "project_id": "f9f5f3430f774db6835f4996693126e6",
+  "id": "m1-5",
+  "title": "路径跟随、速度曲线、末段精停，接进任务行驶阶段",
+  "paths": [
+    "firmware/core/motion",
+    "firmware/core/app",
+    "firmware/core/mission",
+    "firmware/core/est",
+    "firmware/board",
+    "firmware/host",
+    "firmware/port/stm32",
+    "firmware/tests",
+    "host/sim/kin",
+    "host/tests",
+    "config",
+    "k230/app/config_gen.py",
+    "docs/runbooks",
+    "evidence/m1/m1-5.json"
+  ],
+  "lane": "parallel",
+  "resources": [],
+  "depends": [
+    "m1-1",
+    "m1-4"
+  ],
+  "acceptance": [
+    "运动学仿真里 8 段路线名义参数下，途经点误差 ≤20 mm，停靠点 ≤8 mm、1.5°"
+  ],
+  "branch": "ops/m1-5",
+  "state": "integrated",
+  "claimed": false,
+  "agent": "devin",
+  "session": "s-m1-5-1",
+  "revision": 5,
+  "handoff": ".ops/handoffs/m1-5/20261121T134230-0ee5210c.json",
+  "updated_at": "2026-11-21T13:43:03+00:00",
+  "integrated_commit": "98f8f942856e7e99ab4019eb17663ba2c1f24995",
+  "source_commit": "b2b9d0548b6f941df7d7c9f9ceb52a8bc1873214",
+  "integration_evidence": "evidence/m1/m1-5.json"
+}

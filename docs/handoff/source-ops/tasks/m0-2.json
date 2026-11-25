@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "project_id": "f9f5f3430f774db6835f4996693126e6",
+  "id": "m0-2",
+  "title": "导入可复用模块和资产",
+  "paths": [
+    "IMPORT_MANIFEST.json",
+    "tools/import_legacy.py",
+    "tools/run.py",
+    "tools/hostcc.py",
+    ".gitattributes",
+    "AGENTS.md",
+    "requirements-host.txt",
+    "firmware",
+    "k230",
+    "host/ref",
+    "host/sim/blender",
+    "host/tools",
+    "host/tests",
+    "research",
+    "assets",
+    "evidence/m0/m0-2.json"
+  ],
+  "lane": "serial",
+  "resources": [],
+  "depends": [],
+  "acceptance": [
+    "清单校验通过；可得资产哈希复核；旧 12 项主机回归、亚博 7 项、K230 协议和视觉单测、R41 显示 3 项通过"
+  ],
+  "branch": "ops/m0-2",
+  "state": "integrated",
+  "claimed": false,
+  "agent": "devin",
+  "session": "s-m0-2-1",
+  "revision": 5,
+  "handoff": ".ops/handoffs/m0-2/20261121T084725-f902e924.json",
+  "updated_at": "2026-11-21T08:48:07+00:00",
+  "integrated_commit": "e3382d850c11136eddfc8962a046f048ee08f0da",
+  "source_commit": "3356f78d4a03eb3a985ab88cd2b2fa154ee280e1",
+  "integration_evidence": "evidence/m0/m0-2.json"
+}

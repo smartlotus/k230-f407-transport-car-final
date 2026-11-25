@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "project_id": "f9f5f3430f774db6835f4996693126e6",
+  "id": "m2-4-blender",
+  "title": "Blender rendered navigation through K230 v2 and Car_Step",
+  "paths": [
+    "host/sim/blender/closed_loop.py",
+    "host/sim/blender/render_drive.py",
+    "host/sim/kin/scenario.py",
+    "host/sim/kin/features.py",
+    "host/sim/kin/cli.py",
+    "host/tests/test_blender_loop.py",
+    "evidence/m2/blender-loop.json",
+    "docs/runbooks/RB-Blender-closed-loop.md",
+    "evidence/m2/blender-loop-traces.zip"
+  ],
+  "lane": "parallel",
+  "resources": [],
+  "depends": [
+    "m2-1",
+    "m2-3",
+    "m1-6"
+  ],
+  "acceptance": [
+    "Blender camera renders at the simulated exposure pose; frozen R37 and the production decoder send K frames to Car_Step; both starts are run and judged."
+  ],
+  "branch": "ops/m2-4-blender",
+  "state": "ready",
+  "claimed": false,
+  "agent": "codex",
+  "session": "codex-blender-20261124",
+  "revision": 5,
+  "handoff": ".ops/handoffs/m2-4-blender/20261124T125810-ed25a9f8.json",
+  "updated_at": "2026-11-24T12:58:36+00:00"
+}

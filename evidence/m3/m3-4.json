@@ -1,0 +1,128 @@
+{
+ "task": "m3-4",
+ "note": "Two-step launch flow (host side). After the start button is accepted the car runs CAR_RUN/launch=1 expand (one ArmCommand id 0x80000000 - separate range from the gripper next_id - to yaw=drive_yaw_deg, lift=travel_mm, slide=stow_slide_mm; waits tool_clear && view_ready; expand_timeout_ms=5000 -> fault EXPAND) then launch=2 wait-fix (DRIVE scan requested before Mission_Start; K frames still feed Loc_Update/Loc_UpdateEdges via a launch-aware usable gate; first accepted update departs; start_fix_timeout_ms=1500 -> depart, or NO_FIX when start_fix_required=1; Cam_Valid false skips the step). Timing counts inside the 180 s budget from the button (run_start_ms unchanged); car stationary; M frame state RUN; estop during launch faults ESTOP; second press inert via start_consumed; drill skips. Config: mission.json launch group all ASSUMED -> CFG_MISSION_LAUNCH_*; config_id 0ac6818c -> 35d2c64f. Host arm model now starts at arm.stow_theta_deg (+90, was -90 drive theta) via arm.stow_theta_deg configure key / HostWorkcell_SetStowTheta; new arm-stuck workcell fault ignores commands for the EXPAND timeout test. CarStatus.launch 0/1/2; S frame appends launch; Host_StatusLine appends launch=; telemetry.py S_NAMES/_s_fields and telemetry.md synced.",
+ "commits": [
+  "9fed036"
+ ],
+ "implementation": {
+  "expand_command": "ArmCommand id 0x80000000, axes YAW|LIFT|SLIDE, target {drive_yaw_deg, travel_mm, stow_slide_mm, open_mm}, re-issued identically each tick (repeat id = continue)",
+  "expand_done": "tool_clear (lift~travel, slide~stow, yaw~drive within tool/view tolerances) && view_ready latch",
+  "wait_fix": "fix_pose+fix_point+fix_edge mark at phase entry; any increment departs; DRIVE scan while launch_phase==2; usable gate admits frames when mission.drive || launch_phase==2",
+  "timeouts": "expand 5000 ms from button -> CAR_FAULT EXPAND; fix 1500 ms from phase entry -> depart or NO_FIX",
+  "launch_values": "CarStatus.launch / S frame launch: 0 none, 1 expand, 2 wait-fix; M frame unchanged (RUN already)"
+ },
+ "wait_fix_times": {
+  "zone1_vision_on": "220 ms (departed on first accepted update)",
+  "zone2_vision_on": "1500 ms (full timeout, departed; start_fix_required=0)"
+ },
+ "nominal_scenarios": {
+  "note": "DISCREPANCY vs brief prediction: six nominal trace_sha256 are BYTE-IDENTICAL old vs new (not changed). Vision is off in nominal scenarios so Cam_Valid=false skips wait-fix entirely; the arm model is instantaneous so expand completes in 1 tick (10 ms) and the car is stationary; the <=10 ms shift is absorbed by the frame-grid waits, leaving every recorded sample identical. outcome/picks/places/waypoints/lane_min_clearance all identical to baseline by construction.",
+  "baseline_commit": "9bc0db1",
+  "worktree": "/tmp/k230-m34-base",
+  "combos": {
+   "1-none": {
+    "old": "119f92fddf53df2bfa227b47880efda6a615dbf5d1cbeba6f7825f4f022f2942",
+    "new": "119f92fddf53df2bfa227b47880efda6a615dbf5d1cbeba6f7825f4f022f2942",
+    "elapsed_old_ms": 70340,
+    "elapsed_new_ms": 70340
+   },
+   "1-3": {
+    "old": "613e50a23d9d9cf0cc96ed518634439e8e9cec4d60354ef0f98854a18f480904",
+    "new": "613e50a23d9d9cf0cc96ed518634439e8e9cec4d60354ef0f98854a18f480904",
+    "elapsed_old_ms": 76460,
+    "elapsed_new_ms": 76460
+   },
+   "1-3-7": {
+    "old": "a77a37c4d5d826e68939948e8ad169c2b736bb9eff2d4beb0c481533e9ebb267",
+    "new": "a77a37c4d5d826e68939948e8ad169c2b736bb9eff2d4beb0c481533e9ebb267",
+    "elapsed_old_ms": 86170,
+    "elapsed_new_ms": 86170
+   },
+   "2-none": {
+    "old": "49f0d2843a3addcade5ea4ab112f7364ff1ad0d8d6462fcfa1b9ae9054049d32",
+    "new": "49f0d2843a3addcade5ea4ab112f7364ff1ad0d8d6462fcfa1b9ae9054049d32",
+    "elapsed_old_ms": 70310,
+    "elapsed_new_ms": 70310
+   },
+   "2-3": {
+    "old": "e610ecc547382a3e46c9d52361614c7b1f14ee9ef442c18300e1cbbc58a9a323",
+    "new": "e610ecc547382a3e46c9d52361614c7b1f14ee9ef442c18300e1cbbc58a9a323",
+    "elapsed_old_ms": 70520,
+    "elapsed_new_ms": 70520
+   },
+   "2-3-7": {
+    "old": "171ea24f721568ab0eb065051b9aa99bea61c8a6e2a953ca5c3321f281930231",
+    "new": "171ea24f721568ab0eb065051b9aa99bea61c8a6e2a953ca5c3321f281930231",
+    "elapsed_old_ms": 75260,
+    "elapsed_new_ms": 75260
+   }
+  },
+  "direct_measurement": {
+   "combo": "z1-g3 (zone1, grids=[3]), vision off",
+   "launch_1_cycles": 1,
+   "launch_1_ms": 10,
+   "launch_2_cycles": 0,
+   "launch_2_note": "wait-fix skipped, Cam_Valid false",
+   "press_to_first_nonzero_wheel_move_ms": {
+    "baseline_9bc0db1": 10320,
+    "m3_4": 10320,
+    "detail": "press at 3280 ms, first wheel_move 13600 ms in BOTH trees; mission.drive began 3290 vs 3280 (+10 ms) but QR transition 15130, stage-1 drive 15150 and first wheel command are bit-identical - the offset is absorbed inside the pre-first-motion mission setup (route/radar readiness + vision session gating on their own poll schedules before the first follower move), not by a single named sleep"
+   }
+  }
+ },
+ "mutations": {
+  "a_skip_expand_and_waitfix": "Mission_Start immediately at accept -> 9/10 launch tests FAIL (only drill passes)",
+  "b_timeout_neither_departs_nor_faults": "fix timeout branch disabled -> zone2 stuck in wait-fix 46910 ms, NO_FIX never fires, zone2 round RUN not DONE: 3 FAIL",
+  "c_start_fix_required_ignored": "always depart on timeout -> test_start_fix_required_faults_no_fix FAIL (RUN not FAULT)",
+  "d_no_drive_request_during_waitfix": "wanted scan drops launch_phase==2 -> zone1 wait-fix 1500 ms timeout instead of 220 ms fix depart: 1 FAIL"
+ },
+ "config_id": {
+  "old": "0ac6818c",
+  "new": "35d2c64f",
+  "values": "169 -> 172"
+ },
+ "arm_release": {
+  "flash_old": 96468,
+  "flash_new": 97144,
+  "delta": 40,
+  "ram_old": 44128,
+  "ram_new": 44168
+ },
+ "verification": {
+  "macos_firmware": "211 tests OK (152.0s): 200 prior + test_mission_launch 11",
+  "macos_host": "143 OK +1 cv2 skip (256.3s): 4 failures fixed per host_suite_failures",
+  "macos_k230": "96 OK +2 dep skips (unchanged; M frame schema untouched)",
+  "linux": "in progress",
+  "gen_config_check": "clean, config_id 35d2c64f",
+  "import_legacy_verify": "errors[]",
+  "lane_audit": "all clearances within 0.5 mm",
+  "edge_audit": "enabled kinds >= 95%",
+  "firmware_legacy": "ALL SUITES PASSED (12)",
+  "telemetry_record_replay": "test_vision_round_record_replays_byte_exact: vision-on z1-g3 full round records .tlm, replay consistent + no parse errors, S frames show launch 1->2->0"
+ },
+ "deviations": [
+  "Six nominal trace_sha256 UNCHANGED (brief predicted change): vision-off skips wait-fix and the instantaneous arm model finishes expand in 1 tick; the <=10 ms shift is absorbed by frame-grid waits. Reported old==new for all six combos.",
+  "zone1 wait-fix measured 220 ms, zone2 1500 ms (timeout depart) - both inside the 1500 ms budget semantics.",
+  "OPS task m3-4 was NOT pre-registered despite the handoff saying so; created via ops.py task-add and claimed (sidekick/m3-4-sidekick).",
+  "arm-stuck added as a new HostWorkcell_SetFault name (command accepted, pose never changes) to drive the EXPAND timeout deterministically."
+ ],
+ "limits": [
+  "Host arm model motion is instantaneous; real-arm expand timing is untested (expand_timeout_ms=5000 ASSUMED).",
+  "Judgment call recorded in docs/plan/07-revisions.md section 13 L-01: 'expand only after departing' interpreted as 'after button press'; if the referee means after leaving the start zone, expand moves later and there is no vision fix inside the zone.",
+  "S frame grew by one tail field (launch); records must be replayed with the firmware version that produced them (tail-append rule, parser tolerates shorter old frames)."
+ ],
+ "observations_unasked": [
+  "During wait-fix the mission is still MISSION_IDLE: M frame shows stage 0 and empty transfer while launch=2; K230 sees RUN + no task yet, which matches 'RUN during launch'.",
+  "launch_fix_mark counts fix_pose+fix_point+fix_edge so edge-only accepts also depart early; point accepts are the common case (zone1 220 ms)."
+ ],
+ "host_suite_failures": {
+  "count": 4,
+  "resolutions": [
+   "test_status_line_and_s_frame_carry_fix_edge: tail-position assertions updated -4->-5 for fix_edge, launch is S_NAMES[-1] (schema append, not behavior)",
+   "test_view_not_ready_drops_every_frame -> renamed test_camera_invalid_drops_every_frame: view_lift_tol_mm=-1 now correctly faults EXPAND at launch (spec'd); drops-every-frame coverage preserved via camera.fx=0 (wait-fix skipped, DONE, fix_dropped>0, all accept counters 0)",
+   "test_reloc_at_no_landmarks_faults: teleport window 34000-37000 -> 34230-37230 (+230 ms = expand 10 + zone1 wait-fix 220) to stay on the same landmark leg; RELOC entry verified",
+   "test_short_s_frame_parses_with_none_tail: dropped tail field is now launch; assertNotIn selfcheck -> launch"
+  ],
+  "note": "no acceptance assertion was weakened; the two behavior changes are the spec'd launch semantics"
+ }
+}

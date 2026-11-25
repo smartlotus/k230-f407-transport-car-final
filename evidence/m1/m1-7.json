@@ -1,0 +1,445 @@
+{
+ "task": "m1-7 telemetry format, recorder, host injection/replay, replay comparison",
+ "commit": "ops/m1-7 working tree (base fb8484a ops: finish m1-9)",
+ "config_id": {
+  "before": "2ec71607",
+  "after": "6c56a38f",
+  "note": "telemetry.level=2 added to config/mission.json (ASSUMED debug default; competition value frozen at M6); both generated config outputs regenerated; gen-config --check passes"
+ },
+ "verdict": "PASS",
+ "acceptance": {
+  "nine_scenarios_record_then_replay_byte_identical": {
+   "result": true,
+   "note": "exact mode: regenerated frame bytes are byte-identical to the record for all nine scenarios; replay step count equals sim cycle count on every run",
+   "scenarios": [
+    "z1-g3",
+    "z2-g37",
+    "drill6",
+    "odometry",
+    "slip",
+    "link-loss",
+    "stalled",
+    "lane-lost",
+    "pos-mode0"
+   ]
+  },
+  "divergence_detection": {
+   "follower.k_cross_changed": "divergence at O or S no earlier than first moving step (test_telemetry.py)",
+   "wheel_pulse_modified": "divergence at modified step or within two steps (test_telemetry.py)",
+   "deleted_I_frame": "reports missing step, nonzero exit (test_telemetry.py)",
+   "corrupted_checksum": "reports line number, nonzero exit (test_telemetry.py)",
+   "telemetry_refusal": "X frame dropped-frame/byte counts exactly match refused totals; replay stops at gap (test_telemetry.py)"
+  },
+  "encoder_differential": {
+   "result": true,
+   "note": "firmware/tests/test_telemetry.py EncoderDifferential: 560 random generated steps (incl. drop-path cases) C encoder vs host/tools/telemetry.py ReferenceEncoder byte-identical; >=500 required"
+  },
+  "level_invariance": {
+   "result": true,
+   "note": "same scenario at telemetry.level 0 and 2 produces identical trace_sha256 for six nominal combos plus one disturbed scenario; existing numeric expectations unchanged"
+  },
+  "tolerance_mode": {
+   "result": true,
+   "note": "accepts unmodified record and a 0.2 mm S-frame x edit; rejects a 2 mm edit and names the field (test_telemetry.py)"
+  },
+  "cli_record_replay": {
+   "result": true,
+   "note": "sim kin --record followed by replay exits 0 (test_telemetry.py CLI test)"
+  }
+ },
+ "runs": [
+  {
+   "scenario": "z1-g3",
+   "outcome": "DONE",
+   "mission_fault": null,
+   "steps": 7974,
+   "cycles": 7974,
+   "elapsed_ms": 76460,
+   "picks": 24,
+   "places": 24,
+   "bytes": 2642283,
+   "frames": 31292,
+   "sha256": "0c6412f5a2099d04a342ecc2e2a321d6dff3797a944f3751ffe681ed4bf28104",
+   "replay_steps": 7974,
+   "replay_consistent": true,
+   "parse_errors": 0,
+   "record": "evidence/m1/m1-7/z1-g3.tlm",
+   "sidecar": "evidence/m1/m1-7/z1-g3.json",
+   "replay": "evidence/m1/m1-7/z1-g3-replay.json"
+  },
+  {
+   "scenario": "z2-g37",
+   "outcome": "DONE",
+   "mission_fault": null,
+   "steps": 7853,
+   "cycles": 7853,
+   "elapsed_ms": 75260,
+   "picks": 24,
+   "places": 24,
+   "bytes": 2608551,
+   "frames": 30843,
+   "sha256": "5d4bed12674df3583cb256dde22280529f3d3e8db7ca45ed003c9d1b9c32d28d",
+   "replay_steps": 7853,
+   "replay_consistent": true,
+   "parse_errors": 0,
+   "record": "evidence/m1/m1-7/z2-g37.tlm",
+   "sidecar": "evidence/m1/m1-7/z2-g37.json",
+   "replay": "evidence/m1/m1-7/z2-g37-replay.json"
+  },
+  {
+   "scenario": "drill6",
+   "outcome": "DONE",
+   "mission_fault": null,
+   "steps": 2322,
+   "cycles": 2322,
+   "elapsed_ms": 23220,
+   "picks": null,
+   "places": null,
+   "bytes": 561959,
+   "frames": 7574,
+   "sha256": "c3e45254a82b9c3657f72236b8a81ab74bbdd777bea659b9a8738c1d3bc0b3da",
+   "replay_steps": 2322,
+   "replay_consistent": true,
+   "parse_errors": 0,
+   "record": "evidence/m1/m1-7/drill6.tlm",
+   "sidecar": "evidence/m1/m1-7/drill6.json",
+   "replay": "evidence/m1/m1-7/drill6-replay.json"
+  },
+  {
+   "scenario": "odometry",
+   "outcome": "DONE",
+   "mission_fault": null,
+   "steps": 7887,
+   "cycles": 7887,
+   "elapsed_ms": 70550,
+   "picks": 24,
+   "places": 24,
+   "bytes": 2573952,
+   "frames": 30731,
+   "sha256": "506f992493d8526c0dcd38b0e05ce7dc42409779243dc055a3803dc1b6f062a7",
+   "replay_steps": 7887,
+   "replay_consistent": true,
+   "parse_errors": 0,
+   "record": "evidence/m1/m1-7/odometry.tlm",
+   "sidecar": "evidence/m1/m1-7/odometry.json",
+   "replay": "evidence/m1/m1-7/odometry-replay.json"
+  },
+  {
+   "scenario": "slip",
+   "outcome": "FAULT",
+   "mission_fault": "TOOL",
+   "steps": 2239,
+   "cycles": 2239,
+   "elapsed_ms": 19110,
+   "picks": 0,
+   "places": 0,
+   "bytes": 661025,
+   "frames": 8236,
+   "sha256": "1eb60ba29087ef7e9867368a6705b726d3f63531e6323dfbcb1569383eb17afd",
+   "replay_steps": 2239,
+   "replay_consistent": true,
+   "parse_errors": 0,
+   "record": "evidence/m1/m1-7/slip.tlm",
+   "sidecar": "evidence/m1/m1-7/slip.json",
+   "replay": "evidence/m1/m1-7/slip-replay.json"
+  },
+  {
+   "scenario": "link-loss",
+   "outcome": "FAULT",
+   "mission_fault": "LINK",
+   "steps": 2244,
+   "cycles": 2244,
+   "elapsed_ms": 19160,
+   "picks": 1,
+   "places": 0,
+   "bytes": 663881,
+   "frames": 8265,
+   "sha256": "a865f5dfd502d7b75ccf31c329706969dd39d7e2dec0e126d25e37cec7598e79",
+   "replay_steps": 2244,
+   "replay_consistent": true,
+   "parse_errors": 0,
+   "record": "evidence/m1/m1-7/link-loss.tlm",
+   "sidecar": "evidence/m1/m1-7/link-loss.json",
+   "replay": "evidence/m1/m1-7/link-loss-replay.json"
+  },
+  {
+   "scenario": "stalled",
+   "outcome": "FAULT",
+   "mission_fault": "TIMEOUT",
+   "steps": 2388,
+   "cycles": 2388,
+   "elapsed_ms": 20600,
+   "picks": 0,
+   "places": 0,
+   "bytes": 664349,
+   "frames": 8742,
+   "sha256": "0cb6f0de3f1ecf109ede66ea849297360eefacbef169293bdecf550d0b360a0f",
+   "replay_steps": 2388,
+   "replay_consistent": true,
+   "parse_errors": 0,
+   "record": "evidence/m1/m1-7/stalled.tlm",
+   "sidecar": "evidence/m1/m1-7/stalled.json",
+   "replay": "evidence/m1/m1-7/stalled-replay.json"
+  },
+  {
+   "scenario": "lane-lost",
+   "outcome": "FAULT",
+   "mission_fault": "POSE",
+   "steps": 388,
+   "cycles": 388,
+   "elapsed_ms": 600,
+   "picks": 0,
+   "places": 0,
+   "bytes": 87445,
+   "frames": 1275,
+   "sha256": "6f64d60ae853e38d68b68f6887a2b6894c3e7f44d6621d0bc7bee6774d53da28",
+   "replay_steps": 388,
+   "replay_consistent": true,
+   "parse_errors": 0,
+   "record": "evidence/m1/m1-7/lane-lost.tlm",
+   "sidecar": "evidence/m1/m1-7/lane-lost.json",
+   "replay": "evidence/m1/m1-7/lane-lost-replay.json"
+  },
+  {
+   "scenario": "pos-mode0",
+   "outcome": "DONE",
+   "mission_fault": null,
+   "steps": 7787,
+   "cycles": 7787,
+   "elapsed_ms": 74590,
+   "picks": 24,
+   "places": 24,
+   "bytes": 2581215,
+   "frames": 30586,
+   "sha256": "c0c47033aec016ab3836cc4852a54d4a0fd84ca689fea8b8facb7b2f5bf338a6",
+   "replay_steps": 7787,
+   "replay_consistent": true,
+   "parse_errors": 0,
+   "record": "evidence/m1/m1-7/pos-mode0.tlm",
+   "sidecar": "evidence/m1/m1-7/pos-mode0.json",
+   "replay": "evidence/m1/m1-7/pos-mode0-replay.json"
+  }
+ ],
+ "summary": {
+  "records": {
+   "note": "raw .tlm records live under build/ (gitignored, too large for the repo); sidecars + replay reports committed here; all parse_errors=0",
+   "count": 9,
+   "all_replay_consistent": true
+  },
+  "bitrate": {
+   "level1": {
+    "all": {
+     "max": 278,
+     "mean": 68.41,
+     "n": 7974,
+     "p99": 276
+    },
+    "baud_utilization": {
+     "460800": {
+      "max_pct": 60.33,
+      "mean_pct": 14.846,
+      "p99_pct": 59.896
+     },
+     "921600": {
+      "max_pct": 30.165,
+      "mean_pct": 7.423,
+      "p99_pct": 29.948
+     }
+    },
+    "per_phase": {
+     "drive": {
+      "max": 277,
+      "mean": 57.07,
+      "n": 6839,
+      "p99": 274,
+      "steps": 6839
+     },
+     "grip": {
+      "max": 278,
+      "mean": 179.72,
+      "n": 747,
+      "p99": 278,
+      "steps": 747
+     },
+     "other": {
+      "max": 275,
+      "mean": 58.61,
+      "n": 61,
+      "p99": 275,
+      "steps": 61
+     },
+     "wait": {
+      "max": 262,
+      "mean": 53.09,
+      "n": 327,
+      "p99": 245,
+      "steps": 327
+     }
+    },
+    "steps": 7974
+   },
+   "level2": {
+    "all": {
+     "max": 846,
+     "mean": 331.36,
+     "n": 7974,
+     "p99": 782
+    },
+    "baud_utilization": {
+     "460800": {
+      "max_pct": 183.594,
+      "mean_pct": 71.91,
+      "p99_pct": 169.705
+     },
+     "921600": {
+      "max_pct": 91.797,
+      "mean_pct": 35.955,
+      "p99_pct": 84.852
+     }
+    },
+    "per_phase": {
+     "drive": {
+      "max": 703,
+      "mean": 313.76,
+      "n": 6839,
+      "p99": 596,
+      "steps": 6839
+     },
+     "grip": {
+      "max": 846,
+      "mean": 545.65,
+      "n": 747,
+      "p99": 800,
+      "steps": 747
+     },
+     "other": {
+      "max": 541,
+      "mean": 253.77,
+      "n": 61,
+      "p99": 471,
+      "steps": 61
+     },
+     "wait": {
+      "max": 550,
+      "mean": 224.53,
+      "n": 327,
+      "p99": 418,
+      "steps": 327
+     }
+    },
+    "steps": 7974
+   }
+  },
+  "wallclock": {
+   "level0": {
+    "cycles": 7974,
+    "outcome": "DONE",
+    "wall_s": 2.065
+   },
+   "level2": {
+    "cycles": 7974,
+    "outcome": "DONE",
+    "wall_s": 2.134
+   },
+   "level2_record": {
+    "cycles": 7974,
+    "outcome": "DONE",
+    "wall_s": 2.323
+   }
+  },
+  "arm_release": {
+   "toolchain": "arm-none-eabi-gcc 13.2.1 (Docker k230-f407-arm-build)",
+   "before_m1_9": {
+    "flash": 75596,
+    "ram": 33712
+   },
+   "after": {
+    "flash": 81232,
+    "ram": 43416,
+    "text": 80688,
+    "data": 544,
+    "bss": 42872,
+    "elf_sha256": "9f1f92c42991716c8b3fdc727c0fdfef0556f555b68d5b93a2ef1b54df650ee1",
+    "bin_sha256": "99a25b3e27d876d298d92eb4180acad1fdce03195b247de1bbd969fe620fc99a",
+    "hex_sha256": "818d85dc9bb4f81f6b6af763eee0d06605db848af7a8ad0ebea2e03ab3dfad98"
+   },
+   "delta": {
+    "flash": 5636,
+    "ram": 9704
+   },
+   "note": "RAM growth is dominated by the 8192-byte static encode buffer plus the ~1.5 KB per-step capture struct; FLASH +5.6 KB is the encoder/formatter. STM32 telemetry UART remains unbound (port NULL)."
+  },
+  "mutations": {
+   "a_replay_without_E_injection": "detected by replay-consistency tests (test_telemetry.py)",
+   "b_vision_injected_one_step_late": "detected by replay-consistency tests (test_telemetry.py)",
+   "c_all_write_results_forced_true_pos_mode0": "detected on the pos-mode0 record (test_telemetry.py)",
+   "d_status_crc_half_fields": {
+    "cases": 120,
+    "diff_cases": 55
+   },
+   "e_extra_wheels_read_level2": {
+    "note": "extra read returns the same host sample with no side effects; on real hardware a FIFO-consuming read could differ",
+    "observable": false,
+    "telemetry_sha_mutated": "d2ef25eb5b1d308bdfea11bb1e4f33a713412be955300868f47e319a166b5890",
+    "telemetry_sha_restored": "d2ef25eb5b1d308bdfea11bb1e4f33a713412be955300868f47e319a166b5890",
+    "telemetry_sha_unpatched": "d2ef25eb5b1d308bdfea11bb1e4f33a713412be955300868f47e319a166b5890"
+   },
+   "f_s_trigger_removed": {
+    "cases": 120,
+    "diff_cases": 70
+   },
+   "g_python_float_rounding": {
+    "cases": 80,
+    "diff_cases": 60,
+    "note": "every 7th float field's low bit flipped in the reference encoder"
+   },
+   "restore_check_diff_cases": 0
+  },
+  "tests": {
+   "macos_clang": {
+    "firmware": 96,
+    "firmware_legacy": 12,
+    "k230": "86 (2 skipped: numpy/cv2)",
+    "host": 67,
+    "result": "ALL SUITES PASSED"
+   },
+   "linux_gcc_container": {
+    "firmware": "96 OK (68.9s)",
+    "host": "67 OK (75.7s)",
+    "result": "ALL SUITES PASSED"
+   },
+   "gen_config_check": "pass (config_id 2ec71607 -> 6c56a38f)",
+   "import_legacy_verify": "pass (1561 frozen items, no errors)"
+  },
+  "decode_sample": {
+   "file": "z1-g3-decode-200.txt",
+   "lines": 660
+  }
+ },
+ "invariants": {
+  "telemetry_never_affects_control": "Car_Step encodes after all port reads/writes and control decisions; ports.telemetry result feeds only X-frame accounting, never control state; level 0 emits nothing and level 0/2 trace_sha256 identical",
+  "port_read_at_most_once_per_step": "each port read at most once per Car_Step; looped IMU/vision/radar reads recorded per existing loop semantics",
+  "all_or_nothing_acceptance": "ports.telemetry returns bool; true = whole block accepted, false = nothing accepted; refusal counted for X frames",
+  "no_float_printf": "integer/hex formatting only; floats emitted as IEEE-754 bit patterns",
+  "level0_no_output": "telemetry_level 0 produces an empty block and no port call side effects"
+ },
+ "limits": [
+  "Replay/injection semantics are validated on the host adapter only; on-target UART telemetry is unbound (firmware/port/stm32 port_car.c keeps telemetry=NULL pending hardware bring-up).",
+  "Tolerance mode was exercised synthetically on host records (0.2 mm accept / 2 mm reject); no real-world noisy capture exists yet.",
+  "Task-mode real-vehicle record/replay is deferred to M4; records here come from the host kin rig.",
+  "Mutation (e) extra wheels_read under level 2 is unobservable on the host: the injected port returns the same sample with no side effects, so telemetry bytes are identical (sha256 equal across unpatched/mutated/restored). On hardware a FIFO-consuming read could differ.",
+  "Bitrate measured on the z1-g3 nominal record only; other scenarios have similar frame mix but were not separately profiled.",
+  "Level-2 mean bitrate (331 B/step) exceeds 460800 baud utilization headroom (mean 71.9%, p99 169.7%, max 183.6%); it fits 921600 baud (mean 36.0%, p99 84.9%, max 91.8%). Level 1 fits 460800 (mean 14.8%, max 60.3%). UART telemetry level for competition is an M6 decision.",
+  "Evidence/digest values are platform-deterministic; cross-platform only functionally equivalent (same caveat as prior milestones)."
+ ],
+ "deviations": [
+  "Contract (docs/contracts/telemetry.md): S-frame field list gained now_ms (CarStatus.now_ms is serialized as the final S field; the contract example already carried it). I-frame documented as 14 comma-separated fields including arm_ok and arm_ms. A contract examples section was added with parse-verified sample frames.",
+  "host/tools/telemetry.py VISION_MODE_NAMES/VISION_STATION_NAMES corrected to match firmware/core vision_link.h enums (QR,COLOR,RING,DRIVE,TOP,IDLE / ANY,RAW,PROCESS,BUFFER); the stale tables were unused until decode_line needed them.",
+  "decode_line restores enum names as NAME(value) and floats as decimal per the human-readable decoder requirement.",
+  "host/sim/kin/rig.py calls the telemetry sink every step including empty blocks so per-step byte series align with cycle count; recorder.feed ignores empty input so recorded bytes are unchanged.",
+  "host/sim/kin/scenario.py result gains a cycles field (= sim ticks) used for the steps==cycles assertion.",
+  "pos-mode0 scenario outcome is DONE, not FAULT: position_mode=0 refuses relative moves (visible in O frames bit3=0) and the mission completes via the fallback path; record+replay is byte-exact.",
+  "firmware/core/app/telemetry.c emit_vr: added an explicitly typed remaining-size variable to satisfy GCC -Werror sign-compare on ARM (host clang accepted the original); semantics unchanged.",
+  "drill6 was recorded through Rig directly (run_scenario has no drill mode); no scenario-runner semantics were altered for it."
+ ]
+}

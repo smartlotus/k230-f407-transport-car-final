@@ -1,0 +1,36 @@
+{
+  "bytes": 436978,
+  "commit": "0470899a2a789b3c7a70c03729ad79cba6d4ea6a",
+  "config_id": "E92C8439",
+  "configure": {
+    "telemetry_level": 2
+  },
+  "drill": 0,
+  "frames": 5473,
+  "parse_errors": 0,
+  "scenario": {
+    "fault": "",
+    "grids": [
+      3
+    ],
+    "imu": {},
+    "max_ms": 15000,
+    "plant": {},
+    "seed": 0,
+    "start": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "start_delay_ms": 0,
+    "task": "521+231+125+312",
+    "vision": {
+      "enabled": false,
+      "pixel_sigma": 0.0
+    },
+    "zone": 1
+  },
+  "sha256": "c906d3f281807d05d65a2347612a92797c4a562a66556a76e2422a69f02fc403",
+  "source": "host",
+  "telemetry_level": 2
+}

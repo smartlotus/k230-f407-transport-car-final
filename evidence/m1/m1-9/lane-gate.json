@@ -1,0 +1,91 @@
+{
+ "base": {
+  "configure": {
+   "ignore_lane_clearance": 0
+  },
+  "grids": [
+   3
+  ],
+  "zone": 1
+ },
+ "rows": [
+  {
+   "clean": false,
+   "elapsed_ms": 2800,
+   "first_degraded": {
+    "ms": 3770,
+    "stage": 0,
+    "travelled_mm": 86.469
+   },
+   "first_lost": {
+    "ms": 5480,
+    "stage": 0,
+    "travelled_mm": 283.283
+   },
+   "loc_ms": {
+    "DEGRADED": 1710,
+    "LOST": 610,
+    "OK": 490
+   },
+   "mission_fault": "POSE",
+   "outcome": "FAULT",
+   "start_sigma_deg": 0.6,
+   "start_sigma_mm": 6.0,
+   "travelled_mm_final": null,
+   "violation": false,
+   "zone_edge_ticks": 0
+  },
+  {
+   "clean": false,
+   "elapsed_ms": 3580,
+   "first_degraded": {
+    "ms": 4020,
+    "stage": 0,
+    "travelled_mm": 180.698
+   },
+   "first_lost": {
+    "ms": 6260,
+    "stage": 0,
+    "travelled_mm": 399.921
+   },
+   "loc_ms": {
+    "DEGRADED": 2240,
+    "LOST": 610,
+    "OK": 740
+   },
+   "mission_fault": "POSE",
+   "outcome": "FAULT",
+   "start_sigma_deg": 0.5,
+   "start_sigma_mm": 3.0,
+   "travelled_mm_final": null,
+   "violation": false,
+   "zone_edge_ticks": 0
+  },
+  {
+   "clean": false,
+   "elapsed_ms": 1960,
+   "first_degraded": {
+    "ms": 3280,
+    "stage": 0,
+    "travelled_mm": 0.0
+   },
+   "first_lost": {
+    "ms": 4640,
+    "stage": 0,
+    "travelled_mm": 125.884
+   },
+   "loc_ms": {
+    "DEGRADED": 1360,
+    "LOST": 610,
+    "OK": 0
+   },
+   "mission_fault": "POSE",
+   "outcome": "FAULT",
+   "start_sigma_deg": 2.0,
+   "start_sigma_mm": 10.0,
+   "travelled_mm_final": null,
+   "violation": false,
+   "zone_edge_ticks": 0
+  }
+ ]
+}

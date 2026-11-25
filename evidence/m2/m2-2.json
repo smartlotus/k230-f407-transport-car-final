@@ -1,0 +1,502 @@
+{
+ "task": "m2-2",
+ "commit": "caf7242",
+ "config_id": {
+  "before": "6c56a38f",
+  "after": "b830b234",
+  "note": "camera_arm.json mount wording 2x2->3x3 (still UNKNOWN), vehicle.json +arm.camera_lateral_mm (ASSUMED 0); 120->121 values"
+ },
+ "verdict": "PASS",
+ "differential": {
+  "cases": 2400,
+  "seed": 20261123,
+  "success_agreement": "all non-boundary cases agree; boundary count below",
+  "boundary_count": 0,
+  "boundary_limit": 24,
+  "plane_max_mm": 5.373599504930987e-05,
+  "plane_max_beyond_600mm": 0.0,
+  "jac_max": 5.056222767052532e-05,
+  "pixel_max": 0.0010685595798349823
+ },
+ "roundtrip": {
+  "clean_max_px": 4.159103500718195e-13,
+  "distorted_max_px": 0.03532441734035608,
+  "c_": {
+   "clean_max_px": 0.00012866822379506066,
+   "distorted_max_px": 0.03531555564836022
+  }
+ },
+ "hand_checks": "4 contract points verified in HandCheckTests (see suite)",
+ "failure_cases": "clearance<20mm, non-downward ray (80deg tilt), divergent undistort (k1=-0.6 corner), fx=0 invalid model, non-orthogonal mount, det=-1 mount: all in FailureTests, suite green",
+ "extrinsic_calib": {
+  "noise_seeds": [
+   {
+    "seed": 0,
+    "pixel_rms": 0.28172239409811983,
+    "pixel_p95": 0.48805539484512434,
+    "pixel_max": 0.5472825223360447,
+    "rot_err_deg": 0.03037826444602936,
+    "r_cam_err_mm": -0.09666487280742331,
+    "e_lat_err_mm": 0.21427785280044231,
+    "dh_err_mm": -0.09746077156706257,
+    "ground_p95_mm": 0.5971973091570958,
+    "ground_max_mm": 0.6734817358071418
+   },
+   {
+    "seed": 1,
+    "pixel_rms": 0.28311235434134563,
+    "pixel_p95": 0.4880680718071395,
+    "pixel_max": 0.5942330930422398,
+    "rot_err_deg": 0.004394014564476085,
+    "r_cam_err_mm": 0.025268945658751818,
+    "e_lat_err_mm": -0.04135519238670682,
+    "dh_err_mm": 0.05101592353430373,
+    "ground_p95_mm": 0.5916112009393157,
+    "ground_max_mm": 0.709203733723737
+   },
+   {
+    "seed": 2,
+    "pixel_rms": 0.2921948997093854,
+    "pixel_p95": 0.5011007649307767,
+    "pixel_max": 0.6530641466961317,
+    "rot_err_deg": 0.02096289641504639,
+    "r_cam_err_mm": 0.16081266862587995,
+    "e_lat_err_mm": -0.015631536834726845,
+    "dh_err_mm": -0.004691631459738943,
+    "ground_p95_mm": 0.6188281119487714,
+    "ground_max_mm": 0.8471104696585487
+   },
+   {
+    "seed": 3,
+    "pixel_rms": 0.2794065342982281,
+    "pixel_p95": 0.4900100185752786,
+    "pixel_max": 0.6432677685620154,
+    "rot_err_deg": 0.07045283975329605,
+    "r_cam_err_mm": -0.47991262306675253,
+    "e_lat_err_mm": 0.3006885517850999,
+    "dh_err_mm": 0.008110426792736547,
+    "ground_p95_mm": 0.6131801793257812,
+    "ground_max_mm": 0.813315914407012
+   },
+   {
+    "seed": 4,
+    "pixel_rms": 0.26127754819451926,
+    "pixel_p95": 0.4258147092980785,
+    "pixel_max": 0.6509701819922606,
+    "rot_err_deg": 0.01200364030995165,
+    "r_cam_err_mm": 0.011775222911211358,
+    "e_lat_err_mm": -0.04884932226313321,
+    "dh_err_mm": 0.018837507717754498,
+    "ground_p95_mm": 0.5308935403616298,
+    "ground_max_mm": 0.7822281837082297
+   }
+  ],
+  "no_noise_single_view": {
+   "rot_err_deg": 1.7075472925031877e-06,
+   "r_cam_err_mm": 2.842170943040401e-14,
+   "e_lat_err_mm": -7.815970093361102e-14,
+   "dh_err_mm": 2.220446049250313e-14,
+   "pixel_rms": 2.029716037140716e-14
+  },
+  "no_noise_three_views": {
+   "rot_err_deg": 1.7075472925031877e-06,
+   "r_cam_err_mm": 0.0,
+   "e_lat_err_mm": 2.6645352591003757e-15,
+   "dh_err_mm": 3.8191672047105385e-14
+  },
+  "pivot_solve": {
+   "pivot_err_mm": [
+    2.842170943040401e-14,
+    -1.4210854715202004e-14
+   ]
+  },
+  "four_roll_orientations": [
+   {
+    "roll_deg": 0,
+    "rot_err_deg": 0.0
+   },
+   {
+    "roll_deg": 90,
+    "rot_err_deg": 0.0
+   },
+   {
+    "roll_deg": 180,
+    "rot_err_deg": 0.0
+   },
+   {
+    "roll_deg": 270,
+    "rot_err_deg": 0.0
+   }
+  ]
+ },
+ "intrinsic_calib": {
+  "environment": {
+   "numpy": "2.4.6",
+   "cv2": "5.1.0",
+   "note": "uv run --with numpy --with opencv-python-headless, ephemeral env on macOS arm64"
+  },
+  "runs": {
+   "640x360": {
+    "fx_err_pct": 0.050071105197983974,
+    "fy_err_pct": 0.21808173312534562,
+    "cx_err_px": 0.4641232998328064,
+    "cy_err_px": 0.04786259827494632,
+    "rms_native_px": 0.27456169495891375,
+    "rejected": 0,
+    "intrinsics": {
+     "fx": 305.1527,
+     "fy": 313.1815,
+     "cx": 480.2141,
+     "cy": 269.7979,
+     "k1": -0.1715,
+     "k2": 0.0526
+    }
+   },
+   "1280x720->640x360": {
+    "fx_err_pct": 0.19869526744467994,
+    "fy_err_pct": 0.08384969579039533,
+    "cx_err_px": 0.3314268564732856,
+    "cy_err_px": 1.1654290860187757,
+    "rms_native_px": 0.2684902466516659,
+    "rejected": 0,
+    "intrinsics": {
+     "fx": 304.394,
+     "fy": 312.238,
+     "cx": 479.1686,
+     "cy": 270.6654,
+     "k1": -0.1804,
+     "k2": 0.0585
+    }
+   }
+  }
+ },
+ "config": {
+  "gen_config_check": "config_id b830b234, 121 values, 21 UNKNOWN"
+ },
+ "control_unchanged": {
+  "method": "run_scenario at telemetry_level 0 for the six nominal zone/grid combos; trace_sha256 compared to the m1-7b (f608a08-lineage) baseline recorded in evidence/m1/m1-7b.json",
+  "scenarios": [
+   {
+    "scenario": "z1-g0",
+    "m2-2": "119f92fddf53df2bfa227b47880efda6a615dbf5d1cbeba6f7825f4f022f2942",
+    "baseline_m1-7b": "119f92fddf53df2bfa227b47880efda6a615dbf5d1cbeba6f7825f4f022f2942",
+    "identical": true,
+    "outcome_m2-2": "DONE",
+    "outcome_baseline": "DONE"
+   },
+   {
+    "scenario": "z1-g3",
+    "m2-2": "613e50a23d9d9cf0cc96ed518634439e8e9cec4d60354ef0f98854a18f480904",
+    "baseline_m1-7b": "613e50a23d9d9cf0cc96ed518634439e8e9cec4d60354ef0f98854a18f480904",
+    "identical": true,
+    "outcome_m2-2": "DONE",
+    "outcome_baseline": "DONE"
+   },
+   {
+    "scenario": "z1-g37",
+    "m2-2": "a77a37c4d5d826e68939948e8ad169c2b736bb9eff2d4beb0c481533e9ebb267",
+    "baseline_m1-7b": "a77a37c4d5d826e68939948e8ad169c2b736bb9eff2d4beb0c481533e9ebb267",
+    "identical": true,
+    "outcome_m2-2": "DONE",
+    "outcome_baseline": "DONE"
+   },
+   {
+    "scenario": "z2-g0",
+    "m2-2": "49f0d2843a3addcade5ea4ab112f7364ff1ad0d8d6462fcfa1b9ae9054049d32",
+    "baseline_m1-7b": "49f0d2843a3addcade5ea4ab112f7364ff1ad0d8d6462fcfa1b9ae9054049d32",
+    "identical": true,
+    "outcome_m2-2": "DONE",
+    "outcome_baseline": "DONE"
+   },
+   {
+    "scenario": "z2-g3",
+    "m2-2": "e610ecc547382a3e46c9d52361614c7b1f14ee9ef442c18300e1cbbc58a9a323",
+    "baseline_m1-7b": "e610ecc547382a3e46c9d52361614c7b1f14ee9ef442c18300e1cbbc58a9a323",
+    "identical": true,
+    "outcome_m2-2": "DONE",
+    "outcome_baseline": "DONE"
+   },
+   {
+    "scenario": "z2-g37",
+    "m2-2": "171ea24f721568ab0eb065051b9aa99bea61c8a6e2a953ca5c3321f281930231",
+    "baseline_m1-7b": "171ea24f721568ab0eb065051b9aa99bea61c8a6e2a953ca5c3321f281930231",
+    "identical": true,
+    "outcome_m2-2": "DONE",
+    "outcome_baseline": "DONE"
+   }
+  ],
+  "all_identical": true,
+  "audit": "sim audit: six combos DONE clean, elapsed_ms and lane_min identical to M1-9 baseline (70340/76460/86170/70310/70520/75260 ms; lane_min 50.76-50.99 mm)"
+ },
+ "telemetry_replay": {
+  "count": 9,
+  "all_byte_identical": true,
+  "records_dir": "build/m2-2/ (gitignored)",
+  "runs": [
+   {
+    "scenario": "z1-g3",
+    "outcome": "DONE",
+    "bytes": 2642379,
+    "frames": 31292,
+    "steps": 7974,
+    "cycles": 7974,
+    "sha256": "c6b0b2039c357331b598377206b63cc1f8744331c65855786dbe2519741b44a5",
+    "replay_consistent": true,
+    "replay_steps": 7974,
+    "truncated_tail": null,
+    "parse_errors": 0,
+    "sidecar": "evidence/m2/m2-2/z1-g3.json",
+    "replay": "evidence/m2/m2-2/z1-g3-replay.json"
+   },
+   {
+    "scenario": "z2-g37",
+    "outcome": "DONE",
+    "bytes": 2608647,
+    "frames": 30843,
+    "steps": 7853,
+    "cycles": 7853,
+    "sha256": "713b96d5f3cf0da26ba586be09402b3d19138ca08fd18eb7842e5bec5356cabb",
+    "replay_consistent": true,
+    "replay_steps": 7853,
+    "truncated_tail": null,
+    "parse_errors": 0,
+    "sidecar": "evidence/m2/m2-2/z2-g37.json",
+    "replay": "evidence/m2/m2-2/z2-g37-replay.json"
+   },
+   {
+    "scenario": "drill6",
+    "outcome": "DONE",
+    "bytes": 561989,
+    "frames": 7574,
+    "steps": 2322,
+    "cycles": null,
+    "sha256": "66b5cffc0f1970da2c961b4f8b78ccd575164cd20e89ddde69c6bc106f50b1f4",
+    "replay_consistent": true,
+    "replay_steps": 2322,
+    "truncated_tail": null,
+    "parse_errors": 0,
+    "sidecar": "evidence/m2/m2-2/drill6.json",
+    "replay": "evidence/m2/m2-2/drill6-replay.json"
+   },
+   {
+    "scenario": "odometry",
+    "outcome": "DONE",
+    "bytes": 2574048,
+    "frames": 30731,
+    "steps": 7887,
+    "cycles": 7887,
+    "sha256": "30addbf4297c6ba4c80fc3b423490e68bf7bdfc38e75f99668d80615a4f79e25",
+    "replay_consistent": true,
+    "replay_steps": 7887,
+    "truncated_tail": null,
+    "parse_errors": 0,
+    "sidecar": "evidence/m2/m2-2/odometry.json",
+    "replay": "evidence/m2/m2-2/odometry-replay.json"
+   },
+   {
+    "scenario": "slip",
+    "outcome": "FAULT",
+    "bytes": 661055,
+    "frames": 8236,
+    "steps": 2239,
+    "cycles": 2239,
+    "sha256": "519c9433525cc97a2c879773914614452f60851e38cd5afd8102d7b2d18bb48f",
+    "replay_consistent": true,
+    "replay_steps": 2239,
+    "truncated_tail": null,
+    "parse_errors": 0,
+    "sidecar": "evidence/m2/m2-2/slip.json",
+    "replay": "evidence/m2/m2-2/slip-replay.json"
+   },
+   {
+    "scenario": "link-loss",
+    "outcome": "FAULT",
+    "bytes": 663911,
+    "frames": 8265,
+    "steps": 2244,
+    "cycles": 2244,
+    "sha256": "af0014edfc037ac1f2ae02de4780c3aa0f272a54870e8cbddcf3765cd97397cc",
+    "replay_consistent": true,
+    "replay_steps": 2244,
+    "truncated_tail": null,
+    "parse_errors": 0,
+    "sidecar": "evidence/m2/m2-2/link-loss.json",
+    "replay": "evidence/m2/m2-2/link-loss-replay.json"
+   },
+   {
+    "scenario": "stalled",
+    "outcome": "FAULT",
+    "bytes": 664379,
+    "frames": 8742,
+    "steps": 2388,
+    "cycles": 2388,
+    "sha256": "deeddd25e4a5091c8f5ba99e86442901d739acd481815e9815a3c3bb3cde2315",
+    "replay_consistent": true,
+    "replay_steps": 2388,
+    "truncated_tail": null,
+    "parse_errors": 0,
+    "sidecar": "evidence/m2/m2-2/stalled.json",
+    "replay": "evidence/m2/m2-2/stalled-replay.json"
+   },
+   {
+    "scenario": "lane-lost",
+    "outcome": "FAULT",
+    "bytes": 87451,
+    "frames": 1275,
+    "steps": 388,
+    "cycles": 388,
+    "sha256": "e8a3b6d8386f9d7c0991f43713c174f05a18d5a3d1955a2f8e43f065807a4742",
+    "replay_consistent": true,
+    "replay_steps": 388,
+    "truncated_tail": null,
+    "parse_errors": 0,
+    "sidecar": "evidence/m2/m2-2/lane-lost.json",
+    "replay": "evidence/m2/m2-2/lane-lost-replay.json"
+   },
+   {
+    "scenario": "pos-mode0",
+    "outcome": "DONE",
+    "bytes": 2581311,
+    "frames": 30586,
+    "steps": 7787,
+    "cycles": 7787,
+    "sha256": "c77c581e3af3b30185f351c97cb5ba8d7b04cf89a989e27f28800619fabe4b93",
+    "replay_consistent": true,
+    "replay_steps": 7787,
+    "truncated_tail": null,
+    "parse_errors": 0,
+    "sidecar": "evidence/m2/m2-2/pos-mode0.json",
+    "replay": "evidence/m2/m2-2/pos-mode0-replay.json"
+   }
+  ]
+ },
+ "mutations": [
+  {
+   "id": "a",
+   "break": "Cam_Undistort iterations 8 -> 2",
+   "file": "firmware/core/geom/camera.c",
+   "detected_by": "test_camera.py DifferentialTests/RoundTripTests",
+   "result": "FAILED (2 failures + 1 error)",
+   "restored": true
+  },
+  {
+   "id": "b",
+   "break": "R(theta) transposed in ray_to_plane arm->body rotation",
+   "file": "firmware/core/geom/camera.c",
+   "detected_by": "test_camera.py differential + hand checks",
+   "result": "FAILED (3 failures, plane err up to 517 mm)",
+   "restored": true
+  },
+  {
+   "id": "c",
+   "break": "mount matrix read column-major in ray_to_plane",
+   "file": "firmware/core/geom/camera.c",
+   "detected_by": "test_camera.py differential",
+   "result": "FAILED (2 failures)",
+   "restored": true
+  },
+  {
+   "id": "d",
+   "break": "e_lat applied along arm direction (y_A) instead of lateral (x_A) in Cam_LensBody",
+   "file": "firmware/core/geom/camera.c",
+   "detected_by": "test_camera.py differential",
+   "result": "FAILED (1 failure)",
+   "restored": true
+  },
+  {
+   "id": "e",
+   "break": "Cam_BodyToPixel omits radial distortion",
+   "file": "firmware/core/geom/camera.c",
+   "detected_by": "test_camera.py differential + round-trip",
+   "result": "FAILED (2 failures)",
+   "restored": true
+  },
+  {
+   "id": "f",
+   "break": "plane_z_mm not subtracted from height in ray_to_plane clearance",
+   "file": "firmware/core/geom/camera.c",
+   "detected_by": "test_camera.py differential + hand checks",
+   "result": "FAILED (3 failures, plane err 84.6 mm); note: the naive edit leaves plane_z_mm unused and dies on -Werror, so the mutation adds (void)plane_z_mm to compile and is caught behaviorally",
+   "restored": true
+  },
+  {
+   "id": "g",
+   "break": "scale_intrinsics drops the +0.5/-0.5 half-pixel term (calib_camera.py only)",
+   "file": "host/tools/calib_camera.py",
+   "detected_by": "test_camera_calib.py::test_scale_intrinsics_half_pixel",
+   "result": "FAILED (cx 479.75 vs 479.5, exactly the 0.25 px bias); the 1.5 px solve tolerance alone could not see it, so a formula-level unit test was added",
+   "restored": true
+  }
+ ],
+ "arm": {
+  "toolchain": "arm-none-eabi-gcc 13.2.1 (Docker k230-f407-arm-build)",
+  "build_dir": "build/arm/Release",
+  "before_m1_7b": {
+   "flash": 81436,
+   "ram": 43416,
+   "text": 80832,
+   "data": 544,
+   "bss": 42872
+  },
+  "after": {
+   "flash": 81448,
+   "ram": 43584,
+   "text": 80904,
+   "data": 544,
+   "bss": 43040,
+   "elf_sha256": "0725abd7266ff5de425d6490761ceb02ab64c7702585a3b18cb30a2ba52efdb6",
+   "bin_sha256": "f9fa85b00103fb1f1020a3b86656cce0dcea52a109935f76b01e9caa22459a15",
+   "hex_sha256": "45ad6d6e8a897607722cf5e4f94d81774fabace6b628c07203b4c79cda55a74f"
+  },
+  "delta": {
+   "flash": 12,
+   "ram": 168,
+   "text": 72,
+   "data": 0,
+   "bss": 168
+  },
+  "note": "RAM +168 B is the CarConfig camera/camera_arm/drive_view fields in the static config; FLASH +12 B net (config plumbing; geom/camera.c itself is unreferenced by control and stripped by --gc-sections). Compiled only, not flashed."
+ },
+ "tests": {
+  "firmware_test_camera": {
+   "ran": 16,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0
+  },
+  "host_test_camera_calib": {
+   "ran": 16,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0
+  },
+  "summary": {
+   "macos": {
+    "firmware": "133 OK",
+    "firmware-legacy": "12 OK",
+    "k230": "86 OK (2 skipped: missing deps)",
+    "host": "81 OK (1 skipped without cv2; 82 with)"
+   },
+   "linux_docker_python311_slim_gcc": {
+    "firmware": "133 OK (83.3s)",
+    "host": "81 OK (83.4s, 1 skipped)"
+   },
+   "note": "host suite count 81 includes the added test_scale_intrinsics_half_pixel; firmware suite includes test_camera.py 16 tests"
+  }
+ },
+ "limits": [
+  "real camera intrinsics and mount remain UNKNOWN in config/camera_arm.json",
+  "camera_r37.json is an ASSUMED simulation fixture derived from the R37 render camera; M2-4 makes the sim consume it",
+  "CarConfig camera/camera_arm/drive_view fields are plumbing only; control does not read them in this task",
+  "H5 physical calibration not performed; calib tools validated on synthetic data only",
+  "latency calibration deferred to M2-4 per plan revision",
+  "evidence/digests deterministic within a platform; Linux verified by suite pass"
+ ],
+ "deviations": [
+  "firmware/port/stm32/CMakeLists.txt required the core/geom include directory in addition to the camera.c source entry (car.h includes camera.h); path is inside the OPS task scope",
+  "test_scale_intrinsics_half_pixel added: the contract's 1.5 px principal-point tolerance cannot observe the 0.25 px half-pixel bias at s=2, so mutation g needed a formula-level pin",
+  "mutation f required (void)plane_z_mm to compile under -Werror (-Wunused-parameter); semantics unchanged",
+  "intrinsic calibration ran in an ephemeral uv env (numpy 2.4.6, opencv-python-headless 5.1.0); base interpreter lacks both and the suite skips cleanly"
+ ],
+ "mutations_note": "all seven restored byte-identical (cmp-verified); test_camera.py 16 OK and test_camera_calib.py green after restore"
+}

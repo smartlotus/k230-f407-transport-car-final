@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "project_id": "f9f5f3430f774db6835f4996693126e6",
+  "task": "m4-5-placement",
+  "created_at": "2026-11-24T14:39:44+00:00",
+  "agent": "codex-m4",
+  "session": "20261124-m4-5-placement",
+  "branch": "ops/m4-5-placement",
+  "head": "de24398bdc510c7ba5aef56e42cf0ee67a65aa10",
+  "state": "ready",
+  "files": {
+    "evidence/m4/m4-5-placement.json": "e780bd154b4265b03d7bd2fb6e8ec49d730f37239f341cc13e15063e31f4a65e",
+    "firmware/core/app/car.c": "cec2f074f7a6a2a0f4b467579c83f8bf5b16c0d433471a17ca4c05ebe7d886e5",
+    "firmware/core/app/car.h": "0e0de253cbbcac87386e065f22f57bb25ba9f942952dfcdb890c6ae97d2c9d45",
+    "firmware/core/manip/Gripper.c": "fd6bc5def1a96955b3076b1f2aa512a8e54fcd41452cca8cd9f0487603502cb7",
+    "firmware/core/manip/Gripper.h": "0112758f8068eb5c56d37afd15ce29b0ab0842f515a07cd56c8f3ba2906024fd",
+    "firmware/core/mission/TransportMission.c": "17725ad34ba6de345e03870ec0187b6996b1f17eafce380b70194ee3f973eff4",
+    "firmware/host/host_car.c": "4135265b00749495ad807a7dc3d4a5f19fe4ce843795c451fce61fcb458c75c6",
+    "host/tests/test_visual_placement.py": "2aa3213f0dd6ffad65076c585e08e7c5adb3e69232079ab29a5e713d23925272"
+  },
+  "git_blob_oids": {
+    "evidence/m4/m4-5-placement.json": "ee17ccc2dc5a443ef3c2a91f44665cac94ec41fb",
+    "firmware/core/app/car.c": "b32fe88d8eae611c11d383ce9e8f94e516f07446",
+    "firmware/core/app/car.h": "f9263dd865f32d5f9a4be5190fc5a3f25016371d",
+    "firmware/core/manip/Gripper.c": "1cb6ffba1d05102a8b1a50c1ba1166ded49d14df",
+    "firmware/core/manip/Gripper.h": "92d891673b650b67b147ed4279f45bd59e28c236",
+    "firmware/core/mission/TransportMission.c": "55611c42abfdba2ec646d7e3a7f883a0406704cc",
+    "firmware/host/host_car.c": "30de4f531242cb8bd7fc075a9fec99edf909ddaf",
+    "host/tests/test_visual_placement.py": "4bc5fa81b289823041d5581b408117169693a521"
+  },
+  "scope_git_blob_oids": {
+    "evidence/m4/m4-5-placement.json": "ee17ccc2dc5a443ef3c2a91f44665cac94ec41fb",
+    "firmware/core/app/car.c": "b32fe88d8eae611c11d383ce9e8f94e516f07446",
+    "firmware/core/app/car.h": "f9263dd865f32d5f9a4be5190fc5a3f25016371d",
+    "firmware/core/manip/Gripper.c": "1cb6ffba1d05102a8b1a50c1ba1166ded49d14df",
+    "firmware/core/manip/Gripper.h": "92d891673b650b67b147ed4279f45bd59e28c236",
+    "firmware/core/mission/TransportMission.c": "55611c42abfdba2ec646d7e3a7f883a0406704cc",
+    "firmware/core/mission/TransportMission.h": "bcb9af8cc831526addaea800673113640a1b02b2",
+    "firmware/host/host_car.c": "30de4f531242cb8bd7fc075a9fec99edf909ddaf",
+    "host/tests/test_visual_placement.py": "4bc5fa81b289823041d5581b408117169693a521"
+  },
+  "scope_fingerprints": {
+    "evidence/m4/m4-5-placement.json": "e780bd154b4265b03d7bd2fb6e8ec49d730f37239f341cc13e15063e31f4a65e",
+    "firmware/core/app/car.c": "cec2f074f7a6a2a0f4b467579c83f8bf5b16c0d433471a17ca4c05ebe7d886e5",
+    "firmware/core/app/car.h": "0e0de253cbbcac87386e065f22f57bb25ba9f942952dfcdb890c6ae97d2c9d45",
+    "firmware/core/manip/Gripper.c": "fd6bc5def1a96955b3076b1f2aa512a8e54fcd41452cca8cd9f0487603502cb7",
+    "firmware/core/manip/Gripper.h": "0112758f8068eb5c56d37afd15ce29b0ab0842f515a07cd56c8f3ba2906024fd",
+    "firmware/core/mission/TransportMission.c": "17725ad34ba6de345e03870ec0187b6996b1f17eafce380b70194ee3f973eff4",
+    "firmware/core/mission/TransportMission.h": "1f52b17395ce19e315dc1bd5411431edb56eabaa240cae44f8bfe7ff5c8d6a27",
+    "firmware/host/host_car.c": "4135265b00749495ad807a7dc3d4a5f19fe4ce843795c451fce61fcb458c75c6",
+    "host/tests/test_visual_placement.py": "2aa3213f0dd6ffad65076c585e08e7c5adb3e69232079ab29a5e713d23925272"
+  },
+  "report": {
+    "completed": [
+      "First-layer PROCESS placement now requires an independently matching post-release observation when explicitly enabled.",
+      "Confirmation checks the requested color, projected surveyed-slot location, three new distinct frames, fresh arm feedback and a stopped base.",
+      "Two full host routes completed with all six PROCESS placements confirmed in each; six fault cases preserve the ledger and score."
+    ],
+    "remaining": [
+      "Determine actual target-plane height and slot geometry, camera pipeline drain, and native release feedback on hardware.",
+      "Carrier and buffer stacking still need independent physical confirmation."
+    ],
+    "decisions": [
+      "Gate the change behind a separate placement geometry config. Keep default fixture behavior for other motions and stages.",
+      "Check the first-layer process slot against its offset from the nominal dock and use the current pose to project to the same field coordinates. Request COLOR only after release has actually been acknowledged."
+    ],
+    "risks": [
+      "Post-release 2D color and position evidence cannot certify height or prove an unchanged same-color lower layer was stacked upon."
+    ],
+    "next_steps": [
+      "Integrate this branch with the driving and raw pickup branches. Reuse the runtime COLOR path and measure process geometry before any on-device enablement."
+    ],
+    "verification": [
+      {
+        "command": "python -B tools/run.py test --suite host --pattern test_visual_placement.py",
+        "exit_code": 0,
+        "summary": "3 tests passed covering two full routes, six fault injections and an exact replay.",
+        "evidence": [
+          "host/tests/test_visual_placement.py",
+          "evidence/m4/m4-5-placement.json"
+        ]
+      },
+      {
+        "command": "python -B tools/run.py test --suite firmware --pattern test_car_mission.py",
+        "exit_code": 0,
+        "summary": "2 tests passed, covering default round and fault matrix.",
+        "evidence": [
+          "evidence/m4/m4-5-placement.json"
+        ]
+      },
+      {
+        "command": "python -B tools/run.py test --suite host --pattern test_visual_pickup.py",
+        "exit_code": 0,
+        "summary": "5 raw pickup tests passed.",
+        "evidence": [
+          "evidence/m4/m4-5-placement.json"
+        ]
+      },
+      {
+        "command": "python -B tools/run.py test --suite firmware --pattern test_gripper.py",
+        "exit_code": 0,
+        "summary": "Gripper regression passed.",
+        "evidence": [
+          "evidence/m4/m4-5-placement.json"
+        ]
+      }
+    ]
+  }
+}

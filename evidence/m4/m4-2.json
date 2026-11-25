@@ -1,0 +1,86 @@
+{
+ "task": "m4-2",
+ "note": "Arm kinematics contract + C/Python impl + teach tool (host side). docs/contracts/arm-kinematics.md verbatim from brief; firmware/core/manip/arm_kin.{h,c} single-precision no-HAL; host/ref/arm_kin.py independent double-precision ref; host/tools/teach_arm.py stdlib least squares. vehicle.json gains arm.tcp_lateral_mm=0 ASSUMED (RB-8 teach); CarConfig gains arm_geom/arm_reach filled by car_config.c (core does not consume them until M4-3); host configure keys arm_geom.*/arm_reach.* accepted (verified via CarHost.configure). config_id 823b2434->3777f6d4 (177->178 values).",
+ "commits": [
+  "994f7a2 M4-2: arm kinematics contract, C+Python impl, teach tool, config"
+ ],
+ "differential": {
+  "cases": 2400,
+  "solve_cases": 1400,
+  "status_order": "TOO_CLOSE,YAW_LIMIT,SLIDE_SHORT,SLIDE_LONG,OK",
+  "status_mismatch": 0,
+  "status_mismatch_frac": 0.0,
+  "max_dtheta_rad": 5.904634701181521e-07,
+  "max_dslide_mm": 5.2273571952810016e-05,
+  "max_dbase_mm": 0.0001186256780146179,
+  "max_dpixel_px": 0.000176676597959613,
+  "tolerances": "status same (<=3% allowed), theta<=1e-4rad, s<=0.01mm, base<=0.01mm, pixel<=0.02px",
+  "note": "geom near nominal, tcp_lat +-8mm, theta full range, slide in/out of travel, targets within 400mm; boundary cases via reach limits scaled 0.999/1.001"
+ },
+ "round_trip": {
+  "python": "20000 cases, worst dtheta<=1e-9 rad, ds<=1e-9 mm (theta restricted to yaw travel so inverse returns OK)",
+  "c": "300 cases via fixture, worst dtheta<=1e-5 rad, ds<=1e-3 mm; tcp forward vs python <0.01mm",
+  "self_checks": "pivot=(79.05,33),r_cam=180,tcp_out=15,lat=0: theta=-90,s=0 -> (274.05,33); theta=0,s=10 -> (79.05,238) verified on both sides"
+ },
+ "tcp_pixel": {
+  "model": "camera_r37.json, tcp_lat=0",
+  "theta_invariance": "20 thetas same s/h/z_p -> pixel spread <0.01px (asserted <0.01)",
+  "formula": "u=cx, v=cy-(tcp_out+s)*fy/(h-z_p) within 0.05px",
+  "lead_points": "h=400,z_p=0,s=10 -> (319.5,159.0); h=250,z_p=70,s=0 -> v=152.167; s 0->20 reduces v by 36.444 (all within 0.05px)"
+ },
+ "status_cases": "manual OK/TOO_CLOSE/YAW_LIMIT/SLIDE_SHORT/SLIDE_LONG verified C+Python; unreachable -> apply suggested base move -> re-solve OK with s at midpoint and theta in travel (4 targets incl. TOO_CLOSE)",
+ "teach_arm": {
+  "noiseless": "r0 err 2.8e-14mm, tcp_lat err 4.4e-15mm, pivot err ~1e-14mm (spec 1e-6)",
+  "noisy": "sigma=1mm x/y, 48 samples x 5 seeds: param err max 0.123mm (<1), residual p95 max 2.987mm (<3), max 3.59mm",
+  "errors": "<4 samples -> error; --solve-pivot theta span <60deg -> error; singular normal equations -> error",
+  "patch": "leaf-shaped config patch, source CALIBRATED; tcp_outward = r0 - camera_radius_mm"
+ },
+ "mutations": {
+  "a_tcp_lat_along_u": "CAUGHT: test_arm_kin 1 failure (differential)",
+  "b_theta_missing_atan2": "CAUGHT: 3 failures (statuses_c, manual_statuses, differential)",
+  "c_status_order_reversed": "CAUGHT: differential status mismatch 27% > 3%",
+  "d_base_move_sign_flipped": "CAUGHT: max_dbase 872mm > 0.01",
+  "e_pixel_fixed_theta": "CAUGHT: inside flag / pixel diff in differential"
+ },
+ "nominal_scenarios": {
+  "trace_sha256": "all 6 identical to baseline d2b1e8c (elapsed_ms identical too)",
+  "baseline": "d2b1e8c",
+  "artifacts": [
+   "evidence/m4/m4-2/audit_baseline_d2b1e8c.json",
+   "evidence/m4/m4-2/audit_nominal.json"
+  ]
+ },
+ "config_id": {
+  "old": "823b2434",
+  "new": "3777f6d4",
+  "values": "177->178 (+arm.tcp_lateral_mm)"
+ },
+ "arm_release": {
+  "flash": 98680,
+  "ram": 44560,
+  "delta": "FLASH 98608->98680 (+72), RAM 44480->44560 (+80) vs m3-2 baseline; text 98136 data 544 bss 44016",
+  "toolchain": "arm-none-eabi-gcc 13.2.1 via docker k230-f407-arm-build"
+ },
+ "verification": {
+  "macos_firmware": "242 tests OK (238.0s) ALL SUITES PASSED (+12 test_arm_kin)",
+  "macos_host": "150 tests OK +2 dep skips (213.2s) ALL SUITES PASSED (+6 test_teach_arm)",
+  "macos_k230": "107 tests OK +2 dep skips",
+  "firmware_legacy": "ALL SUITES PASSED (12)",
+  "linux_firmware": "242 tests OK (248.5s) ALL SUITES PASSED (python:3.11-slim-bookworm+gcc)",
+  "linux_host": "150 tests OK ALL SUITES PASSED (225.4s)",
+  "gen_config_check": "clean, config_id 3777f6d4, 178 values, 21 UNKNOWN",
+  "import_legacy_verify": "errors[]"
+ },
+ "deviations": [
+  "Teach tool span check for --solve-pivot uses raw theta_deg span (max-min); samples spanning the +/-180 wrap could overstate span - documented, samples come from physical arm positions",
+  "Singular-sample rejection for the 2-unknown r0/lat system is unreachable in practice (u perp n gives det=-1 for any single sample); the rank guard is unit-tested directly instead",
+  "noise test uses 48 samples (spec did not fix count) so the residual P95 estimate is stable; sigma=1mm per axis",
+  "Xcode license shim broken on this host (/usr/bin/cc|gcc|clang fail); verification used PATH shim -> CommandLineTools clang + MacOSX.sdk isysroot (env-only, no repo change)",
+  "teach_arm PIVOT module global set in main(); _rows uses it only when --solve-pivot is absent"
+ ],
+ "limits": [
+  "arm_geom/arm_reach carried in CarConfig but unused by core until M4-3",
+  "teach tool consumes measured landing points; H13 real-car measurement out of scope",
+  "tcp_below carried in ArmGeom for grip height; not used by any function this task"
+ ]
+}

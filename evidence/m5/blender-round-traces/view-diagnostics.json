@@ -1,0 +1,371 @@
+{
+  "pick-zone1": {
+    "truth": [
+      1180.4539984757216,
+      2070.059333444653,
+      89.83052588518342
+    ],
+    "stationary_pulse_rows": 13682,
+    "arm": {
+      "type": "A",
+      "step": 13673,
+      "raw": "$T,A,13673,291,C2B40000,43910000,420C0000,42700000,1*52\n",
+      "applied_id": 291,
+      "yaw": -90.0,
+      "lift": 290.0,
+      "slide": 35.0,
+      "gap": 60.0,
+      "flags": 1
+    },
+    "results": [
+      {
+        "lift_mm": 175.0,
+        "status": "UNAVAILABLE",
+        "reason": "TOPFACE_UNCERTAIN",
+        "error_mm": null
+      },
+      {
+        "lift_mm": 185.0,
+        "status": "OK",
+        "reason": null,
+        "error_mm": 0.2978918007242275
+      },
+      {
+        "lift_mm": 190.0,
+        "status": "OK",
+        "reason": null,
+        "error_mm": 0.1087636991927505
+      },
+      {
+        "lift_mm": 200.0,
+        "status": "OK",
+        "reason": null,
+        "error_mm": 0.24844379158846205
+      },
+      {
+        "lift_mm": 210.0,
+        "status": "OK",
+        "reason": null,
+        "error_mm": 0.16326097801546777
+      },
+      {
+        "lift_mm": 225.0,
+        "status": "OK",
+        "reason": null,
+        "error_mm": 0.26860784173182956
+      },
+      {
+        "lift_mm": 235.0,
+        "status": "OK",
+        "reason": null,
+        "error_mm": 0.41577121970399866
+      },
+      {
+        "lift_mm": 245.0,
+        "status": "OK",
+        "reason": null,
+        "error_mm": 1.1549874949236065
+      },
+      {
+        "lift_mm": 260.0,
+        "status": "OK",
+        "reason": null,
+        "error_mm": 0.856756463833698
+      },
+      {
+        "lift_mm": 275.0,
+        "status": "OK",
+        "reason": null,
+        "error_mm": 1.381621771213045
+      },
+      {
+        "lift_mm": 285.0,
+        "status": "OK",
+        "reason": null,
+        "error_mm": 1.766891093849167
+      },
+      {
+        "lift_mm": 290.0,
+        "status": "UNAVAILABLE",
+        "reason": "TOPFACE_OVER_CAPACITY",
+        "error_mm": null
+      },
+      {
+        "lift_mm": 300.0,
+        "status": "UNAVAILABLE",
+        "reason": "TOPFACE_OVER_CAPACITY",
+        "error_mm": null
+      },
+      {
+        "lift_mm": 315.0,
+        "status": "OK",
+        "reason": null,
+        "error_mm": 1.5791679445151527
+      },
+      {
+        "lift_mm": 325.0,
+        "status": "OK",
+        "reason": null,
+        "error_mm": 5.166908816605082
+      },
+      {
+        "lift_mm": 345.0,
+        "status": "OK",
+        "reason": null,
+        "error_mm": 1.629524793188847
+      },
+      {
+        "lift_mm": 360.0,
+        "status": "OK",
+        "reason": null,
+        "error_mm": 3.231373660511034
+      },
+      {
+        "lift_mm": 380.0,
+        "status": "NOT_FOUND",
+        "reason": "NO_VISIBLE_COMPLETE_TOPFACE",
+        "error_mm": null
+      },
+      {
+        "lift_mm": 400.0,
+        "status": "NOT_FOUND",
+        "reason": "NO_VISIBLE_COMPLETE_TOPFACE",
+        "error_mm": null
+      }
+    ]
+  },
+  "support-zone2": {
+    "truth": [
+      2069.874646156302,
+      1219.6429047875556,
+      -0.14267620391547103
+    ],
+    "stationary_pulse_rows": 15613,
+    "arm": {
+      "type": "A",
+      "step": 15613,
+      "raw": "$T,A,15613,353,C2B40000,43C80000,420C0000,42200000,25*1D\n",
+      "applied_id": 353,
+      "yaw": -90.0,
+      "lift": 400.0,
+      "slide": 35.0,
+      "gap": 40.0,
+      "flags": 25
+    },
+    "results": [
+      {
+        "lift_mm": 265.0,
+        "status": "OK",
+        "reason": null,
+        "error_mm": 0.2954483833673326
+      },
+      {
+        "lift_mm": 275.0,
+        "status": "OK",
+        "reason": null,
+        "error_mm": 0.40977094942908243
+      },
+      {
+        "lift_mm": 285.0,
+        "status": "OK",
+        "reason": null,
+        "error_mm": 1.19450785682552
+      },
+      {
+        "lift_mm": 295.0,
+        "status": "UNAVAILABLE",
+        "reason": "TOPFACE_OVER_CAPACITY",
+        "error_mm": null
+      },
+      {
+        "lift_mm": 305.0,
+        "status": "UNAVAILABLE",
+        "reason": "TOPFACE_OVER_CAPACITY",
+        "error_mm": null
+      },
+      {
+        "lift_mm": 315.0,
+        "status": "UNAVAILABLE",
+        "reason": "TOPFACE_OVER_CAPACITY",
+        "error_mm": null
+      },
+      {
+        "lift_mm": 325.0,
+        "status": "UNAVAILABLE",
+        "reason": "TOPFACE_OVER_CAPACITY",
+        "error_mm": null
+      },
+      {
+        "lift_mm": 335.0,
+        "status": "UNAVAILABLE",
+        "reason": "TOPFACE_OVER_CAPACITY",
+        "error_mm": null
+      },
+      {
+        "lift_mm": 345.0,
+        "status": "UNAVAILABLE",
+        "reason": "TOPFACE_OVER_CAPACITY",
+        "error_mm": null
+      },
+      {
+        "lift_mm": 355.0,
+        "status": "UNAVAILABLE",
+        "reason": "TOPFACE_OVER_CAPACITY",
+        "error_mm": null
+      },
+      {
+        "lift_mm": 370.0,
+        "status": "UNAVAILABLE",
+        "reason": "TOPFACE_OVER_CAPACITY",
+        "error_mm": null
+      },
+      {
+        "lift_mm": 385.0,
+        "status": "UNAVAILABLE",
+        "reason": "TOPFACE_OVER_CAPACITY",
+        "error_mm": null
+      },
+      {
+        "lift_mm": 400.0,
+        "status": "UNAVAILABLE",
+        "reason": "TOPFACE_OVER_CAPACITY",
+        "error_mm": null
+      }
+    ]
+  },
+  "source_round_sha256": {
+    "m5-round-b03-z1-task1": "8331077869995d96c5fd5adb3bcc39355cba41f5698375a9be439727b15e4217",
+    "m5-round-b03-z2-task2": "654ad09509fe51859fced40c8791f0e12971c0afbe8606a732309feab2b650cf",
+    "m5-round-b05-z1-task2": "97484228e898344ddcc27f7cee158b5cf2a68b8334b762476308f412960afa54"
+  },
+  "method": "Reintegrate recorded wheel commands and check recorded encoder ticks. Re-render the same measured scene inventory at bounded candidate optical heights. Compare the projected center against the independent fixture position.",
+  "ring_image_regression": {
+    "positives": 31,
+    "maximum_allowed_shift_px": 2.0,
+    "b03_zone2_task1_ring_confirmed_levels": 4,
+    "same_image_without_ring": "REFUSED"
+  },
+  "support-zone1-speed130": {
+    "truth": [
+      2069.430168392551,
+      1219.8447404212245,
+      -0.1514971285924551
+    ],
+    "stationary_pulse_rows": 16045,
+    "arm": {
+      "type": "A",
+      "step": 16045,
+      "raw": "$T,A,16045,352,C2B40000,43C80000,420C0000,42200000,25*1A\n",
+      "applied_id": 352,
+      "yaw": -90.0,
+      "lift": 400.0,
+      "slide": 35.0,
+      "gap": 40.0,
+      "flags": 25
+    },
+    "results": [
+      {
+        "lift_mm": 265.0,
+        "status": "OK",
+        "reason": null,
+        "error_mm": 0.7447941889342218
+      },
+      {
+        "lift_mm": 275.0,
+        "status": "OK",
+        "reason": null,
+        "error_mm": 1.0116617718009004
+      },
+      {
+        "lift_mm": 285.0,
+        "status": "OK",
+        "reason": null,
+        "error_mm": 1.197442258723006
+      },
+      {
+        "lift_mm": 295.0,
+        "status": "UNAVAILABLE",
+        "reason": "TOPFACE_OVER_CAPACITY",
+        "error_mm": null
+      },
+      {
+        "lift_mm": 305.0,
+        "status": "UNAVAILABLE",
+        "reason": "TOPFACE_OVER_CAPACITY",
+        "error_mm": null
+      },
+      {
+        "lift_mm": 315.0,
+        "status": "UNAVAILABLE",
+        "reason": "TOPFACE_OVER_CAPACITY",
+        "error_mm": null
+      },
+      {
+        "lift_mm": 325.0,
+        "status": "UNAVAILABLE",
+        "reason": "TOPFACE_OVER_CAPACITY",
+        "error_mm": null
+      },
+      {
+        "lift_mm": 335.0,
+        "status": "UNAVAILABLE",
+        "reason": "TOPFACE_OVER_CAPACITY",
+        "error_mm": null
+      },
+      {
+        "lift_mm": 345.0,
+        "status": "UNAVAILABLE",
+        "reason": "TOPFACE_OVER_CAPACITY",
+        "error_mm": null
+      },
+      {
+        "lift_mm": 355.0,
+        "status": "UNAVAILABLE",
+        "reason": "TOPFACE_OVER_CAPACITY",
+        "error_mm": null
+      },
+      {
+        "lift_mm": 370.0,
+        "status": "UNAVAILABLE",
+        "reason": "TOPFACE_OVER_CAPACITY",
+        "error_mm": null
+      },
+      {
+        "lift_mm": 385.0,
+        "status": "UNAVAILABLE",
+        "reason": "TOPFACE_OVER_CAPACITY",
+        "error_mm": null
+      },
+      {
+        "lift_mm": 400.0,
+        "status": "UNAVAILABLE",
+        "reason": "TOPFACE_OVER_CAPACITY",
+        "error_mm": null
+      }
+    ]
+  },
+  "process_close_conflict": {
+    "method": "Reintegrate the exact plant from O commands and assert logged encoder pulses. Use the measured arm pose and frozen TopFace projected center to compare the image estimate to the placed fixture body.",
+    "cases": {
+      "b06-z1-task1": {
+        "transfer": 37,
+        "aim_185_center_error_mm": 3.955,
+        "close_153_center_error_mm": 0.321,
+        "true_slide_mm": 7.347,
+        "close_suggested_slide_mm": 7.583,
+        "first_high_suggested_slide_mm": 4.594,
+        "later_high_suggested_slide_mm": 3.293
+      },
+      "b06-z2-task2": {
+        "transfer": 39,
+        "aim_185_center_error_mm": 4.7,
+        "close_153_center_error_mm": 0.721,
+        "true_slide_mm": 6.988,
+        "close_suggested_slide_mm": 6.269,
+        "first_high_suggested_slide_mm": 4.309,
+        "later_high_suggested_slide_mm": 2.097
+      }
+    },
+    "diagnosis": "The closer sample was more accurate. The current bounded retry first moves toward this sample and later overwrites that target with a biased higher sample, then stops on the next fresh close disagreement."
+  }
+}

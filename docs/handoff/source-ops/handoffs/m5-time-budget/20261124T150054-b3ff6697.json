@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "project_id": "f9f5f3430f774db6835f4996693126e6",
+  "task": "m5-time-budget",
+  "created_at": "2026-11-24T15:00:54+00:00",
+  "agent": "codex",
+  "session": "codex-time-budget-20261124",
+  "branch": "ops/m5-time-budget",
+  "head": "fb74ccf89610fbcfa16fa9c6e5f86d2757907913",
+  "state": "ready",
+  "files": {
+    "evidence/m5/m5-time-budget.json": "3fdd91c8057149cd8d426dafd367ed00a09dcb0733b861e52ec12c52d919e8ed",
+    "firmware/core/app/car.c": "7b54ffe0af3db1dc37550218ede5d9d11985114e6d7d154cd8040e48a086d73a",
+    "firmware/core/app/car.h": "bf22c4f4323c1fa562acbcf499e6d79fb23a8a76d7092dc84eb037689d02f1ae",
+    "firmware/host/host_car.c": "b130e6534d52e7c4b9a3da5d483502373672b301f06cb9f86a988d822adbb702",
+    "host/tests/test_time_budget_return.py": "98ad3c34de53e5763ae6311709d607be31e150bd1ca53e94ac39e30452f1f230"
+  },
+  "git_blob_oids": {
+    "evidence/m5/m5-time-budget.json": "67c8d17cc6beb060be9ac4ff23b342101139a224",
+    "firmware/core/app/car.c": "974140bac4beef52fa3586c07c5caa560091c613",
+    "firmware/core/app/car.h": "f233dc54d07c2aa558413ad2f194af226da54a2d",
+    "firmware/host/host_car.c": "09ea819f5f580322459eb6807fad8a2e1b9792f0",
+    "host/tests/test_time_budget_return.py": "d03f18a108a6286c027ba4871b2877c1458f67a1"
+  },
+  "scope_git_blob_oids": {
+    "evidence/m5/m5-time-budget.json": "67c8d17cc6beb060be9ac4ff23b342101139a224",
+    "firmware/core/app/car.c": "974140bac4beef52fa3586c07c5caa560091c613",
+    "firmware/core/app/car.h": "f233dc54d07c2aa558413ad2f194af226da54a2d",
+    "firmware/host/host_car.c": "09ea819f5f580322459eb6807fad8a2e1b9792f0",
+    "host/tests/test_time_budget_return.py": "d03f18a108a6286c027ba4871b2877c1458f67a1"
+  },
+  "scope_fingerprints": {
+    "evidence/m5/m5-time-budget.json": "3fdd91c8057149cd8d426dafd367ed00a09dcb0733b861e52ec12c52d919e8ed",
+    "firmware/core/app/car.c": "7b54ffe0af3db1dc37550218ede5d9d11985114e6d7d154cd8040e48a086d73a",
+    "firmware/core/app/car.h": "bf22c4f4323c1fa562acbcf499e6d79fb23a8a76d7092dc84eb037689d02f1ae",
+    "firmware/host/host_car.c": "b130e6534d52e7c4b9a3da5d483502373672b301f06cb9f86a988d822adbb702",
+    "host/tests/test_time_budget_return.py": "98ad3c34de53e5763ae6311709d607be31e150bd1ca53e94ac39e30452f1f230"
+  },
+  "report": {
+    "completed": [
+      "Connected the verified dock reverse-route builder to the time budget in Car_Step. A dock departure also checks the next outbound leg and its return reserve before leaving the verified stopping point.",
+      "Both zones returned within time with no lane violation. The longer host scenario returned with three scored pickups. A much shorter limit forced zero wheel output starting at the deadline."
+    ],
+    "remaining": [
+      "Validate drive and work times on the actual car, and complete broader link recovery, base alignment and all M5-2 scenarios."
+    ],
+    "decisions": [
+      "Kept the policy opt-in. Verified estimates at nominal docks, regenerated paths from actual stopped feedback, and retained drive supervisor holds."
+    ],
+    "risks": [
+      "The host uses synthetic driving vision and workcell feedback. A hard deadline or loss of pose may stop the car before the start zone."
+    ],
+    "next_steps": [
+      "Use the combined task branch with fixture and render replay. Continue bounded pickup micro-shift and workcell vision coverage."
+    ],
+    "verification": [
+      {
+        "command": "python -B tools/run.py test --suite host --pattern test_time_budget_return.py",
+        "exit_code": 0,
+        "summary": "3 tests, both zones exactly replay safe return, both keep 3 picks in the departing-raw scenario, hard stop at 10 s.",
+        "evidence": [
+          "evidence/m5/m5-time-budget.json"
+        ]
+      },
+      {
+        "command": "python -B tools/run.py test --suite firmware --pattern test_car_mission.py",
+        "exit_code": 0,
+        "summary": "2 nominal and fault-matrix regressions pass.",
+        "evidence": []
+      },
+      {
+        "command": "python -B tools/run.py test --suite host --pattern test_workcell_integration.py",
+        "exit_code": 0,
+        "summary": "Both combined workcell runs reproduced the previous telemetry hashes.",
+        "evidence": [
+          "evidence/m5/blender-pickup.json"
+        ]
+      },
+      {
+        "command": "python -B tools/run.py build arm",
+        "exit_code": 0,
+        "summary": "Cortex-M4 target built and linked. Flash 105924 and SRAM 47368 bytes.",
+        "evidence": [
+          "evidence/m5/m5-time-budget.json"
+        ]
+      }
+    ]
+  }
+}

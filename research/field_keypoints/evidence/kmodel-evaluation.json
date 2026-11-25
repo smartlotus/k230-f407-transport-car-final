@@ -1,0 +1,114 @@
+{
+  "status": "PASS",
+  "compiler": {
+    "nncase": "2.11.0",
+    "nncase-kpu": "2.11.0"
+  },
+  "input_type": "uint8 RGB NCHW",
+  "input_shape": [
+    1,
+    3,
+    96,
+    160
+  ],
+  "normalization": "Cast to float and divide by 255 in graph",
+  "output_type": "float32 logits/pixel offsets",
+  "artifact_sha256": "2a3825cc6059cc7ce676497923f6253b30a8f7b94c5fb6abc6a866c02d27d26e",
+  "onnx_uint8_sha256": "2b0da213d011322f479b0a289a3acdecc68affe9847c3cfbd023277bed4044a1",
+  "artifact_bytes": 51376,
+  "heldout_frames": 250,
+  "threshold": 0.45,
+  "calibration_frames": {
+    "blender_train": 100,
+    "warp_train": 48
+  },
+  "logit_mae": 0.03005240112543106,
+  "logit_max_abs": 3.1531810760498047,
+  "torch": {
+    "labels": 331,
+    "predictions": 317,
+    "true_positive": 285,
+    "precision": 0.8990536277602523,
+    "recall": 0.8610271903323263,
+    "f1": 0.8796296296296297,
+    "p95_px": 1.6323570709732587,
+    "classes": {
+      "yellow_corner": {
+        "labels": 174,
+        "predictions": 147,
+        "true_positive": 140,
+        "precision": 0.9523809523809523,
+        "recall": 0.8045977011494253,
+        "f1": 0.8722741433021807
+      },
+      "ring_center": {
+        "labels": 1,
+        "predictions": 23,
+        "true_positive": 1,
+        "precision": 0.043478260869565216,
+        "recall": 1.0,
+        "f1": 0.08333333333333333
+      },
+      "blue_corner": {
+        "labels": 156,
+        "predictions": 146,
+        "true_positive": 144,
+        "precision": 0.9863013698630136,
+        "recall": 0.9230769230769231,
+        "f1": 0.9536423841059603
+      },
+      "field_corner": {
+        "labels": 0,
+        "predictions": 1,
+        "true_positive": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      }
+    }
+  },
+  "kmodel_simulator": {
+    "labels": 331,
+    "predictions": 314,
+    "true_positive": 282,
+    "precision": 0.8980891719745223,
+    "recall": 0.851963746223565,
+    "f1": 0.8744186046511628,
+    "p95_px": 1.5887101022316872,
+    "classes": {
+      "yellow_corner": {
+        "labels": 174,
+        "predictions": 146,
+        "true_positive": 139,
+        "precision": 0.952054794520548,
+        "recall": 0.7988505747126436,
+        "f1": 0.86875
+      },
+      "ring_center": {
+        "labels": 1,
+        "predictions": 23,
+        "true_positive": 1,
+        "precision": 0.043478260869565216,
+        "recall": 1.0,
+        "f1": 0.08333333333333333
+      },
+      "blue_corner": {
+        "labels": 156,
+        "predictions": 144,
+        "true_positive": 142,
+        "precision": 0.9861111111111112,
+        "recall": 0.9102564102564102,
+        "f1": 0.9466666666666667
+      },
+      "field_corner": {
+        "labels": 0,
+        "predictions": 1,
+        "true_positive": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      }
+    }
+  },
+  "native_k230": "NOT_RUN"
+}

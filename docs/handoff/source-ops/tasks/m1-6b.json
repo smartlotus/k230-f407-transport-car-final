@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "project_id": "f9f5f3430f774db6835f4996693126e6",
+  "id": "m1-6b",
+  "title": "裁判和量测口径修正：启停区贴边与车道越界分开、启动后误差统计、启动前静止、转角记账、profile 起点约束、新口径重测 A-F",
+  "paths": [
+    "host/sim",
+    "host/tests",
+    "host/tools",
+    "tools",
+    "firmware/host",
+    "AGENTS.md",
+    "evidence/m1/m1-6b.json",
+    "evidence/m1/m1-6b"
+  ],
+  "lane": "serial",
+  "resources": [],
+  "depends": [
+    "m1-6"
+  ],
+  "acceptance": [
+    "sim kin 名义参数整轮通过，越界像素为 0；同一种子结果可复现；新口径下六组名义用时与 M1-6 一致"
+  ],
+  "branch": "ops/m1-6b",
+  "state": "integrated",
+  "claimed": false,
+  "agent": "devin",
+  "session": "s-m1-6b-1",
+  "revision": 5,
+  "handoff": ".ops/handoffs/m1-6b/20261123T133844-0e51c6fe.json",
+  "updated_at": "2026-11-23T13:39:16+00:00",
+  "integrated_commit": "dffac42c920794d98e0349f889d0a51ae934b6a9",
+  "source_commit": "44b656f5eee050e85ad88e0e3e25972e16a5d3bf",
+  "integration_evidence": "evidence/m1/m1-6b.json"
+}

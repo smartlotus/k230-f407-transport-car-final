@@ -1,0 +1,29 @@
+{
+  "commit": "721cdda5a40b5ac6a76c237789fef6b308790a2d",
+  "command": "python3 -B tools/run.py build arm",
+  "exit_code": 0,
+  "toolchain": "arm-none-eabi-gcc (15:13.2.rel1-2) 13.2.1 20231009",
+  "memory": {
+    "flash_text_and_data_bytes": 111112,
+    "ram_bytes": 48184
+  },
+  "sha256": {
+    "bin": "d968f8718c35d3d968b6bdb21cd57eacbe624626fa69bf4fcb6fa809431d8568",
+    "elf": "10fae760c2ed097af50860eb035dff6f4e1a24ca15cf0092e1a4d53b16eebd55",
+    "hex": "b84cd11f1f486ce6cf4426f5e1fdeca81d1463267ecb9e4ac0fb052c5f33e797"
+  },
+  "hardware_flash": false,
+  "validation": {
+    "focused_tests": 20,
+    "focused_tests_passed": 20,
+    "workspace": "Ubuntu 24.04 WSL",
+    "all_suites": "python -B tools/run.py test",
+    "test_suite_exit_code": 0,
+    "firmware": 257,
+    "legacy_firmware": 12,
+    "k230": 135,
+    "host": 172,
+    "full_suite_log_sha256": "c39efd5b8b113646d0639e555b3c0917e3f5f4d8cadd85d820d11a9ff593727b",
+    "full_suite_log": "evidence/m5/blender-round-traces/host-suite.log"
+  }
+}

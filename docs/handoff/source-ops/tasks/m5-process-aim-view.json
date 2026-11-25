@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "project_id": "f9f5f3430f774db6835f4996693126e6",
+  "id": "m5-process-aim-view",
+  "title": "Confirm processing alignment at an intermediate height",
+  "paths": [
+    "firmware/core/app/car.c",
+    "firmware/core/app/car.h",
+    "firmware/core/manip/Gripper.c",
+    "firmware/core/manip/Gripper.h",
+    "firmware/host/host_car.c",
+    "host/tools/telemetry.py",
+    "host/sim/blender/process_batch.py",
+    "docs/runbooks/RB-Blender-workcell.md",
+    "evidence/m5/process-aim-view.json",
+    "evidence/m5/process-aim-view-traces.zip"
+  ],
+  "lane": "serial",
+  "resources": [],
+  "depends": [],
+  "acceptance": [
+    "At each configured ring, issue only a vertical observation move after aiming at travel height. Return to travel height before any correction to yaw or slide. Recheck close alignment before clamping. Complete both processing visits for both starts and reject the missing-block control."
+  ],
+  "branch": "ops/m5-process-aim-view",
+  "state": "paused",
+  "claimed": false,
+  "agent": "codex",
+  "session": "codex-process-aim-20261125",
+  "revision": 4,
+  "handoff": ".ops/handoffs/m5-process-aim-view/20261125T002335-f089455e.json",
+  "updated_at": "2026-11-25T00:23:54+00:00"
+}

@@ -1,0 +1,164 @@
+{
+  "schema_version": 1,
+  "project_id": "f9f5f3430f774db6835f4996693126e6",
+  "task": "m1-7c",
+  "created_at": "2026-11-23T21:03:35+00:00",
+  "agent": "devin",
+  "session": "s-m1-7c-1",
+  "branch": "ops/m1-7c",
+  "head": "c7d0c8f1cb6f51975746200508447a8fd8b5980e",
+  "state": "ready",
+  "files": {
+    "docs/contracts/telemetry.md": "3333712055e390f497a3cc28a5fc658eb9d768885e57136b994e5931a13189ba",
+    "evidence/m1/m1-7c.json": "c3c31c6388874ae1ebaf01660a5b71413baf265d7160ccd564fa313654d43f36",
+    "firmware/tests/test_telemetry.py": "ddd8a987dce133c6b5f7882ba969b983810815df6454bb596797f6f82c700336",
+    "host/tools/replay.py": "15d6ce2d8a9baf4b03615764ef58226185f22df24f50cf8b863ac71c693e70c6"
+  },
+  "git_blob_oids": {
+    "docs/contracts/telemetry.md": "2567f9afb050c5bd4c1688ae179dc1df77c79687",
+    "evidence/m1/m1-7c.json": "16b2159a378bca27c676c596785a46b9add975e4",
+    "firmware/tests/test_telemetry.py": "02389efd64fd44804e340d973db7de77108d5b7f",
+    "host/tools/replay.py": "6ed1df82ad60a98875e392c01e80a03abb7c6e38"
+  },
+  "scope_git_blob_oids": {
+    "docs/contracts/protocol-v2-vectors.json": "6df521e8d29d878db6513e04778eb5eff5edfb4a",
+    "docs/contracts/protocol-v2.md": "5f9c32836fd8904b39818f2e6cec22db5f68c01b",
+    "docs/contracts/telemetry.md": "2567f9afb050c5bd4c1688ae179dc1df77c79687",
+    "evidence/m1/m1-7c.json": "16b2159a378bca27c676c596785a46b9add975e4",
+    "firmware/tests/c/chassis_host.c": "2d6cde95e4e39ceb4889988e7c2707277a749804",
+    "firmware/tests/c/follower_host.c": "f0734cec21fa067798060852a3c2d7c99aa6d732",
+    "firmware/tests/c/link_host.c": "8ec9675e4a89767fe9b257c65fc2851406bd30b6",
+    "firmware/tests/c/localizer_host.c": "3b4d1e96d0727067c105125e58dae5dde38e4ee0",
+    "firmware/tests/c/path_plan_host.c": "ac1c44ebe7fb5916e4a8f55b85e412b1012fe9c2",
+    "firmware/tests/c/profile_host.c": "088ded84992193b81e56e5f4a91463984d210450",
+    "firmware/tests/c/protocol_vectors_host.c": "8800fd216ded209d52daa5849be87ab374e31320",
+    "firmware/tests/c/telemetry_host.c": "c389e27259f5185c9b41b46ab44b92bebadd7f99",
+    "firmware/tests/c/test_yahboom.c": "430bc077ff32a30ccab1b930734e4dda8a00c1c3",
+    "firmware/tests/corepaths.py": "54eb3c385c8a42e1a0053e3a7b5de9f567c18cd2",
+    "firmware/tests/test_car_core.py": "329caff16777e8b8281b10bdd7ac08be2780202f",
+    "firmware/tests/test_car_mission.py": "4b81e8cbcb698c1a0a93b66ba9a6754edb1c07b3",
+    "firmware/tests/test_chassis.py": "39c849c589afd8c8a3dc790068b9fc9547322ebb",
+    "firmware/tests/test_follower.py": "948d27c2dd19ab4e91606c73a0d76cae4702c67c",
+    "firmware/tests/test_imported_core.py": "6cd76f283935dd336f4e8cdd8f7b9b12195e9712",
+    "firmware/tests/test_localizer.py": "31027339dd1b74c461c70565a04af3cd0ea1261e",
+    "firmware/tests/test_protocol_vectors.py": "fd285e6e342fb2732821aa49443b50e0f870888f",
+    "firmware/tests/test_telemetry.py": "02389efd64fd44804e340d973db7de77108d5b7f",
+    "firmware/tests/test_vision_link.py": "59fca747401a60385f1407967a2ad306300cdd74",
+    "host/tests/test_board_pair_v2.py": "75dfa2d06ee3d385b69dcb9618b1cb60f629785b",
+    "host/tests/test_gen_config.py": "2014150ba283af2071fc7e7babcac90f41884f39",
+    "host/tests/test_import_manifest.py": "ae6844aba6ea85bb0862637d87f671acf78da6f0",
+    "host/tests/test_kin_core.py": "2817ed7e627fd56299d9445a7611cc403d251562",
+    "host/tests/test_kin_runs.py": "bb5c4c6113481f1fcb28391de8299fe565d5cbde",
+    "host/tests/test_lane_audit.py": "bd883c3dc80aa16ce30d31b17af6787c93c3fea0",
+    "host/tests/test_telemetry.py": "e659796b8adea424b99ec7d210e0d40c1fd65d67",
+    "host/tests/test_wire_decode.py": "d317461ce19a90e2e24e9f2a5ebcfcda91eb01c0",
+    "host/tools/__init__.py": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+    "host/tools/build.py": "f9bfccafb801471a6050dca19e541a3a562db3be",
+    "host/tools/calibrate_homography.py": "c0697c5ae538a0e41bac285ba04d1de73e7156b4",
+    "host/tools/check_canmv_connection.py": "aaa1ee8e8f77b9f2a12d837373926b76fd077f69",
+    "host/tools/deploy_native_trial.py": "eb8f8fa07b1edfe135bf12db52ada8cf0f6656e6",
+    "host/tools/doctor.py": "b4a0e4038bfa7876efa2965261232de62f8859a0",
+    "host/tools/gen_config.py": "5f371a06f846c49e76828760f4f4f0dd774a8272",
+    "host/tools/gen_protocol_vectors.py": "222d3e48a0d393e91edbf5e8797f6600a7afe17f",
+    "host/tools/lane_audit.py": "553cd52e02a639f3b9947c54673a20dd2e641335",
+    "host/tools/replay.py": "6ed1df82ad60a98875e392c01e80a03abb7c6e38",
+    "host/tools/telemetry.py": "f3d4a6624bf0cf71b887769be43957387f8f40d7",
+    "host/tools/telemetry_recorder.py": "34f369bdc460f2cbd15ef11c9f7da21fce997998",
+    "host/tools/wire_decode.py": "e56711022906980201057ff5589735bccdab960c"
+  },
+  "scope_fingerprints": {
+    "docs/contracts/protocol-v2-vectors.json": "b9e6cce20de6b7382b9a94cc25e1fa9fb520bb8911dcee5544d42869ae03b245",
+    "docs/contracts/protocol-v2.md": "aead4dbf345c400fc45cbe7e5472cda0a034639bf868d5e4bed926b01a366ebc",
+    "docs/contracts/telemetry.md": "3333712055e390f497a3cc28a5fc658eb9d768885e57136b994e5931a13189ba",
+    "evidence/m1/m1-7c.json": "c3c31c6388874ae1ebaf01660a5b71413baf265d7160ccd564fa313654d43f36",
+    "firmware/tests/c/chassis_host.c": "c83dc4ff9b92f1cd653b0b0745ae485423833aebb050e80c2479197c21ec006b",
+    "firmware/tests/c/follower_host.c": "e000310a0054db434e57773f61b97fa77d525a9aaad0cd7fe29fdcdb1a840dda",
+    "firmware/tests/c/link_host.c": "96e39dd42fe6ed716081552e4b03f87d0ef5cad08e7c230c356e8057ce7e835d",
+    "firmware/tests/c/localizer_host.c": "2c6678fb2cb7063beb45dad4d1dd8d518ed2f88e884659c2a84fc91fe2745e0a",
+    "firmware/tests/c/path_plan_host.c": "d365da10a21099ea98a4c293dbf49a2e013eb6151d78d8138457188984d1af8d",
+    "firmware/tests/c/profile_host.c": "109e4aa692773648a38c1307930f9fc840a35b40f638c478ebca7851f9b0baa9",
+    "firmware/tests/c/protocol_vectors_host.c": "327443da9388a33396bb3294dbd9dc20cb78d75382b39eea97bef51950598765",
+    "firmware/tests/c/telemetry_host.c": "36a8ae5d206eecd9b6b5b9bcf305f9414c03b99531546ad2e6e0ad2eeb25cf62",
+    "firmware/tests/c/test_yahboom.c": "643bcf20069a598692889c279bbf16512c3028513cf0c3a463116df3940aa9d7",
+    "firmware/tests/corepaths.py": "beeaa15159c103475978332f06142929b2aa8989de37871d035561b9028b2df4",
+    "firmware/tests/test_car_core.py": "f3958d7e7f8b0428c44a1c2a587be1f66e87c616000e4dd520899b7eeaf9cea3",
+    "firmware/tests/test_car_mission.py": "cba2f151a4ec256423781e2864bcb826fc4fe9b46eedd3e0addf1291fe1f4602",
+    "firmware/tests/test_chassis.py": "514db82b9be0c8c3a399724b62a5ce2ae0aef78cc226bd5a65bf38e6afab4f00",
+    "firmware/tests/test_follower.py": "fbe891ad328deef0f80371b89cfef92a2da2898994ce808e254b79de74f1ea10",
+    "firmware/tests/test_imported_core.py": "e76a0a17860c1e7120792ad5fae4d0a2e3e0b805845fb95bacf0b54cabb59da0",
+    "firmware/tests/test_localizer.py": "e1abdb5df7c46ff04fce90f59209311150125932b1b57ababa0e0c6d9d0c42fc",
+    "firmware/tests/test_protocol_vectors.py": "0b5365a5cdff8aacb91828004dd6a2e09e14997709226956d384fd6824c35a24",
+    "firmware/tests/test_telemetry.py": "ddd8a987dce133c6b5f7882ba969b983810815df6454bb596797f6f82c700336",
+    "firmware/tests/test_vision_link.py": "7911e968b509a4901ce7f5f58118e04699cf8b6149a050e791bb6de8b682637a",
+    "host/tests/test_board_pair_v2.py": "1240531f6ace267e13f5a35a6807c501ffe575e63efe0935c934ada143137d74",
+    "host/tests/test_gen_config.py": "c71daa0604c162c91ef2773965a2e8a608feb00e39901e645ad3c9ee3392bbda",
+    "host/tests/test_import_manifest.py": "bb77731b0184733be41ec0687aa456417237a85c1e9b6a1fc82679dd334765b8",
+    "host/tests/test_kin_core.py": "e325c46caa75eb3130ca942974fc115fbed01c36500eace3811332593f298c7e",
+    "host/tests/test_kin_runs.py": "4416f14ac31a9053fa3c2bc38992d820d2d3eeb229cd8a2e0a45728741371fd5",
+    "host/tests/test_lane_audit.py": "645940fbd7f25a241a15e23f678e5e41def28c6328c064748c642c05fb582e92",
+    "host/tests/test_telemetry.py": "dead160feb690f88943727fa43cd0b10b8a58fc275865276b63a9853e909a46d",
+    "host/tests/test_wire_decode.py": "3c5c9477dd161a65a04868a3dd07087bc1b19df77c3b366991d08f9e9067b7ad",
+    "host/tools/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "host/tools/build.py": "fb65b40e2691f04810a8612b2a416d90f8c6dabfbe9cc99323ba02c4eee1d8e4",
+    "host/tools/calibrate_homography.py": "fc14748b704b03d91faf418bdceeca668e7194518120dff8b5d8be26d557d0e4",
+    "host/tools/check_canmv_connection.py": "1f9693bbf5cdab199c975373cf24ca1c906702fc9e93c528c82049e70ed10c56",
+    "host/tools/deploy_native_trial.py": "a6924976a8fa50a822840fe6b60d0a067f3c878897b15f750b868152f5ae605a",
+    "host/tools/doctor.py": "711071a9a6e93c4e886c4de970416f1f241a3adc7460931dc9a019dcf9a4d438",
+    "host/tools/gen_config.py": "3cc1420a0fcbe225ea02940723ab168fe88bb9ebe524ecb4b666d91b49611cd1",
+    "host/tools/gen_protocol_vectors.py": "a0b82229ce633dbc817b0cd6af907b0082e45963099756f55cf3319aee7e1ee3",
+    "host/tools/lane_audit.py": "80f7b4c14720e2e33b4a0e95e1abd44f2ea0cc8f5f3fd5a8d4e1d409c0755164",
+    "host/tools/replay.py": "15d6ce2d8a9baf4b03615764ef58226185f22df24f50cf8b863ac71c693e70c6",
+    "host/tools/telemetry.py": "a1965d4a452efbbed60cf3d6812644de692519fbf8c44f12b617738183c0c0f1",
+    "host/tools/telemetry_recorder.py": "1708ac2c1483d4ed552caa08e36bc660f354acd6e20289cdf9242f0a7de33a59",
+    "host/tools/wire_decode.py": "7fe9001818eaaca2d331d1dc4b3416041ec6904e5884090f2287c8767268816b"
+  },
+  "report": {
+    "summary": "Tolerance-mode truncated tail now compares frames under tolerance rules instead of bytes; _tolerant_step reports content divergence before frame-count. Exact mode unchanged. Contract section 4 updated.",
+    "decisions": [
+      "Frame-prefix rule implemented as: last I-step with fewer recorded frames than replay frames -> compare each recorded frame to the replay frame at the same position via the shared _compare_frame_pair helper (extracted from _tolerant_step); all equal -> truncated_tail, any mismatch -> divergence at that field.",
+      "_tolerant_step reorder: common-prefix frames compared first, <frame-count> only after all common frames pass.",
+      "KeyError (unclassified float) inside the prefix compare sets result.error, consistent with the _tolerant_step path."
+    ],
+    "verification": [
+      {
+        "command": "python -B tools/run.py test --suite firmware (macOS clang)",
+        "exit_code": 0,
+        "summary": "117 tests OK incl. 3 new ToleranceTruncationTests",
+        "evidence": [
+          "evidence/m1/m1-7c.json"
+        ]
+      },
+      {
+        "command": "python -B tools/run.py test --suite host (macOS clang)",
+        "exit_code": 0,
+        "summary": "67 tests OK",
+        "evidence": [
+          "evidence/m1/m1-7c.json"
+        ]
+      },
+      {
+        "command": "docker python:3.11-slim-bookworm + gcc: test --suite firmware",
+        "exit_code": 0,
+        "summary": "117 tests OK (79.2s)",
+        "evidence": [
+          "evidence/m1/m1-7c.json"
+        ]
+      }
+    ],
+    "next_steps": [
+      "coordinator review",
+      "integrate into local main"
+    ],
+    "completed": [
+      "replay.py tolerance frame-prefix truncation rule",
+      "_tolerant_step content-before-count",
+      "contract section 4 sentence",
+      "3 new tests",
+      "evidence/m1/m1-7c.json"
+    ],
+    "remaining": [],
+    "risks": [
+      "none; exact-mode path untouched"
+    ]
+  }
+}

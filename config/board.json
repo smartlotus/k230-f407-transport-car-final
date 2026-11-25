@@ -1,0 +1,73 @@
+{
+ "vision_uart": {
+  "value": "USART3",
+  "unit": "",
+  "source": "ASSUMED",
+  "note": "PB10 TX, PB11 RX in the legacy project"
+ },
+ "vision_baud": {
+  "value": 115200,
+  "unit": "baud",
+  "source": "ASSUMED"
+ },
+ "k230_uart_id": {
+  "value": null,
+  "unit": "",
+  "source": "UNKNOWN",
+  "note": "RB-1"
+ },
+ "k230_tx_pin": {
+  "value": null,
+  "unit": "",
+  "source": "UNKNOWN",
+  "note": "RB-1"
+ },
+ "k230_rx_pin": {
+  "value": null,
+  "unit": "",
+  "source": "UNKNOWN",
+  "note": "RB-1"
+ },
+ "radar_uart": {
+  "value": null,
+  "unit": "",
+  "source": "UNKNOWN",
+  "note": "USART6 candidate, legacy comment says UART5"
+ },
+ "imu_uart": {
+  "value": null,
+  "unit": "",
+  "source": "UNKNOWN",
+  "note": "UART4 or UART5"
+ },
+ "telemetry_uart": {
+  "value": null,
+  "unit": "",
+  "source": "UNKNOWN",
+  "note": "RB-1"
+ },
+ "wheel_bus": {
+  "value": null,
+  "unit": "",
+  "source": "UNKNOWN",
+  "note": "USART1 today; CAN1 if feedback needs it"
+ },
+ "start_button_pin": {
+  "value": null,
+  "unit": "",
+  "source": "UNKNOWN",
+  "note": "RB-1"
+ },
+ "zone_switch_pin": {
+  "value": null,
+  "unit": "",
+  "source": "UNKNOWN",
+  "note": "RB-1"
+ },
+ "estop_pin": {
+  "value": null,
+  "unit": "",
+  "source": "UNKNOWN",
+  "note": "RB-1"
+ }
+}

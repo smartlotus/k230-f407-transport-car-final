@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "project_id": "f9f5f3430f774db6835f4996693126e6",
+  "task": "m5-process-aim-view",
+  "created_at": "2026-11-25T00:23:35+00:00",
+  "agent": "codex",
+  "session": "codex-process-aim-20261125",
+  "branch": "ops/m5-process-aim-view",
+  "head": "328c2a2e077ec921157b2914901b2880c95c8a59",
+  "state": "paused",
+  "files": {
+    "docs/runbooks/RB-Blender-workcell.md": "6cf3d84d310fbf3801f5364ce3a85895ddb029a38d95e7caa851b4e2f5a7397a",
+    "evidence/m5/process-aim-view-traces.zip": "cd179dab6309e842054a05fb1e5f1b72f1159c09ce2be6e399cfcbcaa915903a",
+    "evidence/m5/process-aim-view.json": "0d188e97caf479377d4be7689ade18da62bca7c12ffc4f67b5513d3386367b6d",
+    "firmware/core/app/car.c": "975a1af083fa2a272a61b2a766155ee5e09e74fd60f4c8573807b9f9611cac2d",
+    "firmware/core/app/car.h": "34377818dc52241d0946b607685b3ae254a95bef1c89cd82dd5ba8a5ae119583",
+    "firmware/core/manip/Gripper.c": "0ca5999a4d77ffed378e8e7c7f7be2d668d80e92ca4f3614153714c6582f7707",
+    "firmware/core/manip/Gripper.h": "688dc22b38fff6378c9c63e4079f69aec4b5bb8a3f239cac38c13b8966bf0a12",
+    "firmware/host/host_car.c": "7d567d36dbb7b8050de8c98b7d66a7d15c10285109b003132c54964c4ea9f0e4",
+    "host/sim/blender/process_batch.py": "881f442ea31cfb56b5cecc27bf00a403baaa57f858de55aabbb472d6d5fade23",
+    "host/tools/telemetry.py": "17c1823b96158bdae0a6acd1d89dae6f5a7d96f17340552552e4d9046d3710aa"
+  },
+  "git_blob_oids": {
+    "docs/runbooks/RB-Blender-workcell.md": "33121376cd9e5470515c8aabc83475b2a73c8e60",
+    "evidence/m5/process-aim-view-traces.zip": "c044e4bbc7643a96e78e4634e43e4b6083c0fec0",
+    "evidence/m5/process-aim-view.json": "b98fc4da41636ebbe65395c755e6b03e648719c5",
+    "firmware/core/app/car.c": "d09defb77c300178f1f23f5d3fd5b37eafa40351",
+    "firmware/core/app/car.h": "eab429bbe48213d24755a6964b6d58ce36f8a097",
+    "firmware/core/manip/Gripper.c": "7486654f988a51274632b687fb3ef8d78c877f4b",
+    "firmware/core/manip/Gripper.h": "bcac56b1f77d714f501024e33483354b6cd746d6",
+    "firmware/host/host_car.c": "e5302c2d2e7bea6174bf5253917963a576d7a4b8",
+    "host/sim/blender/process_batch.py": "0f36c8ea68cfbabc138b98f8c9beeefa7d7ecbdf",
+    "host/tools/telemetry.py": "a15a3f0ce20d081d7d848d15b7b989c8941eb17c"
+  },
+  "scope_git_blob_oids": {
+    "docs/runbooks/RB-Blender-workcell.md": "33121376cd9e5470515c8aabc83475b2a73c8e60",
+    "evidence/m5/process-aim-view-traces.zip": "c044e4bbc7643a96e78e4634e43e4b6083c0fec0",
+    "evidence/m5/process-aim-view.json": "b98fc4da41636ebbe65395c755e6b03e648719c5",
+    "firmware/core/app/car.c": "d09defb77c300178f1f23f5d3fd5b37eafa40351",
+    "firmware/core/app/car.h": "eab429bbe48213d24755a6964b6d58ce36f8a097",
+    "firmware/core/manip/Gripper.c": "7486654f988a51274632b687fb3ef8d78c877f4b",
+    "firmware/core/manip/Gripper.h": "bcac56b1f77d714f501024e33483354b6cd746d6",
+    "firmware/host/host_car.c": "e5302c2d2e7bea6174bf5253917963a576d7a4b8",
+    "host/sim/blender/process_batch.py": "0f36c8ea68cfbabc138b98f8c9beeefa7d7ecbdf",
+    "host/tools/telemetry.py": "a15a3f0ce20d081d7d848d15b7b989c8941eb17c"
+  },
+  "scope_fingerprints": {
+    "docs/runbooks/RB-Blender-workcell.md": "6cf3d84d310fbf3801f5364ce3a85895ddb029a38d95e7caa851b4e2f5a7397a",
+    "evidence/m5/process-aim-view-traces.zip": "cd179dab6309e842054a05fb1e5f1b72f1159c09ce2be6e399cfcbcaa915903a",
+    "evidence/m5/process-aim-view.json": "0d188e97caf479377d4be7689ade18da62bca7c12ffc4f67b5513d3386367b6d",
+    "firmware/core/app/car.c": "975a1af083fa2a272a61b2a766155ee5e09e74fd60f4c8573807b9f9611cac2d",
+    "firmware/core/app/car.h": "34377818dc52241d0946b607685b3ae254a95bef1c89cd82dd5ba8a5ae119583",
+    "firmware/core/manip/Gripper.c": "0ca5999a4d77ffed378e8e7c7f7be2d668d80e92ca4f3614153714c6582f7707",
+    "firmware/core/manip/Gripper.h": "688dc22b38fff6378c9c63e4079f69aec4b5bb8a3f239cac38c13b8966bf0a12",
+    "firmware/host/host_car.c": "7d567d36dbb7b8050de8c98b7d66a7d15c10285109b003132c54964c4ea9f0e4",
+    "host/sim/blender/process_batch.py": "881f442ea31cfb56b5cecc27bf00a403baaa57f858de55aabbb472d6d5fade23",
+    "host/tools/telemetry.py": "17c1823b96158bdae0a6acd1d89dae6f5a7d96f17340552552e4d9046d3710aa"
+  },
+  "report": {
+    "completed": [
+      "Controller validates intermediate lift-only camera alignment, raises to the calibrated travel height before a horizontal correction, then uses three fresh clamp-height frames for the original closure gate.",
+      "Four PROCESS runs passed the two starts by two task orders matrix, with 6 judged placements and 6 judged retrievals in each.",
+      "One combined Blender DRIVE and PROCESS run passed at zone 2 in 121.88 s, with no lane violation and valid parking.",
+      "Missing-block, repeated camera-frame and driving-blackout controls all stopped without a post-injection clamp. Nine telemetry records replay exactly."
+    ],
+    "remaining": [
+      "The combined zone 1 run at the current simulation profile completed the first batch and stopped at the second-batch black placement check. A 215 mm alternate view recognized that exact scene in a record-based sweep.",
+      "The full M5-2 round still needs RAW and BUFFER scene inputs, carrier geometry and the final four-case matrix with all intended subsystems enabled."
+    ],
+    "decisions": [
+      "Chose a 235 mm intermediate pickup height at ring 2 when the travel view does not confirm alignment. Ring 3 uses 185 mm. The pickup and proof-lift tolerances remain at 2.4 mm and 10 mm.",
+      "Host-only calibration values are trial settings. Firmware defaults do not enable the new views on the board."
+    ],
+    "risks": [
+      "Three broad host checks reproduce on unmodified baseline c202d15. Two OpenCV calibration calls reject float64 point arrays and the Plant float-repr digest is sensitive to Linux libm.",
+      "Rendered field pose changes may affect TopFace recognition at processing and raw sites. The frozen model was not retrained."
+    ],
+    "next_steps": [
+      "Validate the alternative 215 mm release verification while the RAW turntable gets persistent rendered bodies, a 260 mm intermediate pickup view, and independent contact and stop-window checks."
+    ],
+    "verification": [
+      {
+        "command": "process_batch with two start zones and two task codes (see report)",
+        "exit_code": 0,
+        "summary": "All four PROCESS rounds passed their independent judges with exact replay.",
+        "evidence": [
+          "evidence/m5/process-aim-view.json",
+          "evidence/m5/process-aim-view-traces.zip"
+        ]
+      },
+      {
+        "command": "process_batch --render-drive on two starts (see report)",
+        "exit_code": 1,
+        "summary": "Zone 2 complete, zone 1 stops in batch 2. Both exact runtime and telemetry replay recorded.",
+        "evidence": [
+          "evidence/m5/process-aim-view.json",
+          "evidence/m5/process-aim-view-traces.zip"
+        ]
+      },
+      {
+        "command": "process_batch --case missing-retrieval, --case repeated-aim and --case drive-blackout",
+        "exit_code": 0,
+        "summary": "Three safe-stop controls pass, all with exact replay.",
+        "evidence": [
+          "evidence/m5/process-aim-view.json",
+          "evidence/m5/process-aim-view-traces.zip"
+        ]
+      },
+      {
+        "command": "python -B tools/run.py test",
+        "exit_code": 1,
+        "summary": "257 firmware, 12 legacy, and 135 K230 passed. Host 169 of 172 passed; specific three failures reproduced at c202d15.",
+        "evidence": [
+          "evidence/m5/process-aim-view.json"
+        ]
+      },
+      {
+        "command": "python -B -m unittest host.tests.test_visual_pickup host.tests.test_visual_placement host.tests.test_workcell_integration host.tests.test_process_docks host.tests.test_time_budget_return",
+        "exit_code": 0,
+        "summary": "17 affected host regressions passed.",
+        "evidence": []
+      },
+      {
+        "command": "python3 -B tools/run.py build arm",
+        "exit_code": 0,
+        "summary": "Cortex-M4 binaries built and their file hashes independently verified.",
+        "evidence": [
+          "evidence/m5/process-aim-view.json"
+        ]
+      }
+    ]
+  }
+}

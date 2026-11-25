@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "project_id": "f9f5f3430f774db6835f4996693126e6",
+  "task": "m5-return-path",
+  "created_at": "2026-11-24T14:51:34+00:00",
+  "agent": "codex-m4",
+  "session": "20261124-m5-return-path",
+  "branch": "ops/m5-return-path",
+  "head": "e22532c76179104c642435e4f25fa5aa718e4a14",
+  "state": "ready",
+  "files": {
+    "evidence/m5/m5-return-path.json": "21905af3f1bcc2927829c7f768a726fbc4aa3a3c3fc2f7c37636164713a72e43",
+    "firmware/core/nav/Navigation.c": "41c0eaf8e3b34de035e5e309e4fa3b352303977c846a3ecf01e934c113e46785",
+    "firmware/core/nav/Navigation.h": "77d8efeb9323639beb86807dd0882f460330c7af150621091e0c7c6164c6a558",
+    "firmware/tests/c/return_host.c": "96881312596060ebcb6c309ba8bb38525e8f2c32cc6848ad9f2dab60e8ff872b",
+    "firmware/tests/test_return_path.py": "00eeebd2666d74e9bdc6df027593ecb38e1a5841b81b7200be35a0a3b48dd7c6"
+  },
+  "git_blob_oids": {
+    "evidence/m5/m5-return-path.json": "85b4db24982f760a3082de969ea0b89b8a3d3ef6",
+    "firmware/core/nav/Navigation.c": "c36d29c8a4b8ebccfe3a9b875b1639c01e57897d",
+    "firmware/core/nav/Navigation.h": "54dda8e274ff28cb526bc96951f37ed0523c403f",
+    "firmware/tests/c/return_host.c": "6bb2f1d2944acca12d05acfeb2d02aeffdcf3169",
+    "firmware/tests/test_return_path.py": "9cafdea5a0f9182d43ab818d202d9d76832f1ea5"
+  },
+  "scope_git_blob_oids": {
+    "evidence/m5/m5-return-path.json": "85b4db24982f760a3082de969ea0b89b8a3d3ef6",
+    "firmware/core/nav/Navigation.c": "c36d29c8a4b8ebccfe3a9b875b1639c01e57897d",
+    "firmware/core/nav/Navigation.h": "54dda8e274ff28cb526bc96951f37ed0523c403f",
+    "firmware/tests/c/return_host.c": "6bb2f1d2944acca12d05acfeb2d02aeffdcf3169",
+    "firmware/tests/test_return_path.py": "9cafdea5a0f9182d43ab818d202d9d76832f1ea5"
+  },
+  "scope_fingerprints": {
+    "evidence/m5/m5-return-path.json": "21905af3f1bcc2927829c7f768a726fbc4aa3a3c3fc2f7c37636164713a72e43",
+    "firmware/core/nav/Navigation.c": "41c0eaf8e3b34de035e5e309e4fa3b352303977c846a3ecf01e934c113e46785",
+    "firmware/core/nav/Navigation.h": "77d8efeb9323639beb86807dd0882f460330c7af150621091e0c7c6164c6a558",
+    "firmware/tests/c/return_host.c": "96881312596060ebcb6c309ba8bb38525e8f2c32cc6848ad9f2dab60e8ff872b",
+    "firmware/tests/test_return_path.py": "00eeebd2666d74e9bdc6df027593ecb38e1a5841b81b7200be35a0a3b48dd7c6"
+  },
+  "report": {
+    "completed": [
+      "Generated statically bounded follower segments from the exact completed outbound route and original park geometry.",
+      "Validated reverse traversal and matching headings across 42 dock/zone/obstacle combinations and one offset raw dock. Explicitly rejected unaudited fallback turns and other unsafe inputs.",
+      "Six ideal-follower return executions finished inside the original parking envelope with no violation."
+    ],
+    "remaining": [
+      "Bind the helper to the stopped-dock time-budget decision and active controller safety conditions.",
+      "Use the normal forward stage 7 when appropriate; a full retrace late in the round can take longer than the remaining budget."
+    ],
+    "decisions": [
+      "Preserve outbound translations and headings and invert only in-place turns that were audited for the exact outbound route.",
+      "Keep stage-sized follower legs, avoid dynamic allocation, estimate nominal motion plus explicit runtime allowances."
+    ],
+    "risks": [
+      "Requires uninterrupted traversed-route provenance, no unsafe carry or obstruction, and active pose/traction/lane guards. Nominal ETA is not a worst case including future holds."
+    ],
+    "next_steps": [
+      "Use static NavigationReturn in the Car_Step integration; call with the latest completed proven dock and selected start profile. Feed its ordered legs to Follow_Begin, retaining the existing lane and finish checks."
+    ],
+    "verification": [
+      {
+        "command": "python -B tools/run.py test --suite firmware --pattern test_return_path.py",
+        "exit_code": 0,
+        "summary": "4 tests cover 42 geometries, six follower returns, raw offset and 12 refusal cases.",
+        "evidence": [
+          "firmware/tests/test_return_path.py",
+          "evidence/m5/m5-return-path.json"
+        ]
+      },
+      {
+        "command": "python -B -m host.tools.lane_audit --check",
+        "exit_code": 0,
+        "summary": "12 lane edges and nine node turn clearances match within 0.5 mm.",
+        "evidence": [
+          "evidence/m5/m5-return-path.json"
+        ]
+      }
+    ]
+  }
+}

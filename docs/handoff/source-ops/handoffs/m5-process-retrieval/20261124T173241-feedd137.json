@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "project_id": "f9f5f3430f774db6835f4996693126e6",
+  "task": "m5-process-retrieval",
+  "created_at": "2026-11-24T17:32:41+00:00",
+  "agent": "codex",
+  "session": "codex-process-retrieval-20261125",
+  "branch": "ops/m5-process-retrieval",
+  "head": "3ce8a3ca2075d581f6e31ae97b2c49ea557a6984",
+  "state": "paused",
+  "files": {
+    "docs/runbooks/RB-Blender-workcell.md": "f364b716da4cdb4a14a8f2737fa50792d70a8614d4aa6318a1f2881b7090349b",
+    "evidence/m5/process-batch-traces.zip": "dd989a44a2702a09783b7664e72df255c51719470dff92d96897c171e5648d24",
+    "evidence/m5/process-batch.json": "e1269b8cc8e9dd61a4d44bf35389a490e30d0028cac1ba1ac65f33137c5dfd46",
+    "firmware/core/app/car.c": "b8a5149fee3f7f3875a7e1e0e9bd50aec7eaaa9602a95ffa73ad08e7d385a837",
+    "firmware/core/app/car.h": "036e567a45366cbefbd003ce787054f7f1f3378476600fe1e47fa52025e3885f",
+    "firmware/host/host_car.c": "d48e82eaf92c37ac9ead27493fee02954cf708b27e5d32cb7172c0e29bbf3f2f",
+    "host/sim/blender/process_batch.py": "6da1158a435eae2c0ee781a2da52d86709cd70c7403ffd51d44db4e7f5251ba8",
+    "host/sim/blender/process_closed_loop.py": "d288aef9e458b0e2888bf8899b50142a1fad0e0eaad50f4c64fd17cc187e4dda",
+    "host/sim/blender/render_drive.py": "d538465d802dbba97513c24cd8361494f7ebfba14d7f1e56af945b6a4f02d48e"
+  },
+  "git_blob_oids": {
+    "docs/runbooks/RB-Blender-workcell.md": "6b99686258b50c8ed154711f89f52be7994a6bf9",
+    "evidence/m5/process-batch-traces.zip": "208677ab5d6c61b6c85d796327c18f984ddc6599",
+    "evidence/m5/process-batch.json": "6c07d512c6f6e8f6f3fb5b36cc099333d0f1b9dd",
+    "firmware/core/app/car.c": "cd045d36e1f105b49c992521d89f49859ce132bc",
+    "firmware/core/app/car.h": "0836f9f10353bf841d0e472cf22df22bc884d6c7",
+    "firmware/host/host_car.c": "5b737e4ef7d09daa4c1382b5297a96680f106f1e",
+    "host/sim/blender/process_batch.py": "de3fd13b3984fdb6d35d8eab17a96352a9b6d7f7",
+    "host/sim/blender/process_closed_loop.py": "df7ed6513fe45fb034324ff10513e4c1e4053322",
+    "host/sim/blender/render_drive.py": "d5840c08e230fa8e54b558977629d895a49d0014"
+  },
+  "scope_git_blob_oids": {
+    "docs/runbooks/RB-Blender-workcell.md": "6b99686258b50c8ed154711f89f52be7994a6bf9",
+    "evidence/m5/process-batch-traces.zip": "208677ab5d6c61b6c85d796327c18f984ddc6599",
+    "evidence/m5/process-batch.json": "6c07d512c6f6e8f6f3fb5b36cc099333d0f1b9dd",
+    "firmware/core/app/car.c": "cd045d36e1f105b49c992521d89f49859ce132bc",
+    "firmware/core/app/car.h": "0836f9f10353bf841d0e472cf22df22bc884d6c7",
+    "firmware/host/host_car.c": "5b737e4ef7d09daa4c1382b5297a96680f106f1e",
+    "host/sim/blender/process_batch.py": "de3fd13b3984fdb6d35d8eab17a96352a9b6d7f7",
+    "host/sim/blender/process_closed_loop.py": "df7ed6513fe45fb034324ff10513e4c1e4053322",
+    "host/sim/blender/render_drive.py": "d5840c08e230fa8e54b558977629d895a49d0014"
+  },
+  "scope_fingerprints": {
+    "docs/runbooks/RB-Blender-workcell.md": "f364b716da4cdb4a14a8f2737fa50792d70a8614d4aa6318a1f2881b7090349b",
+    "evidence/m5/process-batch-traces.zip": "dd989a44a2702a09783b7664e72df255c51719470dff92d96897c171e5648d24",
+    "evidence/m5/process-batch.json": "e1269b8cc8e9dd61a4d44bf35389a490e30d0028cac1ba1ac65f33137c5dfd46",
+    "firmware/core/app/car.c": "b8a5149fee3f7f3875a7e1e0e9bd50aec7eaaa9602a95ffa73ad08e7d385a837",
+    "firmware/core/app/car.h": "036e567a45366cbefbd003ce787054f7f1f3378476600fe1e47fa52025e3885f",
+    "firmware/host/host_car.c": "d48e82eaf92c37ac9ead27493fee02954cf708b27e5d32cb7172c0e29bbf3f2f",
+    "host/sim/blender/process_batch.py": "6da1158a435eae2c0ee781a2da52d86709cd70c7403ffd51d44db4e7f5251ba8",
+    "host/sim/blender/process_closed_loop.py": "d288aef9e458b0e2888bf8899b50142a1fad0e0eaad50f4c64fd17cc187e4dda",
+    "host/sim/blender/render_drive.py": "d538465d802dbba97513c24cd8361494f7ebfba14d7f1e56af945b6a4f02d48e"
+  },
+  "report": {
+    "completed": [
+      "Car_Step uses rendered and serialized Color observations to target a processing-slot pickup. After a separate high and close view it performs the existing jaw/contact/trial-lift sequence, with bounded optional reaim.",
+      "The Blender camera now renders multiple independent copies of the original CAD, preserving other slots and colours when each block is placed or retrieved. The independent jaw-contact judge accepts retrieval before the simulated item is removed.",
+      "At zone 2 with task 152+312+215+123, both visits place all 6 blocks and the first visit retrieves all 3. In the missing group, the second and third blocks remain visible and the target is never clamped."
+    ],
+    "remaining": [
+      "Zone 2 nominal stops at the first yellow pickup of the second visit and zone 1 on its first black post-placement check. Darker simulations also stop normally without claiming success.",
+      "Complete all PROCESS pickups for both task orders and starts before composing the rendered RAW/BUFFER/drive stages under M5-2. Actual camera and tool tolerances, height and exposure remain subject to hardware calibration."
+    ],
+    "decisions": [
+      "Trial height 153 mm at pickup, 235 mm at placement inspection, nominal 100 mm lens-to-jaw offset. The slot-1 dock shift shortens the arm extension to keep the close view in frame.",
+      "Physical tolerances remain opt-in. A bounded retrieval selector may consider projection error in addition to the drop confirmation tolerance, without bypassing the colour/slot and closed-jaw gates."
+    ],
+    "risks": [
+      "Same colour appearance and model geometry acceptance change with distance, adjacent materials and lighting. Model and physical receipt are separate checks."
+    ],
+    "next_steps": [
+      "Read the successful contact and both failed stage captures. Test a bounded second camera viewpoint after the first view fails, specifically for over-capacity or uncertain material while keeping the arm clear and all color/slot and closing gates in place."
+    ],
+    "verification": [
+      {
+        "command": "python -B -m host.sim.blender.process_batch --zone 2 --case missing-retrieval (see runbook)",
+        "exit_code": 0,
+        "summary": "3 verified prior placements; absent target did not yield a clamp command, exact 5339-step replay.",
+        "evidence": [
+          "evidence/m5/process-batch.json",
+          "evidence/m5/process-batch-traces.zip"
+        ]
+      },
+      {
+        "command": "python -B -m host.sim.blender.process_batch --zone 2 and --zone 1 --task 521+231+125+312 (see runbook)",
+        "exit_code": 1,
+        "summary": "Nominal cases are incomplete. Zone 2 verified all six placements and three retrievals before the next target timed out; zone 1 stopped at first black placement proof. Both replay byte-exactly.",
+        "evidence": [
+          "evidence/m5/process-batch.json",
+          "evidence/m5/process-batch-traces.zip"
+        ]
+      },
+      {
+        "command": "python -B -m unittest host.tests.test_visual_pickup host.tests.test_visual_placement host.tests.test_workcell_integration host.tests.test_process_docks",
+        "exit_code": 0,
+        "summary": "14 host regression tests passed. Previous complete host workcell traces keep their hashes.",
+        "evidence": []
+      },
+      {
+        "command": "python3 -B tools/run.py build arm",
+        "exit_code": 0,
+        "summary": "ELF, HEX and BIN built and checksum-verified on Cortex-M4. No board flashed.",
+        "evidence": [
+          "evidence/m5/process-batch.json"
+        ]
+      }
+    ]
+  }
+}

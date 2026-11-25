@@ -1,0 +1,155 @@
+{
+  "release": "R2",
+  "device": "STM32F407ZGT6",
+  "input_archive_sha256": "b6d8dbe34058460b50a6f3dea9d513a43b7872428f346a5d8ea3bb9c4d9b2bbb",
+  "canmv_base": "6066759eaaf4182d925e3fb02723bb7cec1e264f",
+  "protocol_base": "2a079f00bb2d58ab5212493181910123385dca2e",
+  "build": {
+    "status": "PASS",
+    "profile": "Release",
+    "compiler": "arm-none-eabi-gcc 13.2.1",
+    "cmake": "3.28.3",
+    "ninja": "1.11.1",
+    "elf_machine": "ARM",
+    "elf_entry": "0x0800c381",
+    "flash_used_bytes": 68856,
+    "ram_used_bytes": 31088,
+    "hardware_callbacks_linked": [
+      "OS_VisionCallback",
+      "OS_NavigationCallback",
+      "OS_MotorCallback",
+      "HAL_UARTEx_RxEventCallback",
+      "HAL_UART_RxCpltCallback",
+      "HAL_UART_ErrorCallback",
+      "Mission_Tick",
+      "Gripper_Tick"
+    ],
+    "legacy_motor_output": false
+  },
+  "host_board_pair": {
+    "tests": 5,
+    "status": "PASS",
+    "coverage": [
+      "PING and correlated PONG",
+      "MODE and correlated ACK",
+      "QR and command identity",
+      "wrong targets and stations",
+      "fragmentation",
+      "replay",
+      "simulated data",
+      "expiry and link loss"
+    ]
+  },
+  "host_motor_uart": {
+    "status": "PASS",
+    "coverage": [
+      "DMA buffer lifetime",
+      "per-bus independence",
+      "HAL_BUSY retry order",
+      "input saturation and rejection",
+      "IRQ dispatch"
+    ]
+  },
+  "canmv_preserved_regression_tests": {
+    "commands": [
+      "tests.test_protocol",
+      "tests.test_material_protocol",
+      "tests.test_runtime_wire",
+      "tests.test_vision"
+    ],
+    "tests": 50,
+    "status": "PASS"
+  },
+  "keil_manifest_file_paths": {
+    "status": "VERIFIED",
+    "count": 55
+  },
+  "device_io_from_input": {
+    "uart": "USART3",
+    "tx": "PB10",
+    "rx": "PB11",
+    "baud": 115200,
+    "format": "8N1"
+  },
+  "binaries": {
+    "Transport_car.elf": {
+      "bytes": 425080,
+      "sha256": "b78a9dbddc22bde1466bff8a80dd51acb937cfe6d7c5ffb2aa370b536349c0cc"
+    },
+    "Transport_car.hex": {
+      "bytes": 193607,
+      "sha256": "4ba252dd9785ac4d0fc45feba19afc97b57c6ab3d9c85816cf9cf95bd0c785d2"
+    },
+    "Transport_car.bin": {
+      "bytes": 68856,
+      "sha256": "3521c3aa60c756552af28d1f76b546ac4c7189b5a03a643aa8b9d4c5ffd18891"
+    }
+  },
+  "physical_verification": {
+    "board_run": "PENDING",
+    "canmv_pins": "REQUIRE_BOARD_ROUTING",
+    "vehicle_navigation_and_grasp": "REQUIRE_LOCAL_CONTROLLERS_SENSORS_AND_CALIBRATION",
+    "radar_peer": "REQUIRE_HEADER_OR_CAPTURE",
+    "default_board_binding": "DIAGNOSTIC_ONLY"
+  },
+  "radar_source": {
+    "archive": "rador.zip",
+    "sha256": "2cca6691bb6690d22e6894c07335ac8b4a9263f0ef06535dd57e57291eba5293",
+    "adapted": [
+      "fzq/path_plan.c",
+      "fzq/radar_startup.c",
+      "fzq/radar_v6.c"
+    ],
+    "peer_header_constants": "NOT_SUPPLIED",
+    "target_candidate": {
+      "uart": "USART6",
+      "tx": "PC6",
+      "rx": "PC7",
+      "baud": 115200,
+      "format": "8N1"
+    }
+  },
+  "model_source": {
+    "reference_commit": "8cf978d7c82f1431ed2fdb9e9ef0fc9f042b070c",
+    "gripper_dimensions_sha256": "522e8ae457fd019d0a33c069624658074258cfe3d720876b876ff1af7d983d93",
+    "vehicle_dimensions_sha256": "66c011db08e02d8933986b3d004d1bae22f43499d60a93af97a9f696e7179620",
+    "references": [
+      "research/car_sim/workcell/grasp_trial.py",
+      "research/car_sim/workcell/carrier_kinematics.py",
+      "research/car_sim/workcell/flat_placement_trial.py",
+      "research/car_sim/workcell/stack_trial.py"
+    ]
+  },
+  "host_model_mission": {
+    "tests": 3,
+    "fault_scenarios": 11,
+    "status": "PASS",
+    "scope": "CPU model feedback and injected observations through the actual CanMV UART service and C mission",
+    "faults": [
+      "wrong target",
+      "simulated observation",
+      "stalled base",
+      "stale projection",
+      "alignment failure",
+      "stale actuator feedback",
+      "active limit",
+      "empty clamp",
+      "trial-lift slip",
+      "unconfirmed placement",
+      "external link loss"
+    ],
+    "stages": 8,
+    "waypoints": 28,
+    "tested_moves": {
+      "picks": 24,
+      "confirmed_releases": 24
+    },
+    "layers": [
+      2,
+      2,
+      2
+    ],
+    "returned_to_start": true,
+    "virtual_duration_ms": 35925
+  }
+}

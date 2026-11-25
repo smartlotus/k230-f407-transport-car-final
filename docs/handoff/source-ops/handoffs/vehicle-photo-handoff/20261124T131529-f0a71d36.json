@@ -1,0 +1,134 @@
+{
+  "schema_version": 1,
+  "project_id": "f9f5f3430f774db6835f4996693126e6",
+  "task": "vehicle-photo-handoff",
+  "created_at": "2026-11-24T13:15:29+00:00",
+  "agent": "codex",
+  "session": "codex-vehicle-photos-20261124",
+  "branch": "ops/vehicle-photo-handoff",
+  "head": "e9efd3bb292290d965e814012be9cbac52fe0653",
+  "state": "ready",
+  "files": {
+    "IMPORT_MANIFEST.json": "c25ad0d55820231dde9aecd4c353a96131246c9085dc0a84b6c940df59b36fbb",
+    "docs/hardware/FACTS.md": "54ebd0fff45ec305e61449cf2c8f3235f07a32d4f93ced9ee36dd681331ab717",
+    "docs/hardware/photos/IMG_20261118_210201.jpg": "fc38c4a7dcbc671503390025b7ae308dafb352456ee1344e2182f1e7bd155aaf",
+    "docs/hardware/photos/IMG_20261118_210205.jpg": "c3074efd74b9c22731bd7d690da49ff13401ca22df091bbf8cd85b1d203b7a99",
+    "docs/hardware/photos/IMG_20261118_210209.jpg": "624d41bd6d3a8e62647576ff6f09236e070f52792196537adc1ccd7057b5f8c6",
+    "docs/hardware/photos/IMG_20261118_210212.jpg": "cb1284db7eda21a70653fa4c5f802588b792e31daddcf86c73f0b60dac53e0e3",
+    "docs/hardware/photos/IMG_20261118_210217.jpg": "ef95123f34784b1625a48d308c0adada2a950d7f74f2da0fc8a6af92c69dcdb4",
+    "docs/hardware/photos/IMG_20261118_210220.jpg": "98bb509b3ef0eda84282c0448062eaa19bef108f6d8b90b1496b2abdf4b2e654",
+    "docs/hardware/photos/IMG_20261118_210223.jpg": "3218e89c5a65679a2c0676d42325a094af5236d28b06783b279e74ed2f74e07e",
+    "docs/hardware/photos/IMG_20261118_210234.jpg": "24487eb9554cc8f0889ec7176519931202ff60d24b33ea65b0b222ea6267db64",
+    "docs/hardware/photos/IMG_20261118_210238.jpg": "b051a4977754986643ca0b6ddfe8c992d828923380fc20a7ec33e3daea4c8478",
+    "docs/hardware/photos/IMG_20261118_210241.jpg": "ecc1e105ac4cdfbdc920334735715a1e686847a0772ac2e45e22e93fb458bebb",
+    "docs/hardware/photos/IMG_20261118_210246.jpg": "f1becb3995f0c408f9b2a6c77a48a4fb8d3a264aaaec6612f6ae0ae16d10f31a",
+    "docs/hardware/photos/IMG_20261118_210250.jpg": "b64203b056d250f0bab8e1ee37dd5151e8466f6415eb50d5c5008fc2618774bb",
+    "docs/hardware/photos/IMG_20261118_210257.jpg": "64ea14887c215be620ead67609f63b726551c28f535951a96ce1f1be07e9ee94",
+    "docs/hardware/photos/IMG_20261118_210357.jpg": "216122e1c3dd5586d595ddf3e6b6804e5bf69d16b4e101d709a31ba5b000135e",
+    "tools/import_legacy.py": "4d554c1da1b2787722b014045fb049ab406a605e3bbfd557cc38274f0f5a0bf1"
+  },
+  "git_blob_oids": {
+    "IMPORT_MANIFEST.json": "0d5f80bbf303fb9cd0b975ac99de83f3b94daab3",
+    "docs/hardware/FACTS.md": "70578cbb62d20cb58f6cd885a8f6e965a57c04c2",
+    "docs/hardware/photos/IMG_20261118_210201.jpg": "5f7120bfe8b4167c9ffc4b1d7f1493d578ca385d",
+    "docs/hardware/photos/IMG_20261118_210205.jpg": "9e39c84b70c0a4f038aef4a8764cc9c9cb877263",
+    "docs/hardware/photos/IMG_20261118_210209.jpg": "f39f6b937293d57df63b8d3dc4ababc2465a00d1",
+    "docs/hardware/photos/IMG_20261118_210212.jpg": "745416b1fd15e3e757697173e4a0befdfba49008",
+    "docs/hardware/photos/IMG_20261118_210217.jpg": "619e643b2b748344108d2355707e98b34478dbb3",
+    "docs/hardware/photos/IMG_20261118_210220.jpg": "2ffe774965275e1c21063868e53a762a4998d22b",
+    "docs/hardware/photos/IMG_20261118_210223.jpg": "93f9d02094035d950a0c3ff1a8e0cc92a786e718",
+    "docs/hardware/photos/IMG_20261118_210234.jpg": "9f014fb677333833213a8087078cdbc770445ddc",
+    "docs/hardware/photos/IMG_20261118_210238.jpg": "190536e7cd4f7eb39f5495deaad702394d7464f1",
+    "docs/hardware/photos/IMG_20261118_210241.jpg": "89e9bc4a5b7b2f644c07da6db3ad330a9fab2b5d",
+    "docs/hardware/photos/IMG_20261118_210246.jpg": "fac87c0f3fa8d337b0afaaf5efd39ffed0a8ead3",
+    "docs/hardware/photos/IMG_20261118_210250.jpg": "952228d712e41735af5a26f323339cf7b9e78440",
+    "docs/hardware/photos/IMG_20261118_210257.jpg": "a2ba2170e7013bfcea746fd2cc3edb341244c40b",
+    "docs/hardware/photos/IMG_20261118_210357.jpg": "ce39ae29c2f3dbaa2aeb504e91bc8569556c30be",
+    "tools/import_legacy.py": "cdcbb5a8ae571e1f7eefc4c37ecee416ce3d940b"
+  },
+  "scope_git_blob_oids": {
+    "IMPORT_MANIFEST.json": "0d5f80bbf303fb9cd0b975ac99de83f3b94daab3",
+    "docs/hardware/FACTS.md": "70578cbb62d20cb58f6cd885a8f6e965a57c04c2",
+    "docs/hardware/photos/IMG_20261118_210201.jpg": "5f7120bfe8b4167c9ffc4b1d7f1493d578ca385d",
+    "docs/hardware/photos/IMG_20261118_210205.jpg": "9e39c84b70c0a4f038aef4a8764cc9c9cb877263",
+    "docs/hardware/photos/IMG_20261118_210209.jpg": "f39f6b937293d57df63b8d3dc4ababc2465a00d1",
+    "docs/hardware/photos/IMG_20261118_210212.jpg": "745416b1fd15e3e757697173e4a0befdfba49008",
+    "docs/hardware/photos/IMG_20261118_210217.jpg": "619e643b2b748344108d2355707e98b34478dbb3",
+    "docs/hardware/photos/IMG_20261118_210220.jpg": "2ffe774965275e1c21063868e53a762a4998d22b",
+    "docs/hardware/photos/IMG_20261118_210223.jpg": "93f9d02094035d950a0c3ff1a8e0cc92a786e718",
+    "docs/hardware/photos/IMG_20261118_210234.jpg": "9f014fb677333833213a8087078cdbc770445ddc",
+    "docs/hardware/photos/IMG_20261118_210238.jpg": "190536e7cd4f7eb39f5495deaad702394d7464f1",
+    "docs/hardware/photos/IMG_20261118_210241.jpg": "89e9bc4a5b7b2f644c07da6db3ad330a9fab2b5d",
+    "docs/hardware/photos/IMG_20261118_210246.jpg": "fac87c0f3fa8d337b0afaaf5efd39ffed0a8ead3",
+    "docs/hardware/photos/IMG_20261118_210250.jpg": "952228d712e41735af5a26f323339cf7b9e78440",
+    "docs/hardware/photos/IMG_20261118_210257.jpg": "a2ba2170e7013bfcea746fd2cc3edb341244c40b",
+    "docs/hardware/photos/IMG_20261118_210357.jpg": "ce39ae29c2f3dbaa2aeb504e91bc8569556c30be",
+    "tools/import_legacy.py": "cdcbb5a8ae571e1f7eefc4c37ecee416ce3d940b"
+  },
+  "scope_fingerprints": {
+    "IMPORT_MANIFEST.json": "c25ad0d55820231dde9aecd4c353a96131246c9085dc0a84b6c940df59b36fbb",
+    "docs/hardware/FACTS.md": "54ebd0fff45ec305e61449cf2c8f3235f07a32d4f93ced9ee36dd681331ab717",
+    "docs/hardware/photos/IMG_20261118_210201.jpg": "fc38c4a7dcbc671503390025b7ae308dafb352456ee1344e2182f1e7bd155aaf",
+    "docs/hardware/photos/IMG_20261118_210205.jpg": "c3074efd74b9c22731bd7d690da49ff13401ca22df091bbf8cd85b1d203b7a99",
+    "docs/hardware/photos/IMG_20261118_210209.jpg": "624d41bd6d3a8e62647576ff6f09236e070f52792196537adc1ccd7057b5f8c6",
+    "docs/hardware/photos/IMG_20261118_210212.jpg": "cb1284db7eda21a70653fa4c5f802588b792e31daddcf86c73f0b60dac53e0e3",
+    "docs/hardware/photos/IMG_20261118_210217.jpg": "ef95123f34784b1625a48d308c0adada2a950d7f74f2da0fc8a6af92c69dcdb4",
+    "docs/hardware/photos/IMG_20261118_210220.jpg": "98bb509b3ef0eda84282c0448062eaa19bef108f6d8b90b1496b2abdf4b2e654",
+    "docs/hardware/photos/IMG_20261118_210223.jpg": "3218e89c5a65679a2c0676d42325a094af5236d28b06783b279e74ed2f74e07e",
+    "docs/hardware/photos/IMG_20261118_210234.jpg": "24487eb9554cc8f0889ec7176519931202ff60d24b33ea65b0b222ea6267db64",
+    "docs/hardware/photos/IMG_20261118_210238.jpg": "b051a4977754986643ca0b6ddfe8c992d828923380fc20a7ec33e3daea4c8478",
+    "docs/hardware/photos/IMG_20261118_210241.jpg": "ecc1e105ac4cdfbdc920334735715a1e686847a0772ac2e45e22e93fb458bebb",
+    "docs/hardware/photos/IMG_20261118_210246.jpg": "f1becb3995f0c408f9b2a6c77a48a4fb8d3a264aaaec6612f6ae0ae16d10f31a",
+    "docs/hardware/photos/IMG_20261118_210250.jpg": "b64203b056d250f0bab8e1ee37dd5151e8466f6415eb50d5c5008fc2618774bb",
+    "docs/hardware/photos/IMG_20261118_210257.jpg": "64ea14887c215be620ead67609f63b726551c28f535951a96ce1f1be07e9ee94",
+    "docs/hardware/photos/IMG_20261118_210357.jpg": "216122e1c3dd5586d595ddf3e6b6804e5bf69d16b4e101d709a31ba5b000135e",
+    "tools/import_legacy.py": "4d554c1da1b2787722b014045fb049ab406a605e3bbfd557cc38274f0f5a0bf1"
+  },
+  "report": {
+    "completed": [
+      "Restored 14 original vehicle photos already archived in the old repository, totalling 34,934,966 bytes.",
+      "Documented 100 mm below the lens and approximate optical centring during the pickup, including that the target stays near the image centre through vertical travel.",
+      "Linked the existing chassis and complete-round Blender projects from the hardware facts."
+    ],
+    "remaining": [
+      "Measure residual camera-to-jaw horizontal offset, carrier slot heights and station planes for hardware manipulation."
+    ],
+    "decisions": [
+      "Recorded approximate in-frame alignment as the user's observation. Treat the image centre as the nominal M5-1 target and calibrate residuals before using it for release decisions.",
+      "The existing gripper-height configuration checkpoint is the base of this handoff branch."
+    ],
+    "risks": [
+      "The archived 3D files have the R2 nominal geometry. Use the user's updated vertical offset when integrating the workcell controller."
+    ],
+    "next_steps": [
+      "Review the handoff branch and use the original photos, model and fact table for M5-1 implementation."
+    ],
+    "verification": [
+      {
+        "command": "Compare Git archive blobs, the original handoff SHA-256 manifest, the local delivery files, and importer target mappings",
+        "exit_code": 0,
+        "summary": "All 14 original JPEGs match exactly, total 34,934,966 bytes.",
+        "evidence": [
+          "IMPORT_MANIFEST.json",
+          "tools/import_legacy.py"
+        ]
+      },
+      {
+        "command": "python -B tools/import_legacy.py --verify",
+        "exit_code": 0,
+        "summary": "1575 frozen files match, with no errors. Both 3D model hashes also match.",
+        "evidence": [
+          "IMPORT_MANIFEST.json"
+        ]
+      },
+      {
+        "command": "Check hardware facts relative links and git diff --check",
+        "exit_code": 0,
+        "summary": "Photo, drawing and 3D links resolve and the diff has no whitespace errors.",
+        "evidence": [
+          "docs/hardware/FACTS.md"
+        ]
+      }
+    ]
+  }
+}

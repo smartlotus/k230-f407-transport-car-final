@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "project_id": "f9f5f3430f774db6835f4996693126e6",
+  "id": "m1-7c",
+  "title": "容差模式下截断结尾按帧前缀判断",
+  "paths": [
+    "host/tools",
+    "firmware/tests",
+    "host/tests",
+    "docs/contracts",
+    "evidence/m1/m1-7c.json"
+  ],
+  "lane": "serial",
+  "resources": [],
+  "depends": [
+    "m1-7b"
+  ],
+  "acceptance": [
+    "容差模式截断结尾按帧比较前缀；_tolerant_step 内容分歧优先于帧数；精确模式不变；macOS firmware+host、Linux firmware 全过；证据写 evidence/m1/m1-7c.json"
+  ],
+  "branch": "ops/m1-7c",
+  "state": "integrated",
+  "claimed": false,
+  "agent": "devin",
+  "session": "s-m1-7c-1",
+  "revision": 5,
+  "handoff": ".ops/handoffs/m1-7c/20261123T210335-0c606d43.json",
+  "updated_at": "2026-11-23T21:03:39+00:00",
+  "integrated_commit": "37592490325feeeeb6bc42372472474a2b7183e6",
+  "source_commit": "00ef83ba38d22e3fa119a20e7d05661ff8eb0d1d",
+  "integration_evidence": "evidence/m1/m1-7c.json"
+}

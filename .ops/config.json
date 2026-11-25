@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "project_id": "b36741e5603d4467a810f92a3a434ad8",
+  "coordinator": "coordinator",
+  "main_branch": "main",
+  "sync": {
+    "auto": true,
+    "authorization": "用户于 2026-11-25 要求建立独立的私有完整仓库作为唯一后续开发入口。2026-10-09 项目偏好授权私有仓库检查点备份。",
+    "remote": "origin",
+    "create_private": true,
+    "repo": "smartlotus/k230-f407-transport-car-final"
+  }
+}

@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "project_id": "f9f5f3430f774db6835f4996693126e6",
+  "task": "m5-1a-visual-pickup",
+  "created_at": "2026-11-24T14:11:47+00:00",
+  "agent": "codex",
+  "session": "codex-visual-pickup-20261124",
+  "branch": "ops/m5-1a-visual-pickup",
+  "head": "aa4215ecb305366f8dbf300d6cebbe7886dcbd32",
+  "state": "ready",
+  "files": {
+    "docs/handoff/briefs/m5-1a.md": "c536ca3b5507d61b46623a1dd94e6add4b689da6a85de85bc00fa769fd227dc5",
+    "evidence/m5/m5-1a.json": "96a72ba68119e4016488f96f8b1af24ce4c72466b5bd4ff50d4d1c70434ba0e5",
+    "firmware/core/app/car.c": "b466d27cfd812bc1264be66924629ea6849ac1685f04624a29850777e6b5f0b8",
+    "firmware/core/app/car.h": "3bb274d691238dbbb6319de52f3da7ac19616fd100cfb9832e324b62ed1a2b9f",
+    "firmware/core/manip/Gripper.c": "0a7d27d60f3b699e3c0bd8fb87abd33cd597bf586a159c4dab38e1d4a80bf594",
+    "firmware/core/manip/Gripper.h": "8274f293f5bee5701b49a395f9034aa5a2cee3940a8fe5bbc0038c81faeb3de5",
+    "firmware/core/mission/TransportMission.c": "2f94322e245ecd17ed1d610ce850aa601a5ebc4aba64e714389474e29757082f",
+    "firmware/host/host_car.c": "615ed19de7f8d6a7876fec26c396f622de205eac3ed3428a8d203d0e74da7346",
+    "host/tests/test_visual_pickup.py": "5391cdd2b6394bb9d79400a57fe7c23df48883e5a54c8334327b802fae3ba431"
+  },
+  "git_blob_oids": {
+    "docs/handoff/briefs/m5-1a.md": "cbb6aac71119737299549ca85b3486facb2ed67e",
+    "evidence/m5/m5-1a.json": "545604efe7afde2cc19ab760bbab6ad40e91487d",
+    "firmware/core/app/car.c": "bb460746e1421eca99c4c10932c879a2396741c9",
+    "firmware/core/app/car.h": "f19caa681c58077f65d9b58f644d8297ea931f4a",
+    "firmware/core/manip/Gripper.c": "b3d6624a0c0a8c731852bc01db62c9f043098e3b",
+    "firmware/core/manip/Gripper.h": "58bb0dd93bffb63ea1a0f153f64cdfafca48c3d3",
+    "firmware/core/mission/TransportMission.c": "42fe25a0555772bea3e36608871b4c1d598556e7",
+    "firmware/host/host_car.c": "7b8dbda1a61e277fbc361609e03b93272899a4ef",
+    "host/tests/test_visual_pickup.py": "9b9dbf77352918eec26f48f6b3fc5376767c48b2"
+  },
+  "scope_git_blob_oids": {
+    "docs/handoff/briefs/m5-1a.md": "cbb6aac71119737299549ca85b3486facb2ed67e",
+    "evidence/m5/m5-1a.json": "545604efe7afde2cc19ab760bbab6ad40e91487d",
+    "firmware/core/app/car.c": "bb460746e1421eca99c4c10932c879a2396741c9",
+    "firmware/core/app/car.h": "f19caa681c58077f65d9b58f644d8297ea931f4a",
+    "firmware/core/manip/Gripper.c": "b3d6624a0c0a8c731852bc01db62c9f043098e3b",
+    "firmware/core/manip/Gripper.h": "58bb0dd93bffb63ea1a0f153f64cdfafca48c3d3",
+    "firmware/core/mission/TransportMission.c": "42fe25a0555772bea3e36608871b4c1d598556e7",
+    "firmware/core/mission/TransportMission.h": "bcb9af8cc831526addaea800673113640a1b02b2",
+    "firmware/host/host_car.c": "7b8dbda1a61e277fbc361609e03b93272899a4ef",
+    "host/sim/kin/rig.py": "9186796aaa9052b559cb8b557fd699edc2f20890",
+    "host/tests/test_visual_pickup.py": "9b9dbf77352918eec26f48f6b3fc5376767c48b2"
+  },
+  "scope_fingerprints": {
+    "docs/handoff/briefs/m5-1a.md": "c536ca3b5507d61b46623a1dd94e6add4b689da6a85de85bc00fa769fd227dc5",
+    "evidence/m5/m5-1a.json": "96a72ba68119e4016488f96f8b1af24ce4c72466b5bd4ff50d4d1c70434ba0e5",
+    "firmware/core/app/car.c": "b466d27cfd812bc1264be66924629ea6849ac1685f04624a29850777e6b5f0b8",
+    "firmware/core/app/car.h": "3bb274d691238dbbb6319de52f3da7ac19616fd100cfb9832e324b62ed1a2b9f",
+    "firmware/core/manip/Gripper.c": "0a7d27d60f3b699e3c0bd8fb87abd33cd597bf586a159c4dab38e1d4a80bf594",
+    "firmware/core/manip/Gripper.h": "8274f293f5bee5701b49a395f9034aa5a2cee3940a8fe5bbc0038c81faeb3de5",
+    "firmware/core/mission/TransportMission.c": "2f94322e245ecd17ed1d610ce850aa601a5ebc4aba64e714389474e29757082f",
+    "firmware/core/mission/TransportMission.h": "1f52b17395ce19e315dc1bd5411431edb56eabaa240cae44f8bfe7ff5c8d6a27",
+    "firmware/host/host_car.c": "615ed19de7f8d6a7876fec26c396f622de205eac3ed3428a8d203d0e74da7346",
+    "host/sim/kin/rig.py": "6ca6d06b8de3681e074546abb44abf19b606b00f87e632a22f3736c5ed7a22df",
+    "host/tests/test_visual_pickup.py": "5391cdd2b6394bb9d79400a57fe7c23df48883e5a54c8334327b802fae3ba431"
+  },
+  "report": {
+    "completed": [
+      "Closed raw-station pickup through the real v2 V-frame path, Aligner_Step, and Gripper state machine.",
+      "Demonstrated re-aim with a new command, three independently numbered post-settle frames at both descent and clamp, and proof before intake scoring.",
+      "Ran six negative cases and two host rounds with all six raw pickups per round under visual gates."
+    ],
+    "remaining": [
+      "Run real Blender workcell pixels and joint M4-4 adapter inputs. Extend geometry and independent placement and load evidence. Remaining physical measurements, micro-shifts, return strategy and M5-2 results are pending."
+    ],
+    "decisions": [
+      "Raw pickup geometry is opt-in. The bench plane and frame drain are explicit assumptions. Preserved existing fixture paths at other stations and existing telemetry layout."
+    ],
+    "risks": [
+      "The host projection generates pixels, and arm and contact feedback use the workcell fixture. Plate heights and pipeline delay require measurement for board use."
+    ],
+    "next_steps": [
+      "Use the frozen TopFace ONNX and original material geometry to validate this same feedback chain from rendered workcell images."
+    ],
+    "verification": [
+      {
+        "command": "python -B tools/run.py build host",
+        "exit_code": 0,
+        "summary": "Built host C library and SIL executable.",
+        "evidence": []
+      },
+      {
+        "command": "python -B tools/run.py test --suite host --pattern test_visual_pickup.py",
+        "exit_code": 0,
+        "summary": "5 tests covering six negative cases, two full-round fixture runs and exact replay.",
+        "evidence": [
+          "evidence/m5/m5-1a.json",
+          "host/tests/test_visual_pickup.py"
+        ]
+      },
+      {
+        "command": "Run two host rounds with recording and host.tools.replay.replay",
+        "exit_code": 0,
+        "summary": "Both complete 12/12 and replay 8237 and 7778 steps with no divergence.",
+        "evidence": [
+          "evidence/m5/m5-1a.json"
+        ]
+      }
+    ]
+  }
+}

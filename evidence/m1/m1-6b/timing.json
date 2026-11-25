@@ -1,0 +1,461 @@
+{
+ "expected": {
+  "elapsed_ms": {
+   "1": 125420,
+   "2": 106830,
+   "3": 89800,
+   "4": 76230,
+   "5": 72740,
+   "6": 60620
+  },
+  "follow": {
+   "1": {
+    "MOVE": 71820,
+    "TURN": 43320
+   },
+   "2": {
+    "MOVE": 53250,
+    "TURN": 43320
+   },
+   "3": {
+    "MOVE": 48060,
+    "TURN": 31270
+   },
+   "4": {
+    "MOVE": 40130,
+    "TURN": 25110
+   },
+   "5": {
+    "MOVE": 36410,
+    "TURN": 25110
+   },
+   "6": {
+    "MOVE": 28640,
+    "TURN": 20040
+   }
+  }
+ },
+ "note": "m1-6b B timing budget: 6 speed groups x nominal/slow actuator (zone1 grids[3]); slow=plant.command_delay_ms=40,plant.rpm_slew_per_s=1000. zone_edge_ticks reported separately from lane violation; error_max_* accumulate from round start.",
+ "rows": [
+  {
+   "actuator": "nominal",
+   "clean": true,
+   "docks_max_mm": 0.057,
+   "drive_ms": 117360,
+   "elapsed_ms": 125420,
+   "error_max_mm": 0.084,
+   "follow_ms": {
+    "FINE": 20,
+    "MOVE": 71820,
+    "SETTLE": 2120,
+    "TURN": 43320
+   },
+   "group": 1,
+   "lane_min_clearance_mm": 11.299,
+   "mission_fault": null,
+   "outcome": "DONE",
+   "park_margin_mm": 2.445,
+   "relative_moves": 1,
+   "stage_min_clearance_mm": [
+    29.889,
+    29.83,
+    16.075,
+    16.487,
+    35.84,
+    16.067,
+    16.488,
+    11.299
+   ],
+   "state": "DONE",
+   "turn_net_peak_deg": 1260.226,
+   "turn_total_deg": 2173.557,
+   "violation": false,
+   "zone_edge_ticks": 0
+  },
+  {
+   "actuator": "slow",
+   "clean": true,
+   "docks_max_mm": 0.092,
+   "drive_ms": 121260,
+   "elapsed_ms": 129330,
+   "error_max_mm": 0.121,
+   "follow_ms": {
+    "FINE": 190,
+    "MOVE": 71660,
+    "SETTLE": 3740,
+    "TURN": 45590
+   },
+   "group": 1,
+   "lane_min_clearance_mm": 10.966,
+   "mission_fault": null,
+   "outcome": "DONE",
+   "park_margin_mm": 1.947,
+   "relative_moves": 8,
+   "stage_min_clearance_mm": [
+    29.524,
+    29.621,
+    16.075,
+    16.704,
+    36.244,
+    16.064,
+    16.704,
+    10.966
+   ],
+   "state": "DONE",
+   "turn_net_peak_deg": 1260.692,
+   "turn_total_deg": 2214.892,
+   "violation": false,
+   "zone_edge_ticks": 0
+  },
+  {
+   "actuator": "nominal",
+   "clean": true,
+   "docks_max_mm": 0.094,
+   "drive_ms": 98770,
+   "elapsed_ms": 106830,
+   "error_max_mm": 0.096,
+   "follow_ms": {
+    "FINE": 20,
+    "MOVE": 53250,
+    "SETTLE": 2100,
+    "TURN": 43320
+   },
+   "group": 2,
+   "lane_min_clearance_mm": 11.211,
+   "mission_fault": null,
+   "outcome": "DONE",
+   "park_margin_mm": 2.383,
+   "relative_moves": 1,
+   "stage_min_clearance_mm": [
+    29.763,
+    29.776,
+    16.013,
+    16.459,
+    36.01,
+    16.02,
+    16.458,
+    11.211
+   ],
+   "state": "DONE",
+   "turn_net_peak_deg": 1260.228,
+   "turn_total_deg": 2173.606,
+   "violation": false,
+   "zone_edge_ticks": 0
+  },
+  {
+   "actuator": "slow",
+   "clean": true,
+   "docks_max_mm": 0.077,
+   "drive_ms": 102530,
+   "elapsed_ms": 110600,
+   "error_max_mm": 0.104,
+   "follow_ms": {
+    "FINE": 190,
+    "MOVE": 52910,
+    "SETTLE": 3750,
+    "TURN": 45600
+   },
+   "group": 2,
+   "lane_min_clearance_mm": 11.036,
+   "mission_fault": null,
+   "outcome": "DONE",
+   "park_margin_mm": 1.897,
+   "relative_moves": 8,
+   "stage_min_clearance_mm": [
+    29.682,
+    29.625,
+    16.028,
+    16.662,
+    36.054,
+    16.041,
+    16.663,
+    11.036
+   ],
+   "state": "DONE",
+   "turn_net_peak_deg": 1260.693,
+   "turn_total_deg": 2215.025,
+   "violation": false,
+   "zone_edge_ticks": 0
+  },
+  {
+   "actuator": "nominal",
+   "clean": true,
+   "docks_max_mm": 0.024,
+   "drive_ms": 81740,
+   "elapsed_ms": 89800,
+   "error_max_mm": 0.04,
+   "follow_ms": {
+    "FINE": 40,
+    "MOVE": 48060,
+    "SETTLE": 2290,
+    "TURN": 31270
+   },
+   "group": 3,
+   "lane_min_clearance_mm": 11.285,
+   "mission_fault": null,
+   "outcome": "DONE",
+   "park_margin_mm": 2.342,
+   "relative_moves": 2,
+   "stage_min_clearance_mm": [
+    29.827,
+    29.76,
+    16.221,
+    16.615,
+    35.936,
+    16.194,
+    16.672,
+    11.285
+   ],
+   "state": "DONE",
+   "turn_net_peak_deg": 1260.314,
+   "turn_total_deg": 2177.754,
+   "violation": false,
+   "zone_edge_ticks": 0
+  },
+  {
+   "actuator": "slow",
+   "clean": true,
+   "docks_max_mm": 0.02,
+   "drive_ms": 88570,
+   "elapsed_ms": 96640,
+   "error_max_mm": 0.037,
+   "follow_ms": {
+    "FINE": 250,
+    "MOVE": 47820,
+    "SETTLE": 3930,
+    "TURN": 36490
+   },
+   "group": 3,
+   "lane_min_clearance_mm": 10.85,
+   "mission_fault": null,
+   "outcome": "DONE",
+   "park_margin_mm": 2.36,
+   "relative_moves": 9,
+   "stage_min_clearance_mm": [
+    29.791,
+    29.665,
+    15.617,
+    16.573,
+    35.971,
+    15.597,
+    16.658,
+    10.85
+   ],
+   "state": "DONE",
+   "turn_net_peak_deg": 1080.994,
+   "turn_total_deg": 2276.646,
+   "violation": false,
+   "zone_edge_ticks": 27
+  },
+  {
+   "actuator": "nominal",
+   "clean": true,
+   "docks_max_mm": 0.052,
+   "drive_ms": 68160,
+   "elapsed_ms": 76230,
+   "error_max_mm": 0.053,
+   "follow_ms": {
+    "FINE": 100,
+    "MOVE": 40130,
+    "SETTLE": 2740,
+    "TURN": 25110
+   },
+   "group": 4,
+   "lane_min_clearance_mm": 11.129,
+   "mission_fault": null,
+   "outcome": "DONE",
+   "park_margin_mm": 2.051,
+   "relative_moves": 4,
+   "stage_min_clearance_mm": [
+    29.744,
+    29.691,
+    15.988,
+    16.492,
+    35.983,
+    15.993,
+    16.472,
+    11.129
+   ],
+   "state": "DONE",
+   "turn_net_peak_deg": 1080.499,
+   "turn_total_deg": 2182.719,
+   "violation": false,
+   "zone_edge_ticks": 0
+  },
+  {
+   "actuator": "slow",
+   "clean": true,
+   "docks_max_mm": 0.052,
+   "drive_ms": 81750,
+   "elapsed_ms": 89820,
+   "error_max_mm": 0.052,
+   "follow_ms": {
+    "FINE": 390,
+    "MOVE": 39860,
+    "SETTLE": 4800,
+    "TURN": 36620
+   },
+   "group": 4,
+   "lane_min_clearance_mm": 11.127,
+   "mission_fault": null,
+   "outcome": "DONE",
+   "park_margin_mm": 2.26,
+   "relative_moves": 13,
+   "stage_min_clearance_mm": [
+    29.783,
+    29.282,
+    15.135,
+    16.657,
+    36.003,
+    15.133,
+    16.688,
+    11.127
+   ],
+   "state": "DONE",
+   "turn_net_peak_deg": 1261.35,
+   "turn_total_deg": 2418.326,
+   "violation": false,
+   "zone_edge_ticks": 28
+  },
+  {
+   "actuator": "nominal",
+   "clean": true,
+   "docks_max_mm": 0.034,
+   "drive_ms": 64680,
+   "elapsed_ms": 72740,
+   "error_max_mm": 0.059,
+   "follow_ms": {
+    "FINE": 120,
+    "MOVE": 36410,
+    "SETTLE": 2960,
+    "TURN": 25110
+   },
+   "group": 5,
+   "lane_min_clearance_mm": 11.11,
+   "mission_fault": null,
+   "outcome": "DONE",
+   "park_margin_mm": 2.019,
+   "relative_moves": 5,
+   "stage_min_clearance_mm": [
+    29.731,
+    29.697,
+    16.05,
+    16.456,
+    35.959,
+    16.068,
+    16.452,
+    11.11
+   ],
+   "state": "DONE",
+   "turn_net_peak_deg": 1080.499,
+   "turn_total_deg": 2183.995,
+   "violation": false,
+   "zone_edge_ticks": 0
+  },
+  {
+   "actuator": "slow",
+   "clean": true,
+   "docks_max_mm": 0.06,
+   "drive_ms": 77770,
+   "elapsed_ms": 85840,
+   "error_max_mm": 0.066,
+   "follow_ms": {
+    "FINE": 390,
+    "MOVE": 36120,
+    "SETTLE": 4800,
+    "TURN": 36380
+   },
+   "group": 5,
+   "lane_min_clearance_mm": 11.137,
+   "mission_fault": null,
+   "outcome": "DONE",
+   "park_margin_mm": 2.271,
+   "relative_moves": 13,
+   "stage_min_clearance_mm": [
+    29.711,
+    29.361,
+    15.073,
+    16.638,
+    35.952,
+    15.058,
+    16.641,
+    11.137
+   ],
+   "state": "DONE",
+   "turn_net_peak_deg": 1261.344,
+   "turn_total_deg": 2415.262,
+   "violation": false,
+   "zone_edge_ticks": 28
+  },
+  {
+   "actuator": "nominal",
+   "clean": true,
+   "docks_max_mm": 0.046,
+   "drive_ms": 52540,
+   "elapsed_ms": 60620,
+   "error_max_mm": 0.089,
+   "follow_ms": {
+    "FINE": 190,
+    "MOVE": 28640,
+    "SETTLE": 3590,
+    "TURN": 20040
+   },
+   "group": 6,
+   "lane_min_clearance_mm": 10.87,
+   "mission_fault": null,
+   "outcome": "DONE",
+   "park_margin_mm": 2.051,
+   "relative_moves": 8,
+   "stage_min_clearance_mm": [
+    29.629,
+    29.678,
+    15.423,
+    16.752,
+    36.033,
+    15.437,
+    16.756,
+    10.87
+   ],
+   "state": "DONE",
+   "turn_net_peak_deg": 1260.562,
+   "turn_total_deg": 2205.854,
+   "violation": false,
+   "zone_edge_ticks": 0
+  },
+  {
+   "actuator": "slow",
+   "clean": false,
+   "docks_max_mm": null,
+   "drive_ms": 20740,
+   "elapsed_ms": 21340,
+   "error_max_mm": 0.038,
+   "follow_ms": {
+    "FINE": 0,
+    "MOVE": 720,
+    "SETTLE": 0,
+    "TURN": 20020
+   },
+   "group": 6,
+   "lane_min_clearance_mm": null,
+   "mission_fault": "TIMEOUT",
+   "outcome": "FAULT",
+   "park_margin_mm": -203.403,
+   "relative_moves": 0,
+   "stage_min_clearance_mm": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "state": "FAULT",
+   "turn_net_peak_deg": 89.695,
+   "turn_total_deg": 555.951,
+   "violation": false,
+   "zone_edge_ticks": 0
+  }
+ ]
+}

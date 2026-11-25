@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "project_id": "f9f5f3430f774db6835f4996693126e6",
+  "id": "m0-6",
+  "title": "配置模式和生成链",
+  "paths": [
+    "config",
+    "host/tools",
+    "host/ref",
+    "host/tests",
+    "firmware/board",
+    "firmware/tests",
+    "k230/app",
+    "k230/tests",
+    "docs/contracts",
+    "evidence/m0/m0-6.json"
+  ],
+  "lane": "serial",
+  "resources": [],
+  "depends": [],
+  "acceptance": [
+    "生成的 C 头文件和 Python 配置被测试读取并断言；两个坐标自检点通过；必需项 UNKNOWN 时上车构建报错；改任一值 config_id 变化"
+  ],
+  "branch": "ops/m0-6",
+  "state": "integrated",
+  "claimed": false,
+  "agent": "devin",
+  "session": "s-m0-6-1",
+  "revision": 5,
+  "handoff": ".ops/handoffs/m0-6/20261121T092038-04e10bb5.json",
+  "updated_at": "2026-11-21T09:20:40+00:00",
+  "integrated_commit": "e3543e4744dd337eee0f9146664f712ff703bc67",
+  "source_commit": "20ca267b69fa5327a376eefabf2886ccc646a1ae",
+  "integration_evidence": "evidence/m0/m0-6.json"
+}

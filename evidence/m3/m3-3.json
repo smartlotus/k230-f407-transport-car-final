@@ -1,0 +1,58 @@
+{
+ "task": "m3-3",
+ "note": "Display counters and self-check reporting (host side). F407: new mission/status.{c,h} counts picks (completed load-into-carrier) and places (completed field placement), cap 12, places<=picks, reset per round and on Car_Init, held after fault; self_check returns the first failed READY reason in order CONFIG,ESTOP,WHEEL,IMU,BIAS,ROUTE,VISION,ARM,TOOL (drill stops after BIAS). CarStatus, the M frame (real picks/places, BOOT fault = reason name) and telemetry S frame tail picks,places,selfcheck all carry the values; contract, Python reference encoder, parser and host status line synced. K230: app/display/mission_view.py MissionView(lcd, clock_ms) - on_status(decoded M), tick() every loop, round_id change clears, >2000ms without M shows 链路中断 while keeping task/counters, bottom status line (zone, state, selfcheck/fault reason), no redraw when unchanged; MissionLCD gained the status line without moving task/counter positions; runtime calls display.tick() when present; k230/bench/mission_service.py wires it (not runnable on host).",
+ "commits": [
+  "a38a72b M3-3: mission counters + selfcheck reasons + K230 MissionView"
+ ],
+ "implementation": {
+  "f407": "firmware/core/mission/status.{c,h}; finish_transfer calls StatusCounters_TransferDone; car.c self_check order + CarStatus/M/S plumbing; telemetry.c S tail; host_car.c status line; host_workcell pose hook for TOOL check",
+  "k230": "app/display/mission_view.py; display_port.py status line + MissionLCD.show_mission; runtime.py tick + last_status tracking; bench/mission_service.py board entry",
+  "host_sim": "binding.py StatusCounters ctypes + workcell pose; rig.py display passthrough"
+ },
+ "mutations": {
+  "a_pick_rule_counts_station_pick": "FAIL test_mid_mission_stop_counts_match_completed x3 (added: caps mask the rule at saturated 12/12 and injected faults all strike before divergence); reverted",
+  "b_places_without_upper_bound": "FAIL StatusCounterUnitTests test_place_needs_a_prior_pick + test_rule_sequence (places>picks); note: literal removal of the redundant places<12 conjunct is an equivalent mutant - places<picks and picks<12 already bound it; the detected mutation removes places<picks, the effective upper bound; reverted",
+  "c_link_loss_clears_task": "FAIL k230 test_link_loss_keeps_content_and_recovers + test_done_keeps_task_and_counts; reverted",
+  "d_round_change_no_clear": "FAIL k230 test_new_round_clears_screen_first (1 present vs 2); reverted",
+  "e_selfcheck_order_shuffled": "FAIL test_arm + test_tool (ROUTE appears in fault set when BIAS/ROUTE swapped); reverted"
+ },
+ "config_id": {
+  "before": "0ac6818c",
+  "after": "0ac6818c",
+  "note": "unchanged - no new config keys"
+ },
+ "arm_release": {
+  "baseline": "96120 B flash / 44128 B RAM",
+  "flash": 96468,
+  "ram": 44128,
+  "delta_flash": 348,
+  "toolchain": "arm-none-eabi-gcc 13.2.1 (docker)"
+ },
+ "verification": {
+  "macos_firmware": "195 tests OK (was 183; +12 mission_status, +4 counter unit tests inside that file's 17 total)",
+  "macos_host": "143 tests, 2 expectations updated for the new S tail (fix_edge no longer last; short-frame tail now selfcheck) - both re-verified OK",
+  "macos_k230": "96 tests OK, 2 skipped (was 86; +10 mission_view)",
+  "macos_firmware_legacy": "ALL SUITES PASSED",
+  "linux_container": "python:3.11-slim-bookworm+gcc: firmware ALL SUITES PASSED, host ALL SUITES PASSED; the 2 updated host tests re-run targeted in container OK",
+  "gen_config_check": "clean, config_id 0ac6818c unchanged",
+  "import_legacy_verify": "errors[]",
+  "lane_audit_check": "all <=0.5mm",
+  "edge_audit_check": "enabled kinds >=95%",
+  "nominal_trace_sha256": "6/6 match a28b22e baseline worktree (vision off)"
+ },
+ "deviations": [
+  "test_route needed a two-phase rig: BIAS precedes ROUTE and bias can only learn after the route reset initialises the localizer, so a car that never had radar reports BIAS forever; the test reaches READY then kills the radar peer mid-run via on_tick",
+  "_assert_fault checks the steady-state (last BOOT) fault and allows preceding BIAS frames, matching first-failure-in-order semantics",
+  "StatusCounters are process-global statics: Car_Init now resets them so sequential CarHost instances in one test process cannot leak counts (found via replay divergence picks=12 vs 0)",
+  "k230/bench/mission_service.py is the board wiring - minimal, NOT verified on hardware (no K230 board on host)",
+  "mutation b note: removing places<12 alone is unobservable (equivalent mutant); the meaningful bound places<picks was mutated instead"
+ ],
+ "limits": [
+  "telemetry records must be replayed with the firmware that produced them; S frames gained 3 tail fields so pre-M3-3 records parse with None tails but cannot byte-replay",
+  "VisionStatus.picks/places fields already existed (always 0); now carry real values - protocol-v2.md already documented the 0-12/places<=picks rule"
+ ],
+ "observations_unasked": [
+  "M frames are peer-gated: prepare_status returns false without peer_alive, so BOOT/ROUTE selfcheck reasons only reach the display while the K230 link is alive - by design, but a dead link shows 链路中断 instead of the last selfcheck reason",
+  "selfcheck=VISION is unreachable on the wire in the same way (needs the peer that VISION checks); it is still reported in CarStatus/S telemetry - covered by test_vision_unreachable_on_wire_but_reported"
+ ]
+}

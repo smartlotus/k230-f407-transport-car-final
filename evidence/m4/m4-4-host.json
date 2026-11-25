@@ -1,0 +1,50 @@
+{
+  "task": "m4-4-host",
+  "date": "2026-11-24",
+  "git": "0582384403d3b6e0fb02a15037b72103c4e0cb09",
+  "config_id": "a602c499",
+  "topface_sha256": "f9bb4021ec0ca812e2dca333953ba72ca775b1c8a18fccf0f9ac0ec87f241f88",
+  "environment": "Ubuntu 24.04 WSL2, CPython 3.12, GCC host compiler, NumPy and OpenCV",
+  "runs": [
+    {
+      "name": "k230-unit-and-wire",
+      "command": "python -B tools/run.py test --suite k230",
+      "exit_code": 0,
+      "metrics": {
+        "tests_passed": 135,
+        "new_workcell_tests": 8,
+        "wire_task_modes": ["COLOR", "TOP", "RING", "QR"],
+        "mode_switches_tested": 200
+      }
+    },
+    {
+      "name": "v2-board-pair-host-regression",
+      "command": "python -B tools/run.py test --suite host --pattern test_board_pair_v2.py",
+      "exit_code": 0,
+      "metrics": {
+        "tests_passed": 2
+      }
+    },
+    {
+      "name": "frozen-topface-model-identity",
+      "command": "Get-FileHash k230/models/topface/topface.kmodel -Algorithm SHA256",
+      "exit_code": 0,
+      "metrics": {
+        "sha256": "f9bb4021ec0ca812e2dca333953ba72ca775b1c8a18fccf0f9ac0ec87f241f88"
+      }
+    }
+  ],
+  "summary": {
+    "entry_point": "k230/bench/mission_service.py",
+    "source_frame_px": [640, 360],
+    "max_capture_to_queue_age_ms": 175,
+    "startup_mode": "IDLE",
+    "color_fallback": "Measured LAB settings are required. Fall back if TopFace is absent or reports an empty frame.",
+    "ring_numbering": "A verified per-station profile with bound camera, image geometry and numbered ring regions is required.",
+    "camera_routing": "The QR wire role can share the measured physical ARM device.",
+    "uart_routing": "The generated device and pin assignments feed the existing explicit verified UART gate."
+  },
+  "verdict": "PASS",
+  "scope": "Host-observable runtime, configuration, adapter and v2-wire checks",
+  "limits": "The tests substitute camera, UART and KPU hardware. The packed and planar host paths feed the same frozen model input layout. A 200-switch host test verifies tracking resets and one shared camera/model lifecycle. H14 requires native camera verification, on-device throughput and heap/MMZ measurements. The current ARM device and UART settings are UNKNOWN."
+}

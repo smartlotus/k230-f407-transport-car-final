@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "project_id": "f9f5f3430f774db6835f4996693126e6",
+  "id": "m2-1",
+  "title": "M2-1: K230 field feature service and model coordinate conversion",
+  "paths": [
+    "k230/app/perception/field_features.py",
+    "k230/app/cameras/camera_manager.py",
+    "k230/bench/mission_service.py",
+    "k230/app/runtime.py",
+    "k230/tests/test_field_features.py",
+    "host/tools/eval_keypoints.py",
+    "host/tests/test_eval_keypoints.py",
+    "firmware/tests/test_vision_link.py",
+    "docs/contracts/protocol-v2.md",
+    "evidence/m2",
+    ".ops/local/m2-1-report.json"
+  ],
+  "lane": "serial",
+  "resources": [],
+  "depends": [],
+  "acceptance": [
+    "field_features decode matches legacy on 300+ random tensors",
+    "to_source golden vectors in protocol-v2 section 6",
+    "eval_keypoints reports per-class P/R/F1/P95 for float and uint8 models",
+    "macOS four suites and Linux k230+host pass",
+    "OPS released, not merged"
+  ],
+  "branch": "ops/m2-1",
+  "state": "integrated",
+  "claimed": false,
+  "agent": "sidekick",
+  "session": "m2-1-sidekick",
+  "revision": 5,
+  "handoff": ".ops/handoffs/m2-1/20261124T100513-f9252743.json",
+  "updated_at": "2026-11-24T10:06:25+00:00",
+  "integrated_commit": "477dee83fbea400ce10f338c09002fb120bf3cce",
+  "source_commit": "d8fcb310eefe2f0afd8a99529f55c36f458c8247",
+  "integration_evidence": "evidence/m2/m2-1.json"
+}

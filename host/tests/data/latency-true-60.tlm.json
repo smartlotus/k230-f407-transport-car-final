@@ -1,0 +1,53 @@
+{
+  "bytes": 852865,
+  "commit": "0470899a2a789b3c7a70c03729ad79cba6d4ea6a",
+  "config_id": "E92C8439",
+  "configure": {
+    "camera.cx": 319.5,
+    "camera.cy": 179.5,
+    "camera.fx": 328.0,
+    "camera.fy": 328.0,
+    "camera.k1": 0.0,
+    "camera.k2": 0.0,
+    "camera.mount0": 1.0,
+    "camera.mount1": 0.0,
+    "camera.mount2": 0.0,
+    "camera.mount3": 0.0,
+    "camera.mount4": -1.0,
+    "camera.mount5": 0.0,
+    "camera.mount6": 0.0,
+    "camera.mount7": 0.0,
+    "camera.mount8": -1.0,
+    "locu.latency_ms": 10,
+    "telemetry_level": 2
+  },
+  "drill": 0,
+  "frames": 10835,
+  "parse_errors": 0,
+  "scenario": {
+    "fault": "",
+    "grids": [
+      3
+    ],
+    "imu": {},
+    "max_ms": 400000,
+    "plant": {},
+    "seed": 0,
+    "start": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "start_delay_ms": 0,
+    "task": "521+231+125+312",
+    "vision": {
+      "enabled": true,
+      "latency_true_ms": 60,
+      "pixel_sigma": 1.0
+    },
+    "zone": 1
+  },
+  "sha256": "7c97f6b208bc396d167d186d6400bc09109b9a24af2e56103ae5d79c8b556314",
+  "source": "host",
+  "telemetry_level": 2
+}

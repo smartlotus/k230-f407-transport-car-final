@@ -1,0 +1,106 @@
+{
+  "schema_version": 1,
+  "project_id": "f9f5f3430f774db6835f4996693126e6",
+  "task": "m5-carrier-geometry",
+  "created_at": "2026-11-25T01:01:46+00:00",
+  "agent": "codex",
+  "session": "codex-carrier-20261125",
+  "branch": "ops/m5-carrier-geometry",
+  "head": "55b152f855981451274b1da8f7d9d1f920adbe81",
+  "state": "ready",
+  "files": {
+    "docs/runbooks/RB-Blender-workcell.md": "4ee7398d26ee187eb6804119800351cbaaa365ee80c7975bf88fe94d899d76c9",
+    "evidence/m5/carrier-batch-traces.zip": "ae978a2ae8f328d769c8b80a3cc63f165f8d8ccc813bc2c7eb0ab54ce3e6c79c",
+    "evidence/m5/carrier-batch.json": "6186cedaf5c021e70a2cc111a7b987cf15430c58db599cb9e81ef37a1a0ef5e0",
+    "firmware/core/app/car.c": "aa4a04c75e1534e6403f6db8e71e953b5e0342ffe2546c916baa94985e1004cf",
+    "firmware/core/app/car.h": "89dd2e3ca47cb86806472ff8d383b651e998a1b381e3fc989dbfba7482dd80fc",
+    "firmware/host/host_car.c": "cd9288a427bfd51af6da4aee93c16f9d686402f13014d471807f60c1e66b07ea",
+    "host/sim/blender/carrier_batch.py": "dc1c1c50b7cf733b698e0d752c8713e2f339b87b71c74ae5a6392cdbc0df7cc3",
+    "host/sim/blender/process_batch.py": "c5592696eb52b008d1c3f0383a4725971f6681a4a9f9bdc7c1167b7337aea7f7"
+  },
+  "git_blob_oids": {
+    "docs/runbooks/RB-Blender-workcell.md": "0e481d882420ac827327a3a38eef7f2c1e484557",
+    "evidence/m5/carrier-batch-traces.zip": "a9e4b61b060d2d94ba5b369ff2eb59ac952973e9",
+    "evidence/m5/carrier-batch.json": "c5bf897f7aee0bee54910f24d02d29ad824d275e",
+    "firmware/core/app/car.c": "0f14cd6dfaf5e443070aceaec01f09ee520258f8",
+    "firmware/core/app/car.h": "8f0af33283e5c262e6114910f4dcd4b15210d1f1",
+    "firmware/host/host_car.c": "a7c7e48cecdab3d1e555c6c8fe78c6bda0d8e30b",
+    "host/sim/blender/carrier_batch.py": "5a4be1b380e858e5e1f8dc73deaa6daf18efcfea",
+    "host/sim/blender/process_batch.py": "c99fcc8c31694ddd008be0338e23116fb444162a"
+  },
+  "scope_git_blob_oids": {
+    "docs/runbooks/RB-Blender-workcell.md": "0e481d882420ac827327a3a38eef7f2c1e484557",
+    "evidence/m5/carrier-batch-traces.zip": "a9e4b61b060d2d94ba5b369ff2eb59ac952973e9",
+    "evidence/m5/carrier-batch.json": "c5bf897f7aee0bee54910f24d02d29ad824d275e",
+    "firmware/core/app/car.c": "0f14cd6dfaf5e443070aceaec01f09ee520258f8",
+    "firmware/core/app/car.h": "8f0af33283e5c262e6114910f4dcd4b15210d1f1",
+    "firmware/host/host_car.c": "a7c7e48cecdab3d1e555c6c8fe78c6bda0d8e30b",
+    "host/sim/blender/carrier_batch.py": "5a4be1b380e858e5e1f8dc73deaa6daf18efcfea",
+    "host/sim/blender/process_batch.py": "c99fcc8c31694ddd008be0338e23116fb444162a"
+  },
+  "scope_fingerprints": {
+    "docs/runbooks/RB-Blender-workcell.md": "4ee7398d26ee187eb6804119800351cbaaa365ee80c7975bf88fe94d899d76c9",
+    "evidence/m5/carrier-batch-traces.zip": "ae978a2ae8f328d769c8b80a3cc63f165f8d8ccc813bc2c7eb0ab54ce3e6c79c",
+    "evidence/m5/carrier-batch.json": "6186cedaf5c021e70a2cc111a7b987cf15430c58db599cb9e81ef37a1a0ef5e0",
+    "firmware/core/app/car.c": "aa4a04c75e1534e6403f6db8e71e953b5e0342ffe2546c916baa94985e1004cf",
+    "firmware/core/app/car.h": "89dd2e3ca47cb86806472ff8d383b651e998a1b381e3fc989dbfba7482dd80fc",
+    "firmware/host/host_car.c": "cd9288a427bfd51af6da4aee93c16f9d686402f13014d471807f60c1e66b07ea",
+    "host/sim/blender/carrier_batch.py": "dc1c1c50b7cf733b698e0d752c8713e2f339b87b71c74ae5a6392cdbc0df7cc3",
+    "host/sim/blender/process_batch.py": "c5592696eb52b008d1c3f0383a4725971f6681a4a9f9bdc7c1167b7337aea7f7"
+  },
+  "report": {
+    "completed": [
+      "F407 resolves bay approach targets with the same arm solver used for optical workpiece targeting. It uses archived bay floors and the source-specific grip height.",
+      "The independent model preserves offsets at grasp, gives each physical piece a carrier slot, and checks landed coordinates and the next opposed contact and trial lift before changing inventory.",
+      "Both start zones completed 12 carrier loads and 12 regrips with an empty terminal ledger. Maximum load errors were 2.78 mm at zone 1 and 3.92 mm at zone 2. The whole host-navigation runs ended in 157.19 s and 149.37 s.",
+      "An 8 mm biased bay target was rejected before the first simulated stock update, and the prefix telemetry remained exactly replayable."
+    ],
+    "remaining": [
+      "Continue the separate combined rendered-driving run and the BUFFER geometry and support-level visual proof. Full M5-2 matrix remains open."
+    ],
+    "decisions": [
+      "Used the archived left-deck bay coordinates and 81 mm floor height. The bench regrips 30 mm above the floor while source grasp height is retained through deposit.",
+      "Production board settings retain the new profile off pending hardware measurement and confirmation."
+    ],
+    "risks": [
+      "The simulator validates geometry over host actuator acknowledgments. The physical rail, bay dimensions and release dynamics still require real-car measurements."
+    ],
+    "next_steps": [
+      "Use the rotated PROCESS dock offsets at BUFFER, then verify lower flat placement followed by upper-layer support detection, placement and post-release confirmation."
+    ],
+    "verification": [
+      {
+        "command": "process_batch --physical-carrier; zones 1 and 2 with recorded task codes",
+        "exit_code": 0,
+        "summary": "Full nominal host-navigation rounds with physical RAW, PROCESS and carrier fixtures, 12 loads and 12 regrips per zone.",
+        "evidence": [
+          "evidence/m5/carrier-batch.json",
+          "evidence/m5/carrier-batch-traces.zip"
+        ]
+      },
+      {
+        "command": "Audit result and raw telemetry for an 8 mm biased bay calibration",
+        "exit_code": 0,
+        "summary": "The fixture rejected the intended erroneous load, no stock changed and the 1834-step replay agrees exactly.",
+        "evidence": [
+          "evidence/m5/carrier-batch.json",
+          "evidence/m5/carrier-batch-traces.zip"
+        ]
+      },
+      {
+        "command": "python -B -m unittest host.tests.test_visual_pickup host.tests.test_visual_placement host.tests.test_workcell_integration host.tests.test_process_docks host.tests.test_time_budget_return",
+        "exit_code": 0,
+        "summary": "17 affected host tests passed.",
+        "evidence": []
+      },
+      {
+        "command": "python3 -B tools/run.py build arm",
+        "exit_code": 0,
+        "summary": "Cortex-M4 binaries build and were hashed on the current revision.",
+        "evidence": [
+          "evidence/m5/carrier-batch.json"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,9 @@
+{
+ "cases": 1200,
+ "both_ok": 1186,
+ "ok_mismatch_nonboundary": 0,
+ "ok_mismatch_boundary": 0,
+ "center_diff_max_mm": 0.00015,
+ "rms_diff_max": 4e-05,
+ "mismatch_idx": []
+}

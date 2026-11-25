@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "project_id": "f9f5f3430f774db6835f4996693126e6",
+  "id": "m1-9",
+  "title": "Route geometry v2, constant-heading strategy, lane clearance table, start covariance, speed baseline, gyro bias-ready gate",
+  "paths": [
+    "config",
+    "firmware/core/nav",
+    "firmware/core/app",
+    "firmware/core/mission",
+    "firmware/core/est",
+    "firmware/board",
+    "firmware/host",
+    "firmware/tests",
+    "k230/app/config_gen.py",
+    "host/sim/kin",
+    "host/tools",
+    "host/tests",
+    "docs/plan",
+    "AGENTS.md",
+    "evidence/m1/m1-9.json",
+    "evidence/m1/m1-9"
+  ],
+  "lane": "serial",
+  "resources": [],
+  "depends": [
+    "m1-5c",
+    "m1-6b"
+  ],
+  "acceptance": [
+    "six nominal audits clean with lane_min >=45mm and turn_net_peak <=95deg; 14-cell delay matrix DONE; planner/heading-strategy tests; lane_audit --check passes; dual-platform tests + ARM build"
+  ],
+  "branch": "ops/m1-9",
+  "state": "integrated",
+  "claimed": false,
+  "agent": "devin",
+  "session": "s-m1-9-1",
+  "revision": 5,
+  "handoff": ".ops/handoffs/m1-9/20261123T162312-abbf5229.json",
+  "updated_at": "2026-11-23T16:24:04+00:00",
+  "integrated_commit": "9eefe90a1d1f5da1faf2ae94a7f87040ab962a44",
+  "source_commit": "e4041a21d494807330db182a152d3635e95e4e79",
+  "integration_evidence": "evidence/m1/m1-9.json"
+}

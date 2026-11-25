@@ -1,0 +1,9 @@
+{
+ "name": "site",
+ "note": "ASSUMED (M3-2): nominal plant plus the on-site randomisation of the QR board along-lane offset (uniform +-100 mm) and its visible half-range (uniform 50-90 mm); raw_dx_mm stays 0 (dock-offset mechanism is covered by dedicated tests). qr_dy_mm beyond +-120 mm cannot be reached by the +-search_half_range_mm sweep and would time out, so the range stays inside it.",
+ "base": {},
+ "vary": {
+  "site.qr_dy_mm": ["uniform", -100.0, 100.0],
+  "site.qr_view_half_mm": ["uniform", 50.0, 90.0]
+ }
+}

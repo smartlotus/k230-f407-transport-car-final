@@ -1,0 +1,335 @@
+{
+  "task": "m5-1a-visual-pickup",
+  "config_id": "C478259B",
+  "input": {
+    "tcp_below_lens_mm": 100,
+    "assumed_top_z_mm": 175.0,
+    "assumed_grasp_z_mm": 145.0,
+    "lens_at_grasp_mm": 245.0,
+    "assumed_frame_drain_ms": 80,
+    "target_frames_required": 3
+  },
+  "cases": {
+    "target-motion": {
+      "car_state": "RUN",
+      "mission_state": "TARGET",
+      "stage": 1,
+      "elapsed_ms": 19420,
+      "mission_fault": null,
+      "grip_fault": null,
+      "fixture_pickups": 1,
+      "fixture_placements": 1,
+      "scored_picks": 1,
+      "lowered": true,
+      "clamped": true,
+      "checks": {
+        "lower": {
+          "step": 2236,
+          "fresh_frame_ids": [
+            23,
+            24,
+            25
+          ]
+        },
+        "clamp": {
+          "step": 2249,
+          "fresh_frame_ids": [
+            30,
+            31,
+            32
+          ]
+        }
+      },
+      "arm_commands": [
+        {
+          "type": "C",
+          "step": 2196,
+          "raw": "$T,C,2196,1,2,00000000,43C80000,00000000,00000000,0*78\n",
+          "id": 1,
+          "axes": 2,
+          "yaw": 0.0,
+          "lift": 400.0,
+          "slide": 0.0,
+          "gap": 0.0,
+          "close": 0
+        },
+        {
+          "type": "C",
+          "step": 2198,
+          "raw": "$T,C,2198,2,5,C2B40000,43750000,418FFFF8,42700000,0*08\n",
+          "id": 2,
+          "axes": 5,
+          "yaw": -90.0,
+          "lift": 245.0,
+          "slide": 17.999984741210938,
+          "gap": 60.0,
+          "close": 0
+        },
+        {
+          "type": "C",
+          "step": 2207,
+          "raw": "$T,C,2207,3,5,C2AA0001,43750000,41B7FFF0,42700000,0*78\n",
+          "id": 3,
+          "axes": 5,
+          "yaw": -85.00000762939453,
+          "lift": 245.0,
+          "slide": 22.999969482421875,
+          "gap": 60.0,
+          "close": 0
+        },
+        {
+          "type": "C",
+          "step": 2222,
+          "raw": "$T,C,2222,4,8,00000000,00000000,00000000,42700000,0*06\n",
+          "id": 4,
+          "axes": 8,
+          "yaw": 0.0,
+          "lift": 0.0,
+          "slide": 0.0,
+          "gap": 60.0,
+          "close": 0
+        },
+        {
+          "type": "C",
+          "step": 2236,
+          "raw": "$T,C,2236,5,2,C2AA0001,43750000,41B7FFF0,42700000,0*7B\n",
+          "id": 5,
+          "axes": 2,
+          "yaw": -85.00000762939453,
+          "lift": 245.0,
+          "slide": 22.999969482421875,
+          "gap": 60.0,
+          "close": 0
+        },
+        {
+          "type": "C",
+          "step": 2249,
+          "raw": "$T,C,2249,6,8,00000000,00000000,00000000,00000000,1*09\n",
+          "id": 6,
+          "axes": 8,
+          "yaw": 0.0,
+          "lift": 0.0,
+          "slide": 0.0,
+          "gap": 0.0,
+          "close": 1
+        },
+        {
+          "type": "C",
+          "step": 2251,
+          "raw": "$T,C,2251,7,2,00000000,437F0000,00000000,00000000,0*7C\n",
+          "id": 7,
+          "axes": 2,
+          "yaw": 0.0,
+          "lift": 255.0,
+          "slide": 0.0,
+          "gap": 0.0,
+          "close": 0
+        },
+        {
+          "type": "C",
+          "step": 2253,
+          "raw": "$T,C,2253,8,2,00000000,43C80000,00000000,00000000,0*7B\n",
+          "id": 8,
+          "axes": 2,
+          "yaw": 0.0,
+          "lift": 400.0,
+          "slide": 0.0,
+          "gap": 0.0,
+          "close": 0
+        },
+        {
+          "type": "C",
+          "step": 2255,
+          "raw": "$T,C,2255,9,5,C2B40000,00000000,420C0000,00000000,0*75\n",
+          "id": 9,
+          "axes": 5,
+          "yaw": -90.0,
+          "lift": 0.0,
+          "slide": 35.0,
+          "gap": 0.0,
+          "close": 0
+        },
+        {
+          "type": "C",
+          "step": 2258,
+          "raw": "$T,C,2258,10,2,00000000,43C80000,00000000,00000000,0*49\n",
+          "id": 10,
+          "axes": 2,
+          "yaw": 0.0,
+          "lift": 400.0,
+          "slide": 0.0,
+          "gap": 0.0,
+          "close": 0
+        },
+        {
+          "type": "C",
+          "step": 2260,
+          "raw": "$T,C,2260,11,5,42B4A3EB,43500000,C1514730,42700000,0*48\n",
+          "id": 11,
+          "axes": 5,
+          "yaw": 90.32015228271484,
+          "lift": 208.0,
+          "slide": -13.079879760742188,
+          "gap": 60.0,
+          "close": 0
+        },
+        {
+          "type": "C",
+          "step": 2262,
+          "raw": "$T,C,2262,12,2,42B4A3EB,43500000,C1514730,42700000,0*4E\n",
+          "id": 12,
+          "axes": 2,
+          "yaw": 90.32015228271484,
+          "lift": 208.0,
+          "slide": -13.079879760742188,
+          "gap": 60.0,
+          "close": 0
+        },
+        {
+          "type": "C",
+          "step": 2264,
+          "raw": "$T,C,2264,13,8,00000000,00000000,00000000,42700000,0*32\n",
+          "id": 13,
+          "axes": 8,
+          "yaw": 0.0,
+          "lift": 0.0,
+          "slide": 0.0,
+          "gap": 60.0,
+          "close": 0
+        },
+        {
+          "type": "C",
+          "step": 2267,
+          "raw": "$T,C,2267,14,2,00000000,43C80000,00000000,00000000,0*41\n",
+          "id": 14,
+          "axes": 2,
+          "yaw": 0.0,
+          "lift": 400.0,
+          "slide": 0.0,
+          "gap": 0.0,
+          "close": 0
+        },
+        {
+          "type": "C",
+          "step": 2269,
+          "raw": "$T,C,2269,15,5,C2B40000,00000000,420C0000,00000000,0*47\n",
+          "id": 15,
+          "axes": 5,
+          "yaw": -90.0,
+          "lift": 0.0,
+          "slide": 35.0,
+          "gap": 0.0,
+          "close": 0
+        }
+      ],
+      "exact_replay": {
+        "consistent": true,
+        "steps": 2270,
+        "frames": 7760,
+        "sha256": "e4df5ad4c5f13bf06e8a77961ee8ac2a2463ac85c09994a040700181b55ed789",
+        "config_id": "C478259B"
+      }
+    },
+    "repeated": {
+      "car_state": "FAULT",
+      "mission_state": "FAULT",
+      "stage": 1,
+      "elapsed_ms": 22290,
+      "mission_fault": "TOOL",
+      "grip_fault": "TIMEOUT",
+      "fixture_pickups": 0,
+      "fixture_placements": 0,
+      "scored_picks": 0,
+      "lowered": false,
+      "clamped": false
+    },
+    "unreachable": {
+      "car_state": "FAULT",
+      "mission_state": "FAULT",
+      "stage": 1,
+      "elapsed_ms": 30650,
+      "mission_fault": "TIMEOUT",
+      "grip_fault": null,
+      "fixture_pickups": 0,
+      "fixture_placements": 0,
+      "scored_picks": 0,
+      "lowered": false,
+      "clamped": false
+    },
+    "loss-after-lower": {
+      "car_state": "FAULT",
+      "mission_state": "FAULT",
+      "stage": 1,
+      "elapsed_ms": 22690,
+      "mission_fault": "TOOL",
+      "grip_fault": "TIMEOUT",
+      "fixture_pickups": 0,
+      "fixture_placements": 0,
+      "scored_picks": 0,
+      "lowered": true,
+      "clamped": false
+    },
+    "contradiction-after-lower": {
+      "car_state": "FAULT",
+      "mission_state": "FAULT",
+      "stage": 1,
+      "elapsed_ms": 19770,
+      "mission_fault": "TOOL",
+      "grip_fault": "INTERLOCK",
+      "fixture_pickups": 0,
+      "fixture_placements": 0,
+      "scored_picks": 0,
+      "lowered": true,
+      "clamped": false
+    },
+    "no-contact": {
+      "car_state": "FAULT",
+      "mission_state": "FAULT",
+      "stage": 1,
+      "elapsed_ms": 19820,
+      "mission_fault": "TOOL",
+      "grip_fault": "NO_CONTACT",
+      "fixture_pickups": 0,
+      "fixture_placements": 0,
+      "scored_picks": 0,
+      "lowered": true,
+      "clamped": true
+    },
+    "slip": {
+      "car_state": "FAULT",
+      "mission_state": "FAULT",
+      "stage": 1,
+      "elapsed_ms": 19840,
+      "mission_fault": "TOOL",
+      "grip_fault": "LOAD_LOST",
+      "fixture_pickups": 0,
+      "fixture_placements": 0,
+      "scored_picks": 0,
+      "lowered": true,
+      "clamped": true
+    }
+  },
+  "limit": "Host-computed pixels go through the production Python UART and F407 C core. Contact, held material and placements use the host fixture. Enable on hardware only after surveying geometry and camera delay.",
+  "host_rounds": [
+    {
+      "zone": 1,
+      "task": "521+231+125+312",
+      "elapsed_ms": 79090,
+      "scored_picks": 12,
+      "scored_places": 12,
+      "visual_raw_pickups": 6,
+      "exact_steps": 8237,
+      "telemetry_sha256": "eb618f6c10cd9acf15deebcb363a8b22599c668c35cbd8ebdc6914ec4e50df1d"
+    },
+    {
+      "zone": 2,
+      "task": "152+312+215+123",
+      "elapsed_ms": 74510,
+      "scored_picks": 12,
+      "scored_places": 12,
+      "visual_raw_pickups": 6,
+      "exact_steps": 7778,
+      "telemetry_sha256": "16859efdef53602ba99af1028836bd4a99a0adc48e468595aad8bbb044f6ed8b"
+    }
+  ]
+}

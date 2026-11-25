@@ -1,0 +1,52 @@
+{
+ "level1": {
+  "steps": 7974,
+  "bytes": 545600,
+  "parse_errors": 0,
+  "all": {
+   "n": 7974,
+   "mean": 68.4,
+   "p99": 276,
+   "max": 278
+  },
+  "backlog": {
+   "460800": {
+    "budget_bytes_per_step": 460.8,
+    "max_backlog_bytes": 0.0,
+    "over_budget_steps": 0,
+    "final_backlog_bytes": 0.0
+   },
+   "921600": {
+    "budget_bytes_per_step": 921.6,
+    "max_backlog_bytes": 0.0,
+    "over_budget_steps": 0,
+    "final_backlog_bytes": 0.0
+   }
+  }
+ },
+ "level2": {
+  "steps": 7974,
+  "bytes": 2642379,
+  "parse_errors": 0,
+  "all": {
+   "n": 7974,
+   "mean": 331.4,
+   "p99": 782,
+   "max": 846
+  },
+  "backlog": {
+   "460800": {
+    "budget_bytes_per_step": 460.8,
+    "max_backlog_bytes": 17253.8,
+    "over_budget_steps": 1855,
+    "final_backlog_bytes": 0.0
+   },
+   "921600": {
+    "budget_bytes_per_step": 921.6,
+    "max_backlog_bytes": 0.0,
+    "over_budget_steps": 0,
+    "final_backlog_bytes": 0.0
+   }
+  }
+ }
+}

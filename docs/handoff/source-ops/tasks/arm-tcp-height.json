@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "project_id": "f9f5f3430f774db6835f4996693126e6",
+  "id": "arm-tcp-height",
+  "title": "Record user confirmed jaw-to-camera vertical offset",
+  "paths": [
+    "docs/hardware/FACTS.md",
+    "config/vehicle.json",
+    "firmware/board/config_gen.h",
+    "k230/app/config_gen.py"
+  ],
+  "lane": "parallel",
+  "resources": [],
+  "depends": [],
+  "acceptance": [
+    "Record the supplied 100 mm vertical offset and synchronize the generated board configurations while preserving all other hardware inputs."
+  ],
+  "branch": "ops/arm-tcp-height",
+  "state": "ready",
+  "claimed": false,
+  "agent": "codex",
+  "session": "codex-tcp-height-20261124",
+  "revision": 4,
+  "handoff": ".ops/handoffs/arm-tcp-height/20261124T131113-44d8c579.json",
+  "updated_at": "2026-11-24T13:11:23+00:00"
+}

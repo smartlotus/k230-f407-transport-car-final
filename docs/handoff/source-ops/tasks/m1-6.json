@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "project_id": "f9f5f3430f774db6835f4996693126e6",
+  "id": "m1-6",
+  "title": "运动学闭环仿真：植物和传感器模型、包络裁判、场景运行器、蒙特卡洛",
+  "paths": [
+    "host/sim",
+    "host/tests",
+    "host/tools",
+    "tools",
+    "firmware/host",
+    "AGENTS.md",
+    "evidence/m1/m1-6.json",
+    "evidence/m1/m1-6"
+  ],
+  "lane": "serial",
+  "resources": [],
+  "depends": [
+    "m1-1",
+    "m1-5"
+  ],
+  "acceptance": [
+    "run.py sim kin 名义参数整轮通过，越界像素为 0；同一种子结果可复现"
+  ],
+  "branch": "ops/m1-6",
+  "state": "integrated",
+  "claimed": false,
+  "agent": "devin",
+  "session": "s-m1-6-1",
+  "revision": 5,
+  "handoff": ".ops/handoffs/m1-6/20261123T124819-7998c1c3.json",
+  "updated_at": "2026-11-23T12:49:15+00:00",
+  "integrated_commit": "80dc2f29729bcead09f40363d01e50968050106f",
+  "source_commit": "a2f09a753884e2e5741d30854eb08f74936c3849",
+  "integration_evidence": "evidence/m1/m1-6.json"
+}

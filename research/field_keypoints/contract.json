@@ -1,0 +1,28 @@
+{
+  "run": "r37-field-kp-a01",
+  "goal": "Local four-class heatmap training and no-marker localization replay",
+  "authority": "official gray floor mask sha256 fa5f526d...fde6; AI2D A08 compact Blender pilot; separate 640x360 Blender smoke",
+  "splits": {
+    "train": "500 original Blender frames / 20 trajectories + 1400 geometry warp views; seed 3701",
+    "val": "250 frames / 10 complete Blender trajectories",
+    "test": "250 frames / 10 complete Blender trajectories; open once selected",
+    "external": "100 Blender frames / 4 original smoke trajectories; no fitting"
+  },
+  "optics": "Review fixed known per replay camera height and focal length from simulated calibration; no per-frame target position or orientation to the localization solver",
+  "fit": {
+    "max_epochs": 16,
+    "threads": 6,
+    "backend": "PyTorch CPU",
+    "precision": "float32",
+    "checkpoint": "latest + best val F1",
+    "input": "RGB 160x96 padded",
+    "max_wall_seconds": 1200
+  },
+  "verification": {
+    "vision": "P/R/F1 at 4 px and p95 pixel error by landmark type",
+    "pose": "acceptance and wrong match rate > 80 mm or 12 degrees, p95 accepted, longest observation gap",
+    "inertial": "R36 F407 C replay and pure inertial counterfactual, modeled IMU at 100Hz on separate smooth routes",
+    "limits": "geometry and exposure are simulated; no competition acceptance or K230 runtime claim"
+  },
+  "max_local_artifact_mb": 300
+}

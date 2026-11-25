@@ -1,0 +1,381 @@
+[firmware] firmware/tests/test_*.py
+............................................................................................................................................................................................calib bias pixel errors: first=76.461 round1=0.719 round2=0.007 round3=0.000 px
+CAR_STEP mission: 36 waypoints, 24 picks, 24 places, 76460 virtual ms
+drill 1: max_speed=400.0 max_step_delta=9.25
+drill 2: max_speed=400.0 max_step_delta=9.25
+drill 3: max_speed=400.0 max_step_delta=9.25
+drill 4: max_speed=0.0 max_step_delta=0.00
+drill 5: max_speed=0.0 max_step_delta=0.00
+drill 6: max_speed=400.0 max_step_delta=9.47
+drill 6 closure error: dx=-0.029 dy=0.019 dyaw=0.187 deg
+drill 7: max_speed=400.0 max_step_delta=9.43
+drill 7 closure error: dx=0.013 dy=-0.013 dyaw=0.000 deg
+drill closure: {6: (-0.028522186353419618, 0.018624219638097635, 0.18725274725104105), 7: (0.013351768776600714, -0.013351768779166454, 1.2952485128131956e-17)}
+edge segments resolved against lane table: 16
+route zone=1 grids=[]
+  stage 0 nodes 3 via 1.17mm/0.000deg dock 0.97mm/0.000deg
+  stage 1 nodes 4 via 1.12mm/0.415deg dock 0.02mm/0.000deg
+  stage 2 nodes 5 via 7.89mm/0.420deg dock 0.94mm/0.000deg
+  stage 3 nodes 4 via 1.15mm/0.415deg dock 0.97mm/0.002deg
+  stage 4 nodes 4 via 1.14mm/0.411deg dock 0.97mm/0.002deg
+  stage 5 nodes 5 via 7.87mm/0.415deg dock 0.94mm/0.000deg
+  stage 6 nodes 4 via 1.13mm/0.411deg dock 0.98mm/0.000deg
+  stage 7 nodes 5 via 4.64mm/0.000deg dock 0.45mm/0.000deg
+route zone=1 grids=[3]
+  stage 0 nodes 5 via 1.17mm/0.000deg dock 0.04mm/0.000deg
+  stage 1 nodes 4 via 1.15mm/0.413deg dock 0.96mm/0.000deg
+  stage 2 nodes 5 via 7.86mm/0.415deg dock 0.02mm/0.000deg
+  stage 3 nodes 4 via 1.15mm/0.415deg dock 0.02mm/0.000deg
+  stage 4 nodes 4 via 1.16mm/0.415deg dock 0.06mm/0.000deg
+  stage 5 nodes 5 via 7.89mm/0.420deg dock 0.01mm/0.000deg
+  stage 6 nodes 4 via 1.13mm/0.415deg dock 0.98mm/0.000deg
+  stage 7 nodes 5 via 5.85mm/0.000deg dock 0.53mm/0.000deg
+route zone=1 grids=[3, 7]
+  stage 0 nodes 7 via 7.73mm/0.000deg dock 0.99mm/0.000deg
+  stage 1 nodes 6 via 5.74mm/0.415deg dock 0.02mm/0.000deg
+  stage 2 nodes 5 via 7.88mm/0.420deg dock 0.03mm/0.000deg
+  stage 3 nodes 4 via 1.12mm/0.413deg dock 0.99mm/0.000deg
+  stage 4 nodes 4 via 1.14mm/0.415deg dock 0.99mm/0.002deg
+  stage 5 nodes 5 via 7.81mm/0.415deg dock 0.94mm/0.000deg
+  stage 6 nodes 4 via 1.13mm/0.415deg dock 0.98mm/0.000deg
+  stage 7 nodes 5 via 5.83mm/0.000deg dock 0.47mm/0.000deg
+route zone=2 grids=[]
+  stage 0 nodes 3 via 1.12mm/0.000deg dock 0.02mm/0.000deg
+  stage 1 nodes 4 via 1.14mm/0.415deg dock 0.03mm/0.000deg
+  stage 2 nodes 5 via 7.91mm/0.420deg dock 0.04mm/0.000deg
+  stage 3 nodes 4 via 1.13mm/0.415deg dock 0.98mm/0.000deg
+  stage 4 nodes 4 via 1.13mm/0.415deg dock 0.98mm/0.012deg
+  stage 5 nodes 5 via 7.90mm/0.420deg dock 0.04mm/0.000deg
+  stage 6 nodes 4 via 1.14mm/0.415deg dock 0.04mm/0.002deg
+  stage 7 nodes 5 via 5.80mm/0.000deg dock 0.50mm/0.000deg
+route zone=2 grids=[3]
+  stage 0 nodes 3 via 1.12mm/0.000deg dock 0.02mm/0.000deg
+  stage 1 nodes 4 via 1.14mm/0.415deg dock 0.97mm/0.000deg
+  stage 2 nodes 5 via 7.91mm/0.420deg dock 0.90mm/0.000deg
+  stage 3 nodes 4 via 1.12mm/0.415deg dock 0.99mm/0.000deg
+  stage 4 nodes 4 via 1.13mm/0.415deg dock 0.05mm/0.004deg
+  stage 5 nodes 5 via 7.87mm/0.430deg dock 0.43mm/0.024deg
+  stage 6 nodes 4 via 1.13mm/0.396deg dock 1.17mm/0.017deg
+  stage 7 nodes 5 via 5.33mm/0.019deg dock 0.78mm/0.013deg
+route zone=2 grids=[3, 7]
+  stage 0 nodes 3 via 1.12mm/0.000deg dock 0.02mm/0.000deg
+  stage 1 nodes 6 via 5.83mm/0.415deg dock 0.01mm/0.000deg
+  stage 2 nodes 5 via 7.87mm/0.420deg dock 0.01mm/0.002deg
+  stage 3 nodes 4 via 1.23mm/0.409deg dock 0.90mm/0.007deg
+  stage 4 nodes 4 via 1.16mm/0.409deg dock 0.99mm/0.007deg
+  stage 5 nodes 5 via 7.88mm/0.429deg dock 0.02mm/0.009deg
+  stage 6 nodes 4 via 1.22mm/0.404deg dock 0.87mm/0.012deg
+  stage 7 nodes 5 via 5.66mm/0.022deg dock 0.96mm/0.022deg
+
+robust scenarios: 1599
+
+edge status distribution: {'ACCEPTED': 1197, 'SKIPPED': 111, 'NO_CANDIDATE': 271, 'GATE': 21} boundary: 1 / 1600
+
+zone1 wait-fix ms: 220
+
+zone2 wait-fix ms: 1500
+return zone=1 grids=0 elapsed_ms=86920 eta_ms=106228.0 lane_mm=51.146 parking_mm=2.029
+return zone=1 grids=1 elapsed_ms=97440 eta_ms=116828.0 lane_mm=51.146 parking_mm=2.033
+return zone=1 grids=2 elapsed_ms=115960 eta_ms=137028.0 lane_mm=51.146 parking_mm=2.033
+return zone=2 grids=0 elapsed_ms=86910 eta_ms=106217.0 lane_mm=51.146 parking_mm=2.021
+return zone=2 grids=1 elapsed_ms=86910 eta_ms=106217.0 lane_mm=51.146 parking_mm=2.021
+return zone=2 grids=2 elapsed_ms=96170 eta_ms=116317.0 lane_mm=51.146 parking_mm=2.021
+.....................................................................
+----------------------------------------------------------------------
+Ran 257 tests in 807.179s
+
+OK
+[firmware-legacy] firmware/legacy/Transport_car/tests/verify*.py
+............
+----------------------------------------------------------------------
+Ran 12 tests in 12.152s
+
+OK
+PASS: motor UART backpressure, buffer lifetime, wheel/axis order and finite input
+MODEL reached parking after 28 waypoints, 24 picks and 24 confirmed releases in 35925 virtual ms
+VISION/IMU reached parking after 28 waypoints, 24 picks and 24 releases in 111100 virtual ms
+[k230] k230/tests/test_*.py
+.......................................................................................................................................
+----------------------------------------------------------------------
+Ran 135 tests in 6.408s
+
+OK
+[host] host/tests/test_*.py
+................................................................{
+  "base_latency_ms": 10.0,
+  "candidates": [
+    {
+      "accepts": 0,
+      "error": null,
+      "fix_shift_mm": 0.0,
+      "inject_failed_step": null,
+      "latency_ms": 0.0,
+      "mean_correction_mm": Infinity
+    },
+    {
+      "accepts": 0,
+      "error": null,
+      "fix_shift_mm": 0.0,
+      "inject_failed_step": null,
+      "latency_ms": 10.0,
+      "mean_correction_mm": Infinity
+    },
+    {
+      "accepts": 0,
+      "error": null,
+      "fix_shift_mm": 0.0,
+      "inject_failed_step": null,
+      "latency_ms": 20.0,
+      "mean_correction_mm": Infinity
+    }
+  ],
+  "error": "no replay produced S frames",
+  "file": "/mnt/d/k230-f407-task-artifacts/f407-m5-raw-batch/host/tests/data/no-vision.tlm",
+  "flat_margin": 0.1,
+  "min_accepts": 50
+}
+{
+  "base_latency_ms": 10.0,
+  "best": {
+    "accepts": 503,
+    "error": null,
+    "fix_shift_mm": 328.71075439453125,
+    "inject_failed_step": null,
+    "latency_ms": 10.0,
+    "mean_correction_mm": 0.6535005057545353
+  },
+  "candidates": [
+    {
+      "accepts": 168,
+      "error": null,
+      "fix_shift_mm": 118.55001068115234,
+      "inject_failed_step": null,
+      "latency_ms": 0.0,
+      "mean_correction_mm": 0.7056548254830497
+    },
+    {
+      "accepts": 503,
+      "error": null,
+      "fix_shift_mm": 328.71075439453125,
+      "inject_failed_step": null,
+      "latency_ms": 10.0,
+      "mean_correction_mm": 0.6535005057545353
+    },
+    {
+      "accepts": 168,
+      "error": null,
+      "fix_shift_mm": 118.0297622680664,
+      "inject_failed_step": null,
+      "latency_ms": 20.0,
+      "mean_correction_mm": 0.7025581087384906
+    },
+    {
+      "accepts": 167,
+      "error": null,
+      "fix_shift_mm": 148.2898712158203,
+      "inject_failed_step": null,
+      "latency_ms": 30.0,
+      "mean_correction_mm": 0.8879633006935348
+    }
+  ],
+  "end_gap": 0.3587798217053978,
+  "file": "/mnt/d/k230-f407-task-artifacts/f407-m5-raw-batch/host/tests/data/latency-true-0.tlm",
+  "flat_margin": 0.1,
+  "interpolated": true,
+  "min_accepts": 50,
+  "patch": {
+    "camera_arm.latency_ms": 10.153
+  },
+  "suggested_latency_ms": 10.153
+}
+{
+  "base_latency_ms": 10.0,
+  "best": {
+    "accepts": 99,
+    "error": null,
+    "fix_shift_mm": 78.53435516357422,
+    "inject_failed_step": null,
+    "latency_ms": 35.0,
+    "mean_correction_mm": 0.793276314783578
+  },
+  "candidates": [
+    {
+      "accepts": 481,
+      "error": null,
+      "fix_shift_mm": 534.9761962890625,
+      "inject_failed_step": null,
+      "latency_ms": 15.0,
+      "mean_correction_mm": 1.1122166243015852
+    },
+    {
+      "accepts": 99,
+      "error": null,
+      "fix_shift_mm": 88.15362548828125,
+      "inject_failed_step": null,
+      "latency_ms": 25.0,
+      "mean_correction_mm": 0.8904406614977904
+    },
+    {
+      "accepts": 99,
+      "error": null,
+      "fix_shift_mm": 78.53435516357422,
+      "inject_failed_step": null,
+      "latency_ms": 35.0,
+      "mean_correction_mm": 0.793276314783578
+    },
+    {
+      "accepts": 99,
+      "error": null,
+      "fix_shift_mm": 88.57482147216797,
+      "inject_failed_step": null,
+      "latency_ms": 45.0,
+      "mean_correction_mm": 0.894695166385535
+    },
+    {
+      "accepts": 99,
+      "error": null,
+      "fix_shift_mm": 108.95530700683594,
+      "inject_failed_step": null,
+      "latency_ms": 55.0,
+      "mean_correction_mm": 1.1005586566347065
+    }
+  ],
+  "end_gap": 0.40205449674243793,
+  "file": "/mnt/d/k230-f407-task-artifacts/f407-m5-raw-batch/host/tests/data/latency-true-25.tlm",
+  "flat_margin": 0.1,
+  "interpolated": true,
+  "min_accepts": 50,
+  "patch": {
+    "camera_arm.latency_ms": 34.893
+  },
+  "suggested_latency_ms": 34.893
+}
+{
+  "base_latency_ms": 10.0,
+  "best": {
+    "accepts": 164,
+    "error": null,
+    "fix_shift_mm": 108.96900939941406,
+    "inject_failed_step": null,
+    "latency_ms": 70.0,
+    "mean_correction_mm": 0.6644451792647199
+  },
+  "candidates": [
+    {
+      "accepts": 164,
+      "error": null,
+      "fix_shift_mm": 156.2714080810547,
+      "inject_failed_step": null,
+      "latency_ms": 50.0,
+      "mean_correction_mm": 0.9528744395186262
+    },
+    {
+      "accepts": 164,
+      "error": null,
+      "fix_shift_mm": 125.4600601196289,
+      "inject_failed_step": null,
+      "latency_ms": 60.0,
+      "mean_correction_mm": 0.7650003665831031
+    },
+    {
+      "accepts": 164,
+      "error": null,
+      "fix_shift_mm": 108.96900939941406,
+      "inject_failed_step": null,
+      "latency_ms": 70.0,
+      "mean_correction_mm": 0.6644451792647199
+    },
+    {
+      "accepts": 164,
+      "error": null,
+      "fix_shift_mm": 126.42058563232422,
+      "inject_failed_step": null,
+      "latency_ms": 80.0,
+      "mean_correction_mm": 0.7708572294653916
+    },
+    {
+      "accepts": 164,
+      "error": null,
+      "fix_shift_mm": 160.79293823242188,
+      "inject_failed_step": null,
+      "latency_ms": 90.0,
+      "mean_correction_mm": 0.9804447453196455
+    }
+  ],
+  "end_gap": 0.4755841052298899,
+  "file": "/mnt/d/k230-f407-task-artifacts/f407-m5-raw-batch/host/tests/data/latency-true-60.tlm",
+  "flat_margin": 0.1,
+  "interpolated": true,
+  "min_accepts": 50,
+  "patch": {
+    "camera_arm.latency_ms": 69.859
+  },
+  "suggested_latency_ms": 69.859
+}
+zone=1 grids=[] outcome=DONE clean=True elapsed_ms=70340 lane_min=50.99 stage_min=[111.3, 71.1, 51.0, 51.0, 51.0, 51.0, 51.0, 51.2]
+zone=1 grids=[3] outcome=DONE clean=True elapsed_ms=76460 lane_min=50.88 stage_min=[50.9, 50.9, 51.0, 51.0, 51.0, 51.0, 51.0, 59.0]
+zone=1 grids=[3, 7] outcome=DONE clean=True elapsed_ms=86170 lane_min=50.93 stage_min=[52.6, 50.9, 51.0, 51.0, 51.0, 51.0, 51.0, 59.0]
+zone=2 grids=[] outcome=DONE clean=True elapsed_ms=70310 lane_min=50.99 stage_min=[111.3, 71.1, 51.0, 51.0, 51.0, 51.0, 51.0, 52.6]
+zone=2 grids=[3] outcome=DONE clean=True elapsed_ms=70520 lane_min=50.76 stage_min=[111.3, 50.9, 51.0, 51.0, 51.0, 50.8, 50.9, 52.5]
+zone=2 grids=[3, 7] outcome=DONE clean=True elapsed_ms=75260 lane_min=50.91 stage_min=[111.3, 50.9, 51.0, 51.0, 51.1, 51.0, 51.0, 52.4]
+outcome=DONE state=DONE mission_fault=None clean=True
+elapsed_ms=76460 picks=24 places=24 waypoints=36 within_time_limit=True
+violation=False out_ticks=0 out_px_max=0
+lane_min_clearance_mm=50.881 at stage=1 group=yellow ms=18730 pose=[1199.631, 1140.748, -90.0]
+zone_min_clearance_mm=2.080 other_zone_px_max=0 park_margin_mm=2.080
+stage_min_clearance_mm=[50.9, 50.9, 51.0, 51.0, 51.0, 51.0, 51.0, 59.0]
+error max_mm=0.038 max_deg=0.000 final_mm=0.019 final_deg=0.000
+timing drive_ms=68380 stage_ms=[10540, 7810, 8530, 7660, 7910, 8520, 7670, 9740] follow_ms={'TURN': 12260, 'MOVE': 52100, 'SETTLE': 3810, 'FINE': 130}
+loc_ms={'OK': 76470, 'DEGRADED': 0, 'LOST': 0} first_lost=None loc_at_first_out=None relative_moves=9
+outcome=DONE state=DONE mission_fault=None clean=False
+elapsed_ms=75670 picks=24 places=24 waypoints=36 within_time_limit=True
+violation=True out_ticks=3363 out_px_max=780
+first_out ms=10930 stage=0 group=yellow px=0 clearance_mm=-0.044 pose=[1141.206, 1252.277, 0.0]
+lane_min_clearance_mm=-36.025 at stage=5 group=station ms=58010 pose=[1252.458, 2146.024, 90.0]
+zone_min_clearance_mm=2.107 other_zone_px_max=0 park_margin_mm=2.107
+stage_min_clearance_mm=[-1.1, -1.2, -35.0, -36.0, -36.0, -36.0, -36.0, -35.0]
+error max_mm=108.581 max_deg=0.000 final_mm=0.037 final_deg=0.000
+timing drive_ms=67590 stage_ms=[10540, 7740, 8380, 7600, 7620, 8380, 7590, 9740] follow_ms={'TURN': 11700, 'MOVE': 52100, 'SETTLE': 3580, 'FINE': 130}
+loc_ms={'OK': 75680, 'DEGRADED': 0, 'LOST': 0} first_lost=None loc_at_first_out=OK relative_moves=8
+............................................................................................................
+----------------------------------------------------------------------
+Ran 172 tests in 651.788s
+
+OK
+edges-only-cal/z1-g0         outcome=FAULT clean=False hold=1/3610ms reloc=0/0ms stop=[300.02, 763.773, -89.986] fix_edge=130
+edges-only-cal/z1-g3         outcome=FAULT clean=False hold=1/3610ms reloc=0/0ms stop=[464.229, 339.578, -0.0] fix_edge=60
+edges-only-cal/z1-g37        outcome=FAULT clean=False hold=1/3610ms reloc=0/0ms stop=[464.229, 339.578, -0.0] fix_edge=60
+edges-only-cal/z2-g0         outcome=FAULT clean=False hold=1/3610ms reloc=0/0ms stop=[300.015, 759.883, -89.986] fix_edge=124
+edges-only-cal/z2-g3         outcome=FAULT clean=False hold=1/3610ms reloc=0/0ms stop=[2050.003, 1681.774, 0.001] fix_edge=785
+edges-only-cal/z2-g37        outcome=FAULT clean=False hold=1/3610ms reloc=0/0ms stop=[300.054, 2048.891, -90.002] fix_edge=161
+edges-only/z1-g0             outcome=FAULT clean=False hold=13/10420ms reloc=0/0ms stop=[297.634, 337.014, -0.0] fix_edge=117
+edges-only/z1-g3             outcome=FAULT clean=False hold=13/10420ms reloc=0/0ms stop=[297.634, 337.014, -0.0] fix_edge=117
+edges-only/z1-g37            outcome=FAULT clean=False hold=13/10420ms reloc=0/0ms stop=[297.634, 337.014, -0.0] fix_edge=117
+edges-only/z2-g0             outcome=FAULT clean=False hold=13/11090ms reloc=0/0ms stop=[296.227, 2055.099, 0.0] fix_edge=124
+edges-only/z2-g3             outcome=FAULT clean=False hold=13/11090ms reloc=0/0ms stop=[296.227, 2055.099, 0.0] fix_edge=124
+edges-only/z2-g37            outcome=FAULT clean=False hold=13/11090ms reloc=0/0ms stop=[296.227, 2055.099, 0.0] fix_edge=124
+points+edges-cal/z1-g0       outcome=DONE  clean=True hold=0/0ms reloc=0/0ms stop=[149.7, 149.578, -0.0] fix_edge=809
+points+edges-cal/z1-g3       outcome=FAULT clean=False hold=1/3610ms reloc=0/0ms stop=[2049.991, 580.79, 0.001] fix_edge=830
+points+edges-cal/z1-g37      outcome=FAULT clean=False hold=1/3610ms reloc=0/0ms stop=[2050.028, 580.8, 0.003] fix_edge=959
+points+edges-cal/z2-g0       outcome=FAULT clean=False hold=1/3610ms reloc=0/0ms stop=[2050.257, 1816.685, -0.001] fix_edge=661
+points+edges-cal/z2-g3       outcome=FAULT clean=False hold=1/3610ms reloc=0/0ms stop=[2050.337, 1816.682, -0.006] fix_edge=739
+points+edges-cal/z2-g37      outcome=FAULT clean=False hold=1/3610ms reloc=0/0ms stop=[2050.294, 1816.718, -0.005] fix_edge=809
+points+edges/z1-g0           outcome=FAULT clean=False hold=1/3610ms reloc=0/0ms stop=[1018.35, 340.025, -89.998] fix_edge=113
+points+edges/z1-g3           outcome=FAULT clean=False hold=1/3610ms reloc=0/0ms stop=[1199.994, 341.037, -90.002] fix_edge=280
+points+edges/z1-g37          outcome=FAULT clean=False hold=1/3610ms reloc=0/0ms stop=[1199.979, 341.09, -90.0] fix_edge=414
+points+edges/z2-g0           outcome=FAULT clean=False hold=1/3610ms reloc=0/0ms stop=[1030.228, 340.058, -90.0] fix_edge=111
+points+edges/z2-g3           outcome=FAULT clean=False hold=1/3610ms reloc=0/0ms stop=[1200.022, 341.1, -90.0] fix_edge=189
+points+edges/z2-g37          outcome=FAULT clean=False hold=1/3610ms reloc=0/0ms stop=[1199.991, 341.088, -90.0] fix_edge=259
+zone 1: 105900 ms, dock clearance 19.74 mm, replay 10918 steps, parked at (149.73709433183927, 149.63057996828354, 0.0021530554338612157)
+zone 2: 100290 ms, dock clearance 19.74 mm, replay 10356 steps, parked at (149.70538289073124, 2250.3952790716003, 0.00023621779614781897)
+budget parked at 46960 ms, replay 5023 steps
+uncertain: TIMEOUT, replay 3004 steps
+encoders: POSE, replay 2616 steps
+zone 1: 40690 ms, park 2.232 mm, replay 4397 steps
+zone 2: 28920 ms, park 1.976 mm, replay 3219 steps
+after raw, zone 1: 41610 ms, retained 3 picks
+after raw, zone 2: 29840 ms, retained 3 picks
+hard stop first recorded at 10000 ms
+zone 1: elapsed=79790 ms, steps=8307, SHA256=dde8761e888a6ba06eca60f353b5ea14c8987a2587c26c0e597e5eae4fcfca62
+zone 2: elapsed=75210 ms, steps=7848, SHA256=2eee11a4c29876a1e8cd1ab1e16ae0c124b901e36779b0fa99fafbc0398dbfbd
+ALL SUITES PASSED

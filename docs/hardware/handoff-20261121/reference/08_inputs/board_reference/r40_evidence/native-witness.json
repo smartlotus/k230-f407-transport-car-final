@@ -1,0 +1,211 @@
+{
+  "status": "PASS_K230_LOOP_AND_IN_MEMORY_PROTOCOL",
+  "remote_root": "/tmp/r40_f2e254f7",
+  "files": {
+    "k230/__init__.py": {
+      "bytes": 82,
+      "sha256": "029f15f87852624a1b839814f97df73bf8d107b2f14c65259ed671d97ec3126b"
+    },
+    "k230/camera_manager.py": {
+      "bytes": 8568,
+      "sha256": "53db84ed87c911458f85276b51436d5ea4894d6048a3aa52797647597c2b68f4"
+    },
+    "k230/field_keypoints.py": {
+      "bytes": 5244,
+      "sha256": "708dad3807a51504637a2ea0fb8dd578eee82191c4f962a0bf556507309d29dd"
+    },
+    "k230/keypoint_pose.py": {
+      "bytes": 4061,
+      "sha256": "14547baa5678d7c873b51f6527f898381154b3230f199c8c1277508063037ded"
+    },
+    "k230/main.py": {
+      "bytes": 7943,
+      "sha256": "6e7f644d4f6d42428629681cda43af2212e887607f2373c37483b3cd3b2cdbbc"
+    },
+    "k230/uart_adapter.py": {
+      "bytes": 7411,
+      "sha256": "e96b85a8ca1095d9e652e2b7e415bb71aef5be787e94691e54a650f12fa040c7"
+    },
+    "k230/uvc_field.py": {
+      "bytes": 1214,
+      "sha256": "038bc5caa60238c56e29dff9a668b168605f16ceeeda180e938c222747700c6f"
+    },
+    "vision/__init__.py": {
+      "bytes": 85,
+      "sha256": "da29e53ac65e45322fac959b3946702ddb6c68acb022ab76630ce0920d476483"
+    },
+    "vision/common.py": {
+      "bytes": 1676,
+      "sha256": "9944e8fbd50cff44321ca72a4c43940b023e6c5211c3fed6df2e21085e3d4312"
+    },
+    "ports/__init__.py": {
+      "bytes": 72,
+      "sha256": "069ab34a7cdf417a60f8c88a9a72ec4023f010e7e69bc5caff0bf6160e63cc32"
+    },
+    "ports/protocol.py": {
+      "bytes": 19309,
+      "sha256": "9e56721d87220ade9a95ec42bb16f2a1a1cc0eae54cbe76516fdb0e02885ea95"
+    },
+    "models/field_heatmap.kmodel": {
+      "bytes": 51376,
+      "sha256": "2a3825cc6059cc7ce676497923f6253b30a8f7b94c5fb6abc6a866c02d27d26e"
+    },
+    "native_bench.py": {
+      "bytes": 2875,
+      "sha256": "ac1e895faafb976fc20a0598f0a0e3d7fbebe1da5412e67e90848fcad9b9ee11"
+    }
+  },
+  "runs": [
+    {
+      "final_mmz": [
+        535822336,
+        0,
+        535822336
+      ],
+      "status": {
+        "elapsed_ms": 11810,
+        "frames": 0,
+        "event": "STOP",
+        "mean_processing_ms": null,
+        "uart_queued_observations": 0,
+        "field_pose_frames": 0,
+        "motors_enabled": false,
+        "heap_free_bytes": 3988224,
+        "camera_cleanup_errors": [],
+        "keypoint_localizer": {
+          "matches": 0,
+          "missing_prior": 0,
+          "inference": 95,
+          "last_candidates": 0
+        },
+        "reason": "ITERATION_LIMIT",
+        "uart_unsent_bytes_on_close": 0,
+        "iterations": 96
+      },
+      "events": [],
+      "nncase_runtime": "2.11.0",
+      "fixes": [],
+      "passed": true,
+      "initial_mmz": [
+        535822336,
+        0,
+        535822336
+      ],
+      "execution": "live_kmodel"
+    },
+    {
+      "final_mmz": [
+        535822336,
+        0,
+        535822336
+      ],
+      "status": {
+        "elapsed_ms": 922,
+        "frames": 0,
+        "event": "STOP",
+        "mean_processing_ms": null,
+        "uart_queued_observations": 0,
+        "field_pose_frames": 6,
+        "motors_enabled": false,
+        "heap_free_bytes": 3776416,
+        "camera_cleanup_errors": [],
+        "keypoint_localizer": {
+          "matches": 6,
+          "missing_prior": 0,
+          "inference": 6,
+          "last_candidates": 2
+        },
+        "reason": "ITERATION_LIMIT",
+        "uart_unsent_bytes_on_close": 0,
+        "iterations": 96
+      },
+      "events": [],
+      "nncase_runtime": "2.11.0",
+      "fixes": [
+        {
+          "yaw_mdeg": 0,
+          "y_mm": 1000,
+          "seq": 1,
+          "sigma_mm": 14,
+          "x_mm": 1000,
+          "profile_id": 402,
+          "sigma_mdeg": 1900,
+          "age_ms": 0,
+          "frame_id": 1,
+          "type": "L"
+        },
+        {
+          "yaw_mdeg": 0,
+          "y_mm": 1000,
+          "seq": 2,
+          "sigma_mm": 14,
+          "x_mm": 1000,
+          "profile_id": 402,
+          "sigma_mdeg": 1900,
+          "age_ms": 0,
+          "frame_id": 2,
+          "type": "L"
+        },
+        {
+          "yaw_mdeg": 0,
+          "y_mm": 1000,
+          "seq": 3,
+          "sigma_mm": 14,
+          "x_mm": 1000,
+          "profile_id": 402,
+          "sigma_mdeg": 1900,
+          "age_ms": 0,
+          "frame_id": 3,
+          "type": "L"
+        },
+        {
+          "yaw_mdeg": 0,
+          "y_mm": 1000,
+          "seq": 4,
+          "sigma_mm": 14,
+          "x_mm": 1000,
+          "profile_id": 402,
+          "sigma_mdeg": 1900,
+          "age_ms": 0,
+          "frame_id": 4,
+          "type": "L"
+        },
+        {
+          "yaw_mdeg": 0,
+          "y_mm": 1000,
+          "seq": 5,
+          "sigma_mm": 14,
+          "x_mm": 1000,
+          "profile_id": 402,
+          "sigma_mdeg": 1900,
+          "age_ms": 0,
+          "frame_id": 5,
+          "type": "L"
+        },
+        {
+          "yaw_mdeg": 0,
+          "y_mm": 1000,
+          "seq": 6,
+          "sigma_mm": 14,
+          "x_mm": 1000,
+          "profile_id": 402,
+          "sigma_mdeg": 1900,
+          "age_ms": 0,
+          "frame_id": 6,
+          "type": "L"
+        }
+      ],
+      "passed": true,
+      "initial_mmz": [
+        535822336,
+        0,
+        535822336
+      ],
+      "execution": "synthetic_landmark"
+    }
+  ],
+  "board": {
+    "firmware": "(sysname='rt-smart', nodename='rt-smart', release='v1.8-36-gae2f20d', version='v1.8-36-gae2f20d on 2026-08-16', machine='k230_canmv_lckfb')",
+    "implementation": "micropython"
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "project_id": "f9f5f3430f774db6835f4996693126e6",
+  "id": "m1-5b",
+  "title": "M1-5 审阅修正：演练模式、通过节点速度连续、到达平滑、精停中止",
+  "paths": [
+    "firmware/core/ports.h",
+    "firmware/core/app",
+    "firmware/core/motion",
+    "firmware/host",
+    "firmware/tests",
+    "host/sim/kin",
+    "evidence/m1/m1-5.json",
+    "evidence/m1/m1-5b.json"
+  ],
+  "lane": "parallel",
+  "resources": [],
+  "depends": [
+    "m1-5"
+  ],
+  "acceptance": [
+    "下列 12 项修正各有测试；整轮 28 航点、24 取、24 放和 11 个故障元组不变；ARM Release 构建通过"
+  ],
+  "branch": "ops/m1-5b",
+  "state": "integrated",
+  "claimed": false,
+  "agent": "devin",
+  "session": "s-m1-5b-1",
+  "revision": 5,
+  "handoff": ".ops/handoffs/m1-5b/20261121T150833-bd5df595.json",
+  "updated_at": "2026-11-21T15:08:34+00:00",
+  "integrated_commit": "cfbf312084c4ca1dd3d4309194a778243a514a7e",
+  "source_commit": "481a86e901de55d24633149869fc2de983c85b40",
+  "integration_evidence": "evidence/m1/m1-5b.json"
+}

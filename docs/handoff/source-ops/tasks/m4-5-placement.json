@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "project_id": "f9f5f3430f774db6835f4996693126e6",
+  "id": "m4-5-placement",
+  "title": "Verify an external placement in the mission from independent post-release pixels",
+  "paths": [
+    "firmware/core/app/car.c",
+    "firmware/core/app/car.h",
+    "firmware/core/mission/TransportMission.c",
+    "firmware/core/mission/TransportMission.h",
+    "firmware/core/manip/Gripper.c",
+    "firmware/core/manip/Gripper.h",
+    "firmware/host/host_car.c",
+    "host/tests/test_visual_placement.py",
+    "evidence/m4/m4-5-placement.json"
+  ],
+  "lane": "parallel",
+  "resources": [],
+  "depends": [
+    "m4-3"
+  ],
+  "acceptance": [
+    "Confirm a fresh stable matching color in the explicit process slot after release and inspection; stale, wrong, and absent evidence must leave the ledger unchanged."
+  ],
+  "branch": "ops/m4-5-placement",
+  "state": "ready",
+  "claimed": false,
+  "agent": "codex-m4",
+  "session": "20261124-m4-5-placement",
+  "revision": 4,
+  "handoff": ".ops/handoffs/m4-5-placement/20261124T143944-6641117c.json",
+  "updated_at": "2026-11-24T14:39:46+00:00"
+}

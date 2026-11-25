@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "project_id": "f9f5f3430f774db6835f4996693126e6",
+  "id": "m5-time-budget",
+  "title": "Enforce the mission clock and return from a verified dock",
+  "paths": [
+    "firmware/core/app/car.c",
+    "firmware/core/app/car.h",
+    "firmware/host/host_car.c",
+    "host/tests/test_time_budget_return.py",
+    "evidence/m5/m5-time-budget.json"
+  ],
+  "lane": "parallel",
+  "resources": [],
+  "depends": [
+    "m3-4"
+  ],
+  "acceptance": [
+    "Opt-in budget triggers an audited return before starting another transfer, keeps safety gates active, bounds the hard timeout and exactly replays both starts."
+  ],
+  "branch": "ops/m5-time-budget",
+  "state": "ready",
+  "claimed": false,
+  "agent": "codex",
+  "session": "codex-time-budget-20261124",
+  "revision": 4,
+  "handoff": ".ops/handoffs/m5-time-budget/20261124T150054-b3ff6697.json",
+  "updated_at": "2026-11-24T15:00:56+00:00"
+}

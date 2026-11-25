@@ -1,0 +1,189 @@
+{
+ "task": "m1-9 route geometry v2 + constant-heading navigation + per-edge lane clearance + start covariance + speed baseline + gyro bias-ready gate",
+ "commit": "ops/m1-9 working tree (base 743737e ops: finish m1-5c)",
+ "config_id": {
+  "before": "b1c7cbbb",
+  "after": "2ec71607",
+  "note": "gen-config --check clean; 119 values (+3: field.turn_clearance_mm, field.turn_min_clearance_mm, mission.localizer.bias_ready_ms; field.lane_width_mm renamed to field.lane_clearance_mm with measured values)"
+ },
+ "verdict": "PASS",
+ "acceptance": {
+  "six_nominal_audits": "6/6 DONE clean, 24 picks / 24 places, lane_min 50.76-50.99 mm (>=45), turn_net_peak 90.0 deg (<=95), turn_total 720 deg (was ~2170), zone_edge_ticks=0, park_margin 1.49-2.14 mm",
+  "delay_matrix": "14/14 DONE (new baseline 400/800/90/270 AND old baseline 250/500/60/180, delays 0-120 ms, zone1 [3]); new baseline retained",
+  "planner_tests": "path_plan_host fixture: moved node changes route, out-of-field nodes rejected, re-configure works; ConstantHeadingStrategy: 6 combos + outer-ring corner turn",
+  "lane_audit": "host/tools/lane_audit.py --check passes: all 12 edge and 9 turn clearances within 0.5 mm of config (known-answer values matched)",
+  "tests": "macOS: firmware 71, legacy 12, k230 86 (2 dep-skips), host 63 ALL PASSED; Linux GCC: firmware 71, host 63 ALL PASSED",
+  "arm_build": "Release clean; FLASH 75596 B (+1496 vs m1-5c 74100), RAM 33712 B (+792 vs 32920)",
+  "mutations": "5/6 detected; c (frozen cumulative net turn) provably unobservable - see mutations section"
+ },
+ "runs": [
+  {
+   "name": "host-tests-macos",
+   "command": "python -B tools/run.py test",
+   "exit_code": 0,
+   "metrics": {
+    "suites": [
+     {"suite": "firmware", "tests": 71, "result": "OK", "wall_s": 16.9},
+     {"suite": "firmware-legacy", "tests": 12, "result": "OK", "wall_s": 0.9},
+     {"suite": "k230", "tests": 86, "result": "OK (skipped=2: numpy/cv2)", "wall_s": 0.2},
+     {"suite": "host", "tests": 63, "result": "OK", "wall_s": 106.4}
+    ],
+    "car_step_mission": "36 waypoints, 24 picks, 24 places, 76460 virtual ms (zone1 [3] nominal)"
+   }
+  },
+  {
+   "name": "host-tests-linux-gcc",
+   "command": "docker run --rm -v $PWD:/src -w /src python:3.11-slim-bookworm bash -c 'apt-get install -y gcc && python3 -B tools/run.py test --suite firmware && --suite host'",
+   "exit_code": 0,
+   "metrics": {
+    "suite": "firmware", "tests": 71, "result": "OK", "wall_s": 14.1,
+    "suite": "host", "tests": 63, "result": "OK", "wall_s": 76.3,
+    "note": "kin nominal elapsed_ms identical to macOS on all six combos (no platform split needed)"
+   }
+  },
+  {
+   "name": "arm-build",
+   "command": "python -B tools/run.py build arm",
+   "exit_code": 0,
+   "metrics": {
+    "toolchain": "arm-none-eabi-gcc 13.2.1 (Docker k230-f407-arm-build)",
+    "text": 75052, "data": 544, "bss": 33168,
+    "flash": 75596, "flash_pct": 7.22,
+    "ram": 33712, "ram_pct": 25.72,
+    "elf_sha256": "2e62ce0630cee0f9e3bee0aee8c0cac1a18f9c035a4b7d2a7043a1a22ab01448",
+    "hex_sha256": "dfa94a3583628c6e3e8f4eaaf304e070de1e2df1d5ef215d0a495b39767ca4eb",
+    "bin_sha256": "94ae02ff37510717c6b353268718f0b3d2454f6b67a4c59d55eb1454483e394b",
+    "vs_m1_5c": "FLASH 74100->75596 (+1496 B), RAM 32920->33712 (+792 B)"
+   }
+  },
+  {
+   "name": "gen-config-check",
+   "command": "python -B host/tools/gen_config.py --check",
+   "exit_code": 0,
+   "metrics": {"config_id": "2ec71607", "values": 119, "unknown": 21}
+  },
+  {
+   "name": "import-legacy-verify",
+   "command": "python -B tools/import_legacy.py --verify",
+   "exit_code": 0,
+   "metrics": {"frozen": 1561, "errors": [], "note": "firmware/legacy and firmware/port/stm32/cube untouched"}
+  },
+  {
+   "name": "lane-audit-check",
+   "command": "python -B -m host.tools.lane_audit --check",
+   "exit_code": 0,
+   "metrics": {"edges": "12/12 within 0.5 mm", "turns": "9/9 within 0.5 mm",
+               "edge_min_mm": 51.25, "turn_min_mm": -3.4}
+  }
+ ],
+ "summary": {
+  "a_nominal_audit": {
+   "note": "evidence/m1/m1-9/audit.json; zone x grids -> elapsed_ms, TURN/MOVE/SETTLE/FINE, lane_min, net_peak, turn_total, park_margin",
+   "rows": [
+    {"zone": 1, "grids": [], "ms": 70340, "turn_ms": 12270, "move_ms": 46180, "settle_ms": 3580, "fine_ms": 150, "lane_min_mm": 50.99, "net_peak_deg": 90.0, "turn_total_deg": 720.0, "park_margin_mm": 2.13},
+    {"zone": 1, "grids": [3], "ms": 76460, "turn_ms": 12270, "move_ms": 52100, "settle_ms": 3810, "fine_ms": 130, "lane_min_mm": 50.88, "net_peak_deg": 90.0, "turn_total_deg": 720.0, "park_margin_mm": 2.08},
+    {"zone": 1, "grids": [3, 7], "ms": 86170, "turn_ms": 12270, "move_ms": 62020, "settle_ms": 3600, "fine_ms": 140, "lane_min_mm": 50.93, "net_peak_deg": 90.0, "turn_total_deg": 720.0, "park_margin_mm": 2.14},
+    {"zone": 2, "grids": [], "ms": 70310, "turn_ms": 12260, "move_ms": 46190, "settle_ms": 3600, "fine_ms": 110, "lane_min_mm": 50.99, "net_peak_deg": 90.01, "turn_total_deg": 720.0, "park_margin_mm": 2.10},
+    {"zone": 2, "grids": [3], "ms": 70520, "turn_ms": 12260, "move_ms": 46180, "settle_ms": 3790, "fine_ms": 150, "lane_min_mm": 50.76, "net_peak_deg": 90.0, "turn_total_deg": 720.0, "park_margin_mm": 1.71},
+    {"zone": 2, "grids": [3, 7], "ms": 75260, "turn_ms": 12260, "move_ms": 51160, "settle_ms": 3580, "fine_ms": 120, "lane_min_mm": 50.91, "net_peak_deg": 90.01, "turn_total_deg": 720.0, "park_margin_mm": 1.49}
+   ],
+   "vs_m1_6b": "elapsed 110580-143520 -> 70310-86170 ms; lane_min 11.24-16.02 -> 50.76-50.99 mm; net peak ~1260 -> 90 deg; turn total ~2170 -> 720 deg"
+  },
+  "b_speed_table": {
+   "note": "evidence/m1/m1-9/b-table.json; zone1 [3]; slow = command_delay 40 ms + rpm_slew 1000 rpm/s; all 12 DONE clean",
+   "rows": [
+    {"group": "g1", "speed": [250, 500, 60, 180], "nom_ms": 102420, "slow_ms": 100820, "lane_min": 50.94},
+    {"group": "g2", "speed": [400, 500, 60, 180], "nom_ms": 83350, "slow_ms": 81510, "lane_min": 51.10},
+    {"group": "g3-new-baseline", "speed": [400, 800, 90, 270], "nom_ms": 76460, "slow_ms": 72740, "lane_min": 50.88},
+    {"group": "g4", "speed": [500, 1000, 120, 360], "nom_ms": 66420, "slow_ms": 64690, "lane_min": 50.76},
+    {"group": "g5", "speed": [600, 1000, 120, 360], "nom_ms": 62680, "slow_ms": 60860, "lane_min": 50.76},
+    {"group": "g6", "speed": [800, 1500, 180, 540], "nom_ms": 53640, "slow_ms": 51770, "lane_min": 50.56}
+   ],
+   "note2": "slow actuator rows remain systematically ~3-4% faster than nominal (overshoot past nodes -> s>=seg_len arrival skips the final crawl); measurement fact, unchanged from m1-5c"
+  },
+  "delay_matrix": {
+   "note": "evidence/m1/m1-9/delay-matrix.json; zone1 [3]; delay via plant.command_delay_ms; ALL 14 DONE, no lane violation",
+   "new_400_800_90_270": {"0": 77680, "20": 76460, "40": 72740, "60": 70510, "80": 70640, "100": 70630, "120": 72450},
+   "old_250_500_60_180": {"0": 103790, "20": 102420, "40": 100820, "60": 98560, "80": 98950, "100": 98520, "120": 99020},
+   "lane_min_worst": "new@120 = 48.80 mm; old@120 = 50.46 mm",
+   "decision": "new speed baseline retained (all cells DONE)"
+  },
+  "c_sensitivity": {
+   "note": "evidence/m1/m1-9/c-*.json + c-bias-delay.json; clean = DONE and no lane violation; m1-6b comparison in docs/plan/07-revisions.md section 5.2",
+   "clean_ranges_new": {
+    "radius_scale_common": [0.97, 1.03], "forward_eff": [0.98, 0.99],
+    "lateral_eff": [0.95, 1.0], "half_span_scale": [0.97, 1.03],
+    "residual_bias_dps": [-0.1, 0.1], "imu_scale": [0.995, 1.005],
+    "start_dyaw_deg": [-1.0, 1.0], "start_dx_mm": [-10, 10],
+    "start_dy_mm": [-10, 10], "command_delay_ms": [0, 120],
+    "rpm_slew_per_s": [500, 3000]
+   },
+   "bias_delay_clean_counts": "bias in {-1,-0.5,0,0.5,1} dps x start_delay {0,1,3,5,8} s -> clean per delay 5/5/5/5/5 (was 1/1/5/5/5 in m1-6b)"
+  },
+  "d_lane_gate": {
+   "note": "evidence/m1/m1-9/lane-gate.json; zone1 [3], ignore_lane_clearance=0",
+   "rows": [
+    {"sigma_mm": 6.0, "sigma_deg": 0.6, "outcome": "FAULT", "first_lost": {"ms": 5480, "stage": 0, "travelled_mm": 283.283}},
+    {"sigma_mm": 3.0, "sigma_deg": 0.5, "outcome": "FAULT", "first_lost": {"ms": 6260, "stage": 0, "travelled_mm": 399.921}},
+    {"sigma_mm": 10.0, "sigma_deg": 2.0, "outcome": "FAULT", "first_lost": {"ms": 4640, "stage": 0, "travelled_mm": 125.884}}
+   ],
+   "note2": "all three still FAULT in stage 0: odometry noise coefficients remain uncalibrated ASSUMED values (M1-8); travelled distances much larger than m1-6b's ~60 ms/0 mm because the reset transient fix and bias-ready gate removed the spurious early LOST"
+  },
+  "e_montecarlo": {
+   "note": "evidence/m1/m1-9/mc-*.json; 4 batches x 300 runs, seed 1, jobs 10; gate-on batches use ignore_lane_clearance=0 with the new default start sigma (6 mm / 0.6 deg)",
+   "rows": [
+    {"batch": "odometry-off", "clean": 35, "violation": 265, "stopped": 0, "digest8": "e71329d8", "m1_6b": "11/289/0"},
+    {"batch": "odometry-tight-off", "clean": 300, "violation": 0, "stopped": 0, "digest8": "4e2574b0", "m1_6b": "199/101/0"},
+    {"batch": "odometry-on", "clean": 0, "violation": 0, "stopped": 300, "digest8": "528707b4", "m1_6b": "0/0/300"},
+    {"batch": "odometry-tight-on", "clean": 0, "violation": 0, "stopped": 300, "digest8": "c6d4bde7", "m1_6b": "0/0/300"}
+   ]
+  },
+  "stop_gain_scan": {
+   "note": "evidence/m1/m1-9/stop-gain.json; zone1 [3], new baseline, stop_gain=turn_stop_gain in {6,8,10,12,15} x delay {0,40,80,120}",
+   "result": "17/20 DONE; gains >=10 FAULT/TIMEOUT at delay 120 ms (SETTLE ~27 s -> waypoint timeout); gain 8 DONE at 120 ms but lane_min drops to 45.03 mm; defaults unchanged at 6 1/s"
+  },
+  "route_acceptance": {
+   "note": "firmware/tests/test_follower.py RouteAcceptance, 6 combos, truth vs planned nodes",
+   "worst_via": "7.91 mm / 0.430 deg (limit 20 mm / 3 deg)",
+   "worst_dock": "1.17 mm / 0.024 deg (limit 8 mm / 1.5 deg)"
+  },
+  "regressions": {
+   "waypoints_new_core": "28 -> 36 (constant-heading inserts heading-only points)",
+   "waypoints_legacy": "28 unchanged (frozen suite still runs the old route)",
+   "car_step_virtual_ms_zone1_3": "135710 (m1-5c) -> 76460",
+   "fault_tuples": "11 mission-fault tuples unchanged",
+   "picks_places": "24/24 unchanged"
+  },
+  "mutations": {
+   "a_turn_ignores_clearance": "DETECTED - ConstantHeadingStrategy fails on all 6 combos ('stage 3 turn at node 3 (-3.4 mm)') + outer-ring corner test",
+   "b_no_180_intermediate": "DETECTED - new yaw-step assertion fails: 'stage 2 yaw step 180.0 deg' on all combos",
+   "c_net_turn_frozen": "NOT DETECTED - provably unobservable: the fixed docking-yaw sequence makes the cumulative net before every 180-deg stage equal -90 deg, so the direction choice is degenerate (+1 either way); verified by inspection and by running all 6 combos (routes byte-identical)",
+   "d_hardcoded_initialize_graph": "DETECTED - PathPlanFixture: 'moved node did not change the route'",
+   "e_zones_forbidden_in_lane_audit": "DETECTED - mask.py ALLOWED without START: lane_audit --check MISMATCH on 7 values (e.g. edge1 -107.5 vs 103.75) + 5 test failures",
+   "f_width_formula_clearance": "DETECTED - field.json lane_clearance_mm set to uniform 80.0: 'edge 1: 103.750 vs 80.000' + 2 test failures",
+   "note": "all mutations reverted; clean-tree detectors re-verified PASS"
+  }
+ },
+ "invariants": {
+  "firmware_legacy_frozen": "firmware/legacy and firmware/port/stm32/cube zero diff; import_legacy --verify errors=[]",
+  "mission_faults": "11 fault tuples unchanged (MISSION_TIMEOUT still the stalled outcome)",
+  "drills": "drills 1-7 DONE; closures 6: (-0.029, 0.019, 0.187deg) 7: (0.013, -0.013, 0.000deg); max_speed now 400 mm/s",
+  "route_acceptance_gates": "via <=20mm/3deg, dock <=8mm/1.5deg - all 6 combos pass",
+  "k230_outputs_pixels_only": "unchanged; config_gen.py regenerated (config_id 2ec71607)"
+ },
+ "limits": [
+  "All sim numbers are host kinematic-model measurements; plant/imu perturbation ranges remain ASSUMED pending M1-8 chassis calibration.",
+  "Lane gate still faults early under odometry noise (D table): noise coefficients are uncalibrated; the gate's purpose (turn violation into stop) is unchanged.",
+  "Stop-gain scan is measurement only: defaults kept at 6 1/s; gains >=10 are unsafe at 120 ms delay.",
+  "turn_fallbacks counter exists for routes with no clearance-allowed turn node; none of the six nominal combos or tested obstacle sets hit it (nodes 3/6 correctly excluded; turns land on nodes 1,4,5,7,8 and zone-gate nodes 0/2 where measured).",
+  "zone1 [3,7] route presses into the other start zone's blue area (other_zone_px_max ~962 px): allowed ground per rules digest, recorded not hidden; zone_edge_ticks=0 on all nominal runs.",
+  "Evidence digests/elapsed_ms are platform-deterministic; this run's six nominal elapsed values matched bit-for-bit on macOS clang and Linux GCC.",
+  "Python 3.9.6 used (only interpreter on this machine); previous milestones used the same.",
+  "No real-chassis motion; ARM build is compile-only."
+ ],
+ "deviations": [
+  "test_follower.py ConstantHeadingStrategy strengthened during mutation analysis: turn positions (not only heading-only duplicates) are now node-checked, closing a gap where a stage-start turn at a disallowed node would have passed silently; also added a <=95 deg max-yaw-step assertion that encodes the 180-deg two-step requirement and catches mutation b.",
+  "Mutation a first attempt ('return true') broke the C build via unused-parameter warning; rerun with a semantics-preserving always-true expression produced clean assertion-level detections on both heading tests.",
+  "Measurement driver initially ran MC batches without a __main__ guard: spawn workers re-executed the script (bounded - killed before recursion); evidence files A-E were already written and verified; MC rerun with guard produced the four batch files. No evidence impact."
+ ]
+}

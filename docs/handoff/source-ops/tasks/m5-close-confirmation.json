@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "project_id": "f9f5f3430f774db6835f4996693126e6",
+  "id": "m5-close-confirmation",
+  "title": "Retain bounded close-view corrections and verify the Blender matrix",
+  "paths": [
+    "firmware/core/app/car.c",
+    "firmware/core/app/car.h",
+    "firmware/core/manip/Gripper.c",
+    "firmware/core/manip/Gripper.h",
+    "firmware/host/host_car.c",
+    "firmware/tests/test_gripper.py",
+    "firmware/tests/c/gripper_host.c",
+    "host/sim/blender/process_batch.py",
+    "host/sim/blender/buffer_batch.py",
+    "docs/runbooks/RB-Blender-workcell.md",
+    "docs/handoff/HANDOFF.md",
+    "evidence/m5/blender-round.json",
+    "evidence/m5/blender-round-traces"
+  ],
+  "lane": "serial",
+  "resources": [],
+  "depends": [],
+  "acceptance": [
+    "Opt-in PROCESS retry preserves the trusted close-view target through a fresh safe reacquisition and confirms final placement before closure without weakening clamp gates. Verify the complete 4 nominal/3 fault Blender matrix, archive evidence, and push verified remote state."
+  ],
+  "branch": "ops/m5-close-confirmation",
+  "state": "ready",
+  "claimed": false,
+  "agent": "codex",
+  "session": "codex-close-confirm-20261125",
+  "revision": 4,
+  "handoff": ".ops/handoffs/m5-close-confirmation/20261125T045053-bfe84f8f.json",
+  "updated_at": "2026-11-25T04:51:15+00:00"
+}

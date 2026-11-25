@@ -1,0 +1,2488 @@
+{
+  "task": "m5-buffer-stack",
+  "base": "de62259f6fd9fc04837cdf5b7b677d9c125849b3",
+  "scope": "Independent geometric BUFFER scoring with rendered RING, TOP and COLOR through the F407 core.",
+  "cases": {
+    "zone2-initial-view": {
+      "status": {
+        "state": "FAULT",
+        "stage": 6,
+        "mission_fault": "TIMEOUT",
+        "grip_fault": "INTERLOCK",
+        "elapsed_ms": 168910,
+        "time_up": 0,
+        "picks": 12,
+        "places": 10,
+        "transfer": [
+          46,
+          3,
+          2,
+          1,
+          3,
+          2,
+          0,
+          0
+        ],
+        "operation": 3
+      },
+      "passed": false,
+      "task": "152+312+215+123",
+      "zone": 2,
+      "fixture_error": null,
+      "buffer": {
+        "deposits": {
+          "20": {
+            "slot": 3,
+            "batch": 1,
+            "color": 1,
+            "layer": 1,
+            "gap_mm": 1.0,
+            "landed_mm": [
+              2324.8889443054195,
+              1050.196441864823,
+              3.0
+            ],
+            "target_slot": 3,
+            "observed_slot": 3,
+            "scoring_zone": 1,
+            "placement_state": "IN_RING",
+            "stable": true,
+            "tilted": false,
+            "calibrated": true,
+            "official_points": 15,
+            "status": "SCORED",
+            "reason": "MATCHING_SLOT_AND_ZONE",
+            "center_error_mm": 0.2256607488109852,
+            "fully_visible_ring_numbers": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "block_diameter_mm": 50.0
+          },
+          "22": {
+            "slot": 1,
+            "batch": 1,
+            "color": 5,
+            "layer": 1,
+            "gap_mm": 1.0,
+            "landed_mm": [
+              2325.6388569221704,
+              1350.8454164092611,
+              3.0
+            ],
+            "target_slot": 1,
+            "observed_slot": 1,
+            "scoring_zone": 1,
+            "placement_state": "IN_RING",
+            "stable": true,
+            "tilted": false,
+            "calibrated": true,
+            "official_points": 15,
+            "status": "SCORED",
+            "reason": "MATCHING_SLOT_AND_ZONE",
+            "center_error_mm": 1.0596542228731862,
+            "fully_visible_ring_numbers": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "block_diameter_mm": 50.0
+          },
+          "24": {
+            "slot": 2,
+            "batch": 1,
+            "color": 2,
+            "layer": 1,
+            "gap_mm": 1.0,
+            "landed_mm": [
+              2328.3512250612907,
+              1201.984040341226,
+              3.0
+            ],
+            "target_slot": 2,
+            "observed_slot": 2,
+            "scoring_zone": 2,
+            "placement_state": "IN_RING",
+            "stable": true,
+            "tilted": false,
+            "calibrated": true,
+            "official_points": 10,
+            "status": "SCORED",
+            "reason": "MATCHING_SLOT_AND_ZONE",
+            "center_error_mm": 3.894499388501124,
+            "fully_visible_ring_numbers": [
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "block_diameter_mm": 50.0
+          },
+          "44": {
+            "slot": 2,
+            "batch": 2,
+            "color": 2,
+            "layer": 2,
+            "gap_mm": 1.0,
+            "landed_mm": [
+              2327.770679254633,
+              1199.9785000111704,
+              63.0
+            ],
+            "supported": true,
+            "offset_mm": 2.0878758222433134,
+            "lower_color": 2,
+            "height_difference_mm": 60.0
+          }
+        },
+        "placement_votes": [
+          20,
+          22,
+          24,
+          44
+        ],
+        "missing_support": null,
+        "remaining_layers": {
+          "3": 1,
+          "1": 1,
+          "2": 2
+        }
+      },
+      "support_target_frames": {
+        "20": [
+          198
+        ],
+        "22": [
+          208
+        ],
+        "24": [
+          218
+        ],
+        "44": [
+          445
+        ]
+      },
+      "refused": null,
+      "drive": null,
+      "minimum_dock_clearance_mm": 19.71961409869573,
+      "steps": 17218,
+      "exact_replay": true,
+      "telemetry_sha256": "da97bd13e3f5f66d308b026299e91f2753cd9969244bcd53fa53cae53c5e5e53"
+    },
+    "zone1-initial-view": {
+      "status": {
+        "state": "FAULT",
+        "stage": 3,
+        "mission_fault": "TOOL",
+        "grip_fault": "TIMEOUT",
+        "elapsed_ms": 83830,
+        "time_up": 0,
+        "picks": 6,
+        "places": 3,
+        "transfer": [
+          20,
+          3,
+          1,
+          5,
+          2,
+          1,
+          0,
+          0
+        ],
+        "operation": 1
+      },
+      "passed": false,
+      "task": "521+231+125+312",
+      "zone": 1,
+      "fixture_error": null,
+      "buffer": {
+        "deposits": {
+          "20": {
+            "slot": 2,
+            "batch": 1,
+            "color": 5,
+            "layer": 1,
+            "gap_mm": 1.0,
+            "landed_mm": [
+              2325.749064284614,
+              1201.0283282508412,
+              3.0
+            ],
+            "target_slot": 2,
+            "observed_slot": 2,
+            "scoring_zone": 1,
+            "placement_state": "IN_RING",
+            "stable": true,
+            "tilted": false,
+            "calibrated": true,
+            "official_points": 15,
+            "status": "SCORED",
+            "reason": "MATCHING_SLOT_AND_ZONE",
+            "center_error_mm": 1.2722249384298192,
+            "fully_visible_ring_numbers": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "block_diameter_mm": 50.0
+          }
+        },
+        "placement_votes": [],
+        "missing_support": null,
+        "remaining_layers": {
+          "2": 1
+        }
+      },
+      "support_target_frames": {
+        "20": [
+          222
+        ]
+      },
+      "refused": null,
+      "drive": null,
+      "minimum_dock_clearance_mm": 19.76287242489343,
+      "steps": 8711,
+      "exact_replay": true,
+      "telemetry_sha256": "5e727f5c82caa90410047842effa007f4e369a2a33833f52241b62dc8537a493"
+    },
+    "zone2-missing-initial": {
+      "status": {
+        "state": "FAULT",
+        "stage": 6,
+        "mission_fault": "TIMEOUT",
+        "grip_fault": "INTERLOCK",
+        "elapsed_ms": 164070,
+        "time_up": 0,
+        "picks": 12,
+        "places": 9,
+        "transfer": [
+          44,
+          3,
+          2,
+          2,
+          2,
+          2,
+          0,
+          0
+        ],
+        "operation": 1
+      },
+      "passed": true,
+      "task": "152+312+215+123",
+      "zone": 2,
+      "fixture_error": null,
+      "buffer": {
+        "deposits": {
+          "20": {
+            "slot": 3,
+            "batch": 1,
+            "color": 1,
+            "layer": 1,
+            "gap_mm": 1.0,
+            "landed_mm": [
+              2324.8889443054195,
+              1050.196441864823,
+              3.0
+            ],
+            "target_slot": 3,
+            "observed_slot": 3,
+            "scoring_zone": 1,
+            "placement_state": "IN_RING",
+            "stable": true,
+            "tilted": false,
+            "calibrated": true,
+            "official_points": 15,
+            "status": "SCORED",
+            "reason": "MATCHING_SLOT_AND_ZONE",
+            "center_error_mm": 0.2256607488109852,
+            "fully_visible_ring_numbers": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "block_diameter_mm": 50.0
+          },
+          "22": {
+            "slot": 1,
+            "batch": 1,
+            "color": 5,
+            "layer": 1,
+            "gap_mm": 1.0,
+            "landed_mm": [
+              2325.6388569221704,
+              1350.8454164092611,
+              3.0
+            ],
+            "target_slot": 1,
+            "observed_slot": 1,
+            "scoring_zone": 1,
+            "placement_state": "IN_RING",
+            "stable": true,
+            "tilted": false,
+            "calibrated": true,
+            "official_points": 15,
+            "status": "SCORED",
+            "reason": "MATCHING_SLOT_AND_ZONE",
+            "center_error_mm": 1.0596542228731862,
+            "fully_visible_ring_numbers": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "block_diameter_mm": 50.0
+          },
+          "24": {
+            "slot": 2,
+            "batch": 1,
+            "color": 2,
+            "layer": 1,
+            "gap_mm": 1.0,
+            "landed_mm": [
+              2328.3512250612907,
+              1201.984040341226,
+              3.0
+            ],
+            "target_slot": 2,
+            "observed_slot": 2,
+            "scoring_zone": 2,
+            "placement_state": "IN_RING",
+            "stable": true,
+            "tilted": false,
+            "calibrated": true,
+            "official_points": 10,
+            "status": "SCORED",
+            "reason": "MATCHING_SLOT_AND_ZONE",
+            "center_error_mm": 3.894499388501124,
+            "fully_visible_ring_numbers": [
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "block_diameter_mm": 50.0
+          }
+        },
+        "placement_votes": [
+          20,
+          22,
+          24
+        ],
+        "missing_support": {
+          "transfer": 44,
+          "slot": 2,
+          "color": 2,
+          "ms": 154740
+        },
+        "remaining_layers": {
+          "3": 1,
+          "1": 1
+        }
+      },
+      "support_target_frames": {
+        "20": [
+          198
+        ],
+        "22": [
+          208
+        ],
+        "24": [
+          218
+        ]
+      },
+      "refused": {
+        "checked_from_step": 15474,
+        "lift_commands": [],
+        "held_at_stop": true
+      },
+      "drive": null,
+      "minimum_dock_clearance_mm": 19.72323839696446,
+      "steps": 16734,
+      "exact_replay": true,
+      "telemetry_sha256": "f8220376ec4ccb681c189799ca0ed7447aa3de923c8150e2a2b6cd725d48673f"
+    },
+    "zone1": {
+      "status": {
+        "state": "DONE",
+        "stage": 7,
+        "mission_fault": null,
+        "grip_fault": null,
+        "elapsed_ms": 183900,
+        "time_up": 1,
+        "picks": 12,
+        "places": 12,
+        "transfer": [
+          48,
+          3,
+          2,
+          5,
+          2,
+          2,
+          0,
+          0
+        ],
+        "operation": 0
+      },
+      "passed": false,
+      "task": "521+231+125+312",
+      "zone": 1,
+      "fixture_error": null,
+      "buffer": {
+        "deposits": {
+          "20": {
+            "slot": 2,
+            "batch": 1,
+            "color": 5,
+            "layer": 1,
+            "gap_mm": 1.0,
+            "landed_mm": [
+              2325.749064284614,
+              1201.0283282508412,
+              3.0
+            ],
+            "target_slot": 2,
+            "observed_slot": 2,
+            "scoring_zone": 1,
+            "placement_state": "IN_RING",
+            "stable": true,
+            "tilted": false,
+            "calibrated": true,
+            "official_points": 15,
+            "status": "SCORED",
+            "reason": "MATCHING_SLOT_AND_ZONE",
+            "center_error_mm": 1.2722249384298192,
+            "fully_visible_ring_numbers": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "block_diameter_mm": 50.0
+          },
+          "22": {
+            "slot": 3,
+            "batch": 1,
+            "color": 2,
+            "layer": 1,
+            "gap_mm": 1.0,
+            "landed_mm": [
+              2325.2256682477278,
+              1049.2297871168435,
+              3.0
+            ],
+            "target_slot": 3,
+            "observed_slot": 3,
+            "scoring_zone": 1,
+            "placement_state": "IN_RING",
+            "stable": true,
+            "tilted": false,
+            "calibrated": true,
+            "official_points": 15,
+            "status": "SCORED",
+            "reason": "MATCHING_SLOT_AND_ZONE",
+            "center_error_mm": 0.8025920778408132,
+            "fully_visible_ring_numbers": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "block_diameter_mm": 50.0
+          },
+          "24": {
+            "slot": 1,
+            "batch": 1,
+            "color": 1,
+            "layer": 1,
+            "gap_mm": 1.0,
+            "landed_mm": [
+              2324.726328825668,
+              1351.5820128619878,
+              3.0
+            ],
+            "target_slot": 1,
+            "observed_slot": 1,
+            "scoring_zone": 2,
+            "placement_state": "IN_RING",
+            "stable": true,
+            "tilted": false,
+            "calibrated": true,
+            "official_points": 10,
+            "status": "SCORED",
+            "reason": "MATCHING_SLOT_AND_ZONE",
+            "center_error_mm": 1.6055094540845727,
+            "fully_visible_ring_numbers": [
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "block_diameter_mm": 50.0
+          },
+          "44": {
+            "slot": 1,
+            "batch": 2,
+            "color": 1,
+            "layer": 2,
+            "gap_mm": 1.0,
+            "landed_mm": [
+              2323.8561609601347,
+              1352.205220897972,
+              63.0
+            ],
+            "supported": true,
+            "offset_mm": 1.0703178828376934,
+            "lower_color": 1,
+            "height_difference_mm": 60.0
+          },
+          "46": {
+            "slot": 3,
+            "batch": 2,
+            "color": 2,
+            "layer": 2,
+            "gap_mm": 1.0,
+            "landed_mm": [
+              2325.2632144515146,
+              1049.329310336211,
+              63.0
+            ],
+            "supported": true,
+            "offset_mm": 0.10637005505344409,
+            "lower_color": 2,
+            "height_difference_mm": 60.0
+          },
+          "48": {
+            "slot": 2,
+            "batch": 2,
+            "color": 5,
+            "layer": 2,
+            "gap_mm": 1.0,
+            "landed_mm": [
+              2326.172208367596,
+              1201.144304317392,
+              63.0
+            ],
+            "supported": true,
+            "offset_mm": 0.4387497726210343,
+            "lower_color": 5,
+            "height_difference_mm": 60.0
+          }
+        },
+        "placement_votes": [
+          20,
+          22,
+          24,
+          44,
+          46,
+          48
+        ],
+        "missing_support": null,
+        "remaining_layers": {
+          "2": 2,
+          "3": 2,
+          "1": 2
+        }
+      },
+      "support_target_frames": {
+        "20": [
+          222
+        ],
+        "22": [
+          242
+        ],
+        "24": [
+          252
+        ],
+        "44": [
+          484
+        ],
+        "46": [
+          494
+        ],
+        "48": [
+          504
+        ]
+      },
+      "refused": null,
+      "drive": null,
+      "minimum_dock_clearance_mm": 19.744922197914548,
+      "steps": 18718,
+      "exact_replay": true,
+      "telemetry_sha256": "317f92d2092bc67e6dbb27fa43a548e49fc1bc19d94877ed527fc8e9efc95d27"
+    },
+    "zone2": {
+      "status": {
+        "state": "DONE",
+        "stage": 7,
+        "mission_fault": null,
+        "grip_fault": null,
+        "elapsed_ms": 176070,
+        "time_up": 0,
+        "picks": 12,
+        "places": 12,
+        "transfer": [
+          48,
+          3,
+          2,
+          5,
+          1,
+          2,
+          0,
+          0
+        ],
+        "operation": 0
+      },
+      "passed": true,
+      "task": "152+312+215+123",
+      "zone": 2,
+      "fixture_error": null,
+      "buffer": {
+        "deposits": {
+          "20": {
+            "slot": 3,
+            "batch": 1,
+            "color": 1,
+            "layer": 1,
+            "gap_mm": 1.0,
+            "landed_mm": [
+              2324.8889443054195,
+              1050.196441864823,
+              3.0
+            ],
+            "target_slot": 3,
+            "observed_slot": 3,
+            "scoring_zone": 1,
+            "placement_state": "IN_RING",
+            "stable": true,
+            "tilted": false,
+            "calibrated": true,
+            "official_points": 15,
+            "status": "SCORED",
+            "reason": "MATCHING_SLOT_AND_ZONE",
+            "center_error_mm": 0.2256607488109852,
+            "fully_visible_ring_numbers": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "block_diameter_mm": 50.0
+          },
+          "22": {
+            "slot": 1,
+            "batch": 1,
+            "color": 5,
+            "layer": 1,
+            "gap_mm": 1.0,
+            "landed_mm": [
+              2325.6388569221704,
+              1350.8454164092611,
+              3.0
+            ],
+            "target_slot": 1,
+            "observed_slot": 1,
+            "scoring_zone": 1,
+            "placement_state": "IN_RING",
+            "stable": true,
+            "tilted": false,
+            "calibrated": true,
+            "official_points": 15,
+            "status": "SCORED",
+            "reason": "MATCHING_SLOT_AND_ZONE",
+            "center_error_mm": 1.0596542228731862,
+            "fully_visible_ring_numbers": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "block_diameter_mm": 50.0
+          },
+          "24": {
+            "slot": 2,
+            "batch": 1,
+            "color": 2,
+            "layer": 1,
+            "gap_mm": 1.0,
+            "landed_mm": [
+              2328.3512250612907,
+              1201.984040341226,
+              3.0
+            ],
+            "target_slot": 2,
+            "observed_slot": 2,
+            "scoring_zone": 2,
+            "placement_state": "IN_RING",
+            "stable": true,
+            "tilted": false,
+            "calibrated": true,
+            "official_points": 10,
+            "status": "SCORED",
+            "reason": "MATCHING_SLOT_AND_ZONE",
+            "center_error_mm": 3.894499388501124,
+            "fully_visible_ring_numbers": [
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "block_diameter_mm": 50.0
+          },
+          "44": {
+            "slot": 2,
+            "batch": 2,
+            "color": 2,
+            "layer": 2,
+            "gap_mm": 1.0,
+            "landed_mm": [
+              2327.770679254633,
+              1199.9785000111704,
+              63.0
+            ],
+            "supported": true,
+            "offset_mm": 2.0878758222433134,
+            "lower_color": 2,
+            "height_difference_mm": 60.0
+          },
+          "46": {
+            "slot": 3,
+            "batch": 2,
+            "color": 1,
+            "layer": 2,
+            "gap_mm": 1.0,
+            "landed_mm": [
+              2326.2259115830307,
+              1051.0171691539485,
+              63.0
+            ],
+            "supported": true,
+            "offset_mm": 1.5687813055101756,
+            "lower_color": 1,
+            "height_difference_mm": 60.0
+          },
+          "48": {
+            "slot": 1,
+            "batch": 2,
+            "color": 5,
+            "layer": 2,
+            "gap_mm": 1.0,
+            "landed_mm": [
+              2326.27004447976,
+              1350.9330730248096,
+              63.0
+            ],
+            "supported": true,
+            "offset_mm": 0.6372451766043918,
+            "lower_color": 5,
+            "height_difference_mm": 60.0
+          }
+        },
+        "placement_votes": [
+          20,
+          22,
+          24,
+          44,
+          46,
+          48
+        ],
+        "missing_support": null,
+        "remaining_layers": {
+          "3": 2,
+          "1": 2,
+          "2": 2
+        }
+      },
+      "support_target_frames": {
+        "20": [
+          198
+        ],
+        "22": [
+          208
+        ],
+        "24": [
+          218
+        ],
+        "44": [
+          445
+        ],
+        "46": [
+          464
+        ],
+        "48": [
+          483
+        ]
+      },
+      "refused": null,
+      "drive": null,
+      "minimum_dock_clearance_mm": 19.71961409869573,
+      "steps": 17934,
+      "exact_replay": true,
+      "telemetry_sha256": "d0e5ae4eea8fbdbd6d2d3e3e1be6553c889f9919a75e27f9b490512cc8375cc2"
+    },
+    "zone2-missing": {
+      "status": {
+        "state": "FAULT",
+        "stage": 6,
+        "mission_fault": "TIMEOUT",
+        "grip_fault": "INTERLOCK",
+        "elapsed_ms": 164070,
+        "time_up": 0,
+        "picks": 12,
+        "places": 9,
+        "transfer": [
+          44,
+          3,
+          2,
+          2,
+          2,
+          2,
+          0,
+          0
+        ],
+        "operation": 1
+      },
+      "passed": true,
+      "task": "152+312+215+123",
+      "zone": 2,
+      "fixture_error": null,
+      "buffer": {
+        "deposits": {
+          "20": {
+            "slot": 3,
+            "batch": 1,
+            "color": 1,
+            "layer": 1,
+            "gap_mm": 1.0,
+            "landed_mm": [
+              2324.8889443054195,
+              1050.196441864823,
+              3.0
+            ],
+            "target_slot": 3,
+            "observed_slot": 3,
+            "scoring_zone": 1,
+            "placement_state": "IN_RING",
+            "stable": true,
+            "tilted": false,
+            "calibrated": true,
+            "official_points": 15,
+            "status": "SCORED",
+            "reason": "MATCHING_SLOT_AND_ZONE",
+            "center_error_mm": 0.2256607488109852,
+            "fully_visible_ring_numbers": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "block_diameter_mm": 50.0
+          },
+          "22": {
+            "slot": 1,
+            "batch": 1,
+            "color": 5,
+            "layer": 1,
+            "gap_mm": 1.0,
+            "landed_mm": [
+              2325.6388569221704,
+              1350.8454164092611,
+              3.0
+            ],
+            "target_slot": 1,
+            "observed_slot": 1,
+            "scoring_zone": 1,
+            "placement_state": "IN_RING",
+            "stable": true,
+            "tilted": false,
+            "calibrated": true,
+            "official_points": 15,
+            "status": "SCORED",
+            "reason": "MATCHING_SLOT_AND_ZONE",
+            "center_error_mm": 1.0596542228731862,
+            "fully_visible_ring_numbers": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "block_diameter_mm": 50.0
+          },
+          "24": {
+            "slot": 2,
+            "batch": 1,
+            "color": 2,
+            "layer": 1,
+            "gap_mm": 1.0,
+            "landed_mm": [
+              2328.3512250612907,
+              1201.984040341226,
+              3.0
+            ],
+            "target_slot": 2,
+            "observed_slot": 2,
+            "scoring_zone": 2,
+            "placement_state": "IN_RING",
+            "stable": true,
+            "tilted": false,
+            "calibrated": true,
+            "official_points": 10,
+            "status": "SCORED",
+            "reason": "MATCHING_SLOT_AND_ZONE",
+            "center_error_mm": 3.894499388501124,
+            "fully_visible_ring_numbers": [
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "block_diameter_mm": 50.0
+          }
+        },
+        "placement_votes": [
+          20,
+          22,
+          24
+        ],
+        "missing_support": {
+          "transfer": 44,
+          "slot": 2,
+          "color": 2,
+          "ms": 154740
+        },
+        "remaining_layers": {
+          "3": 1,
+          "1": 1
+        }
+      },
+      "support_target_frames": {
+        "20": [
+          198
+        ],
+        "22": [
+          208
+        ],
+        "24": [
+          218
+        ]
+      },
+      "refused": {
+        "checked_from_step": 15474,
+        "lift_commands": [
+          [
+            347,
+            325.0
+          ]
+        ],
+        "held_at_stop": true
+      },
+      "drive": null,
+      "minimum_dock_clearance_mm": 19.72323839696446,
+      "steps": 16734,
+      "exact_replay": true,
+      "telemetry_sha256": "ab6d0201da03ba8f34370c351617a6c2a4bb351f73e7e12526e727b8832ed86d"
+    }
+  },
+  "members": {
+    "zone2-initial-view/08-color-verify.png": {
+      "bytes": 158629,
+      "sha256": "809f10fe2bdbd0c99c4b6181f03cd5ddfbc4558ff598bca5b6a16129ec045e01"
+    },
+    "zone2-initial-view/08-ring-done.png": {
+      "bytes": 188600,
+      "sha256": "ab61b0a204750924fc1c589661fcf9d5f3136f8636dfef11be79a5f2e6a92464"
+    },
+    "zone2-initial-view/10-color-verify.png": {
+      "bytes": 103677,
+      "sha256": "88cf2bf2a03972c799bc64292e0e20a3389163628af4fd3ebc38c5534733aab2"
+    },
+    "zone2-initial-view/10-ring-done.png": {
+      "bytes": 147544,
+      "sha256": "4b7df5151f1047d645475186a7d8c1aca3be3d1ade0ce42800193d24f97f5111"
+    },
+    "zone2-initial-view/12-color-verify.png": {
+      "bytes": 144077,
+      "sha256": "e1f4adefaff7caba37942e6096a16cb0348053f4fcd02bf2add07a19cf6ade01"
+    },
+    "zone2-initial-view/12-ring-done.png": {
+      "bytes": 162423,
+      "sha256": "736619977072832ae82275625863b8f7b96f76c7216a8c14ee909afd05883887"
+    },
+    "zone2-initial-view/13-pick-aim_view.png": {
+      "bytes": 148303,
+      "sha256": "45042ddc43d49b866bf0059bdd77975a0f1ffcfe1a0cd5dc67239c609c8ca104"
+    },
+    "zone2-initial-view/13-pick-clamp.png": {
+      "bytes": 127837,
+      "sha256": "04405b86c153552955d34fd55e3b85abf84b773cb3641f5881300f17a3aad864"
+    },
+    "zone2-initial-view/13-pick-done.png": {
+      "bytes": 190635,
+      "sha256": "bca4d42ad4c9efb7bfc2bfdd459656f9f29706694c50c331732b31dad712bb4b"
+    },
+    "zone2-initial-view/15-pick-aim.png": {
+      "bytes": 120511,
+      "sha256": "3a2280ad89ebf2e4303f856a8e5e0456ca02115a3727c184a18ac38baaeb3b2a"
+    },
+    "zone2-initial-view/15-pick-clamp.png": {
+      "bytes": 98247,
+      "sha256": "2781f820e0f4a57fd0b03baf33009da81ba918b2a5a860a620ccbade418b69b0"
+    },
+    "zone2-initial-view/15-pick-done.png": {
+      "bytes": 144783,
+      "sha256": "1a0027a724cd57a4e5f875f6a76e3eb0593a507f84ad8f7c07666796cc0ed254"
+    },
+    "zone2-initial-view/15-pick-open.png": {
+      "bytes": 120511,
+      "sha256": "3a2280ad89ebf2e4303f856a8e5e0456ca02115a3727c184a18ac38baaeb3b2a"
+    },
+    "zone2-initial-view/17-pick-aim.png": {
+      "bytes": 150391,
+      "sha256": "8eb878ec8a1b6fc045d599f38f97005d0b58956399f12335b07a94769d7e769e"
+    },
+    "zone2-initial-view/17-pick-clamp.png": {
+      "bytes": 103619,
+      "sha256": "3978c87a525d335d2cd5d4b5ebc4527ecebf51325b77bd8d93c1653862e1c113"
+    },
+    "zone2-initial-view/17-pick-done.png": {
+      "bytes": 157848,
+      "sha256": "fc27e9aa99f010321ca327cbf2776e14dadad99a7f957f08752f757061bd47d2"
+    },
+    "zone2-initial-view/17-pick-open.png": {
+      "bytes": 150391,
+      "sha256": "8eb878ec8a1b6fc045d599f38f97005d0b58956399f12335b07a94769d7e769e"
+    },
+    "zone2-initial-view/20-color-verify.png": {
+      "bytes": 171499,
+      "sha256": "9d96964c543eaaa29d64fa7291bbd100847b3937a92f728d1ec82ff5dd207529"
+    },
+    "zone2-initial-view/20-ring-done.png": {
+      "bytes": 206839,
+      "sha256": "533f10e28dcaf7ed0b43090727341f2c21f887c728ca38ee73fc4c891bc19242"
+    },
+    "zone2-initial-view/22-color-verify.png": {
+      "bytes": 170415,
+      "sha256": "db3819663c7bdb38d30d691796365c6099589e415986c93e169eee7d4c372424"
+    },
+    "zone2-initial-view/22-ring-done.png": {
+      "bytes": 189462,
+      "sha256": "eca77a715fc9f1129fbf8b5fcd5b99d3b435bbfcc9d5e467e45a7ce71c64c225"
+    },
+    "zone2-initial-view/24-color-verify.png": {
+      "bytes": 171954,
+      "sha256": "fad4dd3bc58f109a80729e17b5c8f0b698f2702120384c642514875fca3689e1"
+    },
+    "zone2-initial-view/24-ring-done.png": {
+      "bytes": 199607,
+      "sha256": "ac725c136efb6362ee5e249e47ea633e85e505cb5264edc05cebc28de7067c46"
+    },
+    "zone2-initial-view/32-color-verify.png": {
+      "bytes": 101594,
+      "sha256": "23d243b83b81bf314b326b303691041bd45b20369461bab237d442474110b4a8"
+    },
+    "zone2-initial-view/32-ring-done.png": {
+      "bytes": 142842,
+      "sha256": "1767ab4901af5fe811eb9eb777d27b8f9a630e12e4c26cd56b740d00a89bca31"
+    },
+    "zone2-initial-view/34-color-verify.png": {
+      "bytes": 137103,
+      "sha256": "4206325b57937f34afd678eeb2db7adc0e7670e6b65821e80089cba358cec765"
+    },
+    "zone2-initial-view/34-ring-done.png": {
+      "bytes": 161600,
+      "sha256": "c5e243ba0d2c362a75c9237f9d0c70603a90b436b352541b9d779e7628a2d88d"
+    },
+    "zone2-initial-view/36-color-verify.png": {
+      "bytes": 164644,
+      "sha256": "afdda372ee1953bdc186fa39f52eeac37db1a3516331464bc62d94ae6cb446f2"
+    },
+    "zone2-initial-view/36-ring-done.png": {
+      "bytes": 193119,
+      "sha256": "4488b5903299997be5ffdbc54c40d45e90fe2e0429601499498ce7f058a19e9c"
+    },
+    "zone2-initial-view/37-pick-aim.png": {
+      "bytes": 124122,
+      "sha256": "39ca9579c79e7a65230349cb1d08e305a0c426708a612935762784c37b776200"
+    },
+    "zone2-initial-view/37-pick-clamp.png": {
+      "bytes": 92919,
+      "sha256": "d247ff2607bdd6ee46fe7fcc740c52d425fa685c9c2a00fb5c6bcaa717a5aa49"
+    },
+    "zone2-initial-view/37-pick-done.png": {
+      "bytes": 146740,
+      "sha256": "8617f52c98555ff6d9539b085e4e26c945a42215c5a885d423c397fdfa0f6ee6"
+    },
+    "zone2-initial-view/37-pick-open.png": {
+      "bytes": 122915,
+      "sha256": "7f94ed17e5870073adce4cfb27c17fd7f614ee06a19cd084031587a407ea8b50"
+    },
+    "zone2-initial-view/39-pick-aim.png": {
+      "bytes": 152752,
+      "sha256": "26f2b7818b5c74728d23b18f4ea671de03634cd7034c97a5bc17a9f789a514b3"
+    },
+    "zone2-initial-view/39-pick-clamp.png": {
+      "bytes": 111984,
+      "sha256": "859ff05f5d214feec96ab93bf309dba6b2eaec09f4f0f63cc073afe2aef70abf"
+    },
+    "zone2-initial-view/39-pick-done.png": {
+      "bytes": 159920,
+      "sha256": "2866c82ebbc75a3c619d03266d9d97a490eea86e9d3c60365714a369bf8eefb1"
+    },
+    "zone2-initial-view/39-pick-open.png": {
+      "bytes": 152752,
+      "sha256": "26f2b7818b5c74728d23b18f4ea671de03634cd7034c97a5bc17a9f789a514b3"
+    },
+    "zone2-initial-view/41-pick-aim_view.png": {
+      "bytes": 142701,
+      "sha256": "ab008695c12941c42e6415e871c98fcae427f8ed18877abd4430c48a7d6d5dd8"
+    },
+    "zone2-initial-view/41-pick-clamp.png": {
+      "bytes": 120458,
+      "sha256": "3ebcb5956027fc23f428faf939e3f6f72f3d56b3c308bef6f3127665e3eeb849"
+    },
+    "zone2-initial-view/41-pick-done.png": {
+      "bytes": 186191,
+      "sha256": "6b7e697695d17566f136fed96508319be4ce5e16471b202a8ce39efa0c467c20"
+    },
+    "zone2-initial-view/44-color-verify.png": {
+      "bytes": 170633,
+      "sha256": "8b6278e2eb9b972f9fe6d38717758ef22c6abb3944b27810cb0e6851e6d8ad65"
+    },
+    "zone2-initial-view/44-top-done.png": {
+      "bytes": 202161,
+      "sha256": "cb7aea58381a9b0def7e8db4912bdf065723143310f1dedf32c6946660be332d"
+    },
+    "zone2-initial-view/46-top-done.png": {
+      "bytes": 215631,
+      "sha256": "aabdf98adf8cb901a1e3eb499ab5a61a9aba23312f99490eb5c8e0a53e7c2fc6"
+    },
+    "zone2-initial-view/current.png": {
+      "bytes": 215631,
+      "sha256": "aabdf98adf8cb901a1e3eb499ab5a61a9aba23312f99490eb5c8e0a53e7c2fc6"
+    },
+    "zone2-initial-view/raw-01-aim_view.png": {
+      "bytes": 211196,
+      "sha256": "5106a691eab2c5b862a0f62d42f78a2ae03e900e5c528811dd887cdbb4d27d12"
+    },
+    "zone2-initial-view/raw-01-clamp.png": {
+      "bytes": 210999,
+      "sha256": "5084ef4b4496ed4fb63c2820af5be298487464d9615320576dd68a488404133e"
+    },
+    "zone2-initial-view/raw-01-idle.png": {
+      "bytes": 214146,
+      "sha256": "1d1d405432586b72541e930eb63bbea966406d327aab89397974f3c35fd39199"
+    },
+    "zone2-initial-view/raw-03-aim_view.png": {
+      "bytes": 208764,
+      "sha256": "af11d1ad01055fe0d5dec10c2f0eb3d1e10ada8eeebb0acf5e47ce0731efebf8"
+    },
+    "zone2-initial-view/raw-03-clamp.png": {
+      "bytes": 208042,
+      "sha256": "adbb51aba4194d837ccd102a6aa4f161d2b1a4d13fb6c953b7aef344b850d89b"
+    },
+    "zone2-initial-view/raw-03-done.png": {
+      "bytes": 211138,
+      "sha256": "c877d1ef88003d703caeb16f901199e3feef3c1627060d953628604da3b4ea66"
+    },
+    "zone2-initial-view/raw-05-aim_view.png": {
+      "bytes": 211345,
+      "sha256": "0ac4c49074230ff8457f79ca4c953d980273d69b0d32ddf1c39c544cea6de41f"
+    },
+    "zone2-initial-view/raw-05-clamp.png": {
+      "bytes": 211287,
+      "sha256": "584b91bbebb6c83aa149706d5694149638b67677ce758d1e2821fd72691a8b5b"
+    },
+    "zone2-initial-view/raw-05-done.png": {
+      "bytes": 211497,
+      "sha256": "0eaf400940fbb53f834d188b167794f9b1c030bf18a677b99e49fdf22fef6b5a"
+    },
+    "zone2-initial-view/raw-25-aim_view.png": {
+      "bytes": 211394,
+      "sha256": "5dc2d4a75b0e9f78d4d543d8eb7816eef814f5a4c1c80b1848c2e6599cd77f82"
+    },
+    "zone2-initial-view/raw-25-clamp.png": {
+      "bytes": 211291,
+      "sha256": "600c71119965890de4299f8f8895ecdf039cfaffbe9d0cb02cb28a203ce7dd7d"
+    },
+    "zone2-initial-view/raw-25-done.png": {
+      "bytes": 214301,
+      "sha256": "528701a14df23ae4aea43f34ef510c7f1ff6851672ceff5dedac41cce84cc5b1"
+    },
+    "zone2-initial-view/raw-27-aim_view.png": {
+      "bytes": 211414,
+      "sha256": "6982e29a390c5138788f8689cbf77a3755e8fb92d8c4ab516312286fcffd0bac"
+    },
+    "zone2-initial-view/raw-27-clamp.png": {
+      "bytes": 210987,
+      "sha256": "84589916f0f51a0e14eac7e6599fe359731a1ba83098214619751b19f48b148c"
+    },
+    "zone2-initial-view/raw-27-done.png": {
+      "bytes": 211182,
+      "sha256": "d76177a772926e8b3ddca94246d5ce02706d5cf6e07a94c31b229996b03ed7c3"
+    },
+    "zone2-initial-view/raw-29-aim_view.png": {
+      "bytes": 209375,
+      "sha256": "5d624004d966feadd48554f45cb4fd992e510bbca683948fd82e39a4bbbeb115"
+    },
+    "zone2-initial-view/raw-29-clamp.png": {
+      "bytes": 208525,
+      "sha256": "446e43c99a6802c0745c63550b8532f079b386482013a6edc01089d973363395"
+    },
+    "zone2-initial-view/raw-29-done.png": {
+      "bytes": 211446,
+      "sha256": "50e55ffbc0364ff0204ee1c7b756b6b19da95ab1a21cefbf48e6417b5b4c8f53"
+    },
+    "zone2-initial-view/replay.json": {
+      "bytes": 444,
+      "sha256": "5f4bbb000a85989ef6b5345aa9c2c88ef7a679d97453d8b247b9109ba6618819"
+    },
+    "zone2-initial-view/result.json": {
+      "bytes": 261470,
+      "sha256": "a091903a364e84dda62b973aeb71aa171378b7914a4e1aa2c8e13ad82d815359"
+    },
+    "zone2-initial-view/round.tlm": {
+      "bytes": 5633799,
+      "sha256": "da97bd13e3f5f66d308b026299e91f2753cd9969244bcd53fa53cae53c5e5e53"
+    },
+    "zone2-initial-view/round.tlm.json": {
+      "bytes": 3900,
+      "sha256": "df930c59f8939dbab5404805ec19dc33313b3f5168ad449a2c729e0c32bcec16"
+    },
+    "zone1-initial-view/08-color-verify.png": {
+      "bytes": 132974,
+      "sha256": "d1918dbf50d09d642f27663568981a7f31f807f343d088e98cabac60e819dfea"
+    },
+    "zone1-initial-view/08-ring-done.png": {
+      "bytes": 160830,
+      "sha256": "5b37e41706f2a3eb406746df1fa85c0d7134bcc680323e80779164770b6acf0d"
+    },
+    "zone1-initial-view/10-color-verify.png": {
+      "bytes": 163394,
+      "sha256": "f7601e3708bfff2738c09f5d2a565256aafe9eab794abd2a33b26e82d580e11b"
+    },
+    "zone1-initial-view/10-ring-done.png": {
+      "bytes": 188640,
+      "sha256": "acebc105d7d9e0ade7cd8168a6ac490473eead830e92a21dace194b4a40c0689"
+    },
+    "zone1-initial-view/12-color-verify.png": {
+      "bytes": 110412,
+      "sha256": "0011e39c954f449e123c0a47bcb8b54fe9f3586a476dbb80f4f911d208b72770"
+    },
+    "zone1-initial-view/12-ring-done.png": {
+      "bytes": 149236,
+      "sha256": "02728ebbd08ff33449baa4b51f0df51975bfe48efc9a7eae1c36c41ba655f26b"
+    },
+    "zone1-initial-view/13-pick-aim_view.png": {
+      "bytes": 144842,
+      "sha256": "4829cd36d06789978b1d926982ea70c7f2d521da7779d59f7a0f77c968e2e650"
+    },
+    "zone1-initial-view/13-pick-clamp.png": {
+      "bytes": 118987,
+      "sha256": "3c3c2c222f14d599d21dc2ea8be91ece771ab033cb1edb47b33393687c7cc2ac"
+    },
+    "zone1-initial-view/13-pick-done.png": {
+      "bytes": 161896,
+      "sha256": "7dc816a475cee4152983f5e4326075ff5d1cb375bb302b37f04704b5a1008c09"
+    },
+    "zone1-initial-view/15-pick-aim_view.png": {
+      "bytes": 140657,
+      "sha256": "2a16b6382f2af1539f7f38744c163127500422f52791f25eec22227d04ca3c50"
+    },
+    "zone1-initial-view/15-pick-clamp.png": {
+      "bytes": 116310,
+      "sha256": "79efc55cf3217a1a7d0eb11f513e0d1c97b331d64aff628af58694e4eb702ae2"
+    },
+    "zone1-initial-view/15-pick-done.png": {
+      "bytes": 189179,
+      "sha256": "957fb95b4edfc55ba0715b535ebb857e8d4af89b84ace698827434427e89ef75"
+    },
+    "zone1-initial-view/17-pick-aim.png": {
+      "bytes": 119290,
+      "sha256": "acfc9ac9755b783a165965db85d4b08bedc2367aa31ebd043c4f52e2f0a38708"
+    },
+    "zone1-initial-view/17-pick-clamp.png": {
+      "bytes": 89875,
+      "sha256": "74d4030f2f7eaf09a33ad4543493a5b902b86531a5ee36ed09cf09c0d378ab45"
+    },
+    "zone1-initial-view/17-pick-done.png": {
+      "bytes": 142565,
+      "sha256": "a0d81fc82803a8457f157b76dd13ffda95c693f4ca9ee3e09797b5b01e7bdfec"
+    },
+    "zone1-initial-view/17-pick-open.png": {
+      "bytes": 119290,
+      "sha256": "acfc9ac9755b783a165965db85d4b08bedc2367aa31ebd043c4f52e2f0a38708"
+    },
+    "zone1-initial-view/20-color-verify.png": {
+      "bytes": 159656,
+      "sha256": "784f8fa576263cf464f6ea3c48a2287db2fecf79204df4c3ee16f8bbddd889f5"
+    },
+    "zone1-initial-view/20-ring-done.png": {
+      "bytes": 197322,
+      "sha256": "616d99df0325dc8b41cef4067078da04bef2b1383aa769204c8536a390c8517c"
+    },
+    "zone1-initial-view/current.png": {
+      "bytes": 157760,
+      "sha256": "a4544c26984e8171c2a6f440f8b492d78314aef65256a2671f6866a4bd0c3814"
+    },
+    "zone1-initial-view/raw-01-aim_view.png": {
+      "bytes": 208287,
+      "sha256": "d4e6883ad818732225c01886a72203c3c4e9c8b93c46b8ae3c5973908e33f5a8"
+    },
+    "zone1-initial-view/raw-01-clamp.png": {
+      "bytes": 207664,
+      "sha256": "d433dac94a2e787cafc13d90807958dd3e0b2272b033dba13777afe248f174b1"
+    },
+    "zone1-initial-view/raw-01-idle.png": {
+      "bytes": 212996,
+      "sha256": "bb87a4040b2670d1eccaf3fe11b4f60f36d3eb5077f09a939e617afc3ba1ab5e"
+    },
+    "zone1-initial-view/raw-03-aim_view.png": {
+      "bytes": 211268,
+      "sha256": "af5b5157fe621f1f1ebdc733d2b4251fc7b5d4ba5d1ea086c679c140c6a7bea5"
+    },
+    "zone1-initial-view/raw-03-clamp.png": {
+      "bytes": 211088,
+      "sha256": "b2b92762aec62ac203d0218a6090f0ff47bc843dee7db6b7b762ea9d4c52e71f"
+    },
+    "zone1-initial-view/raw-03-done.png": {
+      "bytes": 211004,
+      "sha256": "3c0b4a659ad51e929b3da1cfc403e54c477a7144d576259932f57e2c4944e8e9"
+    },
+    "zone1-initial-view/raw-05-aim_view.png": {
+      "bytes": 211110,
+      "sha256": "b2f2537f1ea52be788569bb9c44a63f8c0ed36f10fec1a1b3625699cb15504dd"
+    },
+    "zone1-initial-view/raw-05-clamp.png": {
+      "bytes": 211045,
+      "sha256": "df39e3846cb12a6d0f386aa4c1fc2ca8685fc4f2cd70c4d17f447dbe58efe908"
+    },
+    "zone1-initial-view/raw-05-done.png": {
+      "bytes": 211055,
+      "sha256": "149f81eb3cad407ef83cbc69915bce2d6fdb2eefa53990b1336a16c733563254"
+    },
+    "zone1-initial-view/replay.json": {
+      "bytes": 442,
+      "sha256": "077aab7cc5a54d0a1c00aa61bbd5502afc8ce2977110f6f53f5cbb26edc938a3"
+    },
+    "zone1-initial-view/result.json": {
+      "bytes": 113243,
+      "sha256": "c1c2f41725cdfbf240904e75739fe0cc107cbe693a21da82f003636353677cdf"
+    },
+    "zone1-initial-view/round.tlm": {
+      "bytes": 2746455,
+      "sha256": "5e727f5c82caa90410047842effa007f4e369a2a33833f52241b62dc8537a493"
+    },
+    "zone1-initial-view/round.tlm.json": {
+      "bytes": 3900,
+      "sha256": "df930c59f8939dbab5404805ec19dc33313b3f5168ad449a2c729e0c32bcec16"
+    },
+    "zone2-missing-initial/08-color-verify.png": {
+      "bytes": 158629,
+      "sha256": "7625d3439a09805a10fc07d1b82eb919c2449151acd2328cd4b552001c45b371"
+    },
+    "zone2-missing-initial/08-ring-done.png": {
+      "bytes": 188600,
+      "sha256": "b8079a14883486a0d6619427f6cf5591e6deb0f5f6027abcff4a7abb3c9a8e73"
+    },
+    "zone2-missing-initial/10-color-verify.png": {
+      "bytes": 103677,
+      "sha256": "b9ab399b80fb0b7f73cfa3d5eac499e84ebb41934ef2613f9ae09789ef48445d"
+    },
+    "zone2-missing-initial/10-ring-done.png": {
+      "bytes": 147544,
+      "sha256": "359d7176d155620c05f01fd5cacbddeddce1d31c5e0e55d42517c63046b80d00"
+    },
+    "zone2-missing-initial/12-color-verify.png": {
+      "bytes": 144077,
+      "sha256": "dd8802ee810e7456959fd87bf12d19d8477a1e5e9db44fd3c00ab4c223b41dc1"
+    },
+    "zone2-missing-initial/12-ring-done.png": {
+      "bytes": 162423,
+      "sha256": "c0e13cc017780e134594c688fe5719610147973cf0df8a1dad5f0be77a77a2de"
+    },
+    "zone2-missing-initial/13-pick-aim_view.png": {
+      "bytes": 148303,
+      "sha256": "fdc9fb347bb95b43e8cbc07103459685adcf7eaca45c01b8c38cbf670a3917b5"
+    },
+    "zone2-missing-initial/13-pick-clamp.png": {
+      "bytes": 127837,
+      "sha256": "50027c5594d0c4dc384f6988e4558a62fab3c6524fcd35f8636325ac910797f1"
+    },
+    "zone2-missing-initial/13-pick-done.png": {
+      "bytes": 190635,
+      "sha256": "2a52f8a8f0c90881fb0296dd6758351c34410c5fb7a76a4a73e05c62f6203b65"
+    },
+    "zone2-missing-initial/15-pick-aim.png": {
+      "bytes": 120511,
+      "sha256": "4703c386302a9ec01e9b0de6f89dc3ef53a7fc822e601277381defc95ab5d37e"
+    },
+    "zone2-missing-initial/15-pick-clamp.png": {
+      "bytes": 98247,
+      "sha256": "082974fc02471c63aa8b94ee0b62ea0b9900ecaf55e918d8c277361b686a3acf"
+    },
+    "zone2-missing-initial/15-pick-done.png": {
+      "bytes": 144783,
+      "sha256": "ebd03031b1891f3425708cfabb0a62227b3cca4ee848d74f885a284000a9cbf3"
+    },
+    "zone2-missing-initial/15-pick-open.png": {
+      "bytes": 120511,
+      "sha256": "4703c386302a9ec01e9b0de6f89dc3ef53a7fc822e601277381defc95ab5d37e"
+    },
+    "zone2-missing-initial/17-pick-aim.png": {
+      "bytes": 150391,
+      "sha256": "24f56b33264de52110cc1a171976860c7f3c3a66ddf2f2933ec3cb4ff8f0ec75"
+    },
+    "zone2-missing-initial/17-pick-clamp.png": {
+      "bytes": 103619,
+      "sha256": "43fd6e8fbd5f693b5e02576993af99c480976444954e26846e9f12ec75f2096d"
+    },
+    "zone2-missing-initial/17-pick-done.png": {
+      "bytes": 157848,
+      "sha256": "99f80c7988854baae3b5b38ac0cbf598a2d3f01d94f75f38df948cf3b65a24b6"
+    },
+    "zone2-missing-initial/17-pick-open.png": {
+      "bytes": 150391,
+      "sha256": "24f56b33264de52110cc1a171976860c7f3c3a66ddf2f2933ec3cb4ff8f0ec75"
+    },
+    "zone2-missing-initial/20-color-verify.png": {
+      "bytes": 171499,
+      "sha256": "9551b1331f9e530b02b9b630470b558567458eae24714f32f24ba35386e1d032"
+    },
+    "zone2-missing-initial/20-ring-done.png": {
+      "bytes": 206839,
+      "sha256": "fb860f56987d1bdfd7e98ddb1ee7d0080f012e7d1235be2327edf3f209a5e7bf"
+    },
+    "zone2-missing-initial/22-color-verify.png": {
+      "bytes": 170415,
+      "sha256": "6614cfe08e99c73640e6f51f80e3381b7becebd7f7175a3958d932b6f1607d49"
+    },
+    "zone2-missing-initial/22-ring-done.png": {
+      "bytes": 189462,
+      "sha256": "a396066191b3ee521aef2dce93a7e6e8d4c421990aac8a8ab703c9ebb91c59e6"
+    },
+    "zone2-missing-initial/24-color-verify.png": {
+      "bytes": 171954,
+      "sha256": "830466b7c57e9b5fdb76e7e2a79a81a343220187219080cbea7316e07b2e819d"
+    },
+    "zone2-missing-initial/24-ring-done.png": {
+      "bytes": 199607,
+      "sha256": "a1f60aaa4fffe2160023bcf98240b54a733a33efc2bca6dc53c62f05bccde329"
+    },
+    "zone2-missing-initial/32-color-verify.png": {
+      "bytes": 101594,
+      "sha256": "dbb52bf683179aee5c1f9477b340acdc479b540cbbad36bb2616759aae99dea6"
+    },
+    "zone2-missing-initial/32-ring-done.png": {
+      "bytes": 142842,
+      "sha256": "7a542a92fca3606aa0902bc4201e988401a680ba5478e04a95faa9f4bad8cc83"
+    },
+    "zone2-missing-initial/34-color-verify.png": {
+      "bytes": 137103,
+      "sha256": "75b29a0522eb1eff7f4c8fcb23b8000e104f3422c36ad7e3e8fc86f49def498e"
+    },
+    "zone2-missing-initial/34-ring-done.png": {
+      "bytes": 161600,
+      "sha256": "399fc07a76d87fd77f6880f51dd83253f10ea1a437047ca9b5116d9f41d554ba"
+    },
+    "zone2-missing-initial/36-color-verify.png": {
+      "bytes": 164644,
+      "sha256": "26a9180c23fa679469bcd0fd905dac843786278e8bd89edd083bf2b590eb9cd6"
+    },
+    "zone2-missing-initial/36-ring-done.png": {
+      "bytes": 193119,
+      "sha256": "00de0369cbb864b0e9ca7e6f2423ed5abbd23bbe97ac7387bee41b8b0e138d71"
+    },
+    "zone2-missing-initial/37-pick-aim.png": {
+      "bytes": 124122,
+      "sha256": "2d5173dba88adb67b509539669b1ea95e43e5ce16e32311d20e896a5692aea0f"
+    },
+    "zone2-missing-initial/37-pick-clamp.png": {
+      "bytes": 92919,
+      "sha256": "be5a3f4eeda085235a87a05ab7ab152311547c6e0a1b3e161440556f7e30d53e"
+    },
+    "zone2-missing-initial/37-pick-done.png": {
+      "bytes": 146740,
+      "sha256": "b34e396910f0d6808dae3e3726085af76abe91e5fcd966cf90ab14cc319f3fe9"
+    },
+    "zone2-missing-initial/37-pick-open.png": {
+      "bytes": 122915,
+      "sha256": "14650398fb4d95b707b4d4d807e5cf43707b477a61594724484da3c38c459873"
+    },
+    "zone2-missing-initial/39-pick-aim.png": {
+      "bytes": 152752,
+      "sha256": "775f4e63f32ec1ffb139ae92a9ae33ba4fdce22f6d6ac2962ab92bfa6f9e6cc2"
+    },
+    "zone2-missing-initial/39-pick-clamp.png": {
+      "bytes": 111984,
+      "sha256": "34f6e9efea6bf6efc75c87e4d8aaf6590cb5ba6f32dcb22e19b4404e47f1d22d"
+    },
+    "zone2-missing-initial/39-pick-done.png": {
+      "bytes": 159920,
+      "sha256": "b37476be6da64fefe3ef521fb33fef2052b1bc21d9d0b263fe76fdd7533d63a1"
+    },
+    "zone2-missing-initial/39-pick-open.png": {
+      "bytes": 152752,
+      "sha256": "775f4e63f32ec1ffb139ae92a9ae33ba4fdce22f6d6ac2962ab92bfa6f9e6cc2"
+    },
+    "zone2-missing-initial/41-pick-aim_view.png": {
+      "bytes": 142701,
+      "sha256": "0a8e9c17a4a8f7d712052d731618b98ceb5a0dfc1328d6d311ca8b1ecf31e25b"
+    },
+    "zone2-missing-initial/41-pick-clamp.png": {
+      "bytes": 120458,
+      "sha256": "2fa2073fb6d8fd09254f91bd9161071083acda0122c11727cd789386f6c18274"
+    },
+    "zone2-missing-initial/41-pick-done.png": {
+      "bytes": 186191,
+      "sha256": "12d2b5aaf8a038355f33716f239847c2a93246af0b96aa56bdb336d2234b4efe"
+    },
+    "zone2-missing-initial/44-top-done.png": {
+      "bytes": 199837,
+      "sha256": "a3a440733e914cfae4d0a8dca912d819a3c7c84005372fa806dc8095fbfb0226"
+    },
+    "zone2-missing-initial/current.png": {
+      "bytes": 199837,
+      "sha256": "a3a440733e914cfae4d0a8dca912d819a3c7c84005372fa806dc8095fbfb0226"
+    },
+    "zone2-missing-initial/raw-01-aim_view.png": {
+      "bytes": 211196,
+      "sha256": "96bee6a44abfcea49bdd5ca14998e165ba392af8c52f942a0bb1a02463531f58"
+    },
+    "zone2-missing-initial/raw-01-clamp.png": {
+      "bytes": 210999,
+      "sha256": "bb99315530bbe5ee39d5b62f1013c393bec903a0cc2bfe8652ec9fb20fc062d2"
+    },
+    "zone2-missing-initial/raw-01-idle.png": {
+      "bytes": 214146,
+      "sha256": "bf9a1a64c4d886ac539f2671a4ef07997a61365e17f13e3b970a287754029fad"
+    },
+    "zone2-missing-initial/raw-03-aim_view.png": {
+      "bytes": 208764,
+      "sha256": "76c3a7d1c23348797d73cce5998ca4c5b830e8f9625ca38deae1d262027df1cc"
+    },
+    "zone2-missing-initial/raw-03-clamp.png": {
+      "bytes": 208042,
+      "sha256": "c1119c34456810ffecf39ef4464a1c9ffacbd8dd243fbf0052d6e016fc373ffe"
+    },
+    "zone2-missing-initial/raw-03-done.png": {
+      "bytes": 211138,
+      "sha256": "8bdc00e98cf110403505673ddeba56fd6c989c1e9a666499eba54299ae621679"
+    },
+    "zone2-missing-initial/raw-05-aim_view.png": {
+      "bytes": 211345,
+      "sha256": "1143e7f5a5497ee1b22990d7eaec877793cde9cb73fee2d8a21b357f0638dff4"
+    },
+    "zone2-missing-initial/raw-05-clamp.png": {
+      "bytes": 211287,
+      "sha256": "65abd8ef261a14e525a76e2dd6fc26f6f65634db6f160e338a4bf4e3bc536881"
+    },
+    "zone2-missing-initial/raw-05-done.png": {
+      "bytes": 211497,
+      "sha256": "0c49b1bae8c18d15b13e6e268999e90268cefe2dd5eaeb070dd88c4a85611488"
+    },
+    "zone2-missing-initial/raw-25-aim_view.png": {
+      "bytes": 211394,
+      "sha256": "3287395ecf16fe26f54a01214134306cb9b7b2670fe598080d9f5ca87b426673"
+    },
+    "zone2-missing-initial/raw-25-clamp.png": {
+      "bytes": 211291,
+      "sha256": "3ab4d6ba20c8d0009ddd59004eb6028a631a6e1822cdf00ff6a77f7e6362ee44"
+    },
+    "zone2-missing-initial/raw-25-done.png": {
+      "bytes": 214301,
+      "sha256": "522e108cc4f43faacea245ba79f39fc1d3f3b9be09efd5d124c3bcf9b104c161"
+    },
+    "zone2-missing-initial/raw-27-aim_view.png": {
+      "bytes": 211414,
+      "sha256": "35d49b90998a0b405cdeb0e0a0cdc0ec7f2d25aa9e35712899952666a10ebdd0"
+    },
+    "zone2-missing-initial/raw-27-clamp.png": {
+      "bytes": 210987,
+      "sha256": "94c778b5c09d861248c3c8a54918c39f8093ed8ad5fdadc2608841290ae0c930"
+    },
+    "zone2-missing-initial/raw-27-done.png": {
+      "bytes": 211182,
+      "sha256": "3b52df0f22c2521199895373bac33f66aa87bb29e4cd36f566e3079b984ca5fc"
+    },
+    "zone2-missing-initial/raw-29-aim_view.png": {
+      "bytes": 209375,
+      "sha256": "9755feaed449b8339a1d19fb08c45f8990a4a8481a872e6b8ebda9b90dd4fd73"
+    },
+    "zone2-missing-initial/raw-29-clamp.png": {
+      "bytes": 208525,
+      "sha256": "bfae7e21198ae65dcec7426c708399e22c6ef9abffd18a6caa217c8fb04570b2"
+    },
+    "zone2-missing-initial/raw-29-done.png": {
+      "bytes": 211446,
+      "sha256": "9e99c76f11f63fed6916550f09f78827510e8c5da81df09110266c6713be2e55"
+    },
+    "zone2-missing-initial/replay.json": {
+      "bytes": 446,
+      "sha256": "b37488b5012f9f73927fb8cd40f516c7aa25138c0104fdb7ad993f23f2378806"
+    },
+    "zone2-missing-initial/result.json": {
+      "bytes": 255644,
+      "sha256": "e2ed96da595008b889d8a61346e5222b3a7ced0631aa154e528bc0172b4f0051"
+    },
+    "zone2-missing-initial/round.tlm": {
+      "bytes": 5475187,
+      "sha256": "f8220376ec4ccb681c189799ca0ed7447aa3de923c8150e2a2b6cd725d48673f"
+    },
+    "zone2-missing-initial/round.tlm.json": {
+      "bytes": 3900,
+      "sha256": "df930c59f8939dbab5404805ec19dc33313b3f5168ad449a2c729e0c32bcec16"
+    },
+    "zone1/08-color-verify.png": {
+      "bytes": 132974,
+      "sha256": "f933f872e554a1b44423237e8184b13d492c62575634d47b818c4ef7155a46a8"
+    },
+    "zone1/08-ring-done.png": {
+      "bytes": 160830,
+      "sha256": "f7f7c8325382cdaf42b93a620efaec919040344fe5c4d57bd02f51b0d35abb50"
+    },
+    "zone1/10-color-verify.png": {
+      "bytes": 163394,
+      "sha256": "b44e8d6a508cc05fb8495ce341fe92cc23ffce08df28ccc3d03a63d4cf6bfffa"
+    },
+    "zone1/10-ring-done.png": {
+      "bytes": 188640,
+      "sha256": "06707d6b0f90847f5c71b847449288b35e042572281f1db9c7ac005c0b56ed0d"
+    },
+    "zone1/12-color-verify.png": {
+      "bytes": 110412,
+      "sha256": "02f9bfa5fa6aede450ee6bdf7493a5e8f0cf5e9808131c4672faadaca5a27d5f"
+    },
+    "zone1/12-ring-done.png": {
+      "bytes": 149236,
+      "sha256": "6bdfa8d97d23e1367330eb610b5227f8f553eb101431740fcbf81ba61362e3d8"
+    },
+    "zone1/13-pick-aim_view.png": {
+      "bytes": 144842,
+      "sha256": "b3d7365975f79d113feb580ae948d57921431bbf56f4327650f5f134cff98a4b"
+    },
+    "zone1/13-pick-clamp.png": {
+      "bytes": 118987,
+      "sha256": "3a765368937753d5f51d7a3297362cb83afaa66768b55102a1d1e219473801a6"
+    },
+    "zone1/13-pick-done.png": {
+      "bytes": 161896,
+      "sha256": "4a59b42af58f2f0637472efec91a3a007a2745cba63846a863aeb831e9b51afe"
+    },
+    "zone1/15-pick-aim_view.png": {
+      "bytes": 140657,
+      "sha256": "a07bbb3f9d78f9b59614bfa9558896c2cee769dcd5977d3860e9ccb092617722"
+    },
+    "zone1/15-pick-clamp.png": {
+      "bytes": 116310,
+      "sha256": "c8d5d912d8082a58954699b03e7162fd3f2e710ff7163e466b20e6069fa7ae64"
+    },
+    "zone1/15-pick-done.png": {
+      "bytes": 189179,
+      "sha256": "c6e1bf5e3800409a993ded48170745e0279efcd06dcac414c4bdcee2f8a323ee"
+    },
+    "zone1/17-pick-aim.png": {
+      "bytes": 119290,
+      "sha256": "d167b97a9f0177397c12e92f39dd2a436fb4015067ebfc15221a0e3269e22fca"
+    },
+    "zone1/17-pick-clamp.png": {
+      "bytes": 89875,
+      "sha256": "2ef7c21dfb29c2ac5c2bb5e902ba6e27da28e6bd555fb3db73054bd3004001fc"
+    },
+    "zone1/17-pick-done.png": {
+      "bytes": 142565,
+      "sha256": "0dc2b0368e11f5840252ecee04c829ce68a5ba1b7c74f945ee394e18f0bef1ff"
+    },
+    "zone1/17-pick-open.png": {
+      "bytes": 119290,
+      "sha256": "d167b97a9f0177397c12e92f39dd2a436fb4015067ebfc15221a0e3269e22fca"
+    },
+    "zone1/20-color-verify.png": {
+      "bytes": 159656,
+      "sha256": "ec04eed805ac8e11403b3bc211cb4b57dc362a1cabc2bf99fc25b4f4ff37d310"
+    },
+    "zone1/20-ring-done.png": {
+      "bytes": 197322,
+      "sha256": "aa863f67125b4723f87a3196c8d692c7f90e14aab1f24091ff1950b5d9989f3d"
+    },
+    "zone1/22-color-verify.png": {
+      "bytes": 177038,
+      "sha256": "8c06a09e94114a66cd75b776c5db7311749c30f2added31ec47e8f1b6f7c225b"
+    },
+    "zone1/22-ring-done.png": {
+      "bytes": 207411,
+      "sha256": "f042d8030ae02411b2af8845e4572834a88d39a0483ed901edf0e7876ebef411"
+    },
+    "zone1/24-color-verify.png": {
+      "bytes": 177464,
+      "sha256": "d67616c13b26fd3d859a90ff1e9c25c54ad07a233471aceb49abaef7eb196afa"
+    },
+    "zone1/24-ring-done.png": {
+      "bytes": 192052,
+      "sha256": "978bbbd5d7cf43c999cf7fb5dac8dd93be260a119fe57d09ea99012e3494066e"
+    },
+    "zone1/32-color-verify.png": {
+      "bytes": 158344,
+      "sha256": "e75edf1a17393a62cd530c58bf288fb2d9b6f32e33b90ca8750ab204ccfaef0b"
+    },
+    "zone1/32-ring-done.png": {
+      "bytes": 188485,
+      "sha256": "a8ed09cd1b5cd6116755d7e9b3a24b49e6bdff38c7f0e6888ddf4c928b18f45b"
+    },
+    "zone1/34-color-verify.png": {
+      "bytes": 101342,
+      "sha256": "85ad924cfad0858582cdf0726ea48fc6c4a460bf82521618034be92c7be18a58"
+    },
+    "zone1/34-ring-done.png": {
+      "bytes": 145511,
+      "sha256": "1ef52ab4ad524c64f205e51ec435285fa139697f8d7f91794fc0f0d50f1dce53"
+    },
+    "zone1/36-color-verify.png": {
+      "bytes": 144726,
+      "sha256": "c11f3e571192f9c3f0bf3faf750b82cec3ff484f42f60172abb722569d40f0a4"
+    },
+    "zone1/36-ring-done.png": {
+      "bytes": 164321,
+      "sha256": "a1feed07f114e5f2b4e1046d090afb20a499a1c6d73ddf81ffc36a582afd3ef8"
+    },
+    "zone1/37-pick-aim_view.png": {
+      "bytes": 148228,
+      "sha256": "35f6bb088f7532df07d3ea575d559e343e346d5273e89807a8e28eb0e525a133"
+    },
+    "zone1/37-pick-clamp.png": {
+      "bytes": 127184,
+      "sha256": "3d42105ce1c9a86330caaabfa346bc206e7dfee725c6a703da7575a98fa8d4ff"
+    },
+    "zone1/37-pick-done.png": {
+      "bytes": 190698,
+      "sha256": "9803410a702fbc6e8d1cb4af75d607f65c74ceb5f88a988115a62dec080b9c1b"
+    },
+    "zone1/39-pick-aim.png": {
+      "bytes": 121594,
+      "sha256": "502f83fe13c44a0655ca4c59db440f18582c58d337d777d4e5835a7ffa0a9181"
+    },
+    "zone1/39-pick-clamp.png": {
+      "bytes": 94024,
+      "sha256": "2e26037a79f3d08567e4cbdaf3f01f711b83a66295a7cf0b1ebc907c5d05988d"
+    },
+    "zone1/39-pick-done.png": {
+      "bytes": 144641,
+      "sha256": "c4c4385a1ce1501f20699133eadff915940347955f28dbb922e42275627bfd50"
+    },
+    "zone1/39-pick-open.png": {
+      "bytes": 120390,
+      "sha256": "601f426c64705e7809fab7e59dd06a123fc8895996105a4e77843004ecfa616b"
+    },
+    "zone1/41-pick-aim.png": {
+      "bytes": 150481,
+      "sha256": "90112f5d7481776942d55e3e160dc77643269dc825f2fd845e2fd154a68fbb34"
+    },
+    "zone1/41-pick-clamp.png": {
+      "bytes": 108356,
+      "sha256": "e9c71ee088bbae3c114b57a407171e1a4a22b05ecf23bdff31d22c9c87506550"
+    },
+    "zone1/41-pick-done.png": {
+      "bytes": 158341,
+      "sha256": "2fb38642f0606f77fdca74b81eca9bce35143624808a9711ee04e55c7178ae06"
+    },
+    "zone1/41-pick-open.png": {
+      "bytes": 150481,
+      "sha256": "90112f5d7481776942d55e3e160dc77643269dc825f2fd845e2fd154a68fbb34"
+    },
+    "zone1/44-color-verify.png": {
+      "bytes": 195979,
+      "sha256": "c65d62f10e2327830c47c7c0f1d3eb464dfdd38c80937188c918071c8f1a140f"
+    },
+    "zone1/44-top-done.png": {
+      "bytes": 194997,
+      "sha256": "655db3239d54f7fe58b3428f29e4db0d718f6ad5cca4b2036adde81bf4de90ea"
+    },
+    "zone1/46-color-verify.png": {
+      "bytes": 197929,
+      "sha256": "508e4039c79409bf0d4ae215cd2ae5f6b38ceb5881380847c9b2442b9e931b24"
+    },
+    "zone1/46-top-done.png": {
+      "bytes": 215123,
+      "sha256": "1e1056de2bd44114de635669ce3fcef91ae7efc294d2e22dc68634d023a354c4"
+    },
+    "zone1/48-color-verify.png": {
+      "bytes": 186433,
+      "sha256": "9eab6c49e0df270ea035590564f53dbf7e01ef0e09f8bf50fe5c8225f01d220b"
+    },
+    "zone1/48-top-done.png": {
+      "bytes": 210297,
+      "sha256": "23fb386c2d4b083e2c06f2fa6f5c60dcd3e4f3ad3ca1ad7b8291cc99ae190f3e"
+    },
+    "zone1/current.png": {
+      "bytes": 186328,
+      "sha256": "5faffc8e6ed0276e9ebaa41e266b84fa16a50c1ec7d334bf052308496436341c"
+    },
+    "zone1/raw-01-aim_view.png": {
+      "bytes": 208287,
+      "sha256": "c6ef0803646e532139f323f3c9f4f9041ecfbc55e7c345c77e8987d829379eac"
+    },
+    "zone1/raw-01-clamp.png": {
+      "bytes": 207664,
+      "sha256": "983f63baa32ac7989822788186bcf7220e868aeaf743ad0e2407d1c2becab562"
+    },
+    "zone1/raw-01-idle.png": {
+      "bytes": 212996,
+      "sha256": "384af1ab5c4e200970aa6c87e40eb2401379bc6fd2d10cb1d5307e5c6cadbf8c"
+    },
+    "zone1/raw-03-aim_view.png": {
+      "bytes": 211268,
+      "sha256": "639ee820a50080e76e2bcec470f2bd45443f1e5a199f6d900d36988976615e5d"
+    },
+    "zone1/raw-03-clamp.png": {
+      "bytes": 211088,
+      "sha256": "b35e6d8b7d44cccdcad8dffe2f07a20a33201e938eb9be9e46d81b901e844034"
+    },
+    "zone1/raw-03-done.png": {
+      "bytes": 211004,
+      "sha256": "1f932b53cc5c696f3c0c24a206e2dcc0feede0245af9459a1f15a9bf384b2a2a"
+    },
+    "zone1/raw-05-aim_view.png": {
+      "bytes": 211110,
+      "sha256": "b66d5af44c88ded902352367e975d676f8581ff1dfde3272e96bd0104bcf058b"
+    },
+    "zone1/raw-05-clamp.png": {
+      "bytes": 211045,
+      "sha256": "baeeacfb14d8f18ab4aa0a4fbf28134055ad511d7713414eaa6f480a55b0445e"
+    },
+    "zone1/raw-05-done.png": {
+      "bytes": 211055,
+      "sha256": "b743198622a49fa969c3c0c71108cdb0d3015e8e2f383cd5a85372e40d3b0df0"
+    },
+    "zone1/raw-25-aim_view.png": {
+      "bytes": 211530,
+      "sha256": "4ae9c76e9f06650472de97807702a52a4850df4df4bc6895506f190b4fb103cd"
+    },
+    "zone1/raw-25-clamp.png": {
+      "bytes": 211003,
+      "sha256": "cadab5cb5fe6e9225ae7fc44f0d8d2ea41f51467f53edf281b1c00c40468c07d"
+    },
+    "zone1/raw-25-done.png": {
+      "bytes": 214581,
+      "sha256": "fe1198bf3335c334fbabc302438a7064cf4b585b35f716eaa2e083391466475b"
+    },
+    "zone1/raw-27-aim_view.png": {
+      "bytes": 211343,
+      "sha256": "904b71edf03dfbe4bbcf6269d7e40e4e6174fa90e1061778503df727d709d03b"
+    },
+    "zone1/raw-27-clamp.png": {
+      "bytes": 211087,
+      "sha256": "ec4b0311c21d1e8106a730e8b7f4bb65868b8e21023875e22993f86be8ee6e40"
+    },
+    "zone1/raw-27-done.png": {
+      "bytes": 211403,
+      "sha256": "f229dd5516df754818082ccfba043b0523f8030fdb2f8951bf20297ef4e8fab4"
+    },
+    "zone1/raw-29-aim_view.png": {
+      "bytes": 209234,
+      "sha256": "4305c25c1d185e1e9efc21710a99cf533e201c2ca082b837a7785d8686efc61f"
+    },
+    "zone1/raw-29-clamp.png": {
+      "bytes": 208444,
+      "sha256": "2541a6b69ec0d9fa68b95d8ee05f82efc260e7512631f37350411d2c361e2c9b"
+    },
+    "zone1/raw-29-done.png": {
+      "bytes": 211494,
+      "sha256": "04c6b3a72517f8c258dba687dde3e85a085bbe6aa2fd104acfaa1866a47e1455"
+    },
+    "zone1/replay.json": {
+      "bytes": 444,
+      "sha256": "245cb289099f65b117ea6c3a2d29a5beba32a14615b766ec4e691fbe58d256ca"
+    },
+    "zone1/result.json": {
+      "bytes": 237607,
+      "sha256": "d170dd74f19ad3f98ea1d77e5636890e6c26dc35ec6b5aaff2d34cb0a1a4b261"
+    },
+    "zone1/round.tlm": {
+      "bytes": 6039275,
+      "sha256": "317f92d2092bc67e6dbb27fa43a548e49fc1bc19d94877ed527fc8e9efc95d27"
+    },
+    "zone1/round.tlm.json": {
+      "bytes": 3941,
+      "sha256": "197f78fa9a223552a15f8609219eb6a8a5212a16001fef23f5a6a3bf64c28a3e"
+    },
+    "zone2/08-color-verify.png": {
+      "bytes": 158629,
+      "sha256": "d38d691946b9785a6bb839f66e48e05d95785e69a4b5d255d0719d241bc7c1ce"
+    },
+    "zone2/08-ring-done.png": {
+      "bytes": 188600,
+      "sha256": "7a88cca900d0dcaf64194ca9a5ca92422bbc0cbd1c064902ad311cb00bbc1c9b"
+    },
+    "zone2/10-color-verify.png": {
+      "bytes": 103677,
+      "sha256": "4bf3936ec3fcd2f7f2e7b036e64bab2616309cc02b25311cf9e75f51f737a315"
+    },
+    "zone2/10-ring-done.png": {
+      "bytes": 147544,
+      "sha256": "eeeecd5ae85075eda2575a72f83fa6b0ccfd7c9ff0fe5c80f7338ea08ae9a3b4"
+    },
+    "zone2/12-color-verify.png": {
+      "bytes": 144077,
+      "sha256": "857ee34829adb5953c388690c9e047e2e16ec54a6afdb90a741f3c79e183117b"
+    },
+    "zone2/12-ring-done.png": {
+      "bytes": 162423,
+      "sha256": "77d2ec25d1db1b5281f762c1964d9289443b6f60a76112a7049e25cafbc3fb8b"
+    },
+    "zone2/13-pick-aim_view.png": {
+      "bytes": 148303,
+      "sha256": "60771e66b63362ad5612c72f7f03131793814ac2ae02e5ec842355385e3df749"
+    },
+    "zone2/13-pick-clamp.png": {
+      "bytes": 127837,
+      "sha256": "e1cd6d304528c4bc2f9e2fdea46c6b1d4e0d67d753bbfdc83c744e5dd6a18ad7"
+    },
+    "zone2/13-pick-done.png": {
+      "bytes": 190635,
+      "sha256": "184f32354d2451981d26e7ddedf60aaff1d71f41d8ca4e4f2db45872bb933cfd"
+    },
+    "zone2/15-pick-aim.png": {
+      "bytes": 120511,
+      "sha256": "3db3b7c47233740c6fbd976a4e78c581f6269e299baf82f1c2e9f1119340ab8a"
+    },
+    "zone2/15-pick-clamp.png": {
+      "bytes": 98247,
+      "sha256": "f0300663523cd298ebbde8a4d0161c2b40348d85e715f54907b092e0e7e5295b"
+    },
+    "zone2/15-pick-done.png": {
+      "bytes": 144783,
+      "sha256": "39dcac18d66eefe3d8ab88440721651fa25ff78471114813a93c11b3fca9a8d7"
+    },
+    "zone2/15-pick-open.png": {
+      "bytes": 120511,
+      "sha256": "3db3b7c47233740c6fbd976a4e78c581f6269e299baf82f1c2e9f1119340ab8a"
+    },
+    "zone2/17-pick-aim.png": {
+      "bytes": 150391,
+      "sha256": "371b73d289fd5a4afc12592e7a66e728d37e30a28d6408201823e68af0eaa8f8"
+    },
+    "zone2/17-pick-clamp.png": {
+      "bytes": 103619,
+      "sha256": "767d1663e36956a1f81672764f2f76c465b493e0147854cbec07dfcdbbdc17ee"
+    },
+    "zone2/17-pick-done.png": {
+      "bytes": 157848,
+      "sha256": "c040ae08441a0fc093a5ac15e613f88c174ed262d3205b2b7c853642ff672206"
+    },
+    "zone2/17-pick-open.png": {
+      "bytes": 150391,
+      "sha256": "371b73d289fd5a4afc12592e7a66e728d37e30a28d6408201823e68af0eaa8f8"
+    },
+    "zone2/20-color-verify.png": {
+      "bytes": 171499,
+      "sha256": "5ac2493586d130f447a53382b81cb87f432887c2814e0aeb38f64192b12b23c6"
+    },
+    "zone2/20-ring-done.png": {
+      "bytes": 206839,
+      "sha256": "2cbe86dc5fdba7f1b82767716db922100a107d005c6aecd96e6adf02eb0dd98d"
+    },
+    "zone2/22-color-verify.png": {
+      "bytes": 170415,
+      "sha256": "81e3637f5a937f6022d86e879ac6f5178d661364c7755da6f406c8878ae191d0"
+    },
+    "zone2/22-ring-done.png": {
+      "bytes": 189462,
+      "sha256": "2d7465b44548722d66d6cfb2f7c48dbd85ee187712e104fb3c06c99a6f0fccb0"
+    },
+    "zone2/24-color-verify.png": {
+      "bytes": 171954,
+      "sha256": "f5350abbb6e06c2736df392ba3b28eb11c73d3357c9140892643422e20e22262"
+    },
+    "zone2/24-ring-done.png": {
+      "bytes": 199607,
+      "sha256": "bb73e2c2a808531be470cb0cab90526dd1d89eb9c14887022f3a8fbbf57d7f4f"
+    },
+    "zone2/32-color-verify.png": {
+      "bytes": 101594,
+      "sha256": "ffd6018276cc66381523d61cb60899c1cef38ae7b13a8b74db1447e90bccae35"
+    },
+    "zone2/32-ring-done.png": {
+      "bytes": 142842,
+      "sha256": "d1bd8046f20b167014f33f9e8d8bea7171633004764a0f9c33d84ac7b05837c5"
+    },
+    "zone2/34-color-verify.png": {
+      "bytes": 137103,
+      "sha256": "be9a4d9d4725bd59f20fecacb38bbb8455ccac31370d9e8c22729c32e35e6f63"
+    },
+    "zone2/34-ring-done.png": {
+      "bytes": 161600,
+      "sha256": "b0b69c50883ac2ca7ca81c29d5c239e5a31684560835fdc8aaeb9ee4fcd9810f"
+    },
+    "zone2/36-color-verify.png": {
+      "bytes": 164644,
+      "sha256": "554939a30c5e07782024fc624bf97dab0d8777239fac08d0b9e5e0a38ce73500"
+    },
+    "zone2/36-ring-done.png": {
+      "bytes": 193119,
+      "sha256": "7adb2368210588f055ada9e40994a818384c6bb2a5303bd55e4ec1c9032ae6f5"
+    },
+    "zone2/37-pick-aim.png": {
+      "bytes": 124122,
+      "sha256": "65f25711b4284b6d38798f025e27360f977a92fc1dadc4c6024200bf511cb042"
+    },
+    "zone2/37-pick-clamp.png": {
+      "bytes": 92919,
+      "sha256": "908fd56a8771970a541be6c70afad7d28339f02b2278fe54b34aff94c93a59f7"
+    },
+    "zone2/37-pick-done.png": {
+      "bytes": 146740,
+      "sha256": "87773582e6639ec17fea388404e7e5e71256a401d10711afd089f5a58549d22a"
+    },
+    "zone2/37-pick-open.png": {
+      "bytes": 122915,
+      "sha256": "f6688e83ed91f3d31087526c9a5ee65447fa7693314e342906130400ca064ab0"
+    },
+    "zone2/39-pick-aim.png": {
+      "bytes": 152752,
+      "sha256": "a26f97144203422cdaf3919891aeb20c4925c0ce66057572bebed6b29341841f"
+    },
+    "zone2/39-pick-clamp.png": {
+      "bytes": 111984,
+      "sha256": "99042678d9664c3b6a44f34bb79e2186bf5f008ba6b4c1552208d035353ea018"
+    },
+    "zone2/39-pick-done.png": {
+      "bytes": 159920,
+      "sha256": "ef8405b53f1a540513888eefdc2b4052c82e93ff00870278c22c5fcd71c15548"
+    },
+    "zone2/39-pick-open.png": {
+      "bytes": 152752,
+      "sha256": "a26f97144203422cdaf3919891aeb20c4925c0ce66057572bebed6b29341841f"
+    },
+    "zone2/41-pick-aim_view.png": {
+      "bytes": 142701,
+      "sha256": "b9f7190acb9175cf5f8395b8b3ce2be041bc158e58072a42c6de7f2dda208061"
+    },
+    "zone2/41-pick-clamp.png": {
+      "bytes": 120458,
+      "sha256": "12eee1e9b3fabea2ef34e9892a74c1fff296fa877380cb93e6ab4cb4e799d096"
+    },
+    "zone2/41-pick-done.png": {
+      "bytes": 186191,
+      "sha256": "fcb7e746e4822bae06d1b8ad99e695af4aa2fe74d38d2012d9e0c379ff98d2a1"
+    },
+    "zone2/44-color-verify.png": {
+      "bytes": 170633,
+      "sha256": "e3e6f750a3b31a7d4bac489e0f113f9f790a15036cfbc10d192a2cebc75a0bea"
+    },
+    "zone2/44-top-done.png": {
+      "bytes": 202161,
+      "sha256": "5578fb00cd55c61dea1c8d929fd1858b0299b2ae8f291ed316be6bfea722b4b4"
+    },
+    "zone2/46-color-verify.png": {
+      "bytes": 201738,
+      "sha256": "8ec2d05a1f22ade7a15744067b86d5340588598d3e7cf366df1f31d13fb801dd"
+    },
+    "zone2/46-top-done.png": {
+      "bytes": 215631,
+      "sha256": "fb6d21bacb02bd3d6a64b41d1e468ad8e4f5f5c972314383beb037d75ed26abe"
+    },
+    "zone2/48-color-verify.png": {
+      "bytes": 201200,
+      "sha256": "bc9b621b80f3378614f9e3342aac45ee7d605576bd8b3d04681531801b2785d8"
+    },
+    "zone2/48-top-done.png": {
+      "bytes": 199097,
+      "sha256": "7387494c236c405117ca67ca6409f781d4d0b5c8529ef2c56e68ecf8e814b240"
+    },
+    "zone2/current.png": {
+      "bytes": 188209,
+      "sha256": "1b63eff3b3eeb5922d54c553ac3e09aa2a50eb6a4ec62b2fc08c46a57f00ad55"
+    },
+    "zone2/raw-01-aim_view.png": {
+      "bytes": 211196,
+      "sha256": "b25a8a164d9dead3656d2e71fee40c70011b48ce47e3e1373aed3ddcf6bdc14c"
+    },
+    "zone2/raw-01-clamp.png": {
+      "bytes": 210999,
+      "sha256": "123bad48f480d5b610aa542bea58d0f5c1960acd9afb2fe34c9f57fb9d3009eb"
+    },
+    "zone2/raw-01-idle.png": {
+      "bytes": 214146,
+      "sha256": "922822593f9a038bd425ae8b96d094d1f881b6420d18475315781297dbb3a32d"
+    },
+    "zone2/raw-03-aim_view.png": {
+      "bytes": 208764,
+      "sha256": "20cbf6cb385943038303caf9cb0de529e02c9adfb97c2990afd48a41622ea058"
+    },
+    "zone2/raw-03-clamp.png": {
+      "bytes": 208042,
+      "sha256": "f8fa7906cbeae8ad4eef62c3b275f92ed4f683a3b8eb312470b06d32630bf915"
+    },
+    "zone2/raw-03-done.png": {
+      "bytes": 211138,
+      "sha256": "9303039f3d444260907ec48361efd255b31e8c2864415a9766a9765f19d9d3eb"
+    },
+    "zone2/raw-05-aim_view.png": {
+      "bytes": 211345,
+      "sha256": "7725381c6d7ba30d7e716386eff357b73df4c30ea9bed97c655b1de53ba98f26"
+    },
+    "zone2/raw-05-clamp.png": {
+      "bytes": 211287,
+      "sha256": "d87344ccad6f0e9e020612b208cc05befce1d8b67f2802525474d54a1253aaba"
+    },
+    "zone2/raw-05-done.png": {
+      "bytes": 211497,
+      "sha256": "2266d2137592cab3ea7102df756879f1fc5fd76f086e7edd967f09cfb7d4e8f0"
+    },
+    "zone2/raw-25-aim_view.png": {
+      "bytes": 211394,
+      "sha256": "0b273ad92cbad8fd126809b0365497b3f861a9703bf607fa37bc6d6ad148232f"
+    },
+    "zone2/raw-25-clamp.png": {
+      "bytes": 211291,
+      "sha256": "c854fc48100da11653778f442655651438bae761d9960abe6a43c1f340017154"
+    },
+    "zone2/raw-25-done.png": {
+      "bytes": 214301,
+      "sha256": "b7924dffa4b82b27f6af78c1bf012ae6a5011084dc74a8fbb19fe099991a1b24"
+    },
+    "zone2/raw-27-aim_view.png": {
+      "bytes": 211414,
+      "sha256": "b592536b347f6fa6b9a5b8e4128f3963240504285939343f0665c8336c58e188"
+    },
+    "zone2/raw-27-clamp.png": {
+      "bytes": 210987,
+      "sha256": "c680c86c3e8d0753062079f62db036ef84770de7f3d1fb49bfd972a200db294c"
+    },
+    "zone2/raw-27-done.png": {
+      "bytes": 211182,
+      "sha256": "16d617b3bbdeeb778b6054b058afdf89f22779d5a6e1b5b0fee1701dc8ae5a40"
+    },
+    "zone2/raw-29-aim_view.png": {
+      "bytes": 209375,
+      "sha256": "c2992cc9d909a26ab9524bdd376408b234428496867d7854378552f52900d2e7"
+    },
+    "zone2/raw-29-clamp.png": {
+      "bytes": 208525,
+      "sha256": "10df35777b2c43005b118a3ef9839abee566aed3e50d3b6e698d818311e749ef"
+    },
+    "zone2/raw-29-done.png": {
+      "bytes": 211446,
+      "sha256": "756384490460fb235007a2d252775c7cef6ff0d1d3a1d179ad6053b872510435"
+    },
+    "zone2/replay.json": {
+      "bytes": 444,
+      "sha256": "9b288fe00bf93e0240720530c4c37df4c8494344ab41d9cd899fc9b9f2e9e3e1"
+    },
+    "zone2/result.json": {
+      "bytes": 227240,
+      "sha256": "2f672abffda0a0243e07c4a4ddc511975fa0bd827aee51c051bff1e1a1bb796c"
+    },
+    "zone2/round.tlm": {
+      "bytes": 5791517,
+      "sha256": "d0e5ae4eea8fbdbd6d2d3e3e1be6553c889f9919a75e27f9b490512cc8375cc2"
+    },
+    "zone2/round.tlm.json": {
+      "bytes": 3941,
+      "sha256": "197f78fa9a223552a15f8609219eb6a8a5212a16001fef23f5a6a3bf64c28a3e"
+    },
+    "zone2-missing/08-color-verify.png": {
+      "bytes": 158629,
+      "sha256": "a4e96a6849678444508ab8b4f1620e6344123bc30b799976dea9de13ab8d8eec"
+    },
+    "zone2-missing/08-ring-done.png": {
+      "bytes": 188600,
+      "sha256": "5bd58cf5ecf517e428efe8ba03ce9f091cde66928648fbda34d745b52b1f0888"
+    },
+    "zone2-missing/10-color-verify.png": {
+      "bytes": 103677,
+      "sha256": "bb56df5560922bbc98329f297b6bbbb6d22c7ceecd5074b3702d4878e0d4c418"
+    },
+    "zone2-missing/10-ring-done.png": {
+      "bytes": 147544,
+      "sha256": "83c7b933526571928367d4cf35330d7d8961862874d392c8c9c8a0234772fa93"
+    },
+    "zone2-missing/12-color-verify.png": {
+      "bytes": 144077,
+      "sha256": "bea910b6e410e244a144c124680ee9fd0cdac27763a01668e9278a694fba9c96"
+    },
+    "zone2-missing/12-ring-done.png": {
+      "bytes": 162423,
+      "sha256": "e6a43862868c4a37072fe89c00fc0b9d3c4f35f6eb9cc564271f7efa145ff01d"
+    },
+    "zone2-missing/13-pick-aim_view.png": {
+      "bytes": 148303,
+      "sha256": "3f66b261313a8c486ec3a50c176d6ead5c4578520444a120d5034cb926c7e693"
+    },
+    "zone2-missing/13-pick-clamp.png": {
+      "bytes": 127837,
+      "sha256": "566450b74bd27097317954b4dc4bfb65638bf7bbcadcb4c9acf2fc41a189a1dc"
+    },
+    "zone2-missing/13-pick-done.png": {
+      "bytes": 190635,
+      "sha256": "b04b83fa33589d7a43cd8c9a63d4262409b2ce12c5c4842dbb4dc8ca54f5f4ab"
+    },
+    "zone2-missing/15-pick-aim.png": {
+      "bytes": 120511,
+      "sha256": "45ea0a8077766d925925f331ca02dd6d93e5766bb43fb081e79956bc9c762ba7"
+    },
+    "zone2-missing/15-pick-clamp.png": {
+      "bytes": 98247,
+      "sha256": "861363e7d491f536fcc8c7d52c8c729b8a534305000ee5b972b5aec2a21539bf"
+    },
+    "zone2-missing/15-pick-done.png": {
+      "bytes": 144783,
+      "sha256": "5bb7f320c9e28f94dfaef2d9a03a8823b9bfb61a103eeaeb93340fc9d502037e"
+    },
+    "zone2-missing/15-pick-open.png": {
+      "bytes": 120511,
+      "sha256": "45ea0a8077766d925925f331ca02dd6d93e5766bb43fb081e79956bc9c762ba7"
+    },
+    "zone2-missing/17-pick-aim.png": {
+      "bytes": 150391,
+      "sha256": "364983a55267a5204cca941bbc0f4f84262e67d475493336a5acafa0f2967740"
+    },
+    "zone2-missing/17-pick-clamp.png": {
+      "bytes": 103619,
+      "sha256": "15b4490fcab55d3e9de7bde5ac0348dc4558e30dcfe37f7b86b81ae6d40df0dd"
+    },
+    "zone2-missing/17-pick-done.png": {
+      "bytes": 157848,
+      "sha256": "4c50bcc6dbabbad23913d9f08cee0c8e8bc5e8f6788e717821635532d2a0cab5"
+    },
+    "zone2-missing/17-pick-open.png": {
+      "bytes": 150391,
+      "sha256": "364983a55267a5204cca941bbc0f4f84262e67d475493336a5acafa0f2967740"
+    },
+    "zone2-missing/20-color-verify.png": {
+      "bytes": 171499,
+      "sha256": "6cf6422c6c4295f3d83a5fda05c42119e5d8c848f7433a858af4d7d04285a7c6"
+    },
+    "zone2-missing/20-ring-done.png": {
+      "bytes": 206839,
+      "sha256": "0b99ca082928054694b14e0a014f3c0a7f43c5d38091b9953dfd04d5dda7e050"
+    },
+    "zone2-missing/22-color-verify.png": {
+      "bytes": 170415,
+      "sha256": "73df5495126cec9bcc3cc1ecb8e00a67013890d2ef8fc05cea73fd7a82da50ea"
+    },
+    "zone2-missing/22-ring-done.png": {
+      "bytes": 189462,
+      "sha256": "e05f9d04172d3df4db95fb6cd89be176a82c0611727f2c8cce3d2935c6175597"
+    },
+    "zone2-missing/24-color-verify.png": {
+      "bytes": 171954,
+      "sha256": "b804e893e4cd5a8ca1fd164362ec63a7fcd35399b6ba7e98d073834f2bfbe6dd"
+    },
+    "zone2-missing/24-ring-done.png": {
+      "bytes": 199607,
+      "sha256": "b74bd30dd91d25c1503b98394e91bf144538b870664c86b297f5df5d66ff63a8"
+    },
+    "zone2-missing/32-color-verify.png": {
+      "bytes": 101594,
+      "sha256": "72122bfcc108eb029609eb5b5ce92661ff62901b638c4d16cb281b40b304a696"
+    },
+    "zone2-missing/32-ring-done.png": {
+      "bytes": 142842,
+      "sha256": "7d1dd94599ee126f01a40c7d17cf9fb0209ee07ce4354ff4c866670e0914e2d1"
+    },
+    "zone2-missing/34-color-verify.png": {
+      "bytes": 137103,
+      "sha256": "f967d4f5b06ddc000f1cab4a8d3f82c4414fe3c2c9ab02e5e058151f4a46ed75"
+    },
+    "zone2-missing/34-ring-done.png": {
+      "bytes": 161600,
+      "sha256": "b8effe2391328bc5cad94c7355333b1c43f3de20d53534201d8c1fe0e3c3fcfe"
+    },
+    "zone2-missing/36-color-verify.png": {
+      "bytes": 164644,
+      "sha256": "cd160292f0e9052772535f95f6cc5d1e89be95b5501fb5d5333e590ad2a7bce2"
+    },
+    "zone2-missing/36-ring-done.png": {
+      "bytes": 193119,
+      "sha256": "096db27a6786591fe18d8df54cf63d6dddcc80fd5fba8d6c79c374e8a3ef3eba"
+    },
+    "zone2-missing/37-pick-aim.png": {
+      "bytes": 124122,
+      "sha256": "e16cd608f3a240792e3bd83ddc9bce371d3fa907dd606cdf68e6438f7161b097"
+    },
+    "zone2-missing/37-pick-clamp.png": {
+      "bytes": 92919,
+      "sha256": "307e41b302bcc5951683807515281eead1b7e9710eae1d204c604bdac070a3e0"
+    },
+    "zone2-missing/37-pick-done.png": {
+      "bytes": 146740,
+      "sha256": "fa6759dcf0a53af66737f9c11b08dd322750ef832b0eecdf4f37407cc898145e"
+    },
+    "zone2-missing/37-pick-open.png": {
+      "bytes": 122915,
+      "sha256": "53fa536cea7d9b25e07063e62e6e98eb003f1e9a042369b387ebb896073f7e21"
+    },
+    "zone2-missing/39-pick-aim.png": {
+      "bytes": 152752,
+      "sha256": "c65b28d535e4be7ab5bf0916823490de84e163f89ac255194ffd2c992c677537"
+    },
+    "zone2-missing/39-pick-clamp.png": {
+      "bytes": 111984,
+      "sha256": "c1eac7f27749479af80433abd61c19919c76b2c84ddfb9ee5c90c268d40269f0"
+    },
+    "zone2-missing/39-pick-done.png": {
+      "bytes": 159920,
+      "sha256": "9a3fd754a215b1f6514e0e509b58a3071781b09bd61c2012bc7a62294778529e"
+    },
+    "zone2-missing/39-pick-open.png": {
+      "bytes": 152752,
+      "sha256": "c65b28d535e4be7ab5bf0916823490de84e163f89ac255194ffd2c992c677537"
+    },
+    "zone2-missing/41-pick-aim_view.png": {
+      "bytes": 142701,
+      "sha256": "b731424c41d880e43e05b58f5fff7eef4f22f9638c715040c84f7d28cac2e3da"
+    },
+    "zone2-missing/41-pick-clamp.png": {
+      "bytes": 120458,
+      "sha256": "133e4458ff5420bd2bef95bb86f3cdeb2ee402aa8c816be8f7569d43a7851a3f"
+    },
+    "zone2-missing/41-pick-done.png": {
+      "bytes": 186191,
+      "sha256": "7a7f2c241d581cc5489a6ca47e8bb6ebc015e24f3400445633762eb9e79cff44"
+    },
+    "zone2-missing/44-top-done.png": {
+      "bytes": 199837,
+      "sha256": "249228b45212c791d25e924d2036c9ed440b009f2cb2941d401e6c30b3848094"
+    },
+    "zone2-missing/current.png": {
+      "bytes": 184758,
+      "sha256": "987479d8e58a601e9ff9aa456d5ad83ec04813344ee9f1e172413606f5557b12"
+    },
+    "zone2-missing/raw-01-aim_view.png": {
+      "bytes": 211196,
+      "sha256": "ab9c2c9b0d0d9ba771d29a007d42b96c167fca434e8e10632e28da6f98e3cf49"
+    },
+    "zone2-missing/raw-01-clamp.png": {
+      "bytes": 210999,
+      "sha256": "44490aaff4a89cc657779eaccfda6542706053fefdd91a288df0e5be93dede2e"
+    },
+    "zone2-missing/raw-01-idle.png": {
+      "bytes": 214146,
+      "sha256": "9c05ce90ee82de1a899506db453de7f285f8aee2e5e3095c5cfec9a2646f8d51"
+    },
+    "zone2-missing/raw-03-aim_view.png": {
+      "bytes": 208764,
+      "sha256": "c47808914c669a5fb39eb7edc7a270b0ef672073a02b6f95441f52b546101767"
+    },
+    "zone2-missing/raw-03-clamp.png": {
+      "bytes": 208042,
+      "sha256": "bb9d31caf3b173e8d94cddb9275c492a89306a00062bfb420351a2bae761baf3"
+    },
+    "zone2-missing/raw-03-done.png": {
+      "bytes": 211138,
+      "sha256": "ca8537778fad16e4d4db6d0e991f88ea31ea5610ee08d8d9f85e77d1739f786d"
+    },
+    "zone2-missing/raw-05-aim_view.png": {
+      "bytes": 211345,
+      "sha256": "d38a372e02729297e0f236e70d65629f9d888fa71713ea87de58022cc0336588"
+    },
+    "zone2-missing/raw-05-clamp.png": {
+      "bytes": 211287,
+      "sha256": "88116334188b796396b35919a307741d636667365064b8335bb85cc9d276a98f"
+    },
+    "zone2-missing/raw-05-done.png": {
+      "bytes": 211497,
+      "sha256": "558d112bdd25402acaf1276dee6a2f2fe5eba5d092ac940e6b7550bf7c82c516"
+    },
+    "zone2-missing/raw-25-aim_view.png": {
+      "bytes": 211394,
+      "sha256": "542a072939c3dacc95a66fa8c8334a6999ec4fa631fd4210fc7da32a58bdb1be"
+    },
+    "zone2-missing/raw-25-clamp.png": {
+      "bytes": 211291,
+      "sha256": "a42912c1e78ddd2ade21cc714b6fc3c571c03f4a859c1d82d06024f6d03b4fca"
+    },
+    "zone2-missing/raw-25-done.png": {
+      "bytes": 214301,
+      "sha256": "c4961af05576a791f98d3ec7977104fdf8965edb9d3ecdae32416c6b1b6383a2"
+    },
+    "zone2-missing/raw-27-aim_view.png": {
+      "bytes": 211414,
+      "sha256": "450102f886992f36d5721b4568f3c201e26cbaf9efcfda41c80cbf97a62f266d"
+    },
+    "zone2-missing/raw-27-clamp.png": {
+      "bytes": 210987,
+      "sha256": "92e116ceb0d8bda4e70c99083863f0642eb1b9da4d423c8d3703a04bbd73c816"
+    },
+    "zone2-missing/raw-27-done.png": {
+      "bytes": 211182,
+      "sha256": "c6f8a5882e8ff489fcf9b173cbc109bafee39be5006084a81194e60577b8bb57"
+    },
+    "zone2-missing/raw-29-aim_view.png": {
+      "bytes": 209375,
+      "sha256": "f42ffea0e34babb9c104586f32ec070927ce2cf40042fc2ddc35fe3ed0493804"
+    },
+    "zone2-missing/raw-29-clamp.png": {
+      "bytes": 208525,
+      "sha256": "7487b5cb9a5926980f831e7a0b5927b8e8bc6c036cde9313bf69b3a04281a008"
+    },
+    "zone2-missing/raw-29-done.png": {
+      "bytes": 211446,
+      "sha256": "c66aae4ec210a40fba17c206f7b4d357ff611966ff3f0dec21e7584a1e67dbb4"
+    },
+    "zone2-missing/replay.json": {
+      "bytes": 446,
+      "sha256": "455577ce7754229f986a2db38d1afad09eb40ff6dca54ef9efae2e8c92fb2a5c"
+    },
+    "zone2-missing/result.json": {
+      "bytes": 256915,
+      "sha256": "5bd2d5a1f00e4386d13326246c7fa04d00611e49972859c6809153a0a1f0e34f"
+    },
+    "zone2-missing/round.tlm": {
+      "bytes": 5475303,
+      "sha256": "ab6d0201da03ba8f34370c351617a6c2a4bb351f73e7e12526e727b8832ed86d"
+    },
+    "zone2-missing/round.tlm.json": {
+      "bytes": 3941,
+      "sha256": "197f78fa9a223552a15f8609219eb6a8a5212a16001fef23f5a6a3bf64c28a3e"
+    },
+    "probes/lower-black.json": {
+      "bytes": 2049,
+      "sha256": "888df8c84979dd9bff7075f6ae0f68f9d12f03c67225968373603233096c490b"
+    },
+    "probes/upper-red-support-zone2.json": {
+      "bytes": 1948,
+      "sha256": "400cb5cefc04c3e151b3bcb9bc8b0bef9f41eba88657bd2f06f9f4168337bbe7"
+    },
+    "probes/upper-red-support-zone1.json": {
+      "bytes": 2028,
+      "sha256": "7ff3bc02d1a20dda64098c8b4ca13190565f75c14df0e6b6ad0bd6c84adc4db5"
+    }
+  },
+  "archive": {
+    "path": "evidence/m5/buffer-stack-traces.zip",
+    "bytes": 63661469,
+    "sha256": "6d68860851de226d5bd3caf53fd99f919a4cce1617986e26380e429e7cc2e75d"
+  }
+}

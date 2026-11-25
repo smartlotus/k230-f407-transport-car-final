@@ -1,0 +1,1489 @@
+{
+  "task": "m5-raw-batch",
+  "base": "9a9995caabba6034488e805ea473a9b3d13c325b",
+  "state": "partial",
+  "scopes": [
+    "RAW and PROCESS use rendered visual inputs; rendered DRIVE is named in cases.",
+    "Carrier, BUFFER, actuator receipts, QR, and radar remain host fixtures in this checkpoint."
+  ],
+  "targeted_host_tests_passed": 17,
+  "arm": {
+    "elf_sha256": "3cf4eb7ded42c60005753e587ccc58336a9a4ea681cd22bd932846de8e32fe02",
+    "bin_sha256": "26953973511d2327062f79b512d5983457a450859cff90738e4f7652b4b823cd",
+    "hex_sha256": "50dc10e2b25c40027393fd0835d991a06af312d17d56abc79192aeefb75179d1",
+    "flash_text_and_data_bytes": 110104,
+    "ram_bytes": 47720
+  },
+  "cases": {
+    "first-raw-zone1": {
+      "status": {
+        "state": "RUN",
+        "stage": 2,
+        "mission_fault": null,
+        "grip_fault": null,
+        "elapsed_ms": 31260,
+        "time_up": 0,
+        "picks": 3,
+        "places": 0,
+        "transfer": [
+          6,
+          1,
+          1,
+          1,
+          3,
+          1,
+          0,
+          1
+        ],
+        "operation": 0
+      },
+      "passed": false,
+      "task": "521+231+125+312",
+      "zone": 1,
+      "process_votes": {
+        "placement": [],
+        "retrieval": [],
+        "clamps_after_fault": []
+      },
+      "raw_lifts": {
+        "1": {
+          "holding": true,
+          "reason": "HELD_AFTER_TRIAL_LIFT",
+          "lift_mm": 10.0,
+          "color": 5,
+          "window": {
+            "allow": true,
+            "completion_ms": 24200,
+            "remaining_dwell_ms": 1690,
+            "reason": "TRAY_WINDOW_CONFIRMED"
+          }
+        },
+        "3": {
+          "holding": true,
+          "reason": "HELD_AFTER_TRIAL_LIFT",
+          "lift_mm": 10.0,
+          "color": 2,
+          "window": {
+            "allow": true,
+            "completion_ms": 29320,
+            "remaining_dwell_ms": 1670,
+            "reason": "TRAY_WINDOW_CONFIRMED"
+          }
+        },
+        "5": {
+          "holding": true,
+          "reason": "HELD_AFTER_TRIAL_LIFT",
+          "lift_mm": 10.0,
+          "color": 1,
+          "window": {
+            "allow": true,
+            "completion_ms": 34440,
+            "remaining_dwell_ms": 1650,
+            "reason": "TRAY_WINDOW_CONFIRMED"
+          }
+        }
+      },
+      "raw_clamps": {
+        "1": {
+          "command_id": 9,
+          "step": 2409,
+          "aligned_frame": 15,
+          "dwell_remaining_ms": 1690
+        },
+        "3": {
+          "command_id": 27,
+          "step": 2921,
+          "aligned_frame": 65,
+          "dwell_remaining_ms": 1670
+        },
+        "5": {
+          "command_id": 45,
+          "step": 3433,
+          "aligned_frame": 115,
+          "dwell_remaining_ms": 1650
+        }
+      },
+      "dwell_ms": 3100,
+      "drive": null,
+      "exact_replay": true,
+      "steps": 3454,
+      "telemetry_sha256": "523b4afb03c6213b6754e595e024cf64c3c8ab598f6396706f0da698472f5668"
+    },
+    "first-raw-zone2": {
+      "status": {
+        "state": "RUN",
+        "stage": 2,
+        "mission_fault": null,
+        "grip_fault": null,
+        "elapsed_ms": 25360,
+        "time_up": 0,
+        "picks": 3,
+        "places": 0,
+        "transfer": [
+          6,
+          1,
+          1,
+          2,
+          3,
+          1,
+          0,
+          1
+        ],
+        "operation": 0
+      },
+      "passed": false,
+      "task": "152+312+215+123",
+      "zone": 2,
+      "process_votes": {
+        "placement": [],
+        "retrieval": [],
+        "clamps_after_fault": []
+      },
+      "raw_lifts": {
+        "1": {
+          "holding": true,
+          "reason": "HELD_AFTER_TRIAL_LIFT",
+          "lift_mm": 10.0,
+          "color": 1,
+          "window": {
+            "allow": true,
+            "completion_ms": 18290,
+            "remaining_dwell_ms": 1690,
+            "reason": "TRAY_WINDOW_CONFIRMED"
+          }
+        },
+        "3": {
+          "holding": true,
+          "reason": "HELD_AFTER_TRIAL_LIFT",
+          "lift_mm": 10.0,
+          "color": 5,
+          "window": {
+            "allow": true,
+            "completion_ms": 23410,
+            "remaining_dwell_ms": 1670,
+            "reason": "TRAY_WINDOW_CONFIRMED"
+          }
+        },
+        "5": {
+          "holding": true,
+          "reason": "HELD_AFTER_TRIAL_LIFT",
+          "lift_mm": 10.0,
+          "color": 2,
+          "window": {
+            "allow": true,
+            "completion_ms": 28530,
+            "remaining_dwell_ms": 1650,
+            "reason": "TRAY_WINDOW_CONFIRMED"
+          }
+        }
+      },
+      "raw_clamps": {
+        "1": {
+          "command_id": 9,
+          "step": 1818,
+          "aligned_frame": 15,
+          "dwell_remaining_ms": 1690
+        },
+        "3": {
+          "command_id": 27,
+          "step": 2330,
+          "aligned_frame": 65,
+          "dwell_remaining_ms": 1670
+        },
+        "5": {
+          "command_id": 45,
+          "step": 2842,
+          "aligned_frame": 115,
+          "dwell_remaining_ms": 1650
+        }
+      },
+      "dwell_ms": 3100,
+      "drive": null,
+      "exact_replay": true,
+      "steps": 2863,
+      "telemetry_sha256": "afd481e0596eb4b47d9c97eddacc4dfaf6d7d27bcd5a79e25619ecad8832083b"
+    },
+    "short-dwell": {
+      "status": {
+        "state": "FAULT",
+        "stage": 1,
+        "mission_fault": "TOOL",
+        "grip_fault": "TIMEOUT",
+        "elapsed_ms": 18030,
+        "time_up": 0,
+        "picks": 0,
+        "places": 0,
+        "transfer": [
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          1,
+          0
+        ],
+        "operation": 0
+      },
+      "passed": true,
+      "task": "152+312+215+123",
+      "zone": 2,
+      "process_votes": {
+        "placement": [],
+        "retrieval": [],
+        "clamps_after_fault": []
+      },
+      "raw_lifts": {},
+      "raw_clamps": {},
+      "dwell_ms": 925,
+      "drive": null,
+      "exact_replay": true,
+      "steps": 2130,
+      "telemetry_sha256": "373410a240e51ced4aedb589e1b3079db86638ab85ea18a0f9c8e250a3376e81"
+    },
+    "both-raw-zone1": {
+      "status": {
+        "state": "FAULT",
+        "stage": 2,
+        "mission_fault": "TIMEOUT",
+        "grip_fault": null,
+        "elapsed_ms": 68290,
+        "time_up": 0,
+        "picks": 3,
+        "places": 3,
+        "transfer": [
+          13,
+          2,
+          1,
+          5,
+          2,
+          1,
+          1,
+          0
+        ],
+        "operation": 6
+      },
+      "passed": false,
+      "task": "521+231+125+312",
+      "zone": 1,
+      "process_votes": {
+        "placement": [
+          8,
+          10,
+          12
+        ],
+        "retrieval": [],
+        "clamps_after_fault": []
+      },
+      "raw_lifts": {
+        "1": {
+          "holding": true,
+          "reason": "HELD_AFTER_TRIAL_LIFT",
+          "lift_mm": 10.0,
+          "batch": 1,
+          "color": 5,
+          "window": {
+            "allow": true,
+            "completion_ms": 24200,
+            "remaining_dwell_ms": 1690,
+            "reason": "TRAY_WINDOW_CONFIRMED"
+          },
+          "contact_error_mm": 0.35052390304879627
+        },
+        "3": {
+          "holding": true,
+          "reason": "HELD_AFTER_TRIAL_LIFT",
+          "lift_mm": 10.0,
+          "batch": 1,
+          "color": 2,
+          "window": {
+            "allow": true,
+            "completion_ms": 29320,
+            "remaining_dwell_ms": 1670,
+            "reason": "TRAY_WINDOW_CONFIRMED"
+          },
+          "contact_error_mm": 0.2220691203482486
+        },
+        "5": {
+          "holding": true,
+          "reason": "HELD_AFTER_TRIAL_LIFT",
+          "lift_mm": 10.0,
+          "batch": 1,
+          "color": 1,
+          "window": {
+            "allow": true,
+            "completion_ms": 34440,
+            "remaining_dwell_ms": 1650,
+            "reason": "TRAY_WINDOW_CONFIRMED"
+          },
+          "contact_error_mm": 0.18482214559377005
+        }
+      },
+      "raw_clamps": {
+        "1": {
+          "command_id": 9,
+          "step": 2409,
+          "aligned_frame": 15,
+          "dwell_remaining_ms": 1690
+        },
+        "3": {
+          "command_id": 27,
+          "step": 2921,
+          "aligned_frame": 65,
+          "dwell_remaining_ms": 1670
+        },
+        "5": {
+          "command_id": 45,
+          "step": 3433,
+          "aligned_frame": 115,
+          "dwell_remaining_ms": 1650
+        }
+      },
+      "dwell_ms": 3100,
+      "drive": null,
+      "exact_replay": true,
+      "steps": 7157,
+      "telemetry_sha256": "fc2c04fe4a1691f19d1fc01662cc5523fd0257ae17943ccf5d68c29755d961f7"
+    },
+    "both-raw-zone2": {
+      "status": {
+        "state": "DONE",
+        "stage": 7,
+        "mission_fault": null,
+        "grip_fault": null,
+        "elapsed_ms": 150770,
+        "time_up": 0,
+        "picks": 12,
+        "places": 12,
+        "transfer": [
+          48,
+          3,
+          2,
+          5,
+          1,
+          2,
+          0,
+          0
+        ],
+        "operation": 0
+      },
+      "passed": true,
+      "task": "152+312+215+123",
+      "zone": 2,
+      "process_votes": {
+        "placement": [
+          8,
+          10,
+          12,
+          32,
+          34,
+          36
+        ],
+        "retrieval": [
+          13,
+          15,
+          17,
+          37,
+          39,
+          41
+        ],
+        "clamps_after_fault": []
+      },
+      "raw_lifts": {
+        "1": {
+          "holding": true,
+          "reason": "HELD_AFTER_TRIAL_LIFT",
+          "lift_mm": 10.0,
+          "batch": 1,
+          "color": 1,
+          "window": {
+            "allow": true,
+            "completion_ms": 18290,
+            "remaining_dwell_ms": 1690,
+            "reason": "TRAY_WINDOW_CONFIRMED"
+          },
+          "contact_error_mm": 0.18171602177055973
+        },
+        "3": {
+          "holding": true,
+          "reason": "HELD_AFTER_TRIAL_LIFT",
+          "lift_mm": 10.0,
+          "batch": 1,
+          "color": 5,
+          "window": {
+            "allow": true,
+            "completion_ms": 23410,
+            "remaining_dwell_ms": 1670,
+            "reason": "TRAY_WINDOW_CONFIRMED"
+          },
+          "contact_error_mm": 0.4175089589010129
+        },
+        "5": {
+          "holding": true,
+          "reason": "HELD_AFTER_TRIAL_LIFT",
+          "lift_mm": 10.0,
+          "batch": 1,
+          "color": 2,
+          "window": {
+            "allow": true,
+            "completion_ms": 28530,
+            "remaining_dwell_ms": 1650,
+            "reason": "TRAY_WINDOW_CONFIRMED"
+          },
+          "contact_error_mm": 0.2254893040696047
+        },
+        "25": {
+          "holding": true,
+          "reason": "HELD_AFTER_TRIAL_LIFT",
+          "lift_mm": 10.0,
+          "batch": 2,
+          "color": 2,
+          "window": {
+            "allow": true,
+            "completion_ms": 84420,
+            "remaining_dwell_ms": 1690,
+            "reason": "TRAY_WINDOW_CONFIRMED"
+          },
+          "contact_error_mm": 0.2184028526300289
+        },
+        "27": {
+          "holding": true,
+          "reason": "HELD_AFTER_TRIAL_LIFT",
+          "lift_mm": 10.0,
+          "batch": 2,
+          "color": 1,
+          "window": {
+            "allow": true,
+            "completion_ms": 89540,
+            "remaining_dwell_ms": 1670,
+            "reason": "TRAY_WINDOW_CONFIRMED"
+          },
+          "contact_error_mm": 0.17740897346314072
+        },
+        "29": {
+          "holding": true,
+          "reason": "HELD_AFTER_TRIAL_LIFT",
+          "lift_mm": 10.0,
+          "batch": 2,
+          "color": 5,
+          "window": {
+            "allow": true,
+            "completion_ms": 94660,
+            "remaining_dwell_ms": 1650,
+            "reason": "TRAY_WINDOW_CONFIRMED"
+          },
+          "contact_error_mm": 0.38705560092995217
+        }
+      },
+      "raw_clamps": {
+        "1": {
+          "command_id": 9,
+          "step": 1818,
+          "aligned_frame": 15,
+          "dwell_remaining_ms": 1690
+        },
+        "3": {
+          "command_id": 27,
+          "step": 2330,
+          "aligned_frame": 65,
+          "dwell_remaining_ms": 1670
+        },
+        "5": {
+          "command_id": 45,
+          "step": 2842,
+          "aligned_frame": 115,
+          "dwell_remaining_ms": 1650
+        },
+        "25": {
+          "command_id": 197,
+          "step": 8431,
+          "aligned_frame": 219,
+          "dwell_remaining_ms": 1690
+        },
+        "27": {
+          "command_id": 215,
+          "step": 8943,
+          "aligned_frame": 269,
+          "dwell_remaining_ms": 1670
+        },
+        "29": {
+          "command_id": 233,
+          "step": 9455,
+          "aligned_frame": 319,
+          "dwell_remaining_ms": 1650
+        }
+      },
+      "dwell_ms": 3100,
+      "drive": null,
+      "exact_replay": true,
+      "steps": 15404,
+      "telemetry_sha256": "047b61f30435bb052e9b68bc0c26f064ff5c2e2a4a8910b43ba42dfc10acbc4e"
+    },
+    "raw-drive-zone2": {
+      "status": {
+        "state": "FAULT",
+        "stage": 2,
+        "mission_fault": "TOOL",
+        "grip_fault": "TIMEOUT",
+        "elapsed_ms": 45530,
+        "time_up": 0,
+        "picks": 3,
+        "places": 1,
+        "transfer": [
+          10,
+          2,
+          1,
+          5,
+          1,
+          1,
+          0,
+          0
+        ],
+        "operation": 3
+      },
+      "passed": false,
+      "task": "152+312+215+123",
+      "zone": 2,
+      "process_votes": {
+        "placement": [
+          8
+        ],
+        "retrieval": [],
+        "clamps_after_fault": []
+      },
+      "raw_lifts": {
+        "1": {
+          "holding": true,
+          "reason": "HELD_AFTER_TRIAL_LIFT",
+          "lift_mm": 10.0,
+          "batch": 1,
+          "color": 1,
+          "window": {
+            "allow": true,
+            "completion_ms": 18390,
+            "remaining_dwell_ms": 1590,
+            "reason": "TRAY_WINDOW_CONFIRMED"
+          },
+          "contact_error_mm": 0.18798912956035646
+        },
+        "3": {
+          "holding": true,
+          "reason": "HELD_AFTER_TRIAL_LIFT",
+          "lift_mm": 10.0,
+          "batch": 1,
+          "color": 5,
+          "window": {
+            "allow": true,
+            "completion_ms": 23410,
+            "remaining_dwell_ms": 1670,
+            "reason": "TRAY_WINDOW_CONFIRMED"
+          },
+          "contact_error_mm": 0.4583404256913206
+        },
+        "5": {
+          "holding": true,
+          "reason": "HELD_AFTER_TRIAL_LIFT",
+          "lift_mm": 10.0,
+          "batch": 1,
+          "color": 2,
+          "window": {
+            "allow": true,
+            "completion_ms": 28530,
+            "remaining_dwell_ms": 1650,
+            "reason": "TRAY_WINDOW_CONFIRMED"
+          },
+          "contact_error_mm": 0.26947192866006303
+        }
+      },
+      "raw_clamps": {
+        "1": {
+          "command_id": 9,
+          "step": 1828,
+          "aligned_frame": 16,
+          "dwell_remaining_ms": 1590
+        },
+        "3": {
+          "command_id": 27,
+          "step": 2330,
+          "aligned_frame": 65,
+          "dwell_remaining_ms": 1670
+        },
+        "5": {
+          "command_id": 45,
+          "step": 2842,
+          "aligned_frame": 115,
+          "dwell_remaining_ms": 1650
+        }
+      },
+      "dwell_ms": 3100,
+      "drive": {
+        "judge": {
+          "violation": false,
+          "out_ticks": 0,
+          "out_px_max": 0,
+          "first_out": null,
+          "zone_edge_ticks": 0,
+          "zone_edge_min_mm": null,
+          "first_zone_edge": null,
+          "lane_min_clearance_mm": 20.229,
+          "lane_min_at": {
+            "ms": 39160,
+            "stage": 2,
+            "pose": [
+              1289.747,
+              2043.9653,
+              72.8092
+            ],
+            "group": "yellow",
+            "clearance_mm": 20.229
+          },
+          "zone_min_clearance_mm": 2.5,
+          "zone_min_at": {
+            "ms": 10,
+            "stage": 0,
+            "pose": [
+              150.0,
+              2250.0,
+              0.0
+            ],
+            "group": "outside",
+            "clearance_mm": 2.5
+          },
+          "stage_min_clearance_mm": [
+            111.521,
+            50.502,
+            20.229,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "other_zone_px_max": 0,
+          "park_margin_mm": -1041.176
+        },
+        "frames": 281,
+        "with_points": 246,
+        "edges": 388,
+        "projection_error_px": 0.00012010239786664144,
+        "image_sha256": "02d33b89cda0e5a027d2b99dc1e3721f805ec537a458de6b9b5ed5a5bea88f86",
+        "error": null,
+        "blackout_at_ms": null,
+        "blacked_out_frames": 0,
+        "point_fixes": 232,
+        "edge_fixes": 385
+      },
+      "exact_replay": true,
+      "steps": 4880,
+      "telemetry_sha256": "8d1047b5065b29484ecafc2c6630110e1700868afcc8a5a5e79ab104a5130aef"
+    }
+  },
+  "members": {
+    "first-raw-zone1/current.png": {
+      "bytes": 211045,
+      "sha256": "ab7e129d1a29ff14aa796010c6eb68368883ddc8fa4b5a18abcebef26937779b"
+    },
+    "first-raw-zone1/raw-01-aim_view.png": {
+      "bytes": 208287,
+      "sha256": "0b58af86cb30b859685f770da7bd281006886b392abeef79bb595d0eac1c8348"
+    },
+    "first-raw-zone1/raw-01-clamp.png": {
+      "bytes": 207664,
+      "sha256": "90cb69acd39c0a1e9144dab11de9f7f1d1dbbbdbb9f74bc517b28013c746b91d"
+    },
+    "first-raw-zone1/raw-01-idle.png": {
+      "bytes": 212996,
+      "sha256": "04a1b28f37daab8734da26353de5147f7ff4e0f030fc9dff728e732e41306eef"
+    },
+    "first-raw-zone1/raw-03-aim_view.png": {
+      "bytes": 211268,
+      "sha256": "b573b7fabcc7158d67c8c85643ba36f547d596e7f2d3efb6ad5c071e6ad88e54"
+    },
+    "first-raw-zone1/raw-03-clamp.png": {
+      "bytes": 211088,
+      "sha256": "15bc011893f1d48275706423e524300c73944d641f025a5ee3c2104fb1e12d09"
+    },
+    "first-raw-zone1/raw-03-done.png": {
+      "bytes": 211004,
+      "sha256": "059dbc8990f9537fe279cbbd6f8b9cd2c50625366eec0dc2f09f715ace879f3b"
+    },
+    "first-raw-zone1/raw-05-aim_view.png": {
+      "bytes": 211110,
+      "sha256": "2945602c0c1d4bc67255612a62ba779f980d39e483eff8b8800056f8ccdca2d8"
+    },
+    "first-raw-zone1/raw-05-clamp.png": {
+      "bytes": 211045,
+      "sha256": "ab7e129d1a29ff14aa796010c6eb68368883ddc8fa4b5a18abcebef26937779b"
+    },
+    "first-raw-zone1/raw-05-done.png": {
+      "bytes": 211055,
+      "sha256": "5190f058c8b88e166f50144bd3f35bbb068d2968eeea47ca4c5a60195a0b9856"
+    },
+    "first-raw-zone1/raw-batch.json": {
+      "bytes": 25756,
+      "sha256": "7e40cc3e6d2019818811cbc9fac69e52c70369129cce8cb059c5661583197416"
+    },
+    "first-raw-zone1/replay.json": {
+      "bytes": 447,
+      "sha256": "2d0c99ba1e3779d5cb4725e8ed9a68efcae931bb42805449ff994b26849a091e"
+    },
+    "first-raw-zone1/result.json": {
+      "bytes": 826,
+      "sha256": "1bfb1eb3d79ddf8d0356160017028a11de3810399e4531ec13ca0377bdad0481"
+    },
+    "first-raw-zone1/round.tlm": {
+      "bytes": 1070154,
+      "sha256": "523b4afb03c6213b6754e595e024cf64c3c8ab598f6396706f0da698472f5668"
+    },
+    "first-raw-zone1/round.tlm.json": {
+      "bytes": 2457,
+      "sha256": "bf103547a4ae7407475330621c58276e5746da584c5eeacdf5b028709ecc48bb"
+    },
+    "first-raw-zone2/current.png": {
+      "bytes": 211287,
+      "sha256": "aac7696a846ec1034d2286c56319e8fbcb5ccb8c22aa2e672f4847178275ae70"
+    },
+    "first-raw-zone2/raw-01-aim_view.png": {
+      "bytes": 211196,
+      "sha256": "54cc37d75db6f5849f49cc0d4cdf251f03928184442cf4da49c72a0f80384ce0"
+    },
+    "first-raw-zone2/raw-01-clamp.png": {
+      "bytes": 210999,
+      "sha256": "b001781a4b33368bfca187439700915746f035c72db4fcdf061e605601726d96"
+    },
+    "first-raw-zone2/raw-01-idle.png": {
+      "bytes": 214146,
+      "sha256": "19d5fe755783de1f88a14b147c00228feefdacab3f39d8005bf09273aeffd62c"
+    },
+    "first-raw-zone2/raw-03-aim_view.png": {
+      "bytes": 208764,
+      "sha256": "9004d89e548680f298d51b34d640d6fec854f97e11bf71e517d8e658ab87795b"
+    },
+    "first-raw-zone2/raw-03-clamp.png": {
+      "bytes": 208042,
+      "sha256": "ecb4d32bcce3fbbfacd4341bb02e913191b755e1b1ecad4f2e6ae30bdd097e29"
+    },
+    "first-raw-zone2/raw-03-done.png": {
+      "bytes": 211138,
+      "sha256": "d055ce9914933259b015c55eac16d639d89a3da1507ceda1e571cf6c01db41df"
+    },
+    "first-raw-zone2/raw-05-aim_view.png": {
+      "bytes": 211345,
+      "sha256": "4423219298d68f381c98fa1d34dd7be1d9ef8df5c878cc341c2281c7457301a7"
+    },
+    "first-raw-zone2/raw-05-clamp.png": {
+      "bytes": 211287,
+      "sha256": "aac7696a846ec1034d2286c56319e8fbcb5ccb8c22aa2e672f4847178275ae70"
+    },
+    "first-raw-zone2/raw-05-done.png": {
+      "bytes": 211497,
+      "sha256": "c418964265addbe3e984b06dacc41762f896fc4ca7f80ef5554344d071e53481"
+    },
+    "first-raw-zone2/raw-batch.json": {
+      "bytes": 25747,
+      "sha256": "14d25d0281f412c16d203a4932a43c820002a3600c4f8304b55ae05a58cc5d91"
+    },
+    "first-raw-zone2/replay.json": {
+      "bytes": 446,
+      "sha256": "f8dc97ad88550b560950956e2d14fefb8d6d84a4c10922510ed4b974ae79e4f9"
+    },
+    "first-raw-zone2/result.json": {
+      "bytes": 826,
+      "sha256": "c7427c1b988e5d0669ff0ec992e1b5a1cd38f0c6e9766250492514102b522127"
+    },
+    "first-raw-zone2/round.tlm": {
+      "bytes": 905949,
+      "sha256": "afd481e0596eb4b47d9c97eddacc4dfaf6d7d27bcd5a79e25619ecad8832083b"
+    },
+    "first-raw-zone2/round.tlm.json": {
+      "bytes": 2457,
+      "sha256": "bf103547a4ae7407475330621c58276e5746da584c5eeacdf5b028709ecc48bb"
+    },
+    "short-dwell/current.png": {
+      "bytes": 207881,
+      "sha256": "16fc532efa9c04fd40abe3919ac3e901a00abb08924907b64bcd8b35fa2d16d8"
+    },
+    "short-dwell/raw-01-aim_view.png": {
+      "bytes": 211196,
+      "sha256": "b207d6dcb6491324c65c987a36f60af42bd0a0b9292202ec8c99cdb0508359c0"
+    },
+    "short-dwell/raw-01-clamp.png": {
+      "bytes": 211424,
+      "sha256": "b787179b555f1ef0c5feb33c0f91c8baafa8baf8c7219d273d036cc3a061d250"
+    },
+    "short-dwell/raw-01-idle.png": {
+      "bytes": 214146,
+      "sha256": "f233e259dde4fd162973519b96824c5335efd7a53e6179badfb39413696cf4f1"
+    },
+    "short-dwell/replay.json": {
+      "bytes": 445,
+      "sha256": "c81b80bf7fda0a01ab2caa40429c6eff6e20760c4d76c1fdd3a83a3cfe2068fd"
+    },
+    "short-dwell/result.json": {
+      "bytes": 15219,
+      "sha256": "d1bba4a273dffa12e0fb7611e494ba35cd5887e8d0f621c865056094892d244b"
+    },
+    "short-dwell/round.tlm": {
+      "bytes": 609572,
+      "sha256": "373410a240e51ced4aedb589e1b3079db86638ab85ea18a0f9c8e250a3376e81"
+    },
+    "short-dwell/round.tlm.json": {
+      "bytes": 2457,
+      "sha256": "0207842b01835182991a4dec442391058f480742500446f7e67ccd9f8bbe5775"
+    },
+    "both-raw-zone1/08-color-verify.png": {
+      "bytes": 132904,
+      "sha256": "7246c60ab45ad62980b08b6e55a366e1587cff6a41a823a24ac63011eb6fea97"
+    },
+    "both-raw-zone1/08-ring-done.png": {
+      "bytes": 160744,
+      "sha256": "0da0c53c85571a57554600339bf8395285f69f8ec148e7aa36a15b6e98e774ac"
+    },
+    "both-raw-zone1/10-color-verify.png": {
+      "bytes": 162977,
+      "sha256": "3f00d51359610cac1bc16a235db361078a6414fe43171e5ccd7af570b4c71192"
+    },
+    "both-raw-zone1/10-ring-done.png": {
+      "bytes": 188800,
+      "sha256": "17bb3053993a45bdf069edd59ec807da62a0c75a1b7e8174104615c72c39eed2"
+    },
+    "both-raw-zone1/12-color-verify.png": {
+      "bytes": 110427,
+      "sha256": "96019594db0f5ee47fd13e4e851901d7e5a08bb487d9787fcfe6cf59ab2c5798"
+    },
+    "both-raw-zone1/12-ring-done.png": {
+      "bytes": 149202,
+      "sha256": "6f7d97ac55e7bfe31ed351d718c92529bce74b2f144037f22e69aeb8275f65de"
+    },
+    "both-raw-zone1/13-pick-done.png": {
+      "bytes": 162126,
+      "sha256": "59acd76160cf5175d647243d33dcbda3532d2ba289e19491dea0fda6f7682e43"
+    },
+    "both-raw-zone1/current.png": {
+      "bytes": 149807,
+      "sha256": "e9ca38378fdb648801b68891623e48787dc14bd4b9701a2fc7d370406f6b7824"
+    },
+    "both-raw-zone1/raw-01-aim_view.png": {
+      "bytes": 208287,
+      "sha256": "ae321dae5673f1868ecd7cabc0260ef3cb3837c8dfb287b5f1126a4b17cb1537"
+    },
+    "both-raw-zone1/raw-01-clamp.png": {
+      "bytes": 207664,
+      "sha256": "869b1751560c5b5c81847601e928da13cb46969c4c3337676c2ecde9360fec8b"
+    },
+    "both-raw-zone1/raw-01-idle.png": {
+      "bytes": 212996,
+      "sha256": "ad6cabdd2485e0ffabcdd967503749aa0f16d3eb471695bda168ffee52369692"
+    },
+    "both-raw-zone1/raw-03-aim_view.png": {
+      "bytes": 211268,
+      "sha256": "1c0c4070f538d9041b4a99954e92d0dc7adcadda935759c9863f16caf3dbd50a"
+    },
+    "both-raw-zone1/raw-03-clamp.png": {
+      "bytes": 211088,
+      "sha256": "6c21f920bf9bfeb993acaf14df77af003cb78c221c7d1fb466620327f5c141cc"
+    },
+    "both-raw-zone1/raw-03-done.png": {
+      "bytes": 211004,
+      "sha256": "167218808041886e0b948260208f4533d112fd3f05f1a3c0443f2d7166daf0ab"
+    },
+    "both-raw-zone1/raw-05-aim_view.png": {
+      "bytes": 211110,
+      "sha256": "29f9ea18f8489e8526395120526901b82e6cee08da97a9a5fb4e95292d45e4ee"
+    },
+    "both-raw-zone1/raw-05-clamp.png": {
+      "bytes": 211045,
+      "sha256": "b8de266fd1d51832d6f8ac0482a9d7f7f4d9ca983a0011c3f23f152b1673e51e"
+    },
+    "both-raw-zone1/raw-05-done.png": {
+      "bytes": 211055,
+      "sha256": "fa4bd1fee487d8b278421d54cb282cebadbf178a09a8a44328f0ecc62fe9d7dc"
+    },
+    "both-raw-zone1/replay.json": {
+      "bytes": 447,
+      "sha256": "71a627232fa9fe7015c8c21322c8fba86d3497058b38073a11e7f0999e668dbc"
+    },
+    "both-raw-zone1/result.json": {
+      "bytes": 117117,
+      "sha256": "deceab0d8ae467d4208052453d10ba51efa5baf8a94d2081669c9195fd59e796"
+    },
+    "both-raw-zone1/round.tlm": {
+      "bytes": 2288064,
+      "sha256": "fc2c04fe4a1691f19d1fc01662cc5523fd0257ae17943ccf5d68c29755d961f7"
+    },
+    "both-raw-zone1/round.tlm.json": {
+      "bytes": 2457,
+      "sha256": "3086ef3d0d5759c6e2aabe7c1255d75b98654349d30bd280a6a1700eb95fa21a"
+    },
+    "both-raw-zone2/08-color-verify.png": {
+      "bytes": 158334,
+      "sha256": "29939a59703eb65b47a9d13e1b0ab1e25ac16849395db565a63a6f7ca586f1ed"
+    },
+    "both-raw-zone2/08-ring-done.png": {
+      "bytes": 188611,
+      "sha256": "06854c82a060575e619b2c0ffb9fd4a6a6b7f90cf4c761225a45eacdf91be73e"
+    },
+    "both-raw-zone2/10-color-verify.png": {
+      "bytes": 103641,
+      "sha256": "665273e753ff9d56f2cf0454c1a3c29053c79d9d3d39ed7a2f80cce62204546e"
+    },
+    "both-raw-zone2/10-ring-done.png": {
+      "bytes": 147665,
+      "sha256": "cf2a6744cd004eddfee801179d58dee8970bdb9b754dbdbf20033628cad9c309"
+    },
+    "both-raw-zone2/12-color-verify.png": {
+      "bytes": 143933,
+      "sha256": "08579c798a40e69d944abbf4eefb5d6fe3b9a98568cf20eaa99fce1ef967b7bb"
+    },
+    "both-raw-zone2/12-ring-done.png": {
+      "bytes": 162466,
+      "sha256": "08b82698f8dca43dc90650f567dd342249b45c388c95275a88e5b960c4f6accc"
+    },
+    "both-raw-zone2/13-pick-aim_view.png": {
+      "bytes": 148480,
+      "sha256": "e634e1d27170119c458ab3e127b49d61d9f0ddc1abe6c59d2e2c21a9da6aa218"
+    },
+    "both-raw-zone2/13-pick-clamp.png": {
+      "bytes": 128059,
+      "sha256": "deebf3d5020e60cd6ba3e5815f14aa1fad925d1f41960ac28b0b05236b40c6e8"
+    },
+    "both-raw-zone2/13-pick-done.png": {
+      "bytes": 190639,
+      "sha256": "6794a316af9083bb7ae0af8b3e893bcad29d048d6bfa44b1202e5615d40cb1a3"
+    },
+    "both-raw-zone2/15-pick-aim.png": {
+      "bytes": 120255,
+      "sha256": "8dad67dd3e99a8d261ea932192c4d4fdc84d8b8fa232307ee6041caaba08cbe6"
+    },
+    "both-raw-zone2/15-pick-clamp.png": {
+      "bytes": 98410,
+      "sha256": "ba9eac2dcddfca392edb21f157338dde03be46b111616d89ae88464f5d31050d"
+    },
+    "both-raw-zone2/15-pick-done.png": {
+      "bytes": 144499,
+      "sha256": "22a2575903e420312e547708e2736d8c0d8da69ec4e11624ed8fc7d27735963b"
+    },
+    "both-raw-zone2/15-pick-open.png": {
+      "bytes": 120255,
+      "sha256": "8dad67dd3e99a8d261ea932192c4d4fdc84d8b8fa232307ee6041caaba08cbe6"
+    },
+    "both-raw-zone2/17-pick-aim.png": {
+      "bytes": 150385,
+      "sha256": "b1c5845ead59daea26c65010e19b754fbb9c8485c20d47da714bb93551f377b9"
+    },
+    "both-raw-zone2/17-pick-clamp.png": {
+      "bytes": 104136,
+      "sha256": "6e8beb9d84a982abb4a69de139321cb82b231c462ae63987dfda972b1df7666f"
+    },
+    "both-raw-zone2/17-pick-done.png": {
+      "bytes": 157672,
+      "sha256": "e40b40b4227d81d39e6f54975f054f53f3c3aa188f1ad6f0161cdba7ee0ceac9"
+    },
+    "both-raw-zone2/17-pick-open.png": {
+      "bytes": 150385,
+      "sha256": "b1c5845ead59daea26c65010e19b754fbb9c8485c20d47da714bb93551f377b9"
+    },
+    "both-raw-zone2/32-color-verify.png": {
+      "bytes": 101294,
+      "sha256": "129186486584ac9ce1afb00acf97bed8304164269cec6a0f8c51521bfaee9e89"
+    },
+    "both-raw-zone2/32-ring-done.png": {
+      "bytes": 142235,
+      "sha256": "cd0abf8ec541114d25765b450fe1a092a2cff152ecfbfc47ddf201a1f49ed00c"
+    },
+    "both-raw-zone2/34-color-verify.png": {
+      "bytes": 137072,
+      "sha256": "f4cc00f9ba9715f56aada87e8498889a2272b748b596e93aa5d158c82cedb946"
+    },
+    "both-raw-zone2/34-ring-done.png": {
+      "bytes": 161627,
+      "sha256": "e48d869bc9c7c7f8c4da38e03e7f4f18378347ca77e775c68220f3df9cdcf58c"
+    },
+    "both-raw-zone2/36-color-verify.png": {
+      "bytes": 164352,
+      "sha256": "c9a86d3b87a2f967892c9872d5c12d8d11901a66faa005d2ef4af9bdacf886cc"
+    },
+    "both-raw-zone2/36-ring-done.png": {
+      "bytes": 192799,
+      "sha256": "485963a19d4d8daa4e5872a6d057bbef3ca999b58130926cfc767724887397d6"
+    },
+    "both-raw-zone2/37-pick-aim.png": {
+      "bytes": 123544,
+      "sha256": "02d97fc96a45de684f09a8ff5ca511dcf63269d8a71b4060582a7d4b3a53aa8c"
+    },
+    "both-raw-zone2/37-pick-clamp.png": {
+      "bytes": 92198,
+      "sha256": "00368024ce062fde1d9cff0270772fc21fa8320a5b73ecb07ea56f4462170930"
+    },
+    "both-raw-zone2/37-pick-done.png": {
+      "bytes": 146769,
+      "sha256": "2ab32e9d04e21abb5307e3cf1103b65b7140ec3d2639965206e93091c56a383b"
+    },
+    "both-raw-zone2/37-pick-open.png": {
+      "bytes": 122465,
+      "sha256": "ece5e756d77b6b592b16771d9f17c4cfb21bfcc7dd826740ff6bbdf00934ea31"
+    },
+    "both-raw-zone2/39-pick-aim.png": {
+      "bytes": 152892,
+      "sha256": "d7a5d515ddca43724d23a14f32284f1b25f886747f5f9c6a537205492a5b4934"
+    },
+    "both-raw-zone2/39-pick-clamp.png": {
+      "bytes": 112354,
+      "sha256": "cf9363e9a5bc21cb17b2739ed57e9b1de390d5e99c7ae0a129a16d5b5866ecad"
+    },
+    "both-raw-zone2/39-pick-done.png": {
+      "bytes": 160243,
+      "sha256": "c39bd824aa847de43b91686df39109cd131f67672afd830dd2efa4c81f75f14c"
+    },
+    "both-raw-zone2/39-pick-open.png": {
+      "bytes": 152892,
+      "sha256": "d7a5d515ddca43724d23a14f32284f1b25f886747f5f9c6a537205492a5b4934"
+    },
+    "both-raw-zone2/41-pick-aim_view.png": {
+      "bytes": 142747,
+      "sha256": "7c9cea949ccc544418ea66e2b6fd94c277a00368d19633e8d0dc400c8d2e88f4"
+    },
+    "both-raw-zone2/41-pick-clamp.png": {
+      "bytes": 121109,
+      "sha256": "a5b1a83cb24f877add183d7ae3f7995462219e32480211b83307351f436e3629"
+    },
+    "both-raw-zone2/41-pick-done.png": {
+      "bytes": 186113,
+      "sha256": "c14f768aea3f64a2ecd5842706e7917838a81806a7187730ad9606bd00b9c5a0"
+    },
+    "both-raw-zone2/current.png": {
+      "bytes": 121109,
+      "sha256": "a5b1a83cb24f877add183d7ae3f7995462219e32480211b83307351f436e3629"
+    },
+    "both-raw-zone2/raw-01-aim_view.png": {
+      "bytes": 211196,
+      "sha256": "59ccc99b39935a9fb3e3da01343537851036cf3b0787b25784578edb0dd55a12"
+    },
+    "both-raw-zone2/raw-01-clamp.png": {
+      "bytes": 210999,
+      "sha256": "2acb2ae260f26f6469fe0d26981877f322587f031028bc927edc5999d5a5ae37"
+    },
+    "both-raw-zone2/raw-01-idle.png": {
+      "bytes": 214146,
+      "sha256": "db0901baea6a30ed8edc84b7906b6ce93748c2e5c8152e59cfc872017dadae74"
+    },
+    "both-raw-zone2/raw-03-aim_view.png": {
+      "bytes": 208764,
+      "sha256": "c61a2581a8ea118e69f89e014b0629018295e94645071f3c212e2e096c7d4a05"
+    },
+    "both-raw-zone2/raw-03-clamp.png": {
+      "bytes": 208042,
+      "sha256": "97cf533efd195d6349c2c9f8ef99fd27f63459401237e494b98d135d7decd7ce"
+    },
+    "both-raw-zone2/raw-03-done.png": {
+      "bytes": 211138,
+      "sha256": "17ed429ec207b8cafdd3f4b25d4617ed0ffff77cb6cbfaf0fe97d793e66d3737"
+    },
+    "both-raw-zone2/raw-05-aim_view.png": {
+      "bytes": 211345,
+      "sha256": "cbcb6abf30819e7678dadab688975d5d28480755fc96313f7852eb02c965c7bf"
+    },
+    "both-raw-zone2/raw-05-clamp.png": {
+      "bytes": 211287,
+      "sha256": "f50d7b52a20ca73b80b634dd0ef3a9a2859b1963ef5f45638c4da56788a0e32f"
+    },
+    "both-raw-zone2/raw-05-done.png": {
+      "bytes": 211497,
+      "sha256": "2e0027b3c3ea86f9ce3dc8bdb9cf67e127b235d684e258beb53303905fafd02f"
+    },
+    "both-raw-zone2/raw-25-aim_view.png": {
+      "bytes": 211425,
+      "sha256": "639bf830e62dc78bd70fd90983c0725ac5d8b324de539d0d29e0ce2b1a7c33d3"
+    },
+    "both-raw-zone2/raw-25-clamp.png": {
+      "bytes": 211229,
+      "sha256": "5579df796a867e385718b48788cd01b668e777165f25f5228bc48a44f07dfeff"
+    },
+    "both-raw-zone2/raw-25-done.png": {
+      "bytes": 214312,
+      "sha256": "20e68de6b1439e0b41d055ebffd4b59f691ca759482b3a62f694ea096fd16779"
+    },
+    "both-raw-zone2/raw-27-aim_view.png": {
+      "bytes": 211412,
+      "sha256": "e882a9a184cb562c4077b6ac92c6c24986bc83d89d955072d4864eddb4acaae5"
+    },
+    "both-raw-zone2/raw-27-clamp.png": {
+      "bytes": 210976,
+      "sha256": "4bcf58fdf5b6e6dec337a466b96e4248b1587629202258bd6d8bda4b63b990d7"
+    },
+    "both-raw-zone2/raw-27-done.png": {
+      "bytes": 211103,
+      "sha256": "78efd34577d4b088198107dfe14718a4b578d053e39ef68098c0606717495452"
+    },
+    "both-raw-zone2/raw-29-aim_view.png": {
+      "bytes": 209167,
+      "sha256": "ea9e94ef960ff3b35341207099aef0fa2cfa8e9d79594ad3dfaca0b3ea0e2b43"
+    },
+    "both-raw-zone2/raw-29-clamp.png": {
+      "bytes": 208493,
+      "sha256": "cd64592763b00542e5b0c1207c4f031f701abbbea8a7c0cbe991d44fd3e15db3"
+    },
+    "both-raw-zone2/raw-29-done.png": {
+      "bytes": 211501,
+      "sha256": "d87f15f932c41496a228c5e38d89cf1dc607c74a6141b42b9688b571347dde95"
+    },
+    "both-raw-zone2/replay.json": {
+      "bytes": 449,
+      "sha256": "1cbcdfe39efa0ec5ab432adb7a6629824a7a957af19713eb0f9231bd80ed14b0"
+    },
+    "both-raw-zone2/result.json": {
+      "bytes": 176356,
+      "sha256": "b6be57093cdbbaae1fa572b794d510fff101f663bee8223475d7177e91c78d90"
+    },
+    "both-raw-zone2/round.tlm": {
+      "bytes": 4976105,
+      "sha256": "047b61f30435bb052e9b68bc0c26f064ff5c2e2a4a8910b43ba42dfc10acbc4e"
+    },
+    "both-raw-zone2/round.tlm.json": {
+      "bytes": 2457,
+      "sha256": "3086ef3d0d5759c6e2aabe7c1255d75b98654349d30bd280a6a1700eb95fa21a"
+    },
+    "raw-drive-zone2/08-color-verify.png": {
+      "bytes": 158849,
+      "sha256": "bcbf824e9934d1694c9d8915f4767b236fd354c902d523360575d5d236789c3b"
+    },
+    "raw-drive-zone2/08-ring-done.png": {
+      "bytes": 188465,
+      "sha256": "e03ce245b15cff391b624715d393bb55a9731f40925ef1d88f1f1cc9b4c3599e"
+    },
+    "raw-drive-zone2/10-color-verify.png": {
+      "bytes": 103612,
+      "sha256": "f79e1d8d23673f3076aa8742c7d8a143f0a9569a56a86f90520bcf774de09e92"
+    },
+    "raw-drive-zone2/10-ring-done.png": {
+      "bytes": 147734,
+      "sha256": "f053691fff06c9d60adbeb4fd43626cc279408a241b00c63deae54c44eb5643d"
+    },
+    "raw-drive-zone2/current.png": {
+      "bytes": 101481,
+      "sha256": "2410304a1dc2ed7b841aa6cc7c255ee806e28b813c2aab9271744568d37e13bf"
+    },
+    "raw-drive-zone2/first.png": {
+      "bytes": 400189,
+      "sha256": "706afb16cb19994aaaee4b0183147883cb604389628131059a5efda66401c20a"
+    },
+    "raw-drive-zone2/raw-01-aim_view.png": {
+      "bytes": 211211,
+      "sha256": "f7e48dcd3851233c5ab11740608c48fbe9e22be41d5a8b2f81bf62b300e36a22"
+    },
+    "raw-drive-zone2/raw-01-clamp.png": {
+      "bytes": 211060,
+      "sha256": "903d9938cf7081d89d4c6b0abba178c10529e824b153671a1c762f45f0c2ec2c"
+    },
+    "raw-drive-zone2/raw-01-idle.png": {
+      "bytes": 214268,
+      "sha256": "662d5c122c9deb4d7e1bd86848657dd3a5eb3ab5c1eb7013546c4782b5b10f00"
+    },
+    "raw-drive-zone2/raw-03-aim_view.png": {
+      "bytes": 208515,
+      "sha256": "d4fd55e62d003aada0ca91a8eb40a5debf97cd14e08b75acce7ee1e9a1c1b7a6"
+    },
+    "raw-drive-zone2/raw-03-clamp.png": {
+      "bytes": 207700,
+      "sha256": "044f2e99d99cc3ef75f0734c05479287f2635d27323a7320a5be5b41920e1d45"
+    },
+    "raw-drive-zone2/raw-03-done.png": {
+      "bytes": 210930,
+      "sha256": "a64203bd65a9daa4d3d29aaf9a61018d35366a0d01c272ae8ea2c1fb21355b7b"
+    },
+    "raw-drive-zone2/raw-05-aim_view.png": {
+      "bytes": 211884,
+      "sha256": "3c1de4fd1726a578f3f229620b716d8e3d430f75caa35996579324df9d8e2135"
+    },
+    "raw-drive-zone2/raw-05-clamp.png": {
+      "bytes": 210974,
+      "sha256": "902a79a5c877801959a95bd1a2adeed551f2e3df527a423dec83338b1d23f76c"
+    },
+    "raw-drive-zone2/raw-05-done.png": {
+      "bytes": 211144,
+      "sha256": "c3deb6a0038df3c8bc0f71ef786e8f5321a4b2a54f5993674884e2491022672f"
+    },
+    "raw-drive-zone2/replay.json": {
+      "bytes": 451,
+      "sha256": "fbf7de70faa35da4d61951da8571f3cac78b802a88e793751bbf3c01977dd10a"
+    },
+    "raw-drive-zone2/result.json": {
+      "bytes": 64384,
+      "sha256": "39144710274b0c18f330c4e062c2e3dee9390b9e16410c57f3c8a12244137b23"
+    },
+    "raw-drive-zone2/round.tlm": {
+      "bytes": 1527117,
+      "sha256": "8d1047b5065b29484ecafc2c6630110e1700868afcc8a5a5e79ab104a5130aef"
+    },
+    "raw-drive-zone2/round.tlm.json": {
+      "bytes": 2457,
+      "sha256": "3086ef3d0d5759c6e2aabe7c1255d75b98654349d30bd280a6a1700eb95fa21a"
+    },
+    "probes/raw-close-view.json": {
+      "bytes": 1619,
+      "sha256": "dfb03380b8cab4e09c0623a99151d2edd5dc2f70dc2e938f3b08be2426c81c63"
+    },
+    "probes/black-after-raw.json": {
+      "bytes": 2028,
+      "sha256": "e13d162fff3543a6b31ad8286e214489a3cad43e45a7910872fe8728230f52b2"
+    },
+    "probes/black-survey-after-raw.json": {
+      "bytes": 2164,
+      "sha256": "de59230839fd195c14efd9a28b3748b77f27748a61b2d01f31f6a3ad1d2cd58b"
+    },
+    "zone1-rendered-process-215/08-color-verify.png": {
+      "bytes": 132091,
+      "sha256": "f26268fc229e7562fb68689d7f1c980541b71f2483c1de50581cce2e0220a99b"
+    },
+    "zone1-rendered-process-215/08-ring-done.png": {
+      "bytes": 161502,
+      "sha256": "df0181a2acea8f785a73fdd305ac9a41ed788be31ed33ebc5d587656c7dc1cae"
+    },
+    "zone1-rendered-process-215/10-color-verify.png": {
+      "bytes": 163307,
+      "sha256": "f9c8b2661e3c926fb8f88ef34772445b1cbce8f4981edcb98967a29908528cc5"
+    },
+    "zone1-rendered-process-215/10-ring-done.png": {
+      "bytes": 188589,
+      "sha256": "5f8f4b4ed4efd6c75947f97ac1777f4053ab6ebda935b63aff728ea512b18544"
+    },
+    "zone1-rendered-process-215/12-color-verify.png": {
+      "bytes": 109837,
+      "sha256": "a9ffaad73670986908c82bdb03fe4cce5f876af339663c92110c3e1cdbfb45ba"
+    },
+    "zone1-rendered-process-215/12-ring-done.png": {
+      "bytes": 149376,
+      "sha256": "4204aab22f6415cdff68574b6c082cc27d94ea4cc940faf5dda560dd443f5851"
+    },
+    "zone1-rendered-process-215/13-pick-aim.png": {
+      "bytes": 154827,
+      "sha256": "4ad58a867c29ce70839b91ee5b7bac77e8ec1d4e166891e43360470545c74891"
+    },
+    "zone1-rendered-process-215/13-pick-aim_view.png": {
+      "bytes": 145175,
+      "sha256": "0975eaf4bd0eaa42d984fd70c3238228bebbfa3deffce0e8b0b5e4009b38fa01"
+    },
+    "zone1-rendered-process-215/13-pick-clamp.png": {
+      "bytes": 119530,
+      "sha256": "2ef53068dd78c49c823aee57b41447f6f03fc69f7becafcc9f0f4c15d6bc6a6a"
+    },
+    "zone1-rendered-process-215/13-pick-done.png": {
+      "bytes": 162316,
+      "sha256": "026347f5eb9b80e5131b05d6ce24dde67a4cb3259765d30b039a3289c4789ec0"
+    },
+    "zone1-rendered-process-215/15-pick-aim_view.png": {
+      "bytes": 140834,
+      "sha256": "0fa66e75a443d59ccb7572c4353e15cf84f654adeffef4d389c0405f0f2ea1b2"
+    },
+    "zone1-rendered-process-215/15-pick-clamp.png": {
+      "bytes": 117339,
+      "sha256": "30c6f17ce5bc575e3549e7b15786366133403b5881c2b50e5590d44f26f27dd2"
+    },
+    "zone1-rendered-process-215/15-pick-done.png": {
+      "bytes": 188625,
+      "sha256": "c05370b6c58c11c12cb3821a2064d3ccb5478f4e35b0042035697f58452372d4"
+    },
+    "zone1-rendered-process-215/17-pick-aim.png": {
+      "bytes": 119290,
+      "sha256": "fec7677ab295489e886a4509e86105e5c96e5a6852e3c7654256ce60fbf5da53"
+    },
+    "zone1-rendered-process-215/17-pick-clamp.png": {
+      "bytes": 89929,
+      "sha256": "f463d16ef156e90b5ee2335f7ff455e1256e0cbf46e83adef7c8f9f4642f7ab7"
+    },
+    "zone1-rendered-process-215/17-pick-done.png": {
+      "bytes": 143124,
+      "sha256": "235ef8948701712813e7b51caac7553dea8c52bb0d8e73ab13760b521198e97f"
+    },
+    "zone1-rendered-process-215/17-pick-open.png": {
+      "bytes": 119290,
+      "sha256": "fec7677ab295489e886a4509e86105e5c96e5a6852e3c7654256ce60fbf5da53"
+    },
+    "zone1-rendered-process-215/32-color-verify.png": {
+      "bytes": 158381,
+      "sha256": "d036e9c326f83e0a541ec357a7aef0cbd20d9f4f6c1b4c5b64121efec050726f"
+    },
+    "zone1-rendered-process-215/32-ring-done.png": {
+      "bytes": 188394,
+      "sha256": "ba56926ee4ec616d749933e125a065a221e7bf9fb62362ebb863c8f9e0dc19ed"
+    },
+    "zone1-rendered-process-215/34-color-verify.png": {
+      "bytes": 101393,
+      "sha256": "f9a35c094364796f03fdd386638ebac8b0625c268e08fa77cf68822d089e787d"
+    },
+    "zone1-rendered-process-215/34-ring-done.png": {
+      "bytes": 145552,
+      "sha256": "347068d9fc4ff8a2270a862ec6022f97715a6d00b02bdb266a6b7019796d78d0"
+    },
+    "zone1-rendered-process-215/36-color-verify.png": {
+      "bytes": 144142,
+      "sha256": "91fa01d0a97686c995de6c4431cd6312e31875368f03b7427e2e563a60efc836"
+    },
+    "zone1-rendered-process-215/36-ring-done.png": {
+      "bytes": 164874,
+      "sha256": "a8de4729e4a65ddb72f70bb62d748b9efe5361dcf0f21dc46207c244cbf18e66"
+    },
+    "zone1-rendered-process-215/37-pick-aim_view.png": {
+      "bytes": 147919,
+      "sha256": "9759966f466d0e7c18a1f4356aee91ccf8273ca6622a8275b3d457a5329fc762"
+    },
+    "zone1-rendered-process-215/37-pick-clamp.png": {
+      "bytes": 127590,
+      "sha256": "78b4a43618c94248b8cc1b5983faa0628ad4e3264cc44434c3b29799e98e1d5c"
+    },
+    "zone1-rendered-process-215/37-pick-done.png": {
+      "bytes": 190638,
+      "sha256": "9c535782c1bf65bb18f0800c71340e4288330b13e6697a038b829c3b6fc85882"
+    },
+    "zone1-rendered-process-215/39-pick-aim.png": {
+      "bytes": 120921,
+      "sha256": "4ca23dafd8976dfacfc9d1219300c78738bda82c0265156b761b824d4de18476"
+    },
+    "zone1-rendered-process-215/39-pick-clamp.png": {
+      "bytes": 93345,
+      "sha256": "bc604648131a52bf93718484218210dd33605b59bc4e8b3872ac6c4b5f339c7d"
+    },
+    "zone1-rendered-process-215/39-pick-done.png": {
+      "bytes": 144821,
+      "sha256": "dc2934ede680fb7cac45cc15034d1115a4dbe98b38aa760d31c0c304fc5fb598"
+    },
+    "zone1-rendered-process-215/39-pick-open.png": {
+      "bytes": 119838,
+      "sha256": "12c8808b763a0973c428fdffee7ca477d299668620592190f5b41f00f6aaba81"
+    },
+    "zone1-rendered-process-215/41-pick-aim.png": {
+      "bytes": 150280,
+      "sha256": "d526c8ea8ce7d73f0efff75400c0ddfdb61735ea5d2a4ce1c16baec35f42afe7"
+    },
+    "zone1-rendered-process-215/41-pick-clamp.png": {
+      "bytes": 108545,
+      "sha256": "bc1148cba5e01a7048514d3cab4610252b6facc3e22e54bfdbf347013126d10d"
+    },
+    "zone1-rendered-process-215/41-pick-done.png": {
+      "bytes": 158831,
+      "sha256": "8900b2cc0f500a7d667965c8b0b18897dbf6e0d62ca58bf590756f8456499aab"
+    },
+    "zone1-rendered-process-215/41-pick-open.png": {
+      "bytes": 150280,
+      "sha256": "d526c8ea8ce7d73f0efff75400c0ddfdb61735ea5d2a4ce1c16baec35f42afe7"
+    },
+    "zone1-rendered-process-215/current.png": {
+      "bytes": 402546,
+      "sha256": "6732fb63fed7eda4fb3be8f9c3d11dec829fed55d000a81d3fcd3fb5b80625a1"
+    },
+    "zone1-rendered-process-215/first.png": {
+      "bytes": 404371,
+      "sha256": "d104e3225e8af38e9e3d07bfd7a26221e3df12b48a8233add696f3b6303662e9"
+    },
+    "zone1-rendered-process-215/replay.json": {
+      "bytes": 449,
+      "sha256": "b6e33592d1bfe9ec97bd090cc1e11c9df3d5415a407ed1b3438d7682668392bd"
+    },
+    "zone1-rendered-process-215/result.json": {
+      "bytes": 92728,
+      "sha256": "d34b09ec19bb7986d2158a8fbbb40cbd7623df85fdcb9cf66b42d9ad48ccf73b"
+    },
+    "zone1-rendered-process-215/round.tlm": {
+      "bytes": 4108739,
+      "sha256": "69479a1ef9d715194c4fe1fc77d42e46f4d3d2ef948ddd9367850f249101e8a6"
+    },
+    "zone1-rendered-process-215/round.tlm.json": {
+      "bytes": 2181,
+      "sha256": "997baa159d02229ac22b55620bf334f5ffc556324a0ab78ad42b089317f6d04f"
+    }
+  },
+  "zone1_rendered_process_215": {
+    "scope": "Rendered DRIVE and PROCESS; raw is a host fixture in this comparison",
+    "exact_replay": true,
+    "status": {
+      "state": "DONE",
+      "stage": 7,
+      "mission_fault": null,
+      "grip_fault": null,
+      "elapsed_ms": 129400,
+      "time_up": 0,
+      "picks": 12,
+      "places": 12,
+      "transfer": [
+        48,
+        3,
+        2,
+        5,
+        2,
+        2,
+        0,
+        0
+      ],
+      "operation": 0
+    },
+    "steps": 13268,
+    "drive": {
+      "judge": {
+        "violation": false,
+        "out_ticks": 0,
+        "out_px_max": 0,
+        "first_out": null,
+        "zone_edge_ticks": 0,
+        "zone_edge_min_mm": null,
+        "first_zone_edge": null,
+        "lane_min_clearance_mm": 20.171,
+        "lane_min_at": {
+          "ms": 49640,
+          "stage": 2,
+          "pose": [
+            1289.5366,
+            2043.787,
+            72.7544
+          ],
+          "group": "yellow",
+          "clearance_mm": 20.171
+        },
+        "zone_min_clearance_mm": 1.385,
+        "zone_min_at": {
+          "ms": 131860,
+          "stage": 7,
+          "pose": [
+            150.505,
+            148.9486,
+            0.0261
+          ],
+          "group": "outside",
+          "clearance_mm": 1.385
+        },
+        "stage_min_clearance_mm": [
+          50.553,
+          50.558,
+          20.171,
+          49.1,
+          49.821,
+          20.171,
+          49.85,
+          59.943
+        ],
+        "other_zone_px_max": 0,
+        "park_margin_mm": 1.385
+      },
+      "frames": 1044,
+      "with_points": 955,
+      "edges": 1111,
+      "projection_error_px": 6.111147698391102e-05,
+      "image_sha256": "4b6b0538ddfbd037d40e96a15c2977f4cce68a012fd46a0438207cce3d74ddce",
+      "error": null,
+      "blackout_at_ms": null,
+      "blacked_out_frames": 0,
+      "point_fixes": 909,
+      "edge_fixes": 1101
+    },
+    "telemetry_sha256": "69479a1ef9d715194c4fe1fc77d42e46f4d3d2ef948ddd9367850f249101e8a6"
+  },
+  "next_work": [
+    "The carrier fixture target is about 33.14 mm from the archived bay center using the current optical arm geometry. Replace it with a single profile based on each physical bay and the grasp offset from RAW or PROCESS.",
+    "Buffer rings are (2325,1350), (2325,1200), and (2325,1050) mm. The static transformed dock candidates yield 40.0, 36.514, and 19.940 mm minimum chassis clearance and reachable grasps. Verify navigation and both stack layers in the closed loop.",
+    "Full rendered DRIVE, RAW and PROCESS still stops safely in some scene variations. Test the calibrated acquisition alternatives without changing the color, location and closure gates."
+  ],
+  "archive": {
+    "path": "evidence/m5/raw-batch-traces.zip",
+    "bytes": 28693818,
+    "sha256": "9a8f9ee4bb9c5fc36968cb8e959b830c3f6ba7db2ffc93e1145635d5a63eb3de"
+  }
+}

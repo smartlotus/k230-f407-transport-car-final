@@ -1,0 +1,1584 @@
+{
+  "task": "m5-carrier-geometry",
+  "base": "55b152f855981451274b1da8f7d9d1f920adbe81",
+  "state": "passed",
+  "fixture": "Simulated carrier geometry based on three archived left-deck bays.",
+  "targeted_host_tests_passed": 17,
+  "bay_floor_xyz_mm": [
+    [
+      -100.0,
+      65.0,
+      81.0
+    ],
+    [
+      -100.0,
+      -10.0,
+      81.0
+    ],
+    [
+      -100.0,
+      -85.0,
+      81.0
+    ]
+  ],
+  "arm": {
+    "elf_sha256": "a3e43f1792e76a3b4dcbb12490908eea415cc2758bc57c2a0edd2e8eb1d99aed",
+    "bin_sha256": "84b616cb46643794cd62c00086324abbda6597e549702c59f647696ec06783e6",
+    "hex_sha256": "fb4d9990ebdb9a5dfa628a3af47924b7853b5ee91b9931b6ef0a2f7121e00ae9",
+    "flash_text_and_data_bytes": 110648,
+    "ram_bytes": 47832
+  },
+  "cases": {
+    "carrier-zone1": {
+      "status": {
+        "state": "DONE",
+        "stage": 7,
+        "mission_fault": null,
+        "grip_fault": null,
+        "elapsed_ms": 157190,
+        "time_up": 0,
+        "picks": 12,
+        "places": 12,
+        "transfer": [
+          48,
+          3,
+          2,
+          5,
+          2,
+          2,
+          0,
+          0
+        ],
+        "operation": 0
+      },
+      "passed": true,
+      "task": "521+231+125+312",
+      "zone": 1,
+      "fixture_error": null,
+      "carrier": {
+        "loads": {
+          "2": {
+            "slot": 1,
+            "batch": 1,
+            "color": 5,
+            "body_bottom_mm": [
+              -99.8824524097708,
+              64.66978568543172,
+              81.0
+            ],
+            "clearance_mm": 1.0,
+            "error_mm": 0.3505123813997014
+          },
+          "4": {
+            "slot": 2,
+            "batch": 1,
+            "color": 2,
+            "body_bottom_mm": [
+              -100.13352437257682,
+              -10.177504009422977,
+              81.0
+            ],
+            "clearance_mm": 1.0,
+            "error_mm": 0.22211805742276883
+          },
+          "6": {
+            "slot": 3,
+            "batch": 1,
+            "color": 1,
+            "body_bottom_mm": [
+              -99.84268310033403,
+              -85.0970932630472,
+              81.0
+            ],
+            "clearance_mm": 1.0,
+            "error_mm": 0.1848667321333561
+          },
+          "14": {
+            "slot": 1,
+            "batch": 1,
+            "color": 5,
+            "body_bottom_mm": [
+              -100.68297283076164,
+              64.61158607878242,
+              81.0
+            ],
+            "clearance_mm": 1.0,
+            "error_mm": 0.7856954001101092
+          },
+          "16": {
+            "slot": 2,
+            "batch": 1,
+            "color": 2,
+            "body_bottom_mm": [
+              -100.56430043139123,
+              -9.566502017397262,
+              81.0
+            ],
+            "clearance_mm": 1.0,
+            "error_mm": 0.7115865919120269
+          },
+          "18": {
+            "slot": 3,
+            "batch": 1,
+            "color": 1,
+            "body_bottom_mm": [
+              -100.30216874495903,
+              -85.94747710002564,
+              81.0
+            ],
+            "clearance_mm": 1.0,
+            "error_mm": 0.9944942460884868
+          },
+          "26": {
+            "slot": 1,
+            "batch": 2,
+            "color": 1,
+            "body_bottom_mm": [
+              -99.96453794905527,
+              64.82422028029774,
+              81.0
+            ],
+            "clearance_mm": 1.0,
+            "error_mm": 0.17932112791250404
+          },
+          "28": {
+            "slot": 2,
+            "batch": 2,
+            "color": 2,
+            "body_bottom_mm": [
+              -100.118354283406,
+              -10.155069479561197,
+              81.0
+            ],
+            "clearance_mm": 1.0,
+            "error_mm": 0.19507506219896428
+          },
+          "30": {
+            "slot": 3,
+            "batch": 2,
+            "color": 5,
+            "body_bottom_mm": [
+              -99.67632772633307,
+              -85.1647327399578,
+              81.0
+            ],
+            "clearance_mm": 1.0,
+            "error_mm": 0.36318124449745937
+          },
+          "38": {
+            "slot": 1,
+            "batch": 2,
+            "color": 1,
+            "body_bottom_mm": [
+              -100.17081542406187,
+              64.8958063151075,
+              81.0
+            ],
+            "clearance_mm": 1.0,
+            "error_mm": 0.20008556436912947
+          },
+          "40": {
+            "slot": 2,
+            "batch": 2,
+            "color": 2,
+            "body_bottom_mm": [
+              -102.71539099749066,
+              -10.60892461550187,
+              81.0
+            ],
+            "clearance_mm": 1.0,
+            "error_mm": 2.7828290383380385
+          },
+          "42": {
+            "slot": 3,
+            "batch": 2,
+            "color": 5,
+            "body_bottom_mm": [
+              -100.62925576797767,
+              -86.19646532411882,
+              81.0
+            ],
+            "clearance_mm": 1.0,
+            "error_mm": 1.3518476590769815
+          }
+        },
+        "regrips": {
+          "7": {
+            "holding": true,
+            "reason": "HELD_AFTER_TRIAL_LIFT",
+            "lift_mm": 10.0,
+            "slot": 1,
+            "batch": 1,
+            "color": 5,
+            "error_mm": 0.3505239030487948
+          },
+          "9": {
+            "holding": true,
+            "reason": "HELD_AFTER_TRIAL_LIFT",
+            "lift_mm": 10.0,
+            "slot": 2,
+            "batch": 1,
+            "color": 2,
+            "error_mm": 0.22206912034825504
+          },
+          "11": {
+            "holding": true,
+            "reason": "HELD_AFTER_TRIAL_LIFT",
+            "lift_mm": 10.0,
+            "slot": 3,
+            "batch": 1,
+            "color": 1,
+            "error_mm": 0.18482214559377239
+          },
+          "19": {
+            "holding": true,
+            "reason": "HELD_AFTER_TRIAL_LIFT",
+            "lift_mm": 10.0,
+            "slot": 1,
+            "batch": 1,
+            "color": 5,
+            "error_mm": 0.7856925867705414
+          },
+          "21": {
+            "holding": true,
+            "reason": "HELD_AFTER_TRIAL_LIFT",
+            "lift_mm": 10.0,
+            "slot": 2,
+            "batch": 1,
+            "color": 2,
+            "error_mm": 0.7116372211809368
+          },
+          "23": {
+            "holding": true,
+            "reason": "HELD_AFTER_TRIAL_LIFT",
+            "lift_mm": 10.0,
+            "slot": 3,
+            "batch": 1,
+            "color": 1,
+            "error_mm": 0.9944576376946674
+          },
+          "31": {
+            "holding": true,
+            "reason": "HELD_AFTER_TRIAL_LIFT",
+            "lift_mm": 10.0,
+            "slot": 1,
+            "batch": 2,
+            "color": 1,
+            "error_mm": 0.1793318349022686
+          },
+          "33": {
+            "holding": true,
+            "reason": "HELD_AFTER_TRIAL_LIFT",
+            "lift_mm": 10.0,
+            "slot": 2,
+            "batch": 2,
+            "color": 2,
+            "error_mm": 0.19502647755393762
+          },
+          "35": {
+            "holding": true,
+            "reason": "HELD_AFTER_TRIAL_LIFT",
+            "lift_mm": 10.0,
+            "slot": 3,
+            "batch": 2,
+            "color": 5,
+            "error_mm": 0.36313899259129856
+          },
+          "43": {
+            "holding": true,
+            "reason": "HELD_AFTER_TRIAL_LIFT",
+            "lift_mm": 10.0,
+            "slot": 1,
+            "batch": 2,
+            "color": 1,
+            "error_mm": 0.20008312619818963
+          },
+          "45": {
+            "holding": true,
+            "reason": "HELD_AFTER_TRIAL_LIFT",
+            "lift_mm": 10.0,
+            "slot": 2,
+            "batch": 2,
+            "color": 2,
+            "error_mm": 2.7828242716396137
+          },
+          "47": {
+            "holding": true,
+            "reason": "HELD_AFTER_TRIAL_LIFT",
+            "lift_mm": 10.0,
+            "slot": 3,
+            "batch": 2,
+            "color": 5,
+            "error_mm": 1.3518180413236718
+          }
+        },
+        "remaining_slots": []
+      },
+      "arm_commands": {
+        "2": {
+          "slot": 1,
+          "stage": 1,
+          "pickup": false,
+          "close_step": null,
+          "grip_lift_mm": 238.0,
+          "release_step": 2424
+        },
+        "4": {
+          "slot": 2,
+          "stage": 1,
+          "pickup": false,
+          "close_step": null,
+          "grip_lift_mm": 238.0,
+          "release_step": 2936
+        },
+        "6": {
+          "slot": 3,
+          "stage": 1,
+          "pickup": false,
+          "close_step": null,
+          "grip_lift_mm": 238.0,
+          "release_step": 3448
+        },
+        "7": {
+          "slot": 1,
+          "stage": 2,
+          "pickup": true,
+          "close_step": 4517,
+          "grip_lift_mm": 211.0,
+          "release_step": null
+        },
+        "9": {
+          "slot": 2,
+          "stage": 2,
+          "pickup": true,
+          "close_step": 5101,
+          "grip_lift_mm": 211.0,
+          "release_step": null
+        },
+        "11": {
+          "slot": 3,
+          "stage": 2,
+          "pickup": true,
+          "close_step": 5561,
+          "grip_lift_mm": 211.0,
+          "release_step": null
+        },
+        "14": {
+          "slot": 1,
+          "stage": 2,
+          "pickup": false,
+          "close_step": null,
+          "grip_lift_mm": 232.0,
+          "release_step": 6124
+        },
+        "16": {
+          "slot": 2,
+          "stage": 2,
+          "pickup": false,
+          "close_step": null,
+          "grip_lift_mm": 232.0,
+          "release_step": 6676
+        },
+        "18": {
+          "slot": 3,
+          "stage": 2,
+          "pickup": false,
+          "close_step": null,
+          "grip_lift_mm": 232.0,
+          "release_step": 7278
+        },
+        "19": {
+          "slot": 1,
+          "stage": 3,
+          "pickup": true,
+          "close_step": 8167,
+          "grip_lift_mm": 211.0,
+          "release_step": null
+        },
+        "21": {
+          "slot": 2,
+          "stage": 3,
+          "pickup": true,
+          "close_step": 8198,
+          "grip_lift_mm": 211.0,
+          "release_step": null
+        },
+        "23": {
+          "slot": 3,
+          "stage": 3,
+          "pickup": true,
+          "close_step": 8229,
+          "grip_lift_mm": 211.0,
+          "release_step": null
+        },
+        "26": {
+          "slot": 1,
+          "stage": 4,
+          "pickup": false,
+          "close_step": null,
+          "grip_lift_mm": 238.0,
+          "release_step": 9252
+        },
+        "28": {
+          "slot": 2,
+          "stage": 4,
+          "pickup": false,
+          "close_step": null,
+          "grip_lift_mm": 238.0,
+          "release_step": 9764
+        },
+        "30": {
+          "slot": 3,
+          "stage": 4,
+          "pickup": false,
+          "close_step": null,
+          "grip_lift_mm": 238.0,
+          "release_step": 10276
+        },
+        "31": {
+          "slot": 1,
+          "stage": 5,
+          "pickup": true,
+          "close_step": 11460,
+          "grip_lift_mm": 211.0,
+          "release_step": null
+        },
+        "33": {
+          "slot": 2,
+          "stage": 5,
+          "pickup": true,
+          "close_step": 11919,
+          "grip_lift_mm": 211.0,
+          "release_step": null
+        },
+        "35": {
+          "slot": 3,
+          "stage": 5,
+          "pickup": true,
+          "close_step": 12264,
+          "grip_lift_mm": 211.0,
+          "release_step": null
+        },
+        "38": {
+          "slot": 1,
+          "stage": 5,
+          "pickup": false,
+          "close_step": null,
+          "grip_lift_mm": 232.0,
+          "release_step": 12907
+        },
+        "40": {
+          "slot": 2,
+          "stage": 5,
+          "pickup": false,
+          "close_step": null,
+          "grip_lift_mm": 232.0,
+          "release_step": 13609
+        },
+        "42": {
+          "slot": 3,
+          "stage": 5,
+          "pickup": false,
+          "close_step": null,
+          "grip_lift_mm": 232.0,
+          "release_step": 14021
+        },
+        "43": {
+          "slot": 1,
+          "stage": 6,
+          "pickup": true,
+          "close_step": 14930,
+          "grip_lift_mm": 211.0,
+          "release_step": null
+        },
+        "45": {
+          "slot": 2,
+          "stage": 6,
+          "pickup": true,
+          "close_step": 14961,
+          "grip_lift_mm": 211.0,
+          "release_step": null
+        },
+        "47": {
+          "slot": 3,
+          "stage": 6,
+          "pickup": true,
+          "close_step": 14992,
+          "grip_lift_mm": 211.0,
+          "release_step": null
+        }
+      },
+      "process_votes": {
+        "placement": [
+          8,
+          10,
+          12,
+          32,
+          34,
+          36
+        ],
+        "retrieval": [
+          13,
+          15,
+          17,
+          37,
+          39,
+          41
+        ],
+        "clamps_after_fault": []
+      },
+      "raw_lifts": 6,
+      "drive": null,
+      "steps": 16047,
+      "exact_replay": true,
+      "telemetry_sha256": "24d85589299c34fcc6b15d45936e7044595aa486454deca615686af884b93c9e"
+    },
+    "carrier-zone2": {
+      "status": {
+        "state": "DONE",
+        "stage": 7,
+        "mission_fault": null,
+        "grip_fault": null,
+        "elapsed_ms": 149370,
+        "time_up": 0,
+        "picks": 12,
+        "places": 12,
+        "transfer": [
+          48,
+          3,
+          2,
+          5,
+          1,
+          2,
+          0,
+          0
+        ],
+        "operation": 0
+      },
+      "passed": true,
+      "task": "152+312+215+123",
+      "zone": 2,
+      "fixture_error": null,
+      "carrier": {
+        "loads": {
+          "2": {
+            "slot": 1,
+            "batch": 1,
+            "color": 1,
+            "body_bottom_mm": [
+              -99.9584949252823,
+              64.82309867682511,
+              81.0
+            ],
+            "clearance_mm": 1.0,
+            "error_mm": 0.18170511651670307
+          },
+          "4": {
+            "slot": 2,
+            "batch": 1,
+            "color": 5,
+            "body_bottom_mm": [
+              -99.71853104563215,
+              -10.308443941143395,
+              81.0
+            ],
+            "clearance_mm": 1.0,
+            "error_mm": 0.4175672845195158
+          },
+          "6": {
+            "slot": 3,
+            "batch": 1,
+            "color": 2,
+            "body_bottom_mm": [
+              -100.078132406613,
+              -85.21155731620058,
+              81.0
+            ],
+            "clearance_mm": 1.0,
+            "error_mm": 0.22552421378009882
+          },
+          "14": {
+            "slot": 1,
+            "batch": 1,
+            "color": 1,
+            "body_bottom_mm": [
+              -100.22661543487003,
+              64.73573792243279,
+              81.0
+            ],
+            "clearance_mm": 1.0,
+            "error_mm": 0.3481221063958299
+          },
+          "16": {
+            "slot": 2,
+            "batch": 1,
+            "color": 5,
+            "body_bottom_mm": [
+              -101.10668257938492,
+              -10.583758689660575,
+              81.0
+            ],
+            "clearance_mm": 1.0,
+            "error_mm": 1.2512076323569559
+          },
+          "18": {
+            "slot": 3,
+            "batch": 1,
+            "color": 2,
+            "body_bottom_mm": [
+              -101.65574843497231,
+              -88.0566016516742,
+              81.0
+            ],
+            "clearance_mm": 1.0,
+            "error_mm": 3.4762503559051523
+          },
+          "26": {
+            "slot": 1,
+            "batch": 2,
+            "color": 2,
+            "body_bottom_mm": [
+              -100.19523528598309,
+              64.90209956721253,
+              81.0
+            ],
+            "clearance_mm": 1.0,
+            "error_mm": 0.21840629943495668
+          },
+          "28": {
+            "slot": 2,
+            "batch": 2,
+            "color": 1,
+            "body_bottom_mm": [
+              -99.89409697363733,
+              -10.142409501455454,
+              81.0
+            ],
+            "clearance_mm": 1.0,
+            "error_mm": 0.1774708908456902
+          },
+          "30": {
+            "slot": 3,
+            "batch": 2,
+            "color": 5,
+            "body_bottom_mm": [
+              -99.6625356750513,
+              -85.18964048082344,
+              81.0
+            ],
+            "clearance_mm": 1.0,
+            "error_mm": 0.3870990604225574
+          },
+          "38": {
+            "slot": 1,
+            "batch": 2,
+            "color": 2,
+            "body_bottom_mm": [
+              -103.89340977671016,
+              65.4289002215312,
+              81.0
+            ],
+            "clearance_mm": 1.0,
+            "error_mm": 3.9169624825126608
+          },
+          "40": {
+            "slot": 2,
+            "batch": 2,
+            "color": 1,
+            "body_bottom_mm": [
+              -101.25039507964776,
+              -11.391442915594073,
+              81.0
+            ],
+            "clearance_mm": 1.0,
+            "error_mm": 1.8707221179438334
+          },
+          "42": {
+            "slot": 3,
+            "batch": 2,
+            "color": 5,
+            "body_bottom_mm": [
+              -99.8681431119568,
+              -86.18007200519551,
+              81.0
+            ],
+            "clearance_mm": 1.0,
+            "error_mm": 1.1874157554835607
+          }
+        },
+        "regrips": {
+          "7": {
+            "holding": true,
+            "reason": "HELD_AFTER_TRIAL_LIFT",
+            "lift_mm": 10.0,
+            "slot": 1,
+            "batch": 1,
+            "color": 1,
+            "error_mm": 0.1817160217705572
+          },
+          "9": {
+            "holding": true,
+            "reason": "HELD_AFTER_TRIAL_LIFT",
+            "lift_mm": 10.0,
+            "slot": 2,
+            "batch": 1,
+            "color": 5,
+            "error_mm": 0.4175089589010128
+          },
+          "11": {
+            "holding": true,
+            "reason": "HELD_AFTER_TRIAL_LIFT",
+            "lift_mm": 10.0,
+            "slot": 3,
+            "batch": 1,
+            "color": 2,
+            "error_mm": 0.22548930406960205
+          },
+          "19": {
+            "holding": true,
+            "reason": "HELD_AFTER_TRIAL_LIFT",
+            "lift_mm": 10.0,
+            "slot": 1,
+            "batch": 1,
+            "color": 1,
+            "error_mm": 0.34812358247347525
+          },
+          "21": {
+            "holding": true,
+            "reason": "HELD_AFTER_TRIAL_LIFT",
+            "lift_mm": 10.0,
+            "slot": 2,
+            "batch": 1,
+            "color": 5,
+            "error_mm": 1.2511847388958923
+          },
+          "23": {
+            "holding": true,
+            "reason": "HELD_AFTER_TRIAL_LIFT",
+            "lift_mm": 10.0,
+            "slot": 3,
+            "batch": 1,
+            "color": 2,
+            "error_mm": 3.4762212633371976
+          },
+          "31": {
+            "holding": true,
+            "reason": "HELD_AFTER_TRIAL_LIFT",
+            "lift_mm": 10.0,
+            "slot": 1,
+            "batch": 2,
+            "color": 2,
+            "error_mm": 0.2184028526300271
+          },
+          "33": {
+            "holding": true,
+            "reason": "HELD_AFTER_TRIAL_LIFT",
+            "lift_mm": 10.0,
+            "slot": 2,
+            "batch": 2,
+            "color": 1,
+            "error_mm": 0.17740897346313972
+          },
+          "35": {
+            "holding": true,
+            "reason": "HELD_AFTER_TRIAL_LIFT",
+            "lift_mm": 10.0,
+            "slot": 3,
+            "batch": 2,
+            "color": 5,
+            "error_mm": 0.3870556009299479
+          },
+          "43": {
+            "holding": true,
+            "reason": "HELD_AFTER_TRIAL_LIFT",
+            "lift_mm": 10.0,
+            "slot": 1,
+            "batch": 2,
+            "color": 2,
+            "error_mm": 3.916953048804936
+          },
+          "45": {
+            "holding": true,
+            "reason": "HELD_AFTER_TRIAL_LIFT",
+            "lift_mm": 10.0,
+            "slot": 2,
+            "batch": 2,
+            "color": 1,
+            "error_mm": 1.8706777243808974
+          },
+          "47": {
+            "holding": true,
+            "reason": "HELD_AFTER_TRIAL_LIFT",
+            "lift_mm": 10.0,
+            "slot": 3,
+            "batch": 2,
+            "color": 5,
+            "error_mm": 1.187367311003115
+          }
+        },
+        "remaining_slots": []
+      },
+      "arm_commands": {
+        "2": {
+          "slot": 1,
+          "stage": 1,
+          "pickup": false,
+          "close_step": null,
+          "grip_lift_mm": 238.0,
+          "release_step": 1833
+        },
+        "4": {
+          "slot": 2,
+          "stage": 1,
+          "pickup": false,
+          "close_step": null,
+          "grip_lift_mm": 238.0,
+          "release_step": 2345
+        },
+        "6": {
+          "slot": 3,
+          "stage": 1,
+          "pickup": false,
+          "close_step": null,
+          "grip_lift_mm": 238.0,
+          "release_step": 2857
+        },
+        "7": {
+          "slot": 1,
+          "stage": 2,
+          "pickup": true,
+          "close_step": 4042,
+          "grip_lift_mm": 211.0,
+          "release_step": null
+        },
+        "9": {
+          "slot": 2,
+          "stage": 2,
+          "pickup": true,
+          "close_step": 4500,
+          "grip_lift_mm": 211.0,
+          "release_step": null
+        },
+        "11": {
+          "slot": 3,
+          "stage": 2,
+          "pickup": true,
+          "close_step": 4845,
+          "grip_lift_mm": 211.0,
+          "release_step": null
+        },
+        "14": {
+          "slot": 1,
+          "stage": 2,
+          "pickup": false,
+          "close_step": null,
+          "grip_lift_mm": 232.0,
+          "release_step": 5488
+        },
+        "16": {
+          "slot": 2,
+          "stage": 2,
+          "pickup": false,
+          "close_step": null,
+          "grip_lift_mm": 232.0,
+          "release_step": 6010
+        },
+        "18": {
+          "slot": 3,
+          "stage": 2,
+          "pickup": false,
+          "close_step": null,
+          "grip_lift_mm": 232.0,
+          "release_step": 6422
+        },
+        "19": {
+          "slot": 1,
+          "stage": 3,
+          "pickup": true,
+          "close_step": 7311,
+          "grip_lift_mm": 211.0,
+          "release_step": null
+        },
+        "21": {
+          "slot": 2,
+          "stage": 3,
+          "pickup": true,
+          "close_step": 7342,
+          "grip_lift_mm": 211.0,
+          "release_step": null
+        },
+        "23": {
+          "slot": 3,
+          "stage": 3,
+          "pickup": true,
+          "close_step": 7373,
+          "grip_lift_mm": 211.0,
+          "release_step": null
+        },
+        "26": {
+          "slot": 1,
+          "stage": 4,
+          "pickup": false,
+          "close_step": null,
+          "grip_lift_mm": 238.0,
+          "release_step": 8396
+        },
+        "28": {
+          "slot": 2,
+          "stage": 4,
+          "pickup": false,
+          "close_step": null,
+          "grip_lift_mm": 238.0,
+          "release_step": 8908
+        },
+        "30": {
+          "slot": 3,
+          "stage": 4,
+          "pickup": false,
+          "close_step": null,
+          "grip_lift_mm": 238.0,
+          "release_step": 9420
+        },
+        "31": {
+          "slot": 1,
+          "stage": 5,
+          "pickup": true,
+          "close_step": 10466,
+          "grip_lift_mm": 211.0,
+          "release_step": null
+        },
+        "33": {
+          "slot": 2,
+          "stage": 5,
+          "pickup": true,
+          "close_step": 10811,
+          "grip_lift_mm": 211.0,
+          "release_step": null
+        },
+        "35": {
+          "slot": 3,
+          "stage": 5,
+          "pickup": true,
+          "close_step": 11295,
+          "grip_lift_mm": 211.0,
+          "release_step": null
+        },
+        "38": {
+          "slot": 1,
+          "stage": 5,
+          "pickup": false,
+          "close_step": null,
+          "grip_lift_mm": 232.0,
+          "release_step": 12018
+        },
+        "40": {
+          "slot": 2,
+          "stage": 5,
+          "pickup": false,
+          "close_step": null,
+          "grip_lift_mm": 232.0,
+          "release_step": 12510
+        },
+        "42": {
+          "slot": 3,
+          "stage": 5,
+          "pickup": false,
+          "close_step": null,
+          "grip_lift_mm": 232.0,
+          "release_step": 13122
+        },
+        "43": {
+          "slot": 1,
+          "stage": 6,
+          "pickup": true,
+          "close_step": 14147,
+          "grip_lift_mm": 211.0,
+          "release_step": null
+        },
+        "45": {
+          "slot": 2,
+          "stage": 6,
+          "pickup": true,
+          "close_step": 14178,
+          "grip_lift_mm": 211.0,
+          "release_step": null
+        },
+        "47": {
+          "slot": 3,
+          "stage": 6,
+          "pickup": true,
+          "close_step": 14209,
+          "grip_lift_mm": 211.0,
+          "release_step": null
+        }
+      },
+      "process_votes": {
+        "placement": [
+          8,
+          10,
+          12,
+          32,
+          34,
+          36
+        ],
+        "retrieval": [
+          13,
+          15,
+          17,
+          37,
+          39,
+          41
+        ],
+        "clamps_after_fault": []
+      },
+      "raw_lifts": 6,
+      "drive": null,
+      "steps": 15264,
+      "exact_replay": true,
+      "telemetry_sha256": "5b3df630453f8d75e8e78105dcf07ed4a6e785fb7ae112d8dc23703c2cbee175"
+    },
+    "offset-bay": {
+      "status": {
+        "state": "RUN",
+        "stage": 1,
+        "mission_fault": null,
+        "grip_fault": null,
+        "elapsed_ms": 15070,
+        "time_up": 0,
+        "picks": 0,
+        "places": 0,
+        "transfer": [
+          2,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          1
+        ],
+        "operation": 1
+      },
+      "passed": false,
+      "task": "152+312+215+123",
+      "zone": 2,
+      "fixture_error": "Carrier load 2 missed bay 1: clearance=1.0, error=8.042034517955571",
+      "carrier": {
+        "loads": {},
+        "regrips": {},
+        "remaining_slots": []
+      },
+      "arm_commands": {
+        "2": {
+          "slot": 1,
+          "stage": 1,
+          "pickup": false,
+          "close_step": null,
+          "grip_lift_mm": 238.0,
+          "release_step": 1833
+        }
+      },
+      "process_votes": {
+        "placement": [],
+        "retrieval": [],
+        "clamps_after_fault": []
+      },
+      "raw_lifts": 1,
+      "drive": null,
+      "steps": 1834,
+      "exact_replay": true,
+      "telemetry_sha256": "06eab4b14c3bc5ab7597e5a4be79f1bf359f650389ef2c61f16077ddc5c12230"
+    }
+  },
+  "members": {
+    "carrier-zone1/08-color-verify.png": {
+      "bytes": 132974,
+      "sha256": "e4b23260cc4381df7621a2e6e2ce9015f83ae03b75faedea59716893ed584281"
+    },
+    "carrier-zone1/08-ring-done.png": {
+      "bytes": 160830,
+      "sha256": "6ca5170dbe26ba017f02029b80db7118fa0b0f94a82f12831c6a49d57d9810fb"
+    },
+    "carrier-zone1/10-color-verify.png": {
+      "bytes": 163394,
+      "sha256": "8505ad65c08cbc2bec950f9c14b5ea7b932947e2b2cede4ad20c4abaf0b0586d"
+    },
+    "carrier-zone1/10-ring-done.png": {
+      "bytes": 188640,
+      "sha256": "192119819c14ca7bcd502a5f16129d233699ce3160e1e88c07a81dff12d3bddb"
+    },
+    "carrier-zone1/12-color-verify.png": {
+      "bytes": 110412,
+      "sha256": "e446a2eded9b1d7454b44dd483932ce506a5608878beeb1c62c9e0f6f9cdf406"
+    },
+    "carrier-zone1/12-ring-done.png": {
+      "bytes": 149236,
+      "sha256": "999a2c8d303997ce78b6c791048a9f45b54a7c39d926b2b512f08c90c0e79399"
+    },
+    "carrier-zone1/13-pick-aim_view.png": {
+      "bytes": 144842,
+      "sha256": "94fb463a0cbe70b22c74cd087a75f3b0e8e06e2b51e3df676637d894ca8e9d28"
+    },
+    "carrier-zone1/13-pick-clamp.png": {
+      "bytes": 118987,
+      "sha256": "252491112654dea7e1e4fc2b3c5665ef46361bbe45851c269130fdce2461e675"
+    },
+    "carrier-zone1/13-pick-done.png": {
+      "bytes": 161896,
+      "sha256": "4f82141da0df6f3a70d64c49f261cd3727b46a33758ab86ae401e85ab9e3e5e1"
+    },
+    "carrier-zone1/15-pick-aim_view.png": {
+      "bytes": 140657,
+      "sha256": "e6ce0364d24d1c12bc0089f2dcf3257725bf9585621f91fa41eb04af289be4af"
+    },
+    "carrier-zone1/15-pick-clamp.png": {
+      "bytes": 116310,
+      "sha256": "4ba32f67b2786426b006c3671d3c484b2b95a8509386c4fbdceea1f191a01143"
+    },
+    "carrier-zone1/15-pick-done.png": {
+      "bytes": 189179,
+      "sha256": "3f219ee5a5c702b9411e78abc5701928829905745a5442b423c5e59b125f931f"
+    },
+    "carrier-zone1/17-pick-aim.png": {
+      "bytes": 119290,
+      "sha256": "764c0c637079356f73c0158f1416a58684e554ea023805ed24651947419e7b9e"
+    },
+    "carrier-zone1/17-pick-clamp.png": {
+      "bytes": 89875,
+      "sha256": "f5c5c219dba40ac50bdd25e87bd326933e27c5f5c4d6e92422977bd220b47fc0"
+    },
+    "carrier-zone1/17-pick-done.png": {
+      "bytes": 142565,
+      "sha256": "950e5a056bb43a9c3295a36775c66377dd10b247be90f712c9e748f7cf117681"
+    },
+    "carrier-zone1/17-pick-open.png": {
+      "bytes": 119290,
+      "sha256": "764c0c637079356f73c0158f1416a58684e554ea023805ed24651947419e7b9e"
+    },
+    "carrier-zone1/32-color-verify.png": {
+      "bytes": 158523,
+      "sha256": "8785914110221aa19d3292c68bb657b86c41aa396fbfa55b93b8ae241f8c386b"
+    },
+    "carrier-zone1/32-ring-done.png": {
+      "bytes": 188684,
+      "sha256": "141d69799fbe2b466a25379689e3bbff34b3ffbde75a38c9268ad5fd184402dd"
+    },
+    "carrier-zone1/34-color-verify.png": {
+      "bytes": 101419,
+      "sha256": "a27061e2196fa2e0bca335d0588a5ea000b355549ba9460bf7f7d8aecd626b50"
+    },
+    "carrier-zone1/34-ring-done.png": {
+      "bytes": 145704,
+      "sha256": "b9cc4b8388be9a44956957a30c34e62365db2874f843cf072dcdda185125ac38"
+    },
+    "carrier-zone1/36-color-verify.png": {
+      "bytes": 144581,
+      "sha256": "8c2e6bd8b7fbb28d48639690f75a370ba0c32f8d5ec2dd84b8311f667f8f147b"
+    },
+    "carrier-zone1/36-ring-done.png": {
+      "bytes": 164371,
+      "sha256": "37bb540908c6d928bc8793a83fb00df23a58bbe730ab65e930f1ae0146821b7a"
+    },
+    "carrier-zone1/37-pick-aim_view.png": {
+      "bytes": 148308,
+      "sha256": "5f88f782148b8dd19e6027734b63adbb22eac053c560d5b57f74f13439660a0e"
+    },
+    "carrier-zone1/37-pick-clamp.png": {
+      "bytes": 127484,
+      "sha256": "a2719bf68649c3cc4610ee1611b5ecff361e122449dc5a5e4f62fbaca0e68716"
+    },
+    "carrier-zone1/37-pick-done.png": {
+      "bytes": 190810,
+      "sha256": "5d19f0fa57f56b8faa6554d07db34fe45e3fade82b4cfd0c9b808c00f305ec61"
+    },
+    "carrier-zone1/39-pick-aim.png": {
+      "bytes": 121692,
+      "sha256": "56732b56908c77df118d8952dbae508c480af7adb38bb20a8d315d05ceb8fc13"
+    },
+    "carrier-zone1/39-pick-clamp.png": {
+      "bytes": 93937,
+      "sha256": "82914ac86ca097a582fa8649fd2b4ed5cd35e3a4366b8a75c18e0ce44d0ed78e"
+    },
+    "carrier-zone1/39-pick-done.png": {
+      "bytes": 144413,
+      "sha256": "667f8fd2ea0be18a351864ab53df5d169d023fb7ee4e664ec39d02ee5aa862d2"
+    },
+    "carrier-zone1/39-pick-open.png": {
+      "bytes": 120463,
+      "sha256": "d741c7d14f8388e9ef221d6f7d291364ef87d350cd9172ead356df05f9151f84"
+    },
+    "carrier-zone1/41-pick-aim.png": {
+      "bytes": 150535,
+      "sha256": "a92309a9415acf9ec052e7655c32642dc936a09b3b3c68679b0cb0b587abdda3"
+    },
+    "carrier-zone1/41-pick-clamp.png": {
+      "bytes": 108275,
+      "sha256": "4ba579ad92fdab8133aedcce1fdcf922c202c42d68276df66e7492dec3cb343f"
+    },
+    "carrier-zone1/41-pick-done.png": {
+      "bytes": 158286,
+      "sha256": "e9f45d20ab4183a6940825fd791d70090ecbdacfab3eaa869571c537571f862a"
+    },
+    "carrier-zone1/41-pick-open.png": {
+      "bytes": 150535,
+      "sha256": "a92309a9415acf9ec052e7655c32642dc936a09b3b3c68679b0cb0b587abdda3"
+    },
+    "carrier-zone1/current.png": {
+      "bytes": 108275,
+      "sha256": "4ba579ad92fdab8133aedcce1fdcf922c202c42d68276df66e7492dec3cb343f"
+    },
+    "carrier-zone1/raw-01-aim_view.png": {
+      "bytes": 208287,
+      "sha256": "07134f4bcb1744aa5a903dad4e48d884e5e2bef48448beaa9c692d0da8172655"
+    },
+    "carrier-zone1/raw-01-clamp.png": {
+      "bytes": 207664,
+      "sha256": "117a545164f6783feb8f50bbcd2a956f47a8f624173a3dd3eac6053c4a38536a"
+    },
+    "carrier-zone1/raw-01-idle.png": {
+      "bytes": 212996,
+      "sha256": "715c571f9c3dcf540c3c6dabe05a4b0645f8579685068b120340e2d57cc6a10c"
+    },
+    "carrier-zone1/raw-03-aim_view.png": {
+      "bytes": 211268,
+      "sha256": "3bde610a5a0333d6515996ac7a00134300fe8f069a1d0fffb9a15e83495683d0"
+    },
+    "carrier-zone1/raw-03-clamp.png": {
+      "bytes": 211088,
+      "sha256": "033ab46f1fc2247c706a216c2a0dc4c97ea86f1a66b45db21ba31c69d0e4e3b4"
+    },
+    "carrier-zone1/raw-03-done.png": {
+      "bytes": 211004,
+      "sha256": "a1e2f490f8ef3454022a08acce32c88d7473812a9c359b021d46942777d55bd5"
+    },
+    "carrier-zone1/raw-05-aim_view.png": {
+      "bytes": 211110,
+      "sha256": "5fdf5d9017521667a5fbd1825efe0a2cd2d2062f8fae969f5afc71ad5a9e122d"
+    },
+    "carrier-zone1/raw-05-clamp.png": {
+      "bytes": 211045,
+      "sha256": "1c219b6752887f77716a8fda99adc9366d4eae55c11eae22c28b073ebf2679ea"
+    },
+    "carrier-zone1/raw-05-done.png": {
+      "bytes": 211055,
+      "sha256": "735ce8d7b267a3c5bf5ee0d8070b09533d308bc0aabe43a0b5d775e2cb5fc740"
+    },
+    "carrier-zone1/raw-25-aim_view.png": {
+      "bytes": 211665,
+      "sha256": "204750eb238945cfb313a048fea4e41d1e31909669dbea7d4f8b265333ea114a"
+    },
+    "carrier-zone1/raw-25-clamp.png": {
+      "bytes": 211175,
+      "sha256": "64009f1ec51637b469e19e583c982365cbb34ebb350c24b1315fd53e3ad44b1c"
+    },
+    "carrier-zone1/raw-25-done.png": {
+      "bytes": 214425,
+      "sha256": "b7583057826aeb2771d59cb05346b52a023955b2823ad4b11877ca93f5853fb3"
+    },
+    "carrier-zone1/raw-27-aim_view.png": {
+      "bytes": 211543,
+      "sha256": "7d075f56613b6da77e0133bb684dba867570c5bb20a2ee1fc645e574f273bb85"
+    },
+    "carrier-zone1/raw-27-clamp.png": {
+      "bytes": 211405,
+      "sha256": "0bdf28790037707cd357bfbe80ef7d14e010ed95fcfed99d22447e4dfaf386dc"
+    },
+    "carrier-zone1/raw-27-done.png": {
+      "bytes": 211373,
+      "sha256": "7c03dd75b2acdc9d199b9a298841f4ea77afc7e8f4cca485c236678d1b911b0b"
+    },
+    "carrier-zone1/raw-29-aim_view.png": {
+      "bytes": 209507,
+      "sha256": "a1839ea9b99cec10eff49e9155913a524be6d6442ab6258daebfae85f0050d34"
+    },
+    "carrier-zone1/raw-29-clamp.png": {
+      "bytes": 208549,
+      "sha256": "2c460ea8e93a8046a51da2224c7c464e7a982278763fe065e30aa505f0c9f2c2"
+    },
+    "carrier-zone1/raw-29-done.png": {
+      "bytes": 211633,
+      "sha256": "1d58e20ed9fd860faf757566dc465c2b75209f0f5a934765fe6165ceadceaadb"
+    },
+    "carrier-zone1/replay.json": {
+      "bytes": 445,
+      "sha256": "1e102dba2d3677eb0d944602cdf99ee6f7dfbbbd0934401c3ad6c5afcba58160"
+    },
+    "carrier-zone1/result.json": {
+      "bytes": 184310,
+      "sha256": "359baebdac3317c053590135519dc64a74d26760677de27fc7787c718bd64bc6"
+    },
+    "carrier-zone1/round.tlm": {
+      "bytes": 5166369,
+      "sha256": "24d85589299c34fcc6b15d45936e7044595aa486454deca615686af884b93c9e"
+    },
+    "carrier-zone1/round.tlm.json": {
+      "bytes": 2859,
+      "sha256": "05445f1824a6bd8480ff564f66cf604b85759e2dc3833f3da72d216bd6f51d85"
+    },
+    "carrier-zone2/08-color-verify.png": {
+      "bytes": 158629,
+      "sha256": "3f4706485cf056be6db73cd43366e9b36395ba755c87df6b26ee34c1cb3202b0"
+    },
+    "carrier-zone2/08-ring-done.png": {
+      "bytes": 188600,
+      "sha256": "8023b87f5ae6120a70f1d8fb942328113161c4fd40af78392cf437b46b292414"
+    },
+    "carrier-zone2/10-color-verify.png": {
+      "bytes": 103677,
+      "sha256": "59da73d7d4e4ef7df125e00ef4ebd2e8b3cab09c7d2b8257ca225666ff33460f"
+    },
+    "carrier-zone2/10-ring-done.png": {
+      "bytes": 147544,
+      "sha256": "4c8114ebac8f19192c04641e35c7f905d57eb1a09b6a6ee1bbf77b44e3f9545b"
+    },
+    "carrier-zone2/12-color-verify.png": {
+      "bytes": 144077,
+      "sha256": "dace66d73f890b854470cee29aaae71ed6c04704ee1508c89484b8fbe31261d7"
+    },
+    "carrier-zone2/12-ring-done.png": {
+      "bytes": 162423,
+      "sha256": "eb7d1aab8f4bedf2510fce5490af15385054d0bb3ed69ef294391ef9f5a7d880"
+    },
+    "carrier-zone2/13-pick-aim_view.png": {
+      "bytes": 148303,
+      "sha256": "9cea99d5b15ffe788f3f0910e6f08bf13b95aa4051b65ff08472fe5bb8c254f4"
+    },
+    "carrier-zone2/13-pick-clamp.png": {
+      "bytes": 127837,
+      "sha256": "34d548812c109fc15e28acf23f9ef8201d919d6db6c8b6e17428d23b3a291fa9"
+    },
+    "carrier-zone2/13-pick-done.png": {
+      "bytes": 190635,
+      "sha256": "c619cca252eecb4dcec155d837f74f04ef2301006551d69bad585d75a1fbbea1"
+    },
+    "carrier-zone2/15-pick-aim.png": {
+      "bytes": 120511,
+      "sha256": "c9cffb32596df60550b4ab735dd3e3b810d8553aeecf287ea6e5991b72e4243f"
+    },
+    "carrier-zone2/15-pick-clamp.png": {
+      "bytes": 98247,
+      "sha256": "f1a8ec8d80fbace3e2966614f899a73a46e5f3668a6b5d6af063982582c801de"
+    },
+    "carrier-zone2/15-pick-done.png": {
+      "bytes": 144783,
+      "sha256": "4772ada5d2f4036da3dae9a2c9d50ffee6aa374f85e176770d8496e2f1c90e6c"
+    },
+    "carrier-zone2/15-pick-open.png": {
+      "bytes": 120511,
+      "sha256": "c9cffb32596df60550b4ab735dd3e3b810d8553aeecf287ea6e5991b72e4243f"
+    },
+    "carrier-zone2/17-pick-aim.png": {
+      "bytes": 150391,
+      "sha256": "72bf1663eb129e78c38391e091ddc35369fc94acdc53b86f2f8596295785e806"
+    },
+    "carrier-zone2/17-pick-clamp.png": {
+      "bytes": 103619,
+      "sha256": "d16ed875700f8983ff139f8fe6a0802954cfdf88be737d2046f69ed38334d9d1"
+    },
+    "carrier-zone2/17-pick-done.png": {
+      "bytes": 157848,
+      "sha256": "2afb3387c1a509db67c8742efc7f6f5d38a4644a261c9003bdb0db88ee277260"
+    },
+    "carrier-zone2/17-pick-open.png": {
+      "bytes": 150391,
+      "sha256": "72bf1663eb129e78c38391e091ddc35369fc94acdc53b86f2f8596295785e806"
+    },
+    "carrier-zone2/32-color-verify.png": {
+      "bytes": 101406,
+      "sha256": "64d1f652b50376640069162625fd586aaa8c360b5bfa172dc38c5bfa6a3591f9"
+    },
+    "carrier-zone2/32-ring-done.png": {
+      "bytes": 142741,
+      "sha256": "04a9046ac02b515697e4ed99e2aeab3517bc82c8b766dd9ff17c9ab4319435c0"
+    },
+    "carrier-zone2/34-color-verify.png": {
+      "bytes": 137453,
+      "sha256": "14fd85b4299f5efb9918c98dda6632702d2fe221a00a421e7591da85f7882cff"
+    },
+    "carrier-zone2/34-ring-done.png": {
+      "bytes": 161781,
+      "sha256": "f7419a67de7c53c3da24c5812a3da1b75798778bc6c0064d2dddd726410bc276"
+    },
+    "carrier-zone2/36-color-verify.png": {
+      "bytes": 164499,
+      "sha256": "d9058d2bfe656c86f2fbea29d91949f4f7dbaa94d835dc92fcae3c4f4694c9e0"
+    },
+    "carrier-zone2/36-ring-done.png": {
+      "bytes": 192932,
+      "sha256": "769531ca719f8c6716d73eb2dd659e8345279f0564209582e3fd1661cba98c45"
+    },
+    "carrier-zone2/37-pick-aim.png": {
+      "bytes": 124157,
+      "sha256": "16f80b6a0dd9fc4d9e26af20960c49b582074048cd6aa97b220b040c81d4ff1d"
+    },
+    "carrier-zone2/37-pick-clamp.png": {
+      "bytes": 93002,
+      "sha256": "974dd8c423cc008bfc9185c21865b5e1bf581526d2f151521b600acdcc4c426d"
+    },
+    "carrier-zone2/37-pick-done.png": {
+      "bytes": 146821,
+      "sha256": "decb61264199380d65dd6f7ffb4430114e1175c20bc577c600e75504255d8c1d"
+    },
+    "carrier-zone2/37-pick-open.png": {
+      "bytes": 122838,
+      "sha256": "6fff09c1cf7bcd0b3847fd5f05fce5d7b486a0a7d6a2a9de062421f9f644e461"
+    },
+    "carrier-zone2/39-pick-aim.png": {
+      "bytes": 152772,
+      "sha256": "7aa9062dd666e8c1b25d3e420060b134d8cd012e44ba78d2f45d4d055302d1ba"
+    },
+    "carrier-zone2/39-pick-clamp.png": {
+      "bytes": 111894,
+      "sha256": "332861e2d45d8b9704e3d3c1789b2e024a405bd7d1a6a3b458d63cb94e396cb6"
+    },
+    "carrier-zone2/39-pick-done.png": {
+      "bytes": 159940,
+      "sha256": "d6da6cec61712da9114de0decba6ff1bb403d7c50bbfebf0a0ac6f6500a42dd3"
+    },
+    "carrier-zone2/39-pick-open.png": {
+      "bytes": 152772,
+      "sha256": "7aa9062dd666e8c1b25d3e420060b134d8cd012e44ba78d2f45d4d055302d1ba"
+    },
+    "carrier-zone2/41-pick-aim_view.png": {
+      "bytes": 143092,
+      "sha256": "ca031ebc52427b5088e172cc3d780a8c633a323d186aaa7c675436db873e4408"
+    },
+    "carrier-zone2/41-pick-clamp.png": {
+      "bytes": 121491,
+      "sha256": "bf104a9d5eb63e41c71f4b3faf77467ceb05e5147708ad14fe90ba6eb52b40a5"
+    },
+    "carrier-zone2/41-pick-done.png": {
+      "bytes": 186308,
+      "sha256": "7afef857382ddde20f9cce6e69cdd86d77f8c9655dad003833d7385b27ab5a16"
+    },
+    "carrier-zone2/current.png": {
+      "bytes": 121491,
+      "sha256": "bf104a9d5eb63e41c71f4b3faf77467ceb05e5147708ad14fe90ba6eb52b40a5"
+    },
+    "carrier-zone2/raw-01-aim_view.png": {
+      "bytes": 211196,
+      "sha256": "6d5eb02671dd0924e190d1c4dce376200e57e736ab68e3d487267344be65f7de"
+    },
+    "carrier-zone2/raw-01-clamp.png": {
+      "bytes": 210999,
+      "sha256": "2619cb707e017b77b6e41ce50062c30a7241a7324c1d17f2d5630d54c88dde6c"
+    },
+    "carrier-zone2/raw-01-idle.png": {
+      "bytes": 214146,
+      "sha256": "a6dd5787c94d06d611ac0ec9c28dd14ef4652767f3ff755049152fe82cf05121"
+    },
+    "carrier-zone2/raw-03-aim_view.png": {
+      "bytes": 208764,
+      "sha256": "75eab767b682cdf58ae907f7d3db00af33d4d8d80bf5909049f4afae5218163b"
+    },
+    "carrier-zone2/raw-03-clamp.png": {
+      "bytes": 208042,
+      "sha256": "6a8d465c286b69af108a2f81dca48d32a4edbcab18cff0d2e4b7966b176ccd50"
+    },
+    "carrier-zone2/raw-03-done.png": {
+      "bytes": 211138,
+      "sha256": "41baabce2cd3ac368e708c6311041f1bbf233a8a93c547d908a435a481e3f5f4"
+    },
+    "carrier-zone2/raw-05-aim_view.png": {
+      "bytes": 211345,
+      "sha256": "7bc5ae255d96e0d9fb7bf7421f2426a12ec0add215d53430a59b122a3397ce91"
+    },
+    "carrier-zone2/raw-05-clamp.png": {
+      "bytes": 211287,
+      "sha256": "36165b09a36e8940b8fd273121cf9687d30a420ff833a800e54e3d8a3aa291a3"
+    },
+    "carrier-zone2/raw-05-done.png": {
+      "bytes": 211497,
+      "sha256": "bb79d3cccf29b0e2425f4159175ecfc66d64450513afeb296dab0630cea45c70"
+    },
+    "carrier-zone2/raw-25-aim_view.png": {
+      "bytes": 211425,
+      "sha256": "fb810f291842d64a3921dd1fcc4158561943d65e9fab6379539d2e30977df74e"
+    },
+    "carrier-zone2/raw-25-clamp.png": {
+      "bytes": 211229,
+      "sha256": "9a213ac94e6a100a640590faf0dc65ff0c34c6b137bf4d4f551f73666331d4f7"
+    },
+    "carrier-zone2/raw-25-done.png": {
+      "bytes": 214312,
+      "sha256": "305cbceca1b094bbb7ae3b103089c49e6691d7db3af4a92567e7a945325a54ae"
+    },
+    "carrier-zone2/raw-27-aim_view.png": {
+      "bytes": 211412,
+      "sha256": "4d2c1ee5ad3d10d8fd76194cd2e6b4ba85b835b2709112b3af3791be5d758a20"
+    },
+    "carrier-zone2/raw-27-clamp.png": {
+      "bytes": 210976,
+      "sha256": "afdf2e0091ad061fe868a9d921fb1a8c5de93e061e9b4eaa15099220fae2d8a3"
+    },
+    "carrier-zone2/raw-27-done.png": {
+      "bytes": 211103,
+      "sha256": "3d2e525ca4e7517fe8d98f6bef4d6543367438baabfd7176dd037b260f1b4f05"
+    },
+    "carrier-zone2/raw-29-aim_view.png": {
+      "bytes": 209167,
+      "sha256": "39bb6032582806b565da179d6888be5080b145c9e6554f0b4f41a8383cee76cb"
+    },
+    "carrier-zone2/raw-29-clamp.png": {
+      "bytes": 208493,
+      "sha256": "5d4268ee2f238a6fa3a149d338458f59e7d053fe9d0f6086ff623c6a2fb0b4a0"
+    },
+    "carrier-zone2/raw-29-done.png": {
+      "bytes": 211501,
+      "sha256": "c54b6a96d8117333b0d3fdef7f93eab0a4fca01a3cd53394356b4b6240609f55"
+    },
+    "carrier-zone2/replay.json": {
+      "bytes": 445,
+      "sha256": "37778761d4f8a912ab35e9c004c1c22c2d1c899d7847b97a59e33942be637f28"
+    },
+    "carrier-zone2/result.json": {
+      "bytes": 175987,
+      "sha256": "6f61ede2143c14e237e296715c2aee71c6f213d7153a2660e03d0996fc36ac2d"
+    },
+    "carrier-zone2/round.tlm": {
+      "bytes": 4920428,
+      "sha256": "5b3df630453f8d75e8e78105dcf07ed4a6e785fb7ae112d8dc23703c2cbee175"
+    },
+    "carrier-zone2/round.tlm.json": {
+      "bytes": 2859,
+      "sha256": "05445f1824a6bd8480ff564f66cf604b85759e2dc3833f3da72d216bd6f51d85"
+    },
+    "offset-bay/current.png": {
+      "bytes": 210999,
+      "sha256": "d906da5c4cc9bb6ba896a8b44a146dac6388629f253c0cd8da438c4643ab3a2e"
+    },
+    "offset-bay/raw-01-aim_view.png": {
+      "bytes": 211196,
+      "sha256": "39c03d61020cd7e7365145c933f3b912d6d23f9c99834961eb43867012db0ecd"
+    },
+    "offset-bay/raw-01-clamp.png": {
+      "bytes": 210999,
+      "sha256": "d906da5c4cc9bb6ba896a8b44a146dac6388629f253c0cd8da438c4643ab3a2e"
+    },
+    "offset-bay/raw-01-idle.png": {
+      "bytes": 214146,
+      "sha256": "6450470456e1ac2941060a5996e49454bfdfa768f8db2b6858e5e1cfd7693516"
+    },
+    "offset-bay/replay.json": {
+      "bytes": 445,
+      "sha256": "2a2d5f89af9c13a6f74ea5ceb14c4e851a9f01554e0fca4e8b107f278611cec9"
+    },
+    "offset-bay/result.json": {
+      "bytes": 6707,
+      "sha256": "d3138fd9f0f42240c4112456bee077e508d13ba5ce569fcb909f33932efffb72"
+    },
+    "offset-bay/round.tlm": {
+      "bytes": 508337,
+      "sha256": "06eab4b14c3bc5ab7597e5a4be79f1bf359f650389ef2c61f16077ddc5c12230"
+    },
+    "offset-bay/round.tlm.json": {
+      "bytes": 2858,
+      "sha256": "45ce8e12651db566bf108f914fc04ebe5cb8af0dfc9f7b7301823f697031af0e"
+    }
+  },
+  "archive": {
+    "path": "evidence/m5/carrier-batch-traces.zip",
+    "bytes": 20315856,
+    "sha256": "ae978a2ae8f328d769c8b80a3cc63f165f8d8ccc813bc2c7eb0ab54ce3e6c79c"
+  }
+}

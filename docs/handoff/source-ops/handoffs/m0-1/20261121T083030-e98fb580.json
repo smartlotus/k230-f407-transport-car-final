@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "project_id": "f9f5f3430f774db6835f4996693126e6",
+  "task": "m0-1",
+  "created_at": "2026-11-21T08:30:30+00:00",
+  "agent": "devin",
+  "session": "s-m0-1-1",
+  "branch": "ops/m0-1",
+  "head": "768c81ccf7289b8967dd8616781065595e523a16",
+  "state": "ready",
+  "files": {
+    ".gitattributes": "3ee9ac49d6b8e85bad631fa62a6d3759b3a21ff84043ce5d97b440ecb558c18c",
+    "README.md": "da57895e42a9be12091f3122d54740f198e10a1387f1a6a6d637004bfd0c629d",
+    "evidence/m0/m0-1.json": "71074a35544f4f7e5efe00baa0d00ec6b970227ff3a3ffc8bdda3ccdbbb083cc",
+    "host/tools/doctor.py": "37cbc95284466cee1c8701f23dc9b245daccc448534c77b5ddff467336e5416b",
+    "tools/hostcc.py": "e159eedada9bc4dc448c1f1f42578b7a526429251e21e9a18676a35b6f7381cf",
+    "tools/run.py": "05b9342cf2aa4854be401cf8445de33fcf8518997dfef36f17506e736e96ff21"
+  },
+  "git_blob_oids": {
+    ".gitattributes": "1912974e6c3438bca101fd4e2c72a8a5ff6cdab0",
+    "README.md": "19c9dab6f02de0403909c37b52eb13792e4acc0e",
+    "evidence/m0/m0-1.json": "d95049dcb96da7fb8b072c423ed9ae66fbcf05a1",
+    "host/tools/doctor.py": "55e5ea311b808013101a3d66c68e47d2a3a66f55",
+    "tools/hostcc.py": "661ebe1a24e21896772f3c7f19f9a9866a6e16b8",
+    "tools/run.py": "65e87158e21aad6131e5fe77c308be6df70386ad"
+  },
+  "scope_git_blob_oids": {
+    ".gitattributes": "1912974e6c3438bca101fd4e2c72a8a5ff6cdab0",
+    "README.md": "19c9dab6f02de0403909c37b52eb13792e4acc0e",
+    "docs/hardware/.gitkeep": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+    "evidence/m0/m0-1.json": "d95049dcb96da7fb8b072c423ed9ae66fbcf05a1",
+    "host/__init__.py": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+    "host/ref/__init__.py": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+    "host/sim/__init__.py": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+    "host/sim/kin/__init__.py": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+    "host/tools/__init__.py": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+    "host/tools/doctor.py": "55e5ea311b808013101a3d66c68e47d2a3a66f55",
+    "k230/bench/.gitkeep": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+    "tools/__init__.py": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+    "tools/hostcc.py": "661ebe1a24e21896772f3c7f19f9a9866a6e16b8",
+    "tools/run.py": "65e87158e21aad6131e5fe77c308be6df70386ad"
+  },
+  "scope_fingerprints": {
+    ".gitattributes": "3ee9ac49d6b8e85bad631fa62a6d3759b3a21ff84043ce5d97b440ecb558c18c",
+    "README.md": "da57895e42a9be12091f3122d54740f198e10a1387f1a6a6d637004bfd0c629d",
+    "docs/hardware/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/m0/m0-1.json": "71074a35544f4f7e5efe00baa0d00ec6b970227ff3a3ffc8bdda3ccdbbb083cc",
+    "host/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "host/ref/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "host/sim/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "host/sim/kin/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "host/tools/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "host/tools/doctor.py": "37cbc95284466cee1c8701f23dc9b245daccc448534c77b5ddff467336e5416b",
+    "k230/bench/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "tools/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "tools/hostcc.py": "e159eedada9bc4dc448c1f1f42578b7a526429251e21e9a18676a35b6f7381cf",
+    "tools/run.py": "05b9342cf2aa4854be401cf8445de33fcf8518997dfef36f17506e736e96ff21"
+  },
+  "report": {
+    "completed": [
+      "新仓库骨架、AGENTS.md、OPS 初始化、.gitattributes、tools/run.py 统一入口、tools/hostcc.py 主机 C 编译助手、host/tools/doctor.py 环境自检"
+    ],
+    "remaining": [
+      "各测试套件目录目前为空，由后续任务填充",
+      "run.py 的 build、sim、gen-config 子命令对应的模块由 M0-6、M1-1、M1-6 提供"
+    ],
+    "decisions": [
+      "Python 固定 3.11（uv 管理的解释器），测试只依赖标准库和本机 C 编译器",
+      "主机 C 夹具统一经 tools/hostcc.py 编译，GCC 和 clang 用同一套 -Wall -Wextra -Werror"
+    ],
+    "risks": [
+      "本机缺 CMake、Ninja、Arm GNU 工具链，ARM 构建无法在这台机器验证"
+    ],
+    "next_steps": [
+      "M0-2 导入可复用模块和资产"
+    ],
+    "verification": [
+      {
+        "command": "python -B tools/run.py doctor --json; python -B tools/run.py test (fresh clone); python -B .ops/tools/ops.py status",
+        "exit_code": 0,
+        "summary": "全新克隆下 doctor 输出环境报告，test 成功退出，OPS 状态健康",
+        "evidence": [
+          "evidence/m0/m0-1.json"
+        ]
+      }
+    ]
+  }
+}

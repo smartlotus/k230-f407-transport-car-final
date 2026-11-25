@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "project_id": "f9f5f3430f774db6835f4996693126e6",
+  "task": "m5-planar-agreement",
+  "created_at": "2026-11-24T14:39:55+00:00",
+  "agent": "codex",
+  "session": "codex-planar-agreement-20261124",
+  "branch": "ops/m5-planar-agreement",
+  "head": "b75593c4b85471fcc890b1dd01acf18a4d0c4cdd",
+  "state": "ready",
+  "files": {
+    "docs/contracts/aligner.md": "ce463cd9bd6d09c0ae1eda76ae06ad90c981003b8b637287dd794517b6182c49",
+    "firmware/core/manip/aligner.c": "93d76630dc1f05340e61e9b723edca60f5546e7d4c5d993bb5c68bcd2ce2be67",
+    "firmware/core/manip/aligner.h": "0559f98f21e3cf6df15823957f8bcd320d7f39c4ce1ff22d4b24a2bb7ddda616",
+    "firmware/tests/c/aligner_host.c": "244284223e638f114488a2452f509a56c25c9e8f4e0e64ad80dab8dccadfc15b",
+    "firmware/tests/test_aligner.py": "6f79681b8901d2ee403f31650c0a88ccb9c9c91b2fb9e800863bdb6c20d4c4d8",
+    "host/ref/aligner.py": "94333e970504908417fbdb940571a661f855e7341c3ce269357652ff17fd4a18"
+  },
+  "git_blob_oids": {
+    "docs/contracts/aligner.md": "cea31d1375bd689d6c12b86f5d22ae8e352bd63e",
+    "firmware/core/manip/aligner.c": "a4615c91c4e785c4d7a5c1f942e169389f865d55",
+    "firmware/core/manip/aligner.h": "d8c98fb7752c0cb816e73e20a0cee03406d188fd",
+    "firmware/tests/c/aligner_host.c": "072db589d28dbe4187f2b4d8df583bc55d3989c5",
+    "firmware/tests/test_aligner.py": "c08ef0f0e1d128e41ed0fbc375666a25751645f1",
+    "host/ref/aligner.py": "987208af2a0f444bc2017f2d6c4d259be4a95f63"
+  },
+  "scope_git_blob_oids": {
+    "docs/contracts/aligner.md": "cea31d1375bd689d6c12b86f5d22ae8e352bd63e",
+    "firmware/core/manip/aligner.c": "a4615c91c4e785c4d7a5c1f942e169389f865d55",
+    "firmware/core/manip/aligner.h": "d8c98fb7752c0cb816e73e20a0cee03406d188fd",
+    "firmware/tests/c/aligner_host.c": "072db589d28dbe4187f2b4d8df583bc55d3989c5",
+    "firmware/tests/test_aligner.py": "c08ef0f0e1d128e41ed0fbc375666a25751645f1",
+    "host/ref/aligner.py": "987208af2a0f444bc2017f2d6c4d259be4a95f63"
+  },
+  "scope_fingerprints": {
+    "docs/contracts/aligner.md": "ce463cd9bd6d09c0ae1eda76ae06ad90c981003b8b637287dd794517b6182c49",
+    "firmware/core/manip/aligner.c": "93d76630dc1f05340e61e9b723edca60f5546e7d4c5d993bb5c68bcd2ce2be67",
+    "firmware/core/manip/aligner.h": "0559f98f21e3cf6df15823957f8bcd320d7f39c4ce1ff22d4b24a2bb7ddda616",
+    "firmware/tests/c/aligner_host.c": "244284223e638f114488a2452f509a56c25c9e8f4e0e64ad80dab8dccadfc15b",
+    "firmware/tests/test_aligner.py": "6f79681b8901d2ee403f31650c0a88ccb9c9c91b2fb9e800863bdb6c20d4c4d8",
+    "host/ref/aligner.py": "94333e970504908417fbdb940571a661f855e7341c3ce269357652ff17fd4a18"
+  },
+  "report": {
+    "completed": [
+      "Added an opt-in workplane residual tolerance to the C aligner and the independent Python reference. Pixel tolerance remains the default."
+    ],
+    "remaining": [
+      "Integrate the opt-in bound at the raw-grasp contact stage and verify against actual rendered observations."
+    ],
+    "decisions": [
+      "Calculate the physical distance directly by projecting target pixels onto the specified plane and comparing against the arm forward-kinematics TCP."
+    ],
+    "risks": [
+      "The planar tolerance requires the work surface and camera geometries to be known. Leave disabled in board profiles until measured."
+    ],
+    "next_steps": [
+      "Configure only the post-descent stage of the Blender bench when both dependencies are checkpointed."
+    ],
+    "verification": [
+      {
+        "command": "python -B tools/run.py test --suite firmware --pattern test_aligner.py",
+        "exit_code": 0,
+        "summary": "11 tests passed, including C/Python differential and accepted/rejected physical residuals at two heights.",
+        "evidence": [
+          "firmware/tests/test_aligner.py",
+          "docs/contracts/aligner.md"
+        ]
+      }
+    ]
+  }
+}

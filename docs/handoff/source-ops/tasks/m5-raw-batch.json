@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "project_id": "f9f5f3430f774db6835f4996693126e6",
+  "id": "m5-raw-batch",
+  "title": "Drive RAW transfers from the rendered turntable",
+  "paths": [
+    "firmware/core/app/car.c",
+    "firmware/core/app/car.h",
+    "firmware/host/host_car.c",
+    "host/sim/blender/raw_batch.py",
+    "host/sim/blender/process_batch.py",
+    "docs/runbooks/RB-Blender-workcell.md",
+    "evidence/m5/raw-batch.json",
+    "evidence/m5/raw-batch-traces.zip"
+  ],
+  "lane": "serial",
+  "resources": [],
+  "depends": [],
+  "acceptance": [
+    "Render RAW top faces through K230 and serve F407 with the same optical and close guards. Independently verify no clamp during an unsafe tray window and certify each contact and trial lift before releasing the CAD body from the turntable."
+  ],
+  "branch": "ops/m5-raw-batch",
+  "state": "paused",
+  "claimed": false,
+  "agent": "codex",
+  "session": "codex-raw-batch-20261125",
+  "revision": 4,
+  "handoff": ".ops/handoffs/m5-raw-batch/20261125T004743-bd578bb9.json",
+  "updated_at": "2026-11-25T00:48:27+00:00"
+}

@@ -1,0 +1,35 @@
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.pdf binary
+*.blend binary
+*.onnx binary
+*.kmodel binary
+*.npz binary
+*.glb binary
+*.stl binary
+*.mp4 binary
+*.zip binary
+/assets/** -text
+/k230/models/** -text
+/evidence/**/raw/** -text
+/firmware/port/stm32/cube/** -text
+/firmware/legacy/** -text
+/host/sim/blender/** -text
+/research/** -text
+/docs/hardware/radar/** -text
+/docs/hardware/handoff-20261121/** -text
+/evidence/m2/blender-loop-traces.zip filter=lfs diff=lfs merge=lfs -text
+/evidence/m5/blender-round-traces/b04-missing.zip filter=lfs diff=lfs merge=lfs -text
+/evidence/m5/blender-round-traces/b04-z2-task1.zip filter=lfs diff=lfs merge=lfs -text
+/evidence/m5/blender-round-traces/b06-z1-task2.zip filter=lfs diff=lfs merge=lfs -text
+/evidence/m5/blender-round-traces/missing.zip filter=lfs diff=lfs merge=lfs -text
+/evidence/m5/blender-round-traces/z1-task1.zip filter=lfs diff=lfs merge=lfs -text
+/evidence/m5/blender-round-traces/z1-task2.zip filter=lfs diff=lfs merge=lfs -text
+/evidence/m5/blender-round-traces/z2-task1.zip filter=lfs diff=lfs merge=lfs -text
+/evidence/m5/blender-round-traces/z2-task2.zip filter=lfs diff=lfs merge=lfs -text
+/evidence/m5/buffer-stack-traces.zip filter=lfs diff=lfs merge=lfs -text
+/evidence/m5/carrier-batch-traces.zip filter=lfs diff=lfs merge=lfs -text
+/evidence/m5/process-aim-view-traces.zip filter=lfs diff=lfs merge=lfs -text
+/evidence/m5/process-view-retry-traces.zip filter=lfs diff=lfs merge=lfs -text
+/evidence/m5/raw-batch-traces.zip filter=lfs diff=lfs merge=lfs -text

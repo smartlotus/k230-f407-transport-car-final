@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "project_id": "f9f5f3430f774db6835f4996693126e6",
+  "id": "m5-round-acceptance",
+  "title": "Verify all seven rounds after robust ring sampling",
+  "paths": [
+    "host/sim/blender/process_closed_loop.py",
+    "host/sim/blender/process_batch.py",
+    "docs/runbooks/RB-Blender-workcell.md",
+    "docs/handoff/HANDOFF.md",
+    "evidence/m5/blender-round.json",
+    "evidence/m5/blender-round-traces"
+  ],
+  "lane": "serial",
+  "resources": [],
+  "depends": [],
+  "acceptance": [
+    "Complete the four independent M5-2 round judgments before 180 s. Verify three before-motion fault gates, exact telemetry replay and GitHub copy. Refresh the handoff after verification."
+  ],
+  "branch": "ops/m5-round-acceptance",
+  "state": "paused",
+  "claimed": false,
+  "agent": "codex",
+  "session": "codex-matrix-resume-20261125",
+  "revision": 7,
+  "handoff": ".ops/handoffs/m5-round-acceptance/20261125T032944-7eb4f212.json",
+  "updated_at": "2026-11-25T03:30:14+00:00"
+}

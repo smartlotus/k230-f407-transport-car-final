@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "project_id": "f9f5f3430f774db6835f4996693126e6",
+  "id": "m5-buffer-stack",
+  "title": "Close both BUFFER placement layers through real firmware and Blender",
+  "paths": [
+    "firmware/core/app/car.c",
+    "firmware/core/app/car.h",
+    "firmware/core/mission/TransportMission.c",
+    "firmware/core/mission/TransportMission.h",
+    "firmware/host/host_car.c",
+    "host/sim/blender/process_batch.py",
+    "host/sim/blender/process_closed_loop.py",
+    "host/sim/blender/buffer_batch.py",
+    "docs/runbooks/RB-Blender-workcell.md",
+    "evidence/m5/buffer-stack.json",
+    "evidence/m5/buffer-stack-traces.zip"
+  ],
+  "lane": "serial",
+  "resources": [],
+  "depends": [],
+  "acceptance": [
+    "Dock safely for three BUFFER bays. Confirm first-layer ring and second-layer support before placement, then independently score footprint and stack offset. Prove complete six deposits, plus rejection of missing support and exact replay."
+  ],
+  "branch": "ops/m5-buffer-stack",
+  "state": "ready",
+  "claimed": false,
+  "agent": "codex",
+  "session": "codex-buffer-20261125",
+  "revision": 4,
+  "handoff": ".ops/handoffs/m5-buffer-stack/20261125T013410-4902843b.json",
+  "updated_at": "2026-11-25T01:34:35+00:00"
+}

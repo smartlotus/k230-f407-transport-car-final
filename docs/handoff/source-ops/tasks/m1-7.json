@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "project_id": "f9f5f3430f774db6835f4996693126e6",
+  "id": "m1-7",
+  "title": "遥测格式、记录器、重放比对",
+  "paths": [
+    "docs/contracts",
+    "firmware/core/app",
+    "firmware/core/ports.h",
+    "firmware/board",
+    "firmware/host",
+    "firmware/port/stm32/port_car.c",
+    "firmware/tests",
+    "config",
+    "k230/app/config_gen.py",
+    "host/tools",
+    "host/tests",
+    "host/sim/kin",
+    "tools",
+    "AGENTS.md",
+    "evidence/m1/m1-7.json",
+    "evidence/m1/m1-7"
+  ],
+  "lane": "serial",
+  "resources": [],
+  "depends": [
+    "m1-1",
+    "m1-6b",
+    "m1-9"
+  ],
+  "acceptance": [
+    "仿真里录制再重放，逐周期一致"
+  ],
+  "branch": "ops/m1-7",
+  "state": "integrated",
+  "claimed": false,
+  "agent": "devin",
+  "session": "s-m1-7-1",
+  "revision": 5,
+  "handoff": ".ops/handoffs/m1-7/20261123T193140-10bd5f2d.json",
+  "updated_at": "2026-11-23T19:32:09+00:00",
+  "integrated_commit": "aa6472f66a07fff7237b6cbfeed3ecd82b195311",
+  "source_commit": "55154b80f3bdc562a6158d7f57f498e1313f7873",
+  "integration_evidence": "evidence/m1/m1-7.json"
+}

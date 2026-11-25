@@ -1,0 +1,18 @@
+{
+ "device": {
+  "value": null,
+  "unit": "",
+  "source": "UNKNOWN",
+  "note": "single arm camera on the car (handoff 2026-11-21): the QR role maps to the arm camera, pose decided in M3-2"
+ },
+ "width_px": {
+  "value": 640,
+  "unit": "px",
+  "source": "ASSUMED"
+ },
+ "height_px": {
+  "value": 480,
+  "unit": "px",
+  "source": "ASSUMED"
+ }
+}

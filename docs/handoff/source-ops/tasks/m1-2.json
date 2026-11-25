@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "project_id": "f9f5f3430f774db6835f4996693126e6",
+  "id": "m1-2",
+  "title": "电机帧编解码和麦轮正逆解（主机部分）",
+  "paths": [
+    "firmware/core/drivers",
+    "firmware/core/motion",
+    "firmware/tests",
+    "evidence/m1/m1-2.json"
+  ],
+  "lane": "parallel",
+  "resources": [],
+  "depends": [],
+  "acceptance": [
+    "帧的黄金字节测试（速度帧、位置帧与旧 bsp_usart.c 一致）；麦轮正逆解互逆；H1 台架待人执行"
+  ],
+  "branch": "ops/m1-2",
+  "state": "integrated",
+  "claimed": false,
+  "agent": "devin",
+  "session": "s-m1-2-1",
+  "revision": 5,
+  "handoff": ".ops/handoffs/m1-2/20261121T092601-acbfac36.json",
+  "updated_at": "2026-11-21T09:26:02+00:00",
+  "integrated_commit": "ae53233c666e9d2579a214d715fa3bb8ce84f486",
+  "source_commit": "ca1f509e72e5fb920a6e03446e46109a290c0cce",
+  "integration_evidence": "evidence/m1/m1-2.json"
+}

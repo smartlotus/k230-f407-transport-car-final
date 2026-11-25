@@ -1,0 +1,136 @@
+{
+  "task": "M1-5b review corrections: drill-mode arm exemption and IDLE scan, pass-through speed continuity, smooth stop-node arrival, re-approach hold point, relative-move abort contract, follower status fields, quantized plant rpm",
+  "commit": "ops/m1-5b working tree (base e9aaddb integrate m1-5)",
+  "verdict": "PASS",
+  "runs": [
+    {
+      "name": "host-tests-macos-clang",
+      "command": "python -B tools/run.py test",
+      "exit_code": 0,
+      "metrics": {
+        "suites": [
+          {"suite": "firmware", "tests": 66, "result": "OK"},
+          {"suite": "firmware-legacy", "tests": 12, "result": "OK"},
+          {"suite": "k230", "tests": 86, "result": "OK (skipped=2: numpy/cv2)"},
+          {"suite": "host", "tests": 18, "result": "OK"}
+        ],
+        "car_step_mission": "28 waypoints, 24 picks, 24 places, 125420 virtual ms",
+        "note": "firmware count 60 -> 66: new DrillModeTests (arm.absent, IDLE scan, drill>7 config fault, stale wheel sample, estop abort) and MissionDriveContinuity (stage-2 pass-through speed)"
+      }
+    },
+    {
+      "name": "host-tests-linux-gcc",
+      "command": "docker run --rm -v $PWD:/src -w /src python:3.11-slim-bookworm bash -c 'apt-get install -y gcc && python -B tools/run.py test'",
+      "exit_code": 0,
+      "metrics": {
+        "gcc": "gcc (Debian 12.2.0-14+deb12u1) 12.2.0",
+        "suites": [
+          {"suite": "firmware", "tests": 66, "result": "OK"},
+          {"suite": "firmware-legacy", "tests": 12, "result": "OK"},
+          {"suite": "k230", "tests": 86, "result": "OK (skipped=2: numpy/cv2)"},
+          {"suite": "host", "tests": 18, "result": "OK"}
+        ],
+        "car_step_mission": "28 waypoints, 24 picks, 24 places, 125420 virtual ms"
+      }
+    },
+    {
+      "name": "arm-release-build",
+      "command": "python -B tools/run.py build arm",
+      "exit_code": 0,
+      "metrics": {
+        "image": "k230-f407-arm-build (reused, ubuntu:24.04 + gcc-arm-none-eabi 13.2.1 + cmake + ninja)",
+        "toolchain": "arm-none-eabi-gcc (15:13.2.rel1-2) 13.2.1 20231009",
+        "text": 73388,
+        "data": 544,
+        "bss": 32352,
+        "flash": 73932,
+        "ram": 32896,
+        "flash_region_used": "73992 B of 1 MB (7.06%)",
+        "ram_region_used": "32896 B of 128 KB (25.10%)",
+        "elf_sha256": "1ec9da674d8ffce3d053064445a853e657ba706626c181dbd4fa2cb58384ca0f",
+        "hex_sha256": "f4c155ded3289ecc54c5faadf3fef719f7d65ed6125db0e8a23cb5a734045068",
+        "bin_sha256": "ab93b9389446ffa31d7b47494c6c7600d9ca9386640a409f58ff9cab3c378961",
+        "artifacts": "build/arm/Release/transport_car_v2.{elf,hex,bin,map}"
+      }
+    },
+    {
+      "name": "mutation-checks",
+      "command": "apply one revert-style break per reviewed item (1,3,5,6,7,8), run the targeted firmware test, restore",
+      "exit_code": 0,
+      "metrics": {
+        "results": [
+          "item1 no-drill-arm-exemption (car.c arm_valid loses 'config.drill ||') -> detected: DrillModeTests.test_arm_absent_drill_completes_but_mission_stays_boot (drill stuck RUN, never DONE)",
+          "item3 no-drill-range-check (car.c config_ok drops 'drill <= 7u') -> detected: DrillModeTests.test_drill_index_out_of_range_is_config_fault (drill=8 reaches READY instead of BOOT/CONFIG)",
+          "item5 pass-through speed not kept (follower.c v_prev=v_new moved before the arrived block so setup_segment's reset sticks, HEAD semantics) -> detected: MissionDriveContinuity.test_stage2_center_node_keeps_speed (0.79 mm/s < 225) AND FollowerFixture.test_scripted_cap_run PASSVIA (8.7 mm/s < 225)",
+          "item6 arrival reverts to 'rem<=arrive_mm || s>=seg_len' with the end-of-move burn-off disabled -> detected: DrillTests.test_drills_1_to_7_nominal (drill 7 step 1739 speed jump 44.700 > 7.250 mm/s bound; 5 subtests fail) - exactly the ~45 mm/s step the review described",
+          "item7 re-approach hold point reverts to segment start A (follower.c hx/hy not set to the dock node) -> detected: FollowerFixture.test_scripted_cap_run REAP (hold drifted 35.983 mm > 25 mm)",
+          "item8 plant ignores rpm_written abort (plant.py 'if self.move_active and rpm_written' disabled) -> detected: DrillModeTests.test_estop_aborts_relative_move_and_freezes_truth (truth still moving 10.681 mm/s at 4790 ms, 30 ms after estop)"
+        ],
+        "undetected": [],
+        "test_strengthening": "item8's estop test was vacuous at the default move_rpm=30 (a ~40-pulse fine move finishes in ~2 ticks, indistinguishable from abort); the test now sets plant.move_rpm=3.0 so the move is still running when the estop lands, and asserts truth is still for every tick after estop+30 ms grace and never drifts >0.05 mm - verified to fail under the mutation and pass with the fix"
+      }
+    },
+    {
+      "name": "frozen-and-config",
+      "command": "python -B tools/import_legacy.py --verify && python -B tools/run.py gen-config --check",
+      "exit_code": 0,
+      "metrics": {
+        "frozen_files_verified": 1561,
+        "errors": 0,
+        "derived_changed": 13,
+        "config_id": "8512ae22",
+        "config_values": 114,
+        "config_unknown": 21,
+        "note": "no config keys added or changed by m1-5b; config_id identical to m1-5"
+      }
+    },
+    {
+      "name": "sil-boot-only",
+      "command": "build/host/car_sil-17cad964b7d43fa6fedf --steps 300",
+      "exit_code": 0,
+      "metrics": {"final_state": "BOOT", "states_seen": "BOOT only", "status_line": "now ends 'follow_state=IDLE follow_reached=0' (item 9)"}
+    },
+    {
+      "name": "post-change-measurements",
+      "command": "rig probes on the nominal round (zone 1, obstacles {3}) and drills 1-7",
+      "exit_code": 0,
+      "metrics": {
+        "round_virtual_ms": 125420,
+        "round_invariants": "28 waypoints, 24 picks, 24 places, stage 7, transfer 48,3,2,5,2,2,0,0; all 11 fault tuples unchanged (firmware suite green on both compilers)",
+        "drive_total_ms": 117360,
+        "drive_ms_per_stage": {"0": 20890, "1": 13630, "2": 11150, "3": 13180, "4": 13300, "5": 11150, "6": 13180, "7": 20880},
+        "drive_ms_by_follow_state": {"TURN": 43320, "MOVE": 71820, "SETTLE": 2120, "FINE": 20, "DONE": 80},
+        "route_acceptance_worst": {"via_mm": 3.91, "via_deg": 0.178, "dock_mm": 0.62, "dock_deg": 0.134, "limits": "via <=20 mm/<=3 deg, dock <=8 mm/<=1.5 deg", "combos": "zone {1,2} x grids {[],[3],[3,7]} all DONE"},
+        "relative_moves_nominal": {"full_round": 1, "drills": {"1": 1, "2": 1, "3": 1, "4": 0, "5": 0, "6": 0, "7": 1, "total": 4}, "note": "counted via plant.start_move; nominal fine_min 1 mm/0.2 deg lets settle finish most legs without a relative move"}
+      }
+    }
+  ],
+  "summary": {
+    "item_1_drill_arm_exemption": "car.c in.arm_valid = config.drill || (arm.valid && !arm.limit_fault): a chassis drill no longer requires arm feedback; host gains Host_Configure('arm.absent',1) making arm_read/arm_command return false. Test: drill 1 completes with arm.absent while mission mode stays BOOT with motors off",
+    "item_2_drill_idle_scan": "car.c picks VISION_IDLE when drill_active (mission.scan all-zero would equal VISION_QR). Test: drill 6 wire trace contains no 'MODE,QR'",
+    "item_3_drill_range_check": "car.c config_ok() requires config.drill <= 7 and feeds both self_ok() and SupervisorInputs.config_valid; drill=8 -> BOOT/CONFIG, motors never enabled",
+    "item_4_wheel_sample_init": "Car_Step zero-initialises WheelSample and gates fine_done on wheel_ok; a dropped encoder sample can no longer satisfy move_id/move_done from stale data. Test: wheels_on=false during FINE -> follower leaves via fine_off/LOC timeout, never a phantom fine_done",
+    "item_5_pass_through_speed": "follower.c keeps the profile speed across a pass-through node: v_prev=v_new is assigned after the arrival block so setup_segment's reset cannot bleed speed (the earlier v_keep restore was found redundant - the assignment order is the actual mechanism). follower_host.c PASS/PASSVIA fixture asserts >=90% cruise within +/-5 steps of the node; MissionDriveContinuity asserts the same at the real stage-2 pass-through node (waypoint==1; node1 is the 90 deg stop, node2 the dock)",
+    "item_6_smooth_arrival": "stop-node arrival now requires s>=seg_len or (rem<=arrive_mm AND v_new<=accel*dt); a final-zone clamp limits decel to accel*dt inside arrive_mm; a burn-off tail decelerates the last ~16 accel steps to zero before the state leaves MOVE; TURN completion threshold is turn_accel*dt instead of 0.05 rad/s plus an aligned burn-off that escapes the sampled-data yaw limit cycle. test_follower.py node-arrival exemption deleted: every consecutive commanded-speed pair must satisfy accel*dt*1.05 + 2 mm/s except cap==0 steps",
+    "item_7_reapproach_hold": "Follower gains hx/hy position-hold point; setup_segment defaults it to segment start A and reapproach() overrides it to the dock node, so the re-approach TURN holds at the dock instead of walking back toward the previous node. follower_host.c REAP fixture teleports the estimate 20 mm short / 5 deg off during SETTLE and asserts max deviation <=25 mm",
+    "item_8_move_abort_contract": "ports.h documents the contract (no rpm writes during a relative move; any wheels_set_rpm aborts it at once); plant.py step() takes rpm_written and aborts the active move un-done; rig.py feeds Host_WheelRpm freshness into it. Test: estop during FINE -> truth still within 30 ms grace and frozen after (verified against the disabled-abort mutation)",
+    "item_9_follow_status": "CarStatus gains follow_state (FollowState name) and follow_reached; Host_StatusLine appends 'follow_state=%s follow_reached=%u'; car_sil status shows them",
+    "item_10_m1_5_evidence": "evidence/m1/m1-5.json already carried verdict=PASS and its limits entry for the arrival speed step now points here",
+    "item_11_core_comment": "test_car_core.py already reads 'BOOT->READY->RUN takes at least two Car_Steps (the READY branch is an else-if)...' - correct as committed, no change needed",
+    "item_12_rpm_quantum": "plant.py Plant(rpm_quantum=1.0) rounds commanded rpm half-away-from-zero (Zdt_EncodeSpeed integer rpm) before delay/slew; fine-stop tests rewritten to fine_min_mm=0.05/fine_min_deg=0.02 asserting 1-2 relative moves per path, pulses == Mecanum_DeltaToPulses(residual), endpoint <=1 mm/<=0.2 deg; position_mode-off variant kept"
+  },
+  "invariants": {
+    "waypoints": 28,
+    "picks": 24,
+    "places": 24,
+    "fault_tuples": "all 11 (mission_fault, grip_fault, may_hold, picks, places) tuples identical to the frozen table; stalled remains MISSION_TIMEOUT",
+    "route_thresholds": "via <=20 mm/<=3 deg, dock <=8 mm/<=1.5 deg - unchanged and met with margin"
+  },
+  "limits": [
+    "plant rpm quantum 1.0 models the ZDT integer-rpm frame as ASSUMED nominal; 0 disables it for sensitivity checks",
+    "the item-8 abort contract is verified on the host plant only; the STM32 port is unbound so real actuator abort behaviour is unverified",
+    "pass-through speed preservation and the smooth-arrival creep are tuned against the host plant (20 ms delay, 3000 rpm/s slew, 1 rpm quantum); real-chassis step response may differ - M1-6/bench calibration owns that",
+    "relative-move counts are nominal-parameter observations (1 per round, 4 across drills 1-7); they are evidence, not a budget",
+    "lane clearance, pulses_per_rev=3200, ignore_lane_clearance and synthetic radar/workcell defaults are unchanged host assumptions carried over from m1-5"
+  ]
+}

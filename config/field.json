@@ -1,0 +1,608 @@
+{
+ "size_mm": {
+  "value": 2400,
+  "unit": "mm",
+  "source": "DATASHEET",
+  "note": "task book"
+ },
+ "nodes_mm": {
+  "value": [
+   [
+    150,
+    150
+   ],
+   [
+    300,
+    1200
+   ],
+   [
+    300,
+    2050
+   ],
+   [
+    1200,
+    2050
+   ],
+   [
+    1200,
+    340
+   ],
+   [
+    1200,
+    1200
+   ],
+   [
+    2050,
+    1200
+   ],
+   [
+    2050,
+    340
+   ],
+   [
+    2050,
+    2050
+   ]
+  ],
+  "unit": "mm",
+  "source": "ASSUMED",
+  "note": "按 field_mask.png 的车道中线取整，M1-9；route nodes 0..8"
+ },
+ "path_edges": {
+  "value": [
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    0,
+    4
+   ],
+   [
+    1,
+    5
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    4,
+    5
+   ],
+   [
+    5,
+    3
+   ],
+   [
+    4,
+    7
+   ],
+   [
+    5,
+    6
+   ],
+   [
+    3,
+    8
+   ],
+   [
+    7,
+    6
+   ],
+   [
+    6,
+    8
+   ]
+  ],
+  "unit": "",
+  "source": "ASSUMED",
+  "note": "legacy path_plan.c edges 1..12 as node pairs"
+ },
+ "lane_clearance_mm": {
+  "value": [
+   103.75,
+   103.75,
+   63.75,
+   51.25,
+   52.5,
+   51.25,
+   51.25,
+   63.75,
+   51.25,
+   52.5,
+   52.5,
+   52.5
+  ],
+  "unit": "mm",
+  "source": "ASSUMED",
+  "note": "per path edge: one-sided body clearance measured on field_mask.png along the edge (M1-9 lane_audit); edges touching node 0 measure to zone1_exit"
+ },
+ "turn_clearance_mm": {
+  "value": [
+   96.6,
+   96.6,
+   96.6,
+   -3.4,
+   86.7,
+   77.7,
+   -3.4,
+   88.4,
+   81.3
+  ],
+  "unit": "mm",
+  "source": "ASSUMED",
+  "note": "per node: minimum body clearance rotating in place on field_mask.png (M1-9 lane_audit); nodes 0 and 2 use their exit/transit point"
+ },
+ "turn_min_clearance_mm": {
+  "value": 40,
+  "unit": "mm",
+  "source": "ASSUMED",
+  "note": "minimum turn_clearance_mm for a node to host an in-place heading change (M1-9)"
+ },
+ "edge_weight": {
+  "value": [
+   1.0,
+   1.0,
+   1.0,
+   1.3,
+   1.0,
+   1.3,
+   1.3,
+   1.0,
+   1.3,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "unit": "",
+  "source": "ASSUMED",
+  "note": "route cost multiplier per path edge"
+ },
+ "landmarks_mm": {
+  "value": [
+   [
+    0,
+    1848.75,
+    551.25
+   ],
+   [
+    0,
+    1398.75,
+    551.25
+   ],
+   [
+    0,
+    1848.75,
+    1001.25
+   ],
+   [
+    0,
+    1398.75,
+    1001.25
+   ],
+   [
+    0,
+    1001.25,
+    551.25
+   ],
+   [
+    0,
+    551.25,
+    551.25
+   ],
+   [
+    0,
+    1001.25,
+    1001.25
+   ],
+   [
+    0,
+    551.25,
+    1001.25
+   ],
+   [
+    0,
+    1848.75,
+    1398.75
+   ],
+   [
+    0,
+    1398.75,
+    1398.75
+   ],
+   [
+    0,
+    1848.75,
+    1848.75
+   ],
+   [
+    0,
+    1398.75,
+    1848.75
+   ],
+   [
+    0,
+    1001.25,
+    1398.75
+   ],
+   [
+    0,
+    551.25,
+    1398.75
+   ],
+   [
+    0,
+    1001.25,
+    1848.75
+   ],
+   [
+    0,
+    551.25,
+    1848.75
+   ],
+   [
+    2,
+    300.0,
+    0.0
+   ],
+   [
+    2,
+    0.0,
+    0.0
+   ],
+   [
+    2,
+    300.0,
+    300.0
+   ],
+   [
+    2,
+    0.0,
+    300.0
+   ],
+   [
+    2,
+    300.0,
+    2100.0
+   ],
+   [
+    2,
+    0.0,
+    2100.0
+   ],
+   [
+    2,
+    300.0,
+    2400.0
+   ],
+   [
+    2,
+    0.0,
+    2400.0
+   ],
+   [
+    1,
+    2325.0,
+    1050.0
+   ],
+   [
+    1,
+    2325.0,
+    1200.0
+   ],
+   [
+    1,
+    2325.0,
+    1350.0
+   ],
+   [
+    1,
+    1350.0,
+    2325.0
+   ],
+   [
+    1,
+    1200.0,
+    2325.0
+   ],
+   [
+    1,
+    1050.0,
+    2325.0
+   ],
+   [
+    3,
+    2400.0,
+    0.0
+   ],
+   [
+    3,
+    2400.0,
+    2400.0
+   ]
+  ],
+  "unit": "mm",
+  "source": "ASSUMED",
+  "note": "kind,x,y in N from the R37 training map (rendered field); 0 yellow corner, 1 ring centre, 2 blue corner, 3 field corner; survey on the real field"
+ },
+ "enabled_landmark_kinds": {
+  "value": [
+   0,
+   2
+  ],
+  "unit": "",
+  "source": "ASSUMED",
+  "note": "ring centres and field corners stay off until decision gate D2"
+ },
+ "map_edges_mm": {
+  "value": [
+   [
+    0,
+    551.25,
+    551.25,
+    1001.25,
+    551.25
+   ],
+   [
+    0,
+    1001.25,
+    551.25,
+    1001.25,
+    1001.25
+   ],
+   [
+    0,
+    1001.25,
+    1001.25,
+    551.25,
+    1001.25
+   ],
+   [
+    0,
+    551.25,
+    1001.25,
+    551.25,
+    551.25
+   ],
+   [
+    0,
+    1398.75,
+    551.25,
+    1848.75,
+    551.25
+   ],
+   [
+    0,
+    1848.75,
+    551.25,
+    1848.75,
+    1001.25
+   ],
+   [
+    0,
+    1848.75,
+    1001.25,
+    1398.75,
+    1001.25
+   ],
+   [
+    0,
+    1398.75,
+    1001.25,
+    1398.75,
+    551.25
+   ],
+   [
+    0,
+    551.25,
+    1398.75,
+    1001.25,
+    1398.75
+   ],
+   [
+    0,
+    1001.25,
+    1398.75,
+    1001.25,
+    1848.75
+   ],
+   [
+    0,
+    1001.25,
+    1848.75,
+    551.25,
+    1848.75
+   ],
+   [
+    0,
+    551.25,
+    1848.75,
+    551.25,
+    1398.75
+   ],
+   [
+    0,
+    1398.75,
+    1398.75,
+    1848.75,
+    1398.75
+   ],
+   [
+    0,
+    1848.75,
+    1398.75,
+    1848.75,
+    1848.75
+   ],
+   [
+    0,
+    1848.75,
+    1848.75,
+    1398.75,
+    1848.75
+   ],
+   [
+    0,
+    1398.75,
+    1848.75,
+    1398.75,
+    1398.75
+   ],
+   [
+    1,
+    2400,
+    0,
+    0,
+    0
+   ],
+   [
+    1,
+    2400,
+    2400,
+    2400,
+    0
+   ],
+   [
+    1,
+    0,
+    2400,
+    2400,
+    2400
+   ],
+   [
+    1,
+    0,
+    0,
+    0,
+    2400
+   ],
+   [
+    2,
+    300,
+    0,
+    300,
+    300
+   ],
+   [
+    2,
+    300,
+    300,
+    0,
+    300
+   ],
+   [
+    2,
+    300,
+    2100,
+    300,
+    2400
+   ],
+   [
+    2,
+    0,
+    2100,
+    300,
+    2100
+   ]
+  ],
+  "unit": "mm",
+  "source": "ASSUMED",
+  "note": "kind,x1,y1,x2,y2 in N; 0 gray/yellow, 1 gray/outside, 2 gray/blue"
+ },
+ "planner": {
+  "turn_ignore_deg": {
+   "value": 5,
+   "unit": "deg",
+   "source": "ASSUMED",
+   "note": "legacy host fixture value"
+  },
+  "turn_start_cost_mm": {
+   "value": 75,
+   "unit": "mm",
+   "source": "ASSUMED",
+   "note": "legacy host fixture value"
+  },
+  "turn_90_cost_mm": {
+   "value": 160,
+   "unit": "mm",
+   "source": "ASSUMED",
+   "note": "legacy host fixture value"
+  }
+ },
+ "start_zones": {
+  "zone1_initial": {
+   "value": [
+    150,
+    150,
+    0
+   ],
+   "unit": "mm,mm,deg",
+   "source": "ASSUMED",
+   "note": "legacy host fixture value"
+  },
+  "zone1_exit": {
+   "value": [
+    300,
+    340,
+    0
+   ],
+   "unit": "mm,mm,deg",
+   "source": "ASSUMED",
+   "note": "legacy host fixture value"
+  },
+  "zone1_park": {
+   "value": [
+    150,
+    150,
+    0
+   ],
+   "unit": "mm,mm,deg",
+   "source": "ASSUMED",
+   "note": "legacy host fixture value"
+  },
+  "zone2_initial": {
+   "value": [
+    150,
+    2250,
+    0
+   ],
+   "unit": "mm,mm,deg",
+   "source": "ASSUMED",
+   "note": "legacy host fixture value"
+  },
+  "zone2_exit": {
+   "value": [
+    300,
+    2050,
+    0
+   ],
+   "unit": "mm,mm,deg",
+   "source": "ASSUMED",
+   "note": "legacy host fixture value"
+  },
+  "zone2_park": {
+   "value": [
+    150,
+    2250,
+    0
+   ],
+   "unit": "mm,mm,deg",
+   "source": "ASSUMED",
+   "note": "legacy host fixture value"
+  },
+  "zone1_transit_mm": {
+   "value": [
+    300,
+    340
+   ],
+   "unit": "mm",
+   "source": "ASSUMED",
+   "note": "legacy host fixture value"
+  }
+ }
+}

@@ -1,0 +1,76 @@
+{
+  "task": "M1-2 (host part)",
+  "commit": "f99dc0462cb27e83c53aafd3e3cdf0aff85cb65a plus working tree",
+  "runs": [
+    {
+      "name": "host-tests-macos-clang",
+      "command": "python -B tools/run.py test",
+      "exit_code": 0,
+      "metrics": {
+        "suites": [
+          {
+            "suite": "firmware",
+            "tests": 19,
+            "result": "OK"
+          },
+          {
+            "suite": "firmware-legacy",
+            "tests": 12,
+            "result": "OK"
+          },
+          {
+            "suite": "k230",
+            "tests": 86,
+            "result": "OK (skipped=2)"
+          },
+          {
+            "suite": "host",
+            "tests": 12,
+            "result": "OK"
+          }
+        ]
+      }
+    },
+    {
+      "name": "host-tests-linux-gcc",
+      "command": "docker python:3.11-slim-bookworm: python -B tools/run.py test",
+      "exit_code": 0,
+      "metrics": {
+        "output": [
+          "[firmware] firmware/tests/test_*.py",
+          "Ran 19 tests in 0.479s",
+          "OK",
+          "[firmware-legacy] firmware/legacy/Transport_car/tests/verify*.py",
+          "Ran 12 tests in 0.548s",
+          "OK",
+          "[k230] k230/tests/test_*.py",
+          "Ran 86 tests in 0.065s",
+          "OK (skipped=2)",
+          "[host] host/tests/test_*.py",
+          "Ran 12 tests in 0.155s",
+          "OK",
+          "ALL SUITES PASSED"
+        ]
+      }
+    },
+    {
+      "name": "mutation-checks",
+      "command": "apply one fault, run the firmware suite, restore",
+      "exit_code": 0,
+      "metrics": {
+        "detected": [
+          "forward kinematics lateral sign flipped",
+          "speed frame direction bit flipped",
+          "position report sign ignored"
+        ],
+        "undetected": []
+      }
+    }
+  ],
+  "summary": {
+    "golden_frames": "speed frame and position frame bytes equal the ones asserted in the frozen legacy test (firmware/legacy/Transport_car/tests/motor_uart_host.c)",
+    "kinematics": "inverse matches the legacy Chassis.c wheel pattern; displacement -> pulses -> displacement round trip within 0.1 mm and 0.001 rad"
+  },
+  "verdict": "PASS",
+  "limits": "Host only. Wheel radius, spacing, pulses per revolution, wheel order and motor signs are legacy or assumed values. The position report layout (sign byte) comes from the legacy CAN receive code and is unverified. The STM32 port (UART or CAN transport) and bench card H1 are not done."
+}

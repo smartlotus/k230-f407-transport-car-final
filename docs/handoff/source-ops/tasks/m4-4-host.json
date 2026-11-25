@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "project_id": "f9f5f3430f774db6835f4996693126e6",
+  "id": "m4-4-host",
+  "title": "K230 workcell perception through the v2 runtime",
+  "paths": [
+    "k230/app/cameras/camera_manager.py",
+    "k230/app/runtime.py",
+    "k230/app/perception/vision_adapter.py",
+    "k230/app/perception/topface.py",
+    "k230/bench/mission_service.py",
+    "k230/tests/test_mission_workcell_wire.py",
+    "evidence/m4/m4-4-host.json"
+  ],
+  "lane": "parallel",
+  "resources": [],
+  "depends": [
+    "m2-1"
+  ],
+  "acceptance": [
+    "Verify TOP, COLOR, RING and QR through source-pixel v2 wire observations on the host."
+  ],
+  "branch": "ops/m4-4-host",
+  "state": "ready",
+  "claimed": false,
+  "agent": "codex-m4",
+  "session": "20261124-m4-4-host",
+  "revision": 4,
+  "handoff": ".ops/handoffs/m4-4-host/20261124T141210-065812eb.json",
+  "updated_at": "2026-11-24T14:12:26+00:00"
+}

@@ -1,0 +1,16 @@
+{
+  "bytes": 2638063,
+  "config_id": "89C55272",
+  "consistent": true,
+  "file": "evidence/m2/m2-4a/z1-g3-vision.tlm",
+  "first_divergence": null,
+  "frames": 30947,
+  "level": 2,
+  "max_float_diff": {},
+  "parse_errors": [],
+  "sha256": "a0d1d3e3682eda9857859388e8aeb178051b25ab893027cadec33d7ed653c73c",
+  "steps": 7972,
+  "steps_completed": 7972,
+  "tolerance": false,
+  "truncated_tail": null
+}

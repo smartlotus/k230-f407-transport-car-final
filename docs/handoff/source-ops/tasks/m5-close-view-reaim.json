@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "project_id": "f9f5f3430f774db6835f4996693126e6",
+  "id": "m5-close-view-reaim",
+  "title": "Retry one small close-view disagreement via safe lift",
+  "paths": [
+    "firmware/core/manip/Gripper.h",
+    "firmware/core/manip/Gripper.c",
+    "firmware/core/app/car.h",
+    "firmware/core/app/car.c",
+    "firmware/host/host_car.c",
+    "host/tools/telemetry.py",
+    "host/sim/blender/workcell_closed_loop.py",
+    "host/tests/test_visual_pickup.py",
+    "docs/runbooks/RB-Blender-workcell.md",
+    "evidence/m5/close-view-reaim.json",
+    "evidence/m5/close-view-reaim-traces.zip"
+  ],
+  "lane": "serial",
+  "resources": [],
+  "depends": [],
+  "acceptance": [
+    "The opted-in retry is lift-only until safe height, requires new frame gates, rejects larger disagreements, and exactly replays in the host and Blender black-block trial."
+  ],
+  "branch": "ops/m5-close-view-reaim",
+  "state": "ready",
+  "claimed": false,
+  "agent": "codex",
+  "session": "codex-close-view-20261124",
+  "revision": 4,
+  "handoff": ".ops/handoffs/m5-close-view-reaim/20261124T152148-253ca78a.json",
+  "updated_at": "2026-11-24T15:22:07+00:00"
+}

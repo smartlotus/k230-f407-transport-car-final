@@ -1,0 +1,465 @@
+{
+  "task": "m5-process-docks",
+  "base": "fc095f952c20088c47a929bfc94c17529501784b",
+  "scope": [
+    "Real F407 core, host chassis and actuator plant",
+    "Rendered processing ring and first-layer placement using frozen TopFace and K230 v2",
+    "Synthetic driving localization feature inputs, fixture radar/QR/raw retrieval/carrier"
+  ],
+  "nominal_dock": [
+    1200,
+    2050,
+    90
+  ],
+  "ring_docks_mm_deg": [
+    [
+      1205,
+      2050,
+      80
+    ],
+    [
+      1290,
+      2045,
+      68
+    ]
+  ],
+  "arm": {
+    "toolchain": "arm-none-eabi-gcc 13.2.1",
+    "flash_bytes": 107864,
+    "sram_bytes": 47576,
+    "sha256": {
+      "elf": "9dd08a80a6649589efb575400ce21a3e58cda38781299b2cade8d5d564dec64e",
+      "hex": "73aef9033824375c0cac7c8708c0ad481605b8d2f3a09ca65b2b90331aa4a3f5",
+      "bin": "bc0aabc408137c6425239e9954619b0bd04df6e34f30a3b7f233ac6d5c261a48"
+    }
+  },
+  "host": {
+    "zone1": {
+      "ms": 105900,
+      "picks": 12,
+      "places": 12,
+      "dock_moves": 16,
+      "steps": 10918
+    },
+    "zone2": {
+      "ms": 100290,
+      "picks": 12,
+      "places": 12,
+      "dock_moves": 16,
+      "steps": 10356
+    },
+    "time_budget": {
+      "limit_ms": 65000,
+      "parked_ms": 46960,
+      "picks": 3,
+      "places": 0,
+      "steps": 5023
+    },
+    "pose_uncertain": {
+      "mission_fault": "TIMEOUT",
+      "dock_motion": false,
+      "steps": 3004
+    },
+    "encoder_loss": {
+      "mission_fault": "POSE",
+      "stopped_after_fault": true,
+      "steps": 2616
+    },
+    "regressions_passed": 9
+  },
+  "known_earlier_return_case": "With the edge/all-kind pose profile and a 57 s limit, high covariance blocks return immediately after RAW with POSE. The same safe stop was reproduced with process docking disabled. Recovery on a fresh visual fix remains open.",
+  "captures": {
+    "zone-1-ring-2": {
+      "zone": 1,
+      "slot": 2,
+      "status": {
+        "state": "RUN",
+        "mission": "GRIP",
+        "mission_fault": null,
+        "grip_fault": null,
+        "stage": 2,
+        "places": 1,
+        "process": [
+          0,
+          1,
+          0
+        ],
+        "elapsed_ms": 31910
+      },
+      "returned_pose": [
+        1199.7243343538466,
+        2049.970237081453,
+        90.04963197586724
+      ],
+      "dock_sweep_min_mm": 36.3837786191184,
+      "independent_judge": {
+        "target_slot": 2,
+        "observed_slot": 2,
+        "scoring_zone": 1,
+        "placement_state": "IN_RING",
+        "stable": true,
+        "tilted": false,
+        "calibrated": true,
+        "official_points": 15,
+        "status": "SCORED",
+        "reason": "MATCHING_SLOT_AND_ZONE",
+        "center_error_mm": 0.5316585324552213,
+        "fully_visible_ring_numbers": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "block_diameter_mm": 50.0
+      },
+      "steps": 3519,
+      "rendered_views": 2,
+      "exact_replay": true,
+      "telemetry_sha256": "bf50606193304bde3026c6573c9eb9c062747bd0baf2bde87fcdc200757544a5",
+      "passed": true,
+      "files": {
+        "zone-1-ring-2/current.png": {
+          "sha256": "322c031a57e272444ac0ef091e29c274a96435c65960a47bb863630b348d5b60",
+          "bytes": 130406
+        },
+        "zone-1-ring-2/done.png": {
+          "sha256": "5879f9158402f4bda5c877725eb21e17a426f432f66d81d0a37a6de4c6ffa2aa",
+          "bytes": 160194
+        },
+        "zone-1-ring-2/inspect.png": {
+          "sha256": "322c031a57e272444ac0ef091e29c274a96435c65960a47bb863630b348d5b60",
+          "bytes": 130406
+        },
+        "zone-1-ring-2/process.tlm": {
+          "sha256": "bf50606193304bde3026c6573c9eb9c062747bd0baf2bde87fcdc200757544a5",
+          "bytes": 1002693
+        },
+        "zone-1-ring-2/process.tlm.json": {
+          "sha256": "8f8f816d7968247a128a10b8b1438beb05dfd2b575e1f6ca3d9833178aca4090",
+          "bytes": 1610
+        },
+        "zone-1-ring-2/replay.json": {
+          "sha256": "25a6a11dd6373a8294b1829242ada2412b60c0e57a4e2548c26db46ae0f82d83",
+          "bytes": 442
+        },
+        "zone-1-ring-2/result.json": {
+          "sha256": "097deb8fc44d8eeed8071ccd0f303fb5416e5348d26f249756a8983326083a2c",
+          "bytes": 41512
+        }
+      }
+    },
+    "zone-1-ring-3": {
+      "zone": 1,
+      "slot": 3,
+      "status": {
+        "state": "RUN",
+        "mission": "GRIP",
+        "mission_fault": null,
+        "grip_fault": null,
+        "stage": 2,
+        "places": 1,
+        "process": [
+          0,
+          0,
+          1
+        ],
+        "elapsed_ms": 34160
+      },
+      "returned_pose": [
+        1199.0585127173451,
+        2050.0861795333017,
+        90.00102105056062
+      ],
+      "dock_sweep_min_mm": 19.75239165587209,
+      "independent_judge": {
+        "target_slot": 3,
+        "observed_slot": 3,
+        "scoring_zone": 1,
+        "placement_state": "IN_RING",
+        "stable": true,
+        "tilted": false,
+        "calibrated": true,
+        "official_points": 15,
+        "status": "SCORED",
+        "reason": "MATCHING_SLOT_AND_ZONE",
+        "center_error_mm": 0.10640095060032148,
+        "fully_visible_ring_numbers": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "block_diameter_mm": 50.0
+      },
+      "steps": 3744,
+      "rendered_views": 2,
+      "exact_replay": true,
+      "telemetry_sha256": "1b0d49f143492058566c49fb81fbb0a0ccf3eb22d54cb3c4cfd05fbe5adca7c8",
+      "passed": true,
+      "files": {
+        "zone-1-ring-3/current.png": {
+          "sha256": "aebbb58afe1de3105a50be9cffde92be32fae4e4a3cbc6be5e016aad738095ed",
+          "bytes": 162612
+        },
+        "zone-1-ring-3/done.png": {
+          "sha256": "960ea2a3d38a84d964d0bca293e4cbaa064382b2e6bb0c8ca4d348e89e9fd120",
+          "bytes": 188739
+        },
+        "zone-1-ring-3/inspect.png": {
+          "sha256": "aebbb58afe1de3105a50be9cffde92be32fae4e4a3cbc6be5e016aad738095ed",
+          "bytes": 162612
+        },
+        "zone-1-ring-3/process.tlm": {
+          "sha256": "1b0d49f143492058566c49fb81fbb0a0ccf3eb22d54cb3c4cfd05fbe5adca7c8",
+          "bytes": 1063726
+        },
+        "zone-1-ring-3/process.tlm.json": {
+          "sha256": "8f8f816d7968247a128a10b8b1438beb05dfd2b575e1f6ca3d9833178aca4090",
+          "bytes": 1610
+        },
+        "zone-1-ring-3/replay.json": {
+          "sha256": "cf43af0ef8babd8e7292066b93fc2e62bdbf81d319846434946f6ce877100d46",
+          "bytes": 442
+        },
+        "zone-1-ring-3/result.json": {
+          "sha256": "1bffbb90d461c4a00074776cee53a769379a4fdff64c34b2d5cb319660b1acc2",
+          "bytes": 89061
+        }
+      }
+    },
+    "zone-2-ring-2": {
+      "zone": 2,
+      "slot": 2,
+      "status": {
+        "state": "RUN",
+        "mission": "GRIP",
+        "mission_fault": null,
+        "grip_fault": null,
+        "stage": 2,
+        "places": 1,
+        "process": [
+          0,
+          1,
+          0
+        ],
+        "elapsed_ms": 25800
+      },
+      "returned_pose": [
+        1201.0055002025033,
+        2050.016760908452,
+        89.83333333333331
+      ],
+      "dock_sweep_min_mm": 36.3780465602772,
+      "independent_judge": {
+        "target_slot": 2,
+        "observed_slot": 2,
+        "scoring_zone": 1,
+        "placement_state": "IN_RING",
+        "stable": true,
+        "tilted": false,
+        "calibrated": true,
+        "official_points": 15,
+        "status": "SCORED",
+        "reason": "MATCHING_SLOT_AND_ZONE",
+        "center_error_mm": 0.5120115748219899,
+        "fully_visible_ring_numbers": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "block_diameter_mm": 50.0
+      },
+      "steps": 2907,
+      "rendered_views": 2,
+      "exact_replay": true,
+      "telemetry_sha256": "a98a766389540dbc5318995a7c4ae2fcf256bad09909ca7adf136b3db1187e92",
+      "passed": true,
+      "files": {
+        "zone-2-ring-2/current.png": {
+          "sha256": "39ae819a5b11ba915038f11f62f895432b1e58004bca94714af001b0796e0277",
+          "bytes": 130336
+        },
+        "zone-2-ring-2/done.png": {
+          "sha256": "44b82665a6a6c9ab58330860f898747c950ec55b232752108935cf7ac32bca9e",
+          "bytes": 160445
+        },
+        "zone-2-ring-2/inspect.png": {
+          "sha256": "39ae819a5b11ba915038f11f62f895432b1e58004bca94714af001b0796e0277",
+          "bytes": 130336
+        },
+        "zone-2-ring-2/process.tlm": {
+          "sha256": "a98a766389540dbc5318995a7c4ae2fcf256bad09909ca7adf136b3db1187e92",
+          "bytes": 834062
+        },
+        "zone-2-ring-2/process.tlm.json": {
+          "sha256": "8f8f816d7968247a128a10b8b1438beb05dfd2b575e1f6ca3d9833178aca4090",
+          "bytes": 1610
+        },
+        "zone-2-ring-2/replay.json": {
+          "sha256": "973f36fd7bd4792126b99cd2828a8d81d638dd6ae1ccb4bcf1b1562b573331a4",
+          "bytes": 441
+        },
+        "zone-2-ring-2/result.json": {
+          "sha256": "ea3f43a738ce62e94ac2531292c23e873076dcf7bfb81b7c6108c05e0be21d02",
+          "bytes": 41108
+        }
+      }
+    },
+    "zone-2-ring-3": {
+      "zone": 2,
+      "slot": 3,
+      "status": {
+        "state": "RUN",
+        "mission": "GRIP",
+        "mission_fault": null,
+        "grip_fault": null,
+        "stage": 2,
+        "places": 1,
+        "process": [
+          0,
+          0,
+          1
+        ],
+        "elapsed_ms": 28240
+      },
+      "returned_pose": [
+        1199.0317086632087,
+        2050.080452292796,
+        89.99884615384613
+      ],
+      "dock_sweep_min_mm": 19.79638735911294,
+      "independent_judge": {
+        "target_slot": 3,
+        "observed_slot": 3,
+        "scoring_zone": 1,
+        "placement_state": "IN_RING",
+        "stable": true,
+        "tilted": false,
+        "calibrated": true,
+        "official_points": 15,
+        "status": "SCORED",
+        "reason": "MATCHING_SLOT_AND_ZONE",
+        "center_error_mm": 0.07208972658194747,
+        "fully_visible_ring_numbers": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "block_diameter_mm": 50.0
+      },
+      "steps": 3151,
+      "rendered_views": 2,
+      "exact_replay": true,
+      "telemetry_sha256": "389d6599fbe385857f787112c8cbac58e239f197b344c3fa2eb61f8bbb27d3c9",
+      "passed": true,
+      "files": {
+        "zone-2-ring-3/current.png": {
+          "sha256": "d2082b4e15ed192e6201544a51785b15888e95b92acf68ef5968bbe6289fe458",
+          "bytes": 162318
+        },
+        "zone-2-ring-3/done.png": {
+          "sha256": "e55d1e68cc470531302f74fcc492e06ce2be1b0b6cc3dd21cb7efb3e22dc0a63",
+          "bytes": 188609
+        },
+        "zone-2-ring-3/inspect.png": {
+          "sha256": "d2082b4e15ed192e6201544a51785b15888e95b92acf68ef5968bbe6289fe458",
+          "bytes": 162318
+        },
+        "zone-2-ring-3/process.tlm": {
+          "sha256": "389d6599fbe385857f787112c8cbac58e239f197b344c3fa2eb61f8bbb27d3c9",
+          "bytes": 900101
+        },
+        "zone-2-ring-3/process.tlm.json": {
+          "sha256": "8f8f816d7968247a128a10b8b1438beb05dfd2b575e1f6ca3d9833178aca4090",
+          "bytes": 1610
+        },
+        "zone-2-ring-3/replay.json": {
+          "sha256": "8be184e86fb8529e399952605fb5f24d2c61ebf0a400a1034aee398ecdc104e4",
+          "bytes": 441
+        },
+        "zone-2-ring-3/result.json": {
+          "sha256": "32da0abce231b357241ec387232d9861e13f03ea27f9ed4981c86448c8546212",
+          "bytes": 88793
+        }
+      }
+    },
+    "original-ring3-occlusion": {
+      "zone": 2,
+      "slot": 3,
+      "status": {
+        "state": "FAULT",
+        "mission": "FAULT",
+        "mission_fault": "TIMEOUT",
+        "grip_fault": "INTERLOCK",
+        "stage": 2,
+        "places": 0,
+        "process": [
+          0,
+          0,
+          0
+        ],
+        "elapsed_ms": 37160
+      },
+      "returned_pose": null,
+      "dock_sweep_min_mm": 19.92571634520482,
+      "independent_judge": {
+        "target_slot": 3,
+        "observed_slot": null,
+        "scoring_zone": null,
+        "placement_state": "UNKNOWN",
+        "stable": false,
+        "tilted": false,
+        "calibrated": false,
+        "official_points": null,
+        "status": "UNKNOWN",
+        "reason": "PLACEMENT_OBSERVATION_REQUIRED"
+      },
+      "steps": 4043,
+      "rendered_views": 1,
+      "exact_replay": true,
+      "telemetry_sha256": "302817296255f4e1856487695eea9b09b28544ba33e5c85477bda2701fb24d22",
+      "passed": false,
+      "files": {
+        "original-ring3-occlusion/current.png": {
+          "sha256": "0cb7394a986d62c58229dc7f987b09b513f73e544acef47e553bc851e7925f7a",
+          "bytes": 187664
+        },
+        "original-ring3-occlusion/done.png": {
+          "sha256": "0cb7394a986d62c58229dc7f987b09b513f73e544acef47e553bc851e7925f7a",
+          "bytes": 187664
+        },
+        "original-ring3-occlusion/process.tlm": {
+          "sha256": "302817296255f4e1856487695eea9b09b28544ba33e5c85477bda2701fb24d22",
+          "bytes": 1244559
+        },
+        "original-ring3-occlusion/process.tlm.json": {
+          "sha256": "dac280a731c42544d90299d87dc313cc3770493e954246f02fd0e6bb9da1b7ce",
+          "bytes": 1611
+        },
+        "original-ring3-occlusion/replay.json": {
+          "sha256": "fbea52d7369bedcf87e8e21688e0026a3ceddee289bd16b22261d91fcc5bb488",
+          "bytes": 440
+        },
+        "original-ring3-occlusion/result.json": {
+          "sha256": "5089195da55deff481ed05ea433868e9ceab6acbc362dbce5a4fbecf7d040bf0",
+          "bytes": 42443
+        }
+      }
+    }
+  },
+  "archive": {
+    "file": "evidence/m5/process-docks-traces.zip",
+    "sha256": "b4e7862e3a15b5add0b85863654c69538f6fb6ac12016e8410713acd157123e0",
+    "bytes": 3423705
+  }
+}

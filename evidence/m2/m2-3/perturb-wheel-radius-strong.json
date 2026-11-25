@@ -1,0 +1,167 @@
+{
+  "spec_extra": {
+    "plant": {
+      "radius_scale_common": 1.04
+    }
+  },
+  "vision_off": {
+    "outcome": "DONE",
+    "state": "DONE",
+    "mission_fault": null,
+    "elapsed_ms": 76040,
+    "clean": false,
+    "judge_violation": true,
+    "lane_min_clearance_mm": -17.034,
+    "error": {
+      "max_mm": 86.894,
+      "max_deg": 0.0,
+      "drive_max_mm": 86.894,
+      "drive_max_deg": 0.0,
+      "final_mm": 0.046,
+      "final_deg": 0.0,
+      "docks": [
+        [
+          0,
+          42.415,
+          0.0
+        ],
+        [
+          1,
+          42.677,
+          0.0
+        ],
+        [
+          2,
+          86.841,
+          0.0
+        ],
+        [
+          3,
+          86.894,
+          0.0
+        ],
+        [
+          4,
+          42.689,
+          0.0
+        ],
+        [
+          5,
+          86.845,
+          0.0
+        ],
+        [
+          6,
+          86.883,
+          0.0
+        ],
+        [
+          7,
+          0.046,
+          0.0
+        ]
+      ]
+    },
+    "loc_mode": {
+      "track_ms": 76050,
+      "hold_ms": 0,
+      "reloc_ms": 0,
+      "hold_entries": 0,
+      "reloc_entries": 0
+    },
+    "loc_ms": {
+      "OK": 76050,
+      "DEGRADED": 0,
+      "LOST": 0
+    },
+    "stop_pose": [
+      149.669,
+      149.587,
+      -0.0
+    ],
+    "waypoints": 36,
+    "picks": 24,
+    "places": 24,
+    "within_time_limit": true
+  },
+  "vision_on": {
+    "outcome": "DONE",
+    "state": "DONE",
+    "mission_fault": null,
+    "elapsed_ms": 73950,
+    "clean": true,
+    "judge_violation": false,
+    "lane_min_clearance_mm": 47.42,
+    "error": {
+      "max_mm": 36.184,
+      "max_deg": 0.527,
+      "drive_max_mm": 36.184,
+      "drive_max_deg": 0.527,
+      "final_mm": 0.553,
+      "final_deg": 0.003,
+      "docks": [
+        [
+          0,
+          0.389,
+          0.001
+        ],
+        [
+          1,
+          11.65,
+          0.009
+        ],
+        [
+          2,
+          11.536,
+          0.001
+        ],
+        [
+          3,
+          11.478,
+          0.004
+        ],
+        [
+          4,
+          11.868,
+          0.0
+        ],
+        [
+          5,
+          11.499,
+          0.004
+        ],
+        [
+          6,
+          11.293,
+          0.005
+        ],
+        [
+          7,
+          0.553,
+          0.003
+        ]
+      ]
+    },
+    "loc_mode": {
+      "track_ms": 73960,
+      "hold_ms": 0,
+      "reloc_ms": 0,
+      "hold_entries": 0,
+      "reloc_entries": 0
+    },
+    "loc_ms": {
+      "OK": 73960,
+      "DEGRADED": 0,
+      "LOST": 0
+    },
+    "stop_pose": [
+      150.075,
+      150.183,
+      -0.006
+    ],
+    "waypoints": 36,
+    "picks": 24,
+    "places": 24,
+    "within_time_limit": true
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "project_id": "f9f5f3430f774db6835f4996693126e6",
+  "task": "m5-round-acceptance",
+  "created_at": "2026-11-25T03:04:50+00:00",
+  "agent": "codex",
+  "session": "codex-matrix-20261125",
+  "branch": "ops/m5-round-acceptance",
+  "head": "4b902d4d8012c21cec91c68511763bb6b7937ac1",
+  "state": "paused",
+  "files": {
+    "docs/handoff/HANDOFF.md": "707c2bff853ca14b106c6902ce7f0b2842dade07ba12b51220ab6488c5b61d48",
+    "docs/runbooks/RB-Blender-workcell.md": "859bce55ded8ff18e69d34ead780d4877a48802665e2b4686533b145fc47ff2d",
+    "evidence/m5/blender-round-traces/view-diagnostics.json": "629a2fb1544e1d61954512087e5dace4e242fb2de4be34e69072f9db29e56563",
+    "host/sim/blender/process_closed_loop.py": "7ed82840e6205718424f47cc92528da4040235d707bd62dfaf4ad8120fbf04c7"
+  },
+  "git_blob_oids": {
+    "docs/handoff/HANDOFF.md": "18c1afdee98e9c570a61eb30cd600765c2f4ed8f",
+    "docs/runbooks/RB-Blender-workcell.md": "c6e82d9665a9b4716b8f74d89a51b4d439b841c5",
+    "evidence/m5/blender-round-traces/view-diagnostics.json": "8f216d9418f99be659fd22d5ef7c4f1b15cb0831",
+    "host/sim/blender/process_closed_loop.py": "8b24dffc6288a08f29aae096c354fd7617cd542f"
+  },
+  "scope_git_blob_oids": {
+    "docs/handoff/HANDOFF.md": "18c1afdee98e9c570a61eb30cd600765c2f4ed8f",
+    "docs/runbooks/RB-Blender-workcell.md": "c6e82d9665a9b4716b8f74d89a51b4d439b841c5",
+    "evidence/m5/blender-round-traces/b03-dwell.zip": "ed2225f1705bd43b83e5a11361792c352e784cf0",
+    "evidence/m5/blender-round-traces/b03-r37.zip": "339182aa7a2d6e09d1ae45952be662485e9a97b5",
+    "evidence/m5/blender-round-traces/b03-z2-task1-ring-stop.zip": "fbd60df901a0dc2b9d00a03e232bf81a824af3b2",
+    "evidence/m5/blender-round-traces/view-diagnostics.json": "8f216d9418f99be659fd22d5ef7c4f1b15cb0831",
+    "evidence/m5/blender-round.json": "db95309f8b230c187a1f97f766360f14b935711a",
+    "host/sim/blender/process_batch.py": "a0960c3eab7e2d2888d094934c05ecf6568b83a7",
+    "host/sim/blender/process_closed_loop.py": "8b24dffc6288a08f29aae096c354fd7617cd542f"
+  },
+  "scope_fingerprints": {
+    "docs/handoff/HANDOFF.md": "707c2bff853ca14b106c6902ce7f0b2842dade07ba12b51220ab6488c5b61d48",
+    "docs/runbooks/RB-Blender-workcell.md": "859bce55ded8ff18e69d34ead780d4877a48802665e2b4686533b145fc47ff2d",
+    "evidence/m5/blender-round-traces/b03-dwell.zip": "fad86eddc18c8f121e9a3a10e0d2e79fd6700732bdd8519a4cc625a0c0e4c77b",
+    "evidence/m5/blender-round-traces/b03-r37.zip": "783277dc667f208ab422f4c999a14bc7bdf7c9a22e0b4c64ababda47c97d26ac",
+    "evidence/m5/blender-round-traces/b03-z2-task1-ring-stop.zip": "6e0c4fa80f31fe6e74b6f467b3a15b392fe583cc361b0a70bd0d86c3f5aff6ea",
+    "evidence/m5/blender-round-traces/view-diagnostics.json": "629a2fb1544e1d61954512087e5dace4e242fb2de4be34e69072f9db29e56563",
+    "evidence/m5/blender-round.json": "5b2a629205a3a94af23a17ac150049c1d62310717cba6546f42b7bdb517e7271",
+    "host/sim/blender/process_batch.py": "75e14aa330edd7857c10c44303f92a0c5bdb94f78d864982086569b1474ee5d8",
+    "host/sim/blender/process_closed_loop.py": "7ed82840e6205718424f47cc92528da4040235d707bd62dfaf4ad8120fbf04c7"
+  },
+  "report": {
+    "completed": [
+      "Fixed the rendered paper ring fallback to validate actual radial ink at half-pixel centers after the original search misses. The archived ID_UNKNOWN ring is now detected at (238,182), with four valid ink levels.",
+      "All 31 previously accepted ring examples retain a detected center within two pixels. Removing the problem ring from the saved image refuses it despite two remaining neighboring rings.",
+      "Both starts and both encoded QR tasks advanced to their second trip after the ring fix; the earlier missed workcell ring now admits the next transfer. The synthetic 925 ms turntable dwell and drive-blackout controls match their previous verified telemetry byte-for-byte."
+    ],
+    "remaining": [
+      "Finish the full M5-2 matrix. Zone 1 task 1 again safely stopped before retrieval at second-batch transfer 37. Early optical and speed tests for the next profile are still running.",
+      "Host suite has three independently reproduced baseline failures: two OpenCV input-dtype cases and one machine-dependent trajectory hash."
+    ],
+    "decisions": [
+      "Retain the original ink-support, station ID, F407 alignment, proof-lift, replay and 180 second criteria. Validate alternative survey heights separately before changing the canonical run profile."
+    ],
+    "risks": [
+      "The renderer uses a virtual QR optical view. Main is still the earlier release. Radar and actuator feedback are simulation fixtures."
+    ],
+    "next_steps": [
+      "Resume this branch after applying the separate portability maintenance. Inspect the running profiles under the local 2026-11-24 output directory. Consolidate the final four-plus-three package only after it meets the plan."
+    ],
+    "verification": [
+      {
+        "command": "Recheck captured ring frames plus a ring-removed image using ProcessFrame and the existing ring ID gate",
+        "exit_code": 0,
+        "summary": "31 stable archived detections compared and missing ring rejected.",
+        "evidence": [
+          "evidence/m5/blender-round-traces/view-diagnostics.json"
+        ]
+      },
+      {
+        "command": "python -B tools/run.py test",
+        "exit_code": 1,
+        "summary": "257 firmware, 12 legacy and 135 K230 tests passed. Three of 172 host tests fail identically at the earlier baseline.",
+        "evidence": []
+      }
+    ]
+  }
+}

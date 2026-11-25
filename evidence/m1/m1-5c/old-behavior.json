@@ -1,0 +1,52 @@
+{
+ "note": "old-behavior control: stop_gain=0 turn_stop_gain=0, delay 80 ms; expected TIMEOUT (pre-fix pathology)",
+ "row": {
+  "wall_s": 2.12,
+  "outcome": "FAULT",
+  "elapsed_ms": 71600,
+  "picks": 3,
+  "places": 3,
+  "follow_ms": {
+   "TURN": 40230,
+   "MOVE": 28470,
+   "SETTLE": 1210,
+   "FINE": 120
+  },
+  "drive_ms": 70050,
+  "stage_ms": [
+   23650,
+   16410,
+   29990,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "turn_total_deg": 1195.16,
+  "turn_net_peak_deg": 180.113,
+  "lane_min_clearance_mm": 15.791,
+  "lane_min_at": {
+   "ms": 52010,
+   "stage": 2,
+   "pose": [
+    1200.138,
+    2030.852,
+    43.09
+   ],
+   "group": "station",
+   "clearance_mm": 15.791
+  },
+  "violation": false,
+  "zone_edge_ticks": 0,
+  "relative_moves": 3,
+  "loc_lost_all": 0,
+  "first_lost_any_ms": null,
+  "docks_max_mm": 0.005,
+  "docks_max_deg": 0.0,
+  "error_max_mm": 0.034,
+  "error_max_deg": 0.001,
+  "mission_fault": "TIMEOUT",
+  "clean": false
+ }
+}

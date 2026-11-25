@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "project_id": "f9f5f3430f774db6835f4996693126e6",
+  "task": "m0-h-prep",
+  "created_at": "2026-11-21T09:22:55+00:00",
+  "agent": "devin",
+  "session": "s-m0-h-prep-1",
+  "branch": "ops/m0-h-prep",
+  "head": "080f31010fd2c2e05e25c90c342f5350d44213f7",
+  "state": "ready",
+  "files": {
+    "docs/hardware/FACTS.md": "03c93af69a8111ea059517bc60d4dbcdbc6762cc33f24455968e64de57a41dee",
+    "docs/runbooks/RB-1-hardware-facts.md": "c7f07bb30b4b0a6c69b7ea82c2cc5e9373b1810d8c5ed3af81d7b8d01f806882",
+    "docs/runbooks/RB-2-board-handshake.md": "6e3e5835b16c2847be2d07f824449431d9c35fe039d2b39fac5f6a6fed3a0174",
+    "evidence/m0/m0-h-prep.json": "ea362ae198f617365d6deaf0f502e44f408449ed7da1a2ba945b000812d33d8a",
+    "host/tests/test_wire_decode.py": "3c5c9477dd161a65a04868a3dd07087bc1b19df77c3b366991d08f9e9067b7ad",
+    "host/tools/wire_decode.py": "7fe9001818eaaca2d331d1dc4b3416041ec6904e5884090f2287c8767268816b"
+  },
+  "git_blob_oids": {
+    "docs/hardware/FACTS.md": "723b8a0c670c4a360d2b0312bee00070ff1aea94",
+    "docs/runbooks/RB-1-hardware-facts.md": "1d966adfb2ab7aee139007332575237cd73cf669",
+    "docs/runbooks/RB-2-board-handshake.md": "97ae742a83f033c177299e9d32bc13df46627cb4",
+    "evidence/m0/m0-h-prep.json": "a609dc1889a2f91c74c127230cefc1197823258a",
+    "host/tests/test_wire_decode.py": "d317461ce19a90e2e24e9f2a5ebcfcda91eb01c0",
+    "host/tools/wire_decode.py": "e56711022906980201057ff5589735bccdab960c"
+  },
+  "scope_git_blob_oids": {
+    "docs/hardware/FACTS.md": "723b8a0c670c4a360d2b0312bee00070ff1aea94",
+    "docs/runbooks/RB-1-hardware-facts.md": "1d966adfb2ab7aee139007332575237cd73cf669",
+    "docs/runbooks/RB-2-board-handshake.md": "97ae742a83f033c177299e9d32bc13df46627cb4",
+    "evidence/m0/m0-h-prep.json": "a609dc1889a2f91c74c127230cefc1197823258a",
+    "host/tests/test_wire_decode.py": "d317461ce19a90e2e24e9f2a5ebcfcda91eb01c0",
+    "host/tools/wire_decode.py": "e56711022906980201057ff5589735bccdab960c"
+  },
+  "scope_fingerprints": {
+    "docs/hardware/FACTS.md": "03c93af69a8111ea059517bc60d4dbcdbc6762cc33f24455968e64de57a41dee",
+    "docs/runbooks/RB-1-hardware-facts.md": "c7f07bb30b4b0a6c69b7ea82c2cc5e9373b1810d8c5ed3af81d7b8d01f806882",
+    "docs/runbooks/RB-2-board-handshake.md": "6e3e5835b16c2847be2d07f824449431d9c35fe039d2b39fac5f6a6fed3a0174",
+    "evidence/m0/m0-h-prep.json": "ea362ae198f617365d6deaf0f502e44f408449ed7da1a2ba945b000812d33d8a",
+    "host/tests/test_wire_decode.py": "3c5c9477dd161a65a04868a3dd07087bc1b19df77c3b366991d08f9e9067b7ad",
+    "host/tools/wire_decode.py": "7fe9001818eaaca2d331d1dc4b3416041ec6904e5884090f2287c8767268816b"
+  },
+  "report": {
+    "completed": [
+      "硬件事实表模板 docs/hardware/FACTS.md",
+      "RB-1、RB-2 步骤文档和判据",
+      "串口旁听解码工具 host/tools/wire_decode.py（v1、v2），3 项测试"
+    ],
+    "remaining": [
+      "M0-3 硬件事实采集需要人量测",
+      "M0-4 双板实线握手和 K230 持久化需要人在场"
+    ],
+    "decisions": [
+      "RB-2 先用 v1 固件验线路，v2 的同一检查等固件能上板后重做"
+    ],
+    "risks": [
+      "wire_decode 只在合成抓包上测过"
+    ],
+    "next_steps": [
+      "用户按 RB-1、RB-2 执行并交回数据",
+      "M1-1 固件核心骨架"
+    ],
+    "verification": [
+      {
+        "command": "python -B tools/run.py test",
+        "exit_code": 0,
+        "summary": "四组套件通过，含 wire_decode 的 3 项",
+        "evidence": [
+          "evidence/m0/m0-h-prep.json"
+        ]
+      }
+    ]
+  }
+}

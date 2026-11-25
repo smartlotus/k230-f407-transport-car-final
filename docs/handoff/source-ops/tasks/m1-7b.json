@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "project_id": "f9f5f3430f774db6835f4996693126e6",
+  "id": "m1-7b",
+  "title": "遥测重放实车可用性修正（截断结尾/按单位容差/假读端口/端口掩码+板级配置/NULL端口不编码/排队积压量测）",
+  "paths": [
+    "docs/contracts",
+    "firmware/core/app",
+    "firmware/core/ports.h",
+    "firmware/board",
+    "firmware/host",
+    "firmware/port/stm32/port_car.c",
+    "firmware/tests",
+    "config",
+    "k230/app/config_gen.py",
+    "host/tools",
+    "host/tests",
+    "host/sim/kin",
+    "tools",
+    "AGENTS.md",
+    "evidence/m1/m1-7b.json",
+    "evidence/m1/m1-7b"
+  ],
+  "lane": "serial",
+  "resources": [],
+  "depends": [
+    "m1-7"
+  ],
+  "acceptance": [
+    "实车可用性修正 R1-R6 全部实现并通过测试；六组名义 trace_sha256 与 f608a08 相同；九场景重录重放逐字节一致；证据写 evidence/m1/m1-7b.json"
+  ],
+  "branch": "ops/m1-7b",
+  "state": "integrated",
+  "claimed": false,
+  "agent": "devin",
+  "session": "s-m1-7b-1",
+  "revision": 5,
+  "handoff": ".ops/handoffs/m1-7b/20261123T204356-03f7edde.json",
+  "updated_at": "2026-11-23T20:44:43+00:00",
+  "integrated_commit": "037f09b2405febe1aa2d91155c74bf34055dce0d",
+  "source_commit": "0e19992366845f6ffdce05fac8c34207fae5595c",
+  "integration_evidence": "evidence/m1/m1-7b.json"
+}

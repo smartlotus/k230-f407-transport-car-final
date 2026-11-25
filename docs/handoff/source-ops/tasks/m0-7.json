@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "project_id": "f9f5f3430f774db6835f4996693126e6",
+  "id": "m0-7",
+  "title": "归档输入导入和规则修订",
+  "paths": [
+    "tools/import_legacy.py",
+    "IMPORT_MANIFEST.json",
+    ".gitattributes",
+    "AGENTS.md",
+    "k230/models",
+    "assets",
+    "research/topface_board",
+    "research/field_keypoints",
+    "docs/hardware",
+    "docs/plan",
+    "config",
+    "firmware/board",
+    "k230/app/config_gen.py",
+    "host/tests",
+    "firmware/tests",
+    "k230/tests",
+    "evidence/m0/m0-7.json"
+  ],
+  "lane": "serial",
+  "resources": [],
+  "depends": [
+    "m0-2",
+    "m0-6"
+  ],
+  "acceptance": [
+    "三项缺失输入状态更新且哈希复核；附件 2-2 和命题解析入库；import_legacy.py --verify 无错误；配置含限时和停滞限制且 gen-config --check 通过；全部主机测试通过"
+  ],
+  "branch": "ops/m0-7",
+  "state": "integrated",
+  "claimed": false,
+  "agent": "devin",
+  "session": "s-m0-7-1",
+  "revision": 5,
+  "handoff": ".ops/handoffs/m0-7/20261121T112403-e81cf98e.json",
+  "updated_at": "2026-11-21T11:24:08+00:00",
+  "integrated_commit": "eba65d8d2d65decf629777f92c73632b15060882",
+  "source_commit": "869ba441a50aa2d7f4bbaae372c5acf932f92025",
+  "integration_evidence": "evidence/m0/m0-7.json"
+}

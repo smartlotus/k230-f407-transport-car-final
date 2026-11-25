@@ -1,0 +1,117 @@
+{
+  "task": "M0-5",
+  "commit": "f8d64cbbfdac7cdafd9bce532e056b7bf50cd651 plus working tree",
+  "runs": [
+    {
+      "name": "host-tests-macos-clang",
+      "command": "python -B tools/run.py test",
+      "exit_code": 0,
+      "metrics": {
+        "suites": [
+          {
+            "suite": "firmware",
+            "tests": 18,
+            "result": "OK"
+          },
+          {
+            "suite": "firmware-legacy",
+            "tests": 12,
+            "result": "OK"
+          },
+          {
+            "suite": "k230",
+            "tests": 86,
+            "result": "OK (skipped=2)"
+          },
+          {
+            "suite": "host",
+            "tests": 2,
+            "result": "OK"
+          }
+        ]
+      }
+    },
+    {
+      "name": "host-tests-linux-gcc",
+      "command": "docker python:3.11-slim-bookworm (gcc 12.2.0): python -B tools/run.py test",
+      "exit_code": 0,
+      "metrics": {
+        "suites": [
+          {
+            "suite": "firmware",
+            "tests": 18,
+            "result": "OK"
+          },
+          {
+            "suite": "firmware-legacy",
+            "tests": 12,
+            "result": "OK"
+          },
+          {
+            "suite": "k230",
+            "tests": 86,
+            "result": "OK (skipped=2)"
+          },
+          {
+            "suite": "host",
+            "tests": 2,
+            "result": "OK"
+          }
+        ],
+        "note": "The first Linux run failed to compile the link test host under GCC -Wformat-truncation; fixed and rerun."
+      }
+    },
+    {
+      "name": "mutation-checks",
+      "command": "apply one fault, run python -B tools/run.py test, restore",
+      "exit_code": 0,
+      "metrics": {
+        "detected": [
+          {
+            "fault": "C parser accepts any forward sequence distance",
+            "failing_suites": [
+              "firmware"
+            ]
+          },
+          {
+            "fault": "F407 link accepts K frames outside DRIVE",
+            "failing_suites": [
+              "firmware"
+            ]
+          },
+          {
+            "fault": "F407 link opens the session on a refused HELLO",
+            "failing_suites": [
+              "firmware",
+              "host"
+            ]
+          },
+          {
+            "fault": "Python parser accepts any forward sequence distance",
+            "failing_suites": [
+              "firmware",
+              "k230"
+            ]
+          },
+          {
+            "fault": "K230 runtime ignores a config_id mismatch",
+            "failing_suites": [
+              "k230",
+              "host"
+            ]
+          }
+        ],
+        "undetected": []
+      }
+    }
+  ],
+  "summary": {
+    "golden_vectors": 91,
+    "valid_vectors": 34,
+    "sequence_cases": 3,
+    "random_damage_trials": 3000,
+    "board_pair_story": "HELLO, MODE DRIVE, K, MODE QR, V with task code, MODE RING, V with pixels, M shown on the display hook"
+  },
+  "verdict": "PASS",
+  "limits": "Host only. Both ends ran on one machine over an in-memory byte pipe; no physical UART, no CanMV interpreter. The K230 runtime was exercised with fake cameras and a fake feature service."
+}

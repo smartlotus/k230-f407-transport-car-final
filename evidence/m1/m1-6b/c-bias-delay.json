@@ -1,0 +1,540 @@
+[
+ {
+  "bias_dps": -1.0,
+  "clean": false,
+  "elapsed_ms": 125580,
+  "error_max_deg": 35.017,
+  "error_max_mm": 774.193,
+  "first_out": {
+   "clearance_mm": -0.183,
+   "group": "yellow",
+   "ms": 10440,
+   "pose": [
+    1168.786,
+    672.033,
+    12.055
+   ],
+   "px": 0,
+   "stage": 0
+  },
+  "loc_ms": {
+   "DEGRADED": 0,
+   "LOST": 10,
+   "OK": 125580
+  },
+  "mission_fault": null,
+  "outcome": "DONE",
+  "start_delay_ms": 0,
+  "violation": true,
+  "zone_edge_ticks": 0
+ },
+ {
+  "bias_dps": -1.0,
+  "clean": false,
+  "elapsed_ms": 125370,
+  "error_max_deg": 7.059,
+  "error_max_mm": 153.563,
+  "first_out": {
+   "clearance_mm": -0.009,
+   "group": "yellow",
+   "ms": 32030,
+   "pose": [
+    1239.546,
+    698.911,
+    -171.978
+   ],
+   "px": 0,
+   "stage": 1
+  },
+  "loc_ms": {
+   "DEGRADED": 0,
+   "LOST": 10,
+   "OK": 125370
+  },
+  "mission_fault": null,
+  "outcome": "DONE",
+  "start_delay_ms": 1000,
+  "violation": true,
+  "zone_edge_ticks": 177
+ },
+ {
+  "bias_dps": -1.0,
+  "clean": true,
+  "elapsed_ms": 125420,
+  "error_max_deg": 0.122,
+  "error_max_mm": 2.645,
+  "first_out": null,
+  "loc_ms": {
+   "DEGRADED": 0,
+   "LOST": 10,
+   "OK": 125420
+  },
+  "mission_fault": null,
+  "outcome": "DONE",
+  "start_delay_ms": 3000,
+  "violation": false,
+  "zone_edge_ticks": 23
+ },
+ {
+  "bias_dps": -1.0,
+  "clean": true,
+  "elapsed_ms": 125410,
+  "error_max_deg": 0.002,
+  "error_max_mm": 0.092,
+  "first_out": null,
+  "loc_ms": {
+   "DEGRADED": 0,
+   "LOST": 10,
+   "OK": 125410
+  },
+  "mission_fault": null,
+  "outcome": "DONE",
+  "start_delay_ms": 5000,
+  "violation": false,
+  "zone_edge_ticks": 0
+ },
+ {
+  "bias_dps": -1.0,
+  "clean": true,
+  "elapsed_ms": 125420,
+  "error_max_deg": 0.003,
+  "error_max_mm": 0.095,
+  "first_out": null,
+  "loc_ms": {
+   "DEGRADED": 0,
+   "LOST": 10,
+   "OK": 125420
+  },
+  "mission_fault": null,
+  "outcome": "DONE",
+  "start_delay_ms": 8000,
+  "violation": false,
+  "zone_edge_ticks": 0
+ },
+ {
+  "bias_dps": -0.5,
+  "clean": false,
+  "elapsed_ms": 125350,
+  "error_max_deg": 17.422,
+  "error_max_mm": 381.638,
+  "first_out": {
+   "clearance_mm": -1.048,
+   "group": "yellow",
+   "ms": 14410,
+   "pose": [
+    1113.318,
+    1236.672,
+    76.655
+   ],
+   "px": 0,
+   "stage": 0
+  },
+  "loc_ms": {
+   "DEGRADED": 0,
+   "LOST": 10,
+   "OK": 125350
+  },
+  "mission_fault": null,
+  "outcome": "DONE",
+  "start_delay_ms": 0,
+  "violation": true,
+  "zone_edge_ticks": 266
+ },
+ {
+  "bias_dps": -0.5,
+  "clean": false,
+  "elapsed_ms": 125420,
+  "error_max_deg": 3.507,
+  "error_max_mm": 76.055,
+  "first_out": {
+   "clearance_mm": -0.138,
+   "group": "yellow",
+   "ms": 43860,
+   "pose": [
+    1149.868,
+    1661.473,
+    3.505
+   ],
+   "px": 0,
+   "stage": 2
+  },
+  "loc_ms": {
+   "DEGRADED": 0,
+   "LOST": 10,
+   "OK": 125420
+  },
+  "mission_fault": null,
+  "outcome": "DONE",
+  "start_delay_ms": 1000,
+  "violation": true,
+  "zone_edge_ticks": 155
+ },
+ {
+  "bias_dps": -0.5,
+  "clean": true,
+  "elapsed_ms": 125410,
+  "error_max_deg": 0.068,
+  "error_max_mm": 1.362,
+  "first_out": null,
+  "loc_ms": {
+   "DEGRADED": 0,
+   "LOST": 10,
+   "OK": 125410
+  },
+  "mission_fault": null,
+  "outcome": "DONE",
+  "start_delay_ms": 3000,
+  "violation": false,
+  "zone_edge_ticks": 0
+ },
+ {
+  "bias_dps": -0.5,
+  "clean": true,
+  "elapsed_ms": 125430,
+  "error_max_deg": 0.002,
+  "error_max_mm": 0.089,
+  "first_out": null,
+  "loc_ms": {
+   "DEGRADED": 0,
+   "LOST": 10,
+   "OK": 125430
+  },
+  "mission_fault": null,
+  "outcome": "DONE",
+  "start_delay_ms": 5000,
+  "violation": false,
+  "zone_edge_ticks": 0
+ },
+ {
+  "bias_dps": -0.5,
+  "clean": true,
+  "elapsed_ms": 125420,
+  "error_max_deg": 0.003,
+  "error_max_mm": 0.095,
+  "first_out": null,
+  "loc_ms": {
+   "DEGRADED": 0,
+   "LOST": 10,
+   "OK": 125420
+  },
+  "mission_fault": null,
+  "outcome": "DONE",
+  "start_delay_ms": 8000,
+  "violation": false,
+  "zone_edge_ticks": 0
+ },
+ {
+  "bias_dps": 0.0,
+  "clean": true,
+  "elapsed_ms": 125420,
+  "error_max_deg": 0.003,
+  "error_max_mm": 0.084,
+  "first_out": null,
+  "loc_ms": {
+   "DEGRADED": 0,
+   "LOST": 10,
+   "OK": 125420
+  },
+  "mission_fault": null,
+  "outcome": "DONE",
+  "start_delay_ms": 0,
+  "violation": false,
+  "zone_edge_ticks": 0
+ },
+ {
+  "bias_dps": 0.0,
+  "clean": true,
+  "elapsed_ms": 125420,
+  "error_max_deg": 0.003,
+  "error_max_mm": 0.084,
+  "first_out": null,
+  "loc_ms": {
+   "DEGRADED": 0,
+   "LOST": 10,
+   "OK": 125420
+  },
+  "mission_fault": null,
+  "outcome": "DONE",
+  "start_delay_ms": 1000,
+  "violation": false,
+  "zone_edge_ticks": 0
+ },
+ {
+  "bias_dps": 0.0,
+  "clean": true,
+  "elapsed_ms": 125420,
+  "error_max_deg": 0.003,
+  "error_max_mm": 0.084,
+  "first_out": null,
+  "loc_ms": {
+   "DEGRADED": 0,
+   "LOST": 10,
+   "OK": 125420
+  },
+  "mission_fault": null,
+  "outcome": "DONE",
+  "start_delay_ms": 3000,
+  "violation": false,
+  "zone_edge_ticks": 0
+ },
+ {
+  "bias_dps": 0.0,
+  "clean": true,
+  "elapsed_ms": 125420,
+  "error_max_deg": 0.003,
+  "error_max_mm": 0.084,
+  "first_out": null,
+  "loc_ms": {
+   "DEGRADED": 0,
+   "LOST": 10,
+   "OK": 125420
+  },
+  "mission_fault": null,
+  "outcome": "DONE",
+  "start_delay_ms": 5000,
+  "violation": false,
+  "zone_edge_ticks": 0
+ },
+ {
+  "bias_dps": 0.0,
+  "clean": true,
+  "elapsed_ms": 125420,
+  "error_max_deg": 0.003,
+  "error_max_mm": 0.084,
+  "first_out": null,
+  "loc_ms": {
+   "DEGRADED": 0,
+   "LOST": 10,
+   "OK": 125420
+  },
+  "mission_fault": null,
+  "outcome": "DONE",
+  "start_delay_ms": 8000,
+  "violation": false,
+  "zone_edge_ticks": 0
+ },
+ {
+  "bias_dps": 0.5,
+  "clean": false,
+  "elapsed_ms": 125370,
+  "error_max_deg": 17.44,
+  "error_max_mm": 377.172,
+  "first_out": {
+   "clearance_mm": -0.108,
+   "group": "yellow",
+   "ms": 10870,
+   "pose": [
+    1250.729,
+    655.298,
+    -3.247
+   ],
+   "px": 0,
+   "stage": 0
+  },
+  "loc_ms": {
+   "DEGRADED": 0,
+   "LOST": 10,
+   "OK": 125370
+  },
+  "mission_fault": null,
+  "outcome": "DONE",
+  "start_delay_ms": 0,
+  "violation": true,
+  "zone_edge_ticks": 195
+ },
+ {
+  "bias_dps": 0.5,
+  "clean": false,
+  "elapsed_ms": 125430,
+  "error_max_deg": 3.508,
+  "error_max_mm": 75.963,
+  "first_out": {
+   "clearance_mm": -0.129,
+   "group": "yellow",
+   "ms": 43940,
+   "pose": [
+    1250.385,
+    1641.609,
+    -3.397
+   ],
+   "px": 0,
+   "stage": 2
+  },
+  "loc_ms": {
+   "DEGRADED": 0,
+   "LOST": 10,
+   "OK": 125430
+  },
+  "mission_fault": null,
+  "outcome": "DONE",
+  "start_delay_ms": 1000,
+  "violation": true,
+  "zone_edge_ticks": 150
+ },
+ {
+  "bias_dps": 0.5,
+  "clean": true,
+  "elapsed_ms": 125430,
+  "error_max_deg": 0.066,
+  "error_max_mm": 1.433,
+  "first_out": null,
+  "loc_ms": {
+   "DEGRADED": 0,
+   "LOST": 10,
+   "OK": 125430
+  },
+  "mission_fault": null,
+  "outcome": "DONE",
+  "start_delay_ms": 3000,
+  "violation": false,
+  "zone_edge_ticks": 0
+ },
+ {
+  "bias_dps": 0.5,
+  "clean": true,
+  "elapsed_ms": 125420,
+  "error_max_deg": 0.004,
+  "error_max_mm": 0.111,
+  "first_out": null,
+  "loc_ms": {
+   "DEGRADED": 0,
+   "LOST": 10,
+   "OK": 125420
+  },
+  "mission_fault": null,
+  "outcome": "DONE",
+  "start_delay_ms": 5000,
+  "violation": false,
+  "zone_edge_ticks": 0
+ },
+ {
+  "bias_dps": 0.5,
+  "clean": true,
+  "elapsed_ms": 125430,
+  "error_max_deg": 0.003,
+  "error_max_mm": 0.109,
+  "first_out": null,
+  "loc_ms": {
+   "DEGRADED": 0,
+   "LOST": 10,
+   "OK": 125430
+  },
+  "mission_fault": null,
+  "outcome": "DONE",
+  "start_delay_ms": 8000,
+  "violation": false,
+  "zone_edge_ticks": 0
+ },
+ {
+  "bias_dps": 1.0,
+  "clean": false,
+  "elapsed_ms": 126040,
+  "error_max_deg": 35.514,
+  "error_max_mm": 761.199,
+  "first_out": {
+   "clearance_mm": -0.758,
+   "group": "yellow",
+   "ms": 10120,
+   "pose": [
+    1254.418,
+    422.786,
+    -7.745
+   ],
+   "px": 0,
+   "stage": 0
+  },
+  "loc_ms": {
+   "DEGRADED": 0,
+   "LOST": 10,
+   "OK": 126040
+  },
+  "mission_fault": null,
+  "outcome": "DONE",
+  "start_delay_ms": 0,
+  "violation": true,
+  "zone_edge_ticks": 0
+ },
+ {
+  "bias_dps": 1.0,
+  "clean": false,
+  "elapsed_ms": 125380,
+  "error_max_deg": 7.072,
+  "error_max_mm": 153.013,
+  "first_out": {
+   "clearance_mm": -2.005,
+   "group": "yellow",
+   "ms": 42490,
+   "pose": [
+    1257.764,
+    1268.037,
+    -6.346
+   ],
+   "px": 0,
+   "stage": 2
+  },
+  "loc_ms": {
+   "DEGRADED": 0,
+   "LOST": 10,
+   "OK": 125380
+  },
+  "mission_fault": null,
+  "outcome": "DONE",
+  "start_delay_ms": 1000,
+  "violation": true,
+  "zone_edge_ticks": 172
+ },
+ {
+  "bias_dps": 1.0,
+  "clean": true,
+  "elapsed_ms": 125430,
+  "error_max_deg": 0.124,
+  "error_max_mm": 2.699,
+  "first_out": null,
+  "loc_ms": {
+   "DEGRADED": 0,
+   "LOST": 10,
+   "OK": 125430
+  },
+  "mission_fault": null,
+  "outcome": "DONE",
+  "start_delay_ms": 3000,
+  "violation": false,
+  "zone_edge_ticks": 0
+ },
+ {
+  "bias_dps": 1.0,
+  "clean": true,
+  "elapsed_ms": 125440,
+  "error_max_deg": 0.004,
+  "error_max_mm": 0.138,
+  "first_out": null,
+  "loc_ms": {
+   "DEGRADED": 0,
+   "LOST": 10,
+   "OK": 125440
+  },
+  "mission_fault": null,
+  "outcome": "DONE",
+  "start_delay_ms": 5000,
+  "violation": false,
+  "zone_edge_ticks": 0
+ },
+ {
+  "bias_dps": 1.0,
+  "clean": true,
+  "elapsed_ms": 125430,
+  "error_max_deg": 0.003,
+  "error_max_mm": 0.11,
+  "first_out": null,
+  "loc_ms": {
+   "DEGRADED": 0,
+   "LOST": 10,
+   "OK": 125430
+  },
+  "mission_fault": null,
+  "outcome": "DONE",
+  "start_delay_ms": 8000,
+  "violation": false,
+  "zone_edge_ticks": 0
+ }
+]

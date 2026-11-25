@@ -1,0 +1,28 @@
+{
+  "task": "m1-7c",
+  "commit": "8228ab4",
+  "baseline": "39fe548",
+  "verdict": "pass",
+  "change": "replay.py: in --tolerance mode the truncated-tail prefix rule compares frames (each pair under the tolerance rules) instead of bytes, so recorded floats inside the allowance no longer break the prefix; _tolerant_step now compares the common frame prefix before reporting <frame-count>, so a content divergence (e.g. O.calls) is named instead of the count. Exact mode unchanged. Contract section 4 rule 1 documents the per-frame prefix rule.",
+  "tests": {
+    "macos_clang": {"firmware": "117 OK", "host": "67 OK", "command": "python -B tools/run.py test --suite firmware|host"},
+    "linux_gcc": {"firmware": "117 OK (79.2s)", "command": "docker python:3.11-slim-bookworm + gcc: test --suite firmware"},
+    "new_tests": [
+      "ToleranceTruncationTests.test_tolerance_truncated_tail_with_in_tolerance_float",
+      "ToleranceTruncationTests.test_tolerance_truncated_tail_out_of_tolerance_float",
+      "ToleranceTruncationTests.test_tolerance_content_divergence_beats_frame_count"
+    ]
+  },
+  "acceptance": {
+    "in_tolerance_float_truncated_tail_consistent_exit0": true,
+    "same_file_exact_mode_diverges_at_O_w0": true,
+    "out_of_tolerance_float_diverges_at_w0": true,
+    "calls_edit_reports_calls_not_frame_count": true,
+    "existing_truncation_and_tolerance_tests_pass": true
+  },
+  "deviations": [],
+  "limits": [
+    "host-side replay semantics only; no firmware change, no ARM rebuild needed",
+    "tolerance frame-prefix rule verified on host records; board captures behave the same by contract"
+  ]
+}

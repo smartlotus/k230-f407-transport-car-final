@@ -1,0 +1,156 @@
+{
+  "task": "M1-5 path following, speed profile, final precision stop, wired into mission drive stages; chassis-calibration drills; plant actuator dynamics",
+  "commit": "ops/m1-5 working tree (base b0a5172; M1-5 review fixes committed separately as b0a5172)",
+  "verdict": "PASS",
+  "runs": [
+    {
+      "name": "host-tests-macos-clang",
+      "command": "python -B tools/run.py test",
+      "exit_code": 0,
+      "metrics": {
+        "suites": [
+          {"suite": "firmware", "tests": 60, "result": "OK"},
+          {"suite": "firmware-legacy", "tests": 12, "result": "OK"},
+          {"suite": "k230", "tests": 86, "result": "OK (skipped=2: numpy/cv2)"},
+          {"suite": "host", "tests": 18, "result": "OK"}
+        ],
+        "car_step_mission": "28 waypoints, 24 picks, 24 places, 123860 virtual ms",
+        "note": "firmware count grew 45 -> 60 with test_profile/test_follower (profile fixture, follower fixture, drills, estop/loc-loss, cap, route acceptance, lane table)"
+      }
+    },
+    {
+      "name": "host-tests-linux-gcc",
+      "command": "docker run --rm -v $PWD:/src -w /src python:3.11-slim-bookworm bash -c 'apt-get install -y gcc && python -B tools/run.py test'",
+      "exit_code": 0,
+      "metrics": {
+        "gcc": "gcc (Debian 12.2.0-14+deb12u1) 12.2.0",
+        "suites": [
+          {"suite": "firmware", "tests": 60, "result": "OK"},
+          {"suite": "firmware-legacy", "tests": 12, "result": "OK"},
+          {"suite": "k230", "tests": 86, "result": "OK (skipped=2: numpy/cv2)"},
+          {"suite": "host", "tests": 18, "result": "OK"}
+        ],
+        "car_step_mission": "28 waypoints, 24 picks, 24 places, 123860 virtual ms",
+        "portability_fix": "follower.c used M_PI which glibc hides under strict C11; replaced with literal constants (TWO_PI_F, 0.017453292519943295f)"
+      }
+    },
+    {
+      "name": "arm-release-build",
+      "command": "python -B tools/run.py build arm",
+      "exit_code": 0,
+      "metrics": {
+        "image": "k230-f407-arm-build (reused, ubuntu:24.04 + gcc-arm-none-eabi 13.2.1 + cmake + ninja)",
+        "toolchain": "arm-none-eabi-gcc (15:13.2.rel1-2) 13.2.1 20231009",
+        "text": 72956,
+        "data": 544,
+        "bss": 32344,
+        "flash": 73500,
+        "ram": 32888,
+        "flash_region_used": "73560 B of 1 MB (7.01%)",
+        "ram_region_used": "32888 B of 128 KB (25.07%)",
+        "elf_sha256": "80f4640569a26cc6472e6ec3675636eb196900ed2da22e14b78acb0413057de5",
+        "hex_sha256": "0424e9057184d45cc3d388c83c0475200908056c73a4a429565a56389bb0a971",
+        "bin_sha256": "dfa51f67bbe1666d9495412f6d5c8354200a3dcf5dd9e4966f16e76cf17f0ebc",
+        "artifacts": "build/arm/Release/transport_car_v2.{elf,hex,bin,map}"
+      }
+    },
+    {
+      "name": "mutation-checks",
+      "command": "apply one fault to profile.c/follower.c/car.c/car_config.c, run the targeted firmware test, restore",
+      "exit_code": 0,
+      "metrics": {
+        "results": [
+          "no-brake-term (profile.c brake-distance term removed) -> detected: test_follower.ProfileTests",
+          "cross-invert (follower.c cross-track correction sign flipped) -> detected: test_follower.DrillTests",
+          "no-heading-wrap (follower.c wrap() -> identity) -> detected: test_follower.FollowerFixture TURNROT (270 deg target must turn the short ~90 deg way; long way integrates ~270 deg)",
+          "no-turn-stop (follower.c TURN skips the stillness/heading gate) -> detected: test_follower.DrillTests",
+          "fine-while-moving (car.c issues wheels_set_rpm during FOLLOW_FINE) -> detected: test_follower.FineStopTests",
+          "arrive-50mm (car_config.c arrive_mm 2 -> 50) -> detected: test_follower.RouteAcceptance (via nodes declared ~50 mm early, mission FAULTs on waypoint timeout; endpoint alone is legitimately absorbed by reapproach/fine-stop and converges in 39 s)",
+          "ignore-speed-cap (car.c feeds follower cap*2) -> detected: test_follower.DrillTests",
+          "path-done-early (follower.c every MOVE step reports arrived) -> detected: test_follower.DrillTests (infinite reapproach loop, never DONE)"
+        ],
+        "undetected": [],
+        "note": "three mutations from the brief needed test-side discrimination: heading wrap is caught by the new TURNROT fixture scenario (270 deg == -90 deg must integrate <=120 deg of rotation); arrive_mm=50 is endpoint-invisible because settle reapproach + fine-stop correct it, so RouteAcceptance judges via-node distance instead; premature path completion is exercised as premature node arrival (arrived=true), which stalls the mission into MISSION_TIMEOUT"
+      }
+    },
+    {
+      "name": "frozen-and-config",
+      "command": "python -B tools/import_legacy.py --verify && python -B tools/run.py gen-config --check",
+      "exit_code": 0,
+      "metrics": {
+        "frozen_files_verified": 1561,
+        "errors": 0,
+        "config_id": "8512ae22",
+        "config_values": 114,
+        "config_unknown": 21,
+        "note": "config_id 197a749d -> 8512ae22 after adding mission.follower.*, mission.drill, field lane/chassis-envelope keys (all ASSUMED where unmeasured)"
+      }
+    },
+    {
+      "name": "sil-boot-only",
+      "command": "build/host/car_sil --steps 300",
+      "exit_code": 0,
+      "metrics": {"final_state": "BOOT", "states_seen": "BOOT only"}
+    }
+  ],
+  "summary": {
+    "review_fixes_commit": "b0a5172 M1-5 review fixes: split stillness proofs, single port reads, UART recovery, config-driven rig",
+    "review_fixes_validation": {
+      "0.1_localizer_stillness_and_gyro_bias": "localizer.c rewritten: wheel-still and gyro-still proofs split; gyro bias learned only while both still; tests test_stationary_freezes_pose_and_covariance_and_learns_the_bias, test_gyro_sample_that_breaks_stillness_is_integrated_not_learned, test_large_constant_bias_is_learned_then_turn_is_accurate, test_gyro_jitter_keeps_wheels_still_without_stationary_or_bias_drift, test_wheels_still_survives_a_dead_gyro all pass",
+      "0.2_single_port_read_per_cycle": "car.c samples each port once per Car_Step into locals (car.c diff in b0a5172); covered by full firmware suite incl. test_wheel_and_imu_dropout_fault_pose",
+      "0.3_arm_uart_error_recovery": "port_car.c USART3 RX error/overrun path re-arms DMA and drains IDLE (b0a5172); ARM Release build links cleanly; runtime path is compile-verified only (no board attached)",
+      "0.4_config_driven_fixture": "rig.py reads vehicle geometry, pulses_per_rev, start pose and waypoint counts from generated config instead of literals (b0a5172); test_zone2_mission_returns_to_zone2_initial and test_lane_clearance_blocks_motion_with_default_sigma exercise it",
+      "0.5_two_tightened_tests": "test_car_core.py assertions tightened in b0a5172 (see commit diff); suite green on both compilers"
+    },
+    "profile": "firmware/core/motion/profile.c Profile_Speed: accel limit, cruise cap, brake-distance, small-remaining, end-speed, cap=0 -> 0; ProfileTests cover accel/cruise/brake/cap-reduction/cap-zero/sub-step-remaining/nonzero-end-speed",
+    "follower": "firmware/core/motion/follower.c states IDLE/TURN/MOVE/SETTLE/FINE/DONE; planned-node path from Follow_Begin planned start; wrapped heading errors; accel-limited turns; via_mm/via_deg pass-through gates; cross-track+heading PD in field frame converted to body frame; settle with fine thresholds, <=2 relative fine moves, fine-timeout fallback; speed_cap_mm_s==0 outputs zero and preserves progress; Follow_Segment reports only the active MOVE segment",
+    "integration": "car.c drives follower inside mission DRIVE stages: Follow_Begin per stage (stage 0 from route.initial, later stages from previous stage final node); supervisor speed limit is the follower cap (unauthorized -> cap 0); fine_request -> Mecanum_DeltaToPulses -> ports.wheels_move_rel(pulses, ++move_id); refused move reported back; no wheels_set_rpm during FOLLOW_FINE; outside FINE velocity written every cycle; fine_done matches issued move id; mission feedback gains path_reached/path_done; drive_tick advances waypoint on path_reached, keeps 20 s no-progress timeout, leaves drive only on path_done + stationary + final-node pose; base_target = stage final node after drive; M1-1 pose servo removed",
+    "lane_table": "LaneTable built from field nodes/path_edges/lane_width_mm minus chassis envelope width 280 mm (ASSUMED): clearance=(lane_width-280)/2; Follow_Segment resolves the active segment; off-table segments fall back to the narrowest clearance; Loc_State() compares 3-sigma against the configured fraction of lane clearance; host default ignore_lane_clearance=true unchanged",
+    "drill_mode": "CarConfig.drill 0=mission, 1-7=RB-3 chassis drills (config/mission.json, ASSUMED); READY needs only config-valid + no estop + fresh wheel/IMU; radar/route/vision/arm bypassed; lane clearance check disabled; start edge resets localizer to (0,0,0)/sigma 1mm/0.5deg and enables motors; follower DONE + stationary -> CAR_DONE; estop or LOC LOST still faults; drill route never rebuilt by the radar handshake",
+    "plant_dynamics": "host/sim/kin/plant.py: 20 ms command delay, 3000 rpm/s wheel-rpm slew, relative-position moves (<=30 rpm), proportional wheel pulses, position_mode enable/disable, move_done with completion id; Host_WheelMove in binding.py; host pulses_per_rev stays 3200 (board value UNKNOWN)",
+    "full_round": {
+      "waypoints": 28,
+      "picks": 24,
+      "places": 24,
+      "virtual_ms_before_m1_1_pose_servo": 103310,
+      "virtual_ms_after_follower": 123860,
+      "drive_ms_per_stage": {"0": 20400, "1": 13420, "2": 11260, "3": 12960, "4": 13200, "5": 11260, "6": 12960, "7": 20340},
+      "drive_total_ms": 115800,
+      "legacy_model_only_comparison": "verify_model_mission.py prints MODEL 35925 ms and VISION/IMU 111100 ms on its own harness; those are not Car_Step timings and are not comparable to 103310/123860",
+      "fault_tuples": "all 11 (mission_fault, grip_fault, may_hold, picks, places) tuples identical to the frozen table; stalled remains MISSION_TIMEOUT"
+    },
+    "drills": {
+      "note": "endpoint = plant truth at CAR_DONE; limits <=2 mm / <=0.5 deg",
+      "results": {
+        "1_fwd_1000": {"state": "DONE", "end_mm": [0.0, 999.772], "yaw_deg": 0.0, "elapsed_ms": 5250},
+        "2_strafe_x_1000": {"state": "DONE", "end_mm": [999.772, 0.0], "yaw_deg": 0.0, "elapsed_ms": 5250},
+        "3_strafe_x_neg_1000": {"state": "DONE", "end_mm": [-999.772, 0.0], "yaw_deg": 0.0, "elapsed_ms": 5250},
+        "4_yaw_p120_m120_0": {"state": "DONE", "end_mm": [0.0, 0.0], "yaw_deg": 0.158, "elapsed_ms": 7800},
+        "5_yaw_m120_p120_0": {"state": "DONE", "end_mm": [0.0, 0.0], "yaw_deg": -0.158, "elapsed_ms": 7800},
+        "6_square_return": {"state": "DONE", "end_mm": [-0.039, -0.051], "yaw_deg": 0.167, "closure_mm": 0.064, "elapsed_ms": 25490},
+        "7_square_corner": {"state": "DONE", "end_mm": [0.225, -0.0], "yaw_deg": 0.0, "closure_mm": 0.225, "elapsed_ms": 18420}
+      },
+      "fine_stop": "arrive_mm=6 run: <=2 relative moves per path, pulses verified against Mecanum_DeltaToPulses, endpoint <=2 mm; position_mode disabled variant still reaches DONE inside dock tolerance",
+      "estop_loc_lost": "next-cycle commanded rpm is zero after estop and after encoder drop-out -> LOC LOST (test_follower.FaultTests)"
+    },
+    "route_acceptance": {
+      "limits": "via <=20 mm / <=3 deg, dock <=8 mm / <=1.5 deg (per stage, per node)",
+      "combos": "zone in {1,2} x grids in {[], [3], [3,7]} = 6 runs, all DONE",
+      "worst_via_mm": 3.77,
+      "worst_via_deg": 0.110,
+      "worst_dock_mm": 0.65,
+      "worst_dock_deg": 0.177,
+      "per_stage_table": "printed by test_follower.RouteAcceptance on every run; e.g. zone1 grids=[3,7] stage1: 5 nodes via 3.77mm/0.002deg dock 0.00mm/0.130deg; full 48-row table in test stdout"
+    },
+    "lane_table_check": "all 16 route edge segments resolve to a lane entry; clearance=(lane_width-280)/2; off-table segment falls back to narrowest clearance (LaneTableTests)"
+  },
+  "limits": [
+    "plant actuator delay (20 ms) and rpm slew (3000 rpm/s) are ASSUMED nominal values, not measured on the real chassis",
+    "no real-vehicle run; ARM wheel/IMU/arm/radar/button ports remain unbound in the diagnostic image (estop_active defaults true, start_pressed false)",
+    "lane clearance assumes the route is centered in its lane and has NOT been field-map validated; M1-6 owns that validation",
+    "enabling lane clearance with the real start sigma (30 mm) trips LOC_LOST immediately because 3*sigma exceeds the configured fraction of the ~60 mm one-sided clearance; runtime lane-gate behavior was exercised with reduced sigma only - pre-M1-6 limitation, acceptance values unchanged",
+    "host defaults unchanged: pulses_per_rev=3200 (board value UNKNOWN), ignore_lane_clearance=true, synthetic radar profile, workcell provider",
+    "commanded-speed discontinuity at stop-node arrival was present in this snapshot (Profile_Speed targeted rem=0 while the node was declared reached at rem<=arrive_mm, an inherent ~45 mm/s command step); corrected by m1-5b item 6 — see evidence/m1/m1-5b.json",
+    "follower gains (k_cross/kd_cross/k_heading/kd_heading, via/dock/arrive thresholds, turn rates) are ASSUMED in config and tuned only against the host plant"
+  ]
+}

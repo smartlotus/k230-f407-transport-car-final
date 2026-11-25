@@ -1,0 +1,50 @@
+{
+  "task": "M0-3 and M0-4 preparation (agent part)",
+  "commit": "ef069b383dd9f3d9097770ff26377c683fe56dde plus working tree",
+  "runs": [
+    {
+      "name": "host-tests-macos-clang",
+      "command": "python -B tools/run.py test",
+      "exit_code": 0,
+      "metrics": {
+        "suites": [
+          {
+            "suite": "firmware",
+            "tests": 18,
+            "result": "OK"
+          },
+          {
+            "suite": "firmware-legacy",
+            "tests": 12,
+            "result": "OK"
+          },
+          {
+            "suite": "k230",
+            "tests": 86,
+            "result": "OK (skipped=2)"
+          },
+          {
+            "suite": "host",
+            "tests": 12,
+            "result": "OK"
+          }
+        ]
+      }
+    }
+  ],
+  "summary": {
+    "delivered": [
+      "docs/hardware/FACTS.md",
+      "docs/runbooks/RB-1-hardware-facts.md",
+      "docs/runbooks/RB-2-board-handshake.md",
+      "host/tools/wire_decode.py"
+    ],
+    "wire_decode_cases": [
+      "v2 conversation passes",
+      "v1 capture from the legacy contract passes",
+      "seven failure conditions are each reported by name"
+    ]
+  },
+  "verdict": "PASS",
+  "limits": "This is preparation only. M0-3 (hardware facts) and M0-4 (wired handshake, K230 persistence) need a person with the hardware and have not been run. wire_decode was tested on synthetic captures, not on real ones."
+}

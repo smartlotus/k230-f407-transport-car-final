@@ -1,0 +1,77 @@
+{
+ "task": "m4-3",
+ "note": "Aligner module (host side). docs/contracts/aligner.md from brief; firmware/core/manip/aligner.{h,c} single-precision no-HAL no-dynamic-mem; host/ref/aligner.py independent double-precision ref; firmware/tests/c/aligner_host.c stdin/stdout binary fixture; firmware/tests/test_aligner.py 10 tests (1 differential over 2000 sequences + 9 manual). mission.json gains manip group (align_tol_px=2.5, align_frames=3, obs_max_age_ms=175, align_max_step_px=40, all ASSUMED); CarConfig.align + manip.* configure keys; core does NOT call the aligner (M5-1 wires it). config_id 3777f6d4->a602c499 (178->182 values).",
+ "commits": [
+  "fe910f8 M4-3: aligner contract, C+Python impl, synthetic-obs tests, manip config"
+ ],
+ "differential": {
+  "sequences": 2000,
+  "random_sequences": 1500,
+  "guided_sequences": 500,
+  "cycles": 16844,
+  "field_mismatch_cycles": 0,
+  "field_mismatch_frac": 0.0,
+  "max_dyaw_deg": 0.00013049563131062314,
+  "max_dslide_mm": 0.00014564873106337473,
+  "max_dbase_mm": 0.00043918585929958454,
+  "max_dpixel_err_px": 0.0002016020453083911,
+  "tolerances": "status/streak/aligned/frame ids identical (<=3% allowed), yaw<=0.01deg, slide<=0.01mm, base<=0.01mm, pixel err<=0.02px",
+  "guided_batch": "500 sequences biased to good frames (arm parked on reachable TCP target +/-0.5mm, 60%; arm near slide limit with late radially-outward nudged targets, 20%; alternating >45px-separated pose pairs, 20%) because uniform random targets essentially never land within tol_px of the TCP pixel, leaving streak/jump/aligned logic uncovered differentially; includes dup frame_ids (~50% of increments), stale/invalid/simulated/QR-cam observations, moving/invalid arm feedback",
+  "boundary": "reach limits jittered +-0.02rad/+-2mm per sequence; near-boundary targets via TCP+nudge"
+ },
+ "manual_cases": {
+  "reachable": "arm at (-20,30) solves target at tcp(-60,10): forward kinematics of returned target within 0.05mm of true point; after move, 3 distinct post-move frames each err<0.05px, aligned on 3rd (view-change pixel jump >40px restarts streak at 1); duplicate frame_id leaves streak at 3",
+  "calibration_bias": "true mount tilted 0.5deg about camera x-axis vs configured model; start pose (-45,25) -> target (-60,10); per-round pixel errors first=76.461 round1=0.719 round2=0.007 round3=0.000 px; each re-aim changes the view so the fixed bias reappears as a fresh residual and converges geometrically; pure slide-only corrections converge in one step (view unchanged) - see deviations",
+  "unreachable": "SLIDE_LONG (260mm past pivot), TOO_CLOSE (pivot with tcp_lat_mm=8 geom; lat=0 makes rho^2<=0 measure-zero), YAW_LIMIT (170deg): reach status correct, aligned never true, base_move suggestion re-solves to OK at mid-travel",
+  "unreachable_streak": "target 1.5mm past slide limit keeps |e|<tol_px so streak>=3 while reach=SLIDE_LONG; aligned stays False (guards mutation e)",
+  "unusable_observations": "8 variants each return False and clear streak: invalid, no pixels, simulated, QR camera, DRIVE mode, RAW station, target_id mismatch (task=5 obs=3), stale age (received 4900ms old)",
+  "neighbor_jump": "two solved poses with target pixels >60px apart alternating every frame: streak never reaches 3",
+  "moving_unstable": "arm moving or obs not stable never counts",
+  "transfer_change": "transfer_id change resets streak/frame ids; prior transfer's streak does not carry"
+ },
+ "mutations": {
+  "a_view_height_from_task": "CAUGHT: differential field mismatch 13.7% > 3% (injected in host/ref/aligner.py: height=task.grip_lift_mm instead of feedback lift_mm)",
+  "b_error_sign_flip": "CAUGHT: differential max pixel-err diff 5608px >> 0.02",
+  "c_same_frame_counts": "CAUGHT: differential 7.69% > 3% AND manual test_reachable (dup frame streak 4!=3); verified on both C (aligner.c if(true)) and Python sides",
+  "d_no_age_check": "CAUGHT: differential seq4-cycle6 ok mismatch AND manual test_unusable_observations variant 7 (stale obs accepted)",
+  "e_aligned_when_unreachable": "CAUGHT: manual test_unreachable_streak_does_not_align (aligned True!=False)",
+  "f_no_jump_check": "CAUGHT: manual test_neighbor_jump_blocks_streak (streak reached 8)"
+ },
+ "nominal_scenarios": {
+  "trace_sha256": "all 6 identical to a4e3cf8 baseline (elapsed_ms identical too); baseline hashes taken from evidence/m4/m4-2/audit_nominal.json which M4-2 verified bit-identical to d2b1e8c",
+  "artifacts": [
+   "evidence/m4/m4-3/audit_nominal.json"
+  ]
+ },
+ "config_id": {
+  "old": "3777f6d4",
+  "new": "a602c499",
+  "values": "178->182 (+manip.align_tol_px, manip.align_frames, manip.obs_max_age_ms, manip.align_max_step_px)"
+ },
+ "arm_release": {
+  "flash": 98712,
+  "ram": 44592,
+  "flash_delta": 32,
+  "ram_delta": 32,
+  "baseline": "98680/44560 at a4e3cf8",
+  "note": "delta is CarConfig.align plumbing + config_gen defines; Aligner_Step/Aligner_Reset and Arm_Solve/Arm_TcpPixel are compiled into objects but GC'd from the final ELF (nothing references them until M5-1), same as arm_kin in M4-2"
+ },
+ "verification": {
+  "macos_firmware": "252 tests OK (191.5s), ALL SUITES PASSED",
+  "macos_host": "150 tests OK +2 dependency skips (169.9s)",
+  "macos_k230": "107 tests OK +2 skips",
+  "macos_firmware_legacy": "ALL SUITES PASSED (12)",
+  "linux_firmware": "252 tests OK (189.9s), ALL SUITES PASSED (python:3.11-slim-bookworm + gcc)",
+  "linux_host": "150 tests OK +2 skips (170.3s), ALL SUITES PASSED",
+  "gen_config_check": "config_id a602c499, 182 values, clean",
+  "import_legacy_verify": "errors[]"
+ },
+ "deviations": [
+  "TOO_CLOSE manual case uses geom tcp_lat_mm=8: with nominal lat=0 the condition rho^2<=lat^2 is measure-zero and fp round-trip noise (rho^2~1e-27) flips it to SLIDE_SHORT; contract unchanged",
+  "jump reference pixel is the last DISTINCT frame_id's observation (last_u_px/last_v_px update on every new frame_id even when that frame fails good/stable) - 'last counted frame' read as last processed frame; both impls agree, contract section 5 wording kept",
+  "mutation a has no dedicated 'drive view' input in Aligner_Step; injected as view height taken from task->grip_lift_mm (commanded) instead of feedback lift_mm - the only non-feedback height available",
+  "guided differential batch added after mutations c/e/f initially escaped: uniform random targets almost never satisfy |e|<=tol_px so streak/jump/aligned fields were ~never exercised differentially",
+  "calibration-bias test starts off-pose so each re-aim changes yaw/lift (view); a pure mount rotation is fully compensated in ONE step when only slide changes (view identical) - reported four rounds 76.461->0.719->0.007->0.000 px",
+  "Aligner symbols absent from final ARM ELF by design (gc-sections, unreferenced until M5-1); +32B flash/+32B RAM is CarConfig.align + generated defines only"
+ ]
+}

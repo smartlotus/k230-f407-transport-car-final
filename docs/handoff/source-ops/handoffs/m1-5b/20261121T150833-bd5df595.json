@@ -1,0 +1,206 @@
+{
+  "schema_version": 1,
+  "project_id": "f9f5f3430f774db6835f4996693126e6",
+  "task": "m1-5b",
+  "created_at": "2026-11-21T15:08:33+00:00",
+  "agent": "devin",
+  "session": "s-m1-5b-1",
+  "branch": "ops/m1-5b",
+  "head": "481a86e901de55d24633149869fc2de983c85b40",
+  "state": "ready",
+  "files": {
+    "evidence/m1/m1-5.json": "6ac931bf37bbc1f1f53b240304bf7c9a116e2a9af85d3423c4d0c670bf45c930",
+    "evidence/m1/m1-5b.json": "e17fe3e320ca25674048b482e8d0771486bf433c631fbf048f1c7ba435c05c42",
+    "firmware/core/app/car.c": "a57076232ee53e7ceb20eb4b0180201a083069a0bcff81523dc385afb852ccb7",
+    "firmware/core/app/car.h": "aebc7166d7225cb010dcfbc83d10c9e9d658f28b9149f1c51c4dcde8320f06f0",
+    "firmware/core/motion/follower.c": "b787a9879bbe3a9b648ab3e24027d1a4446909a504ef59a7593264c9d0423637",
+    "firmware/core/motion/follower.h": "6531ecf170ed57008b33bb70793975e4a7e360b588fc378f31b54b51a59d8695",
+    "firmware/core/ports.h": "daf0af83ed715a36e420392f9b02722357362dbc702bbe00317556bad18fc2f6",
+    "firmware/host/host_car.c": "20186c2884d459157b37c77db76b1bc40164e5a323801c6ef6b7184a1369e80e",
+    "firmware/tests/c/follower_host.c": "de3f311be86366064a0b94fb87b73e6d4a4ed6767797e277ebdb61e9bf7155c5",
+    "firmware/tests/test_follower.py": "37f449ac7c754775563ed6c5959e9c7873cf94757b6b942191b68aafab52471c",
+    "host/sim/kin/plant.py": "a1e9643378b6dc07043970a9ab2da21a4629aedbe21c2dc8b2fbb402915f777b",
+    "host/sim/kin/rig.py": "7002e041db06536cfd535f6863d1c6fcf77b57a51bce651e4020ee2d106452a9"
+  },
+  "git_blob_oids": {
+    "evidence/m1/m1-5.json": "8387484771aa87e96d0804df4a80f775acd822af",
+    "evidence/m1/m1-5b.json": "303272cd7d3765d9df30050a8f266abc81bacd70",
+    "firmware/core/app/car.c": "d9d464fd2a64fe79e74f3f0070088719439ca157",
+    "firmware/core/app/car.h": "f06b7569f968a43bb7ece40cf0ca4561d3aa65aa",
+    "firmware/core/motion/follower.c": "5ad3022d5593d45605a5f18246a17d1973087559",
+    "firmware/core/motion/follower.h": "7efd543103b9374f18c5d1aa4a9e4e16b3a76ead",
+    "firmware/core/ports.h": "7c91ac297c2142d3cf1f7f4a231cf287f45541a7",
+    "firmware/host/host_car.c": "559ea6888a4d283c34af04dd67aac1cb3f7d5dbb",
+    "firmware/tests/c/follower_host.c": "0a7eb78489b7500ef12fc7b5fd39f743f5bafb52",
+    "firmware/tests/test_follower.py": "187e5ba29348a8180cf00199ff22b711346e8594",
+    "host/sim/kin/plant.py": "35c8112d2673f84717130ae0850629c58cd4360e",
+    "host/sim/kin/rig.py": "b4667a57e4b0911c1bb4041ffa56793ca672c8a4"
+  },
+  "scope_git_blob_oids": {
+    "evidence/m1/m1-5.json": "8387484771aa87e96d0804df4a80f775acd822af",
+    "evidence/m1/m1-5b.json": "303272cd7d3765d9df30050a8f266abc81bacd70",
+    "firmware/core/app/car.c": "d9d464fd2a64fe79e74f3f0070088719439ca157",
+    "firmware/core/app/car.h": "f06b7569f968a43bb7ece40cf0ca4561d3aa65aa",
+    "firmware/core/app/supervisor.c": "eb4d3765f7164f2689117b6e9b41bb9f09550a1b",
+    "firmware/core/app/supervisor.h": "81e4fc4a6d9d5130c98e643ada103d41c2af2776",
+    "firmware/core/motion/follower.c": "5ad3022d5593d45605a5f18246a17d1973087559",
+    "firmware/core/motion/follower.h": "7efd543103b9374f18c5d1aa4a9e4e16b3a76ead",
+    "firmware/core/motion/mecanum.c": "5d6e1cf3b4a3872f14af0a1264c07119da15dbc2",
+    "firmware/core/motion/mecanum.h": "7d4051149775fb41835de5379782bdea6e05740e",
+    "firmware/core/motion/profile.c": "f46206a3c950dc038ba9e4741212b35e95ff5263",
+    "firmware/core/motion/profile.h": "40385cec980a937069ad01724648108f9f1fcd96",
+    "firmware/core/ports.h": "7c91ac297c2142d3cf1f7f4a231cf287f45541a7",
+    "firmware/host/car_sil.c": "7c0cc82c9624d5f99e0c32ca99ce4fb246807906",
+    "firmware/host/host_car.c": "559ea6888a4d283c34af04dd67aac1cb3f7d5dbb",
+    "firmware/host/host_car.h": "83a96209a5ddf529e00e59e74458c588dde948e1",
+    "firmware/host/host_workcell.c": "60ed1b8cb6279ed7f95a1d6b93cd453127df4461",
+    "firmware/host/host_workcell.h": "35d1a8006e79cc4131a4a3ec5912e693193a8b53",
+    "firmware/tests/c/chassis_host.c": "2d6cde95e4e39ceb4889988e7c2707277a749804",
+    "firmware/tests/c/follower_host.c": "0a7eb78489b7500ef12fc7b5fd39f743f5bafb52",
+    "firmware/tests/c/link_host.c": "8ec9675e4a89767fe9b257c65fc2851406bd30b6",
+    "firmware/tests/c/localizer_host.c": "3b4d1e96d0727067c105125e58dae5dde38e4ee0",
+    "firmware/tests/c/profile_host.c": "97ecdc5624adb9fceef464380eaaf8c82e389e19",
+    "firmware/tests/c/protocol_vectors_host.c": "8800fd216ded209d52daa5849be87ab374e31320",
+    "firmware/tests/c/test_yahboom.c": "430bc077ff32a30ccab1b930734e4dda8a00c1c3",
+    "firmware/tests/corepaths.py": "54eb3c385c8a42e1a0053e3a7b5de9f567c18cd2",
+    "firmware/tests/test_car_core.py": "f9797316ccde217a8c4c38f2042bcf0345bde972",
+    "firmware/tests/test_car_mission.py": "907c1be5f003c35900a536bb89c0c5f2acded0bc",
+    "firmware/tests/test_chassis.py": "39c849c589afd8c8a3dc790068b9fc9547322ebb",
+    "firmware/tests/test_follower.py": "187e5ba29348a8180cf00199ff22b711346e8594",
+    "firmware/tests/test_imported_core.py": "6cd76f283935dd336f4e8cdd8f7b9b12195e9712",
+    "firmware/tests/test_localizer.py": "a8ecc878b31daa7e62f0a870fadf699a5c29bb17",
+    "firmware/tests/test_protocol_vectors.py": "fd285e6e342fb2732821aa49443b50e0f870888f",
+    "firmware/tests/test_vision_link.py": "59fca747401a60385f1407967a2ad306300cdd74",
+    "host/sim/kin/__init__.py": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+    "host/sim/kin/binding.py": "ed0c9e64a232463a69d1e77dca34af40e5e0df58",
+    "host/sim/kin/cli.py": "961e0c54e82968839828dbfe2c66aa70b6bf4232",
+    "host/sim/kin/plant.py": "35c8112d2673f84717130ae0850629c58cd4360e",
+    "host/sim/kin/radar_peer.py": "da09e2fd5f49b33036c96cb433826813f33d57e3",
+    "host/sim/kin/rig.py": "b4667a57e4b0911c1bb4041ffa56793ca672c8a4"
+  },
+  "scope_fingerprints": {
+    "evidence/m1/m1-5.json": "6ac931bf37bbc1f1f53b240304bf7c9a116e2a9af85d3423c4d0c670bf45c930",
+    "evidence/m1/m1-5b.json": "e17fe3e320ca25674048b482e8d0771486bf433c631fbf048f1c7ba435c05c42",
+    "firmware/core/app/car.c": "a57076232ee53e7ceb20eb4b0180201a083069a0bcff81523dc385afb852ccb7",
+    "firmware/core/app/car.h": "aebc7166d7225cb010dcfbc83d10c9e9d658f28b9149f1c51c4dcde8320f06f0",
+    "firmware/core/app/supervisor.c": "c121a2ff5cda4bff4c53155faa7abab96b9f86dad5d86f3111394f492b594121",
+    "firmware/core/app/supervisor.h": "90f2d8ffe17edb6c64d9dcd9358d6c4f2ca7e54caf2fc2bd852c0b93de883a9b",
+    "firmware/core/motion/follower.c": "b787a9879bbe3a9b648ab3e24027d1a4446909a504ef59a7593264c9d0423637",
+    "firmware/core/motion/follower.h": "6531ecf170ed57008b33bb70793975e4a7e360b588fc378f31b54b51a59d8695",
+    "firmware/core/motion/mecanum.c": "2c7b49c4265c7e433e0e6669c0a8afb9d82298b715062c11428d67660ca80b1d",
+    "firmware/core/motion/mecanum.h": "b2a78073450cb71680a4a9b37a689611180e11a05dd1861ed3c1fc9572569bfb",
+    "firmware/core/motion/profile.c": "ee840ba911bd7c9216e5bb73933129d07b735ca51cc02249900daa60f341be8a",
+    "firmware/core/motion/profile.h": "b9e8392ca175a78f8574dd74269cd5e4fe7f22fc2a9de2036e77dfef613d58f4",
+    "firmware/core/ports.h": "daf0af83ed715a36e420392f9b02722357362dbc702bbe00317556bad18fc2f6",
+    "firmware/host/car_sil.c": "8ff19b05545ff8ca1c8d11f10170f30d8a9687bb88b3ec14f2640a6e6c549b83",
+    "firmware/host/host_car.c": "20186c2884d459157b37c77db76b1bc40164e5a323801c6ef6b7184a1369e80e",
+    "firmware/host/host_car.h": "0977745a520d1a9a8a16833e6cbcbf38d7c2dbc4dffaef7e55ec50a2d2c79196",
+    "firmware/host/host_workcell.c": "09f0147a3eb8f8ac6f0c3b32bb46f7ba21e3cdec4246672552fffe133c4a3946",
+    "firmware/host/host_workcell.h": "b5b5f9b76840b55646a5504cf0d314780b4bae4b8f479fdae51461982c9f4e5d",
+    "firmware/tests/c/chassis_host.c": "c83dc4ff9b92f1cd653b0b0745ae485423833aebb050e80c2479197c21ec006b",
+    "firmware/tests/c/follower_host.c": "de3f311be86366064a0b94fb87b73e6d4a4ed6767797e277ebdb61e9bf7155c5",
+    "firmware/tests/c/link_host.c": "96e39dd42fe6ed716081552e4b03f87d0ef5cad08e7c230c356e8057ce7e835d",
+    "firmware/tests/c/localizer_host.c": "2c6678fb2cb7063beb45dad4d1dd8d518ed2f88e884659c2a84fc91fe2745e0a",
+    "firmware/tests/c/profile_host.c": "da53ba258e10170095ef81da701eb4e0cd6da24fc794120edba88c79c5b5524c",
+    "firmware/tests/c/protocol_vectors_host.c": "327443da9388a33396bb3294dbd9dc20cb78d75382b39eea97bef51950598765",
+    "firmware/tests/c/test_yahboom.c": "643bcf20069a598692889c279bbf16512c3028513cf0c3a463116df3940aa9d7",
+    "firmware/tests/corepaths.py": "beeaa15159c103475978332f06142929b2aa8989de37871d035561b9028b2df4",
+    "firmware/tests/test_car_core.py": "7d1d25a7716b38f86eb03bf127e60adb3976821ff76a8c8450467377a4594332",
+    "firmware/tests/test_car_mission.py": "b0f4584806eabd3c98a7b082863e3943e382e76ea670ec1697d6d1ec1362d236",
+    "firmware/tests/test_chassis.py": "514db82b9be0c8c3a399724b62a5ce2ae0aef78cc226bd5a65bf38e6afab4f00",
+    "firmware/tests/test_follower.py": "37f449ac7c754775563ed6c5959e9c7873cf94757b6b942191b68aafab52471c",
+    "firmware/tests/test_imported_core.py": "e76a0a17860c1e7120792ad5fae4d0a2e3e0b805845fb95bacf0b54cabb59da0",
+    "firmware/tests/test_localizer.py": "8ba1441a988f157c15fb40d1a0e4d90554bbe213e1c961c64b97b5a4e71eb474",
+    "firmware/tests/test_protocol_vectors.py": "0b5365a5cdff8aacb91828004dd6a2e09e14997709226956d384fd6824c35a24",
+    "firmware/tests/test_vision_link.py": "7911e968b509a4901ce7f5f58118e04699cf8b6149a050e791bb6de8b682637a",
+    "host/sim/kin/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "host/sim/kin/binding.py": "629b441537c9207590c2ebfd795916340eb99ff18aa4e9b62a4fbc5482b7fabf",
+    "host/sim/kin/cli.py": "b2132050a8ae38262ca0d1de3a7e451c268d26a5c1e9381143e75bd46dedcdf9",
+    "host/sim/kin/plant.py": "a1e9643378b6dc07043970a9ab2da21a4629aedbe21c2dc8b2fbb402915f777b",
+    "host/sim/kin/radar_peer.py": "1efa4053fd0dc2815e848b4e2340d06352d111c3a96c3cec757cad17aee4760d",
+    "host/sim/kin/rig.py": "7002e041db06536cfd535f6863d1c6fcf77b57a51bce651e4020ee2d106452a9"
+  },
+  "report": {
+    "completed": [
+      "12 项审阅修正全部落实并各有测试：1 演练模式豁免机构反馈（car.c arm_valid 加 config.drill||，host 新增 arm.absent 配置）；2 演练期间请求 VISION_IDLE 不再发 MODE,QR；3 config_ok() 校验 drill<=7，越界 STOP_CONFIG 不使能电机；4 WheelSample 先清零并以 wheel_ok 门控 fine_done，丢样本不再读未初始化 move_id；5 通过节点保速（v_prev=v_new 移到 arrived 块之后，setup_segment 清零不再泄速），follower_host PASS/PASSVIA 夹具 + 整轮 stage2 断言 ≥90% 巡航；6 停车节点到达条件改为 s>=seg_len 或 (rem<=arrive_mm 且 v_new<=accel*dt)，arrive_mm 内限加速度减速 + 末端燃尽块，TURN 完成阈值改 turn_accel*dt 并加对齐燃尽逃逸偏航极限环，删除节点到达速度台阶豁免；7 Follower 新增 hx/hy 保持点，reapproach 保持在坞点节点而非上段起点，REAP 夹具断言偏差≤25mm；8 ports.h 写明相对移动契约，plant.py 按 rpm_written 中止移动，rig.py 传 Host_WheelRpm 新鲜度；9 CarStatus/状态行加 follow_state、follow_reached；10 m1-5.json 补 verdict 并把速度台阶 limit 指向本任务；11 test_car_core.py 注释已是正确版本无需改；12 plant.py 加 rpm_quantum=1.0（ZDT 整数 rpm 取整），精停测试改 fine_min 0.05mm/0.02deg 断言 1-2 次相对移动、脉冲匹配 Mecanum_DeltaToPulses、端点≤1mm/≤0.2deg，position_mode 关闭变体保留",
+      "macOS clang 与 Linux GCC 容器（python:3.11-slim-bookworm + gcc 12.2.0）全套测试均 ALL SUITES PASSED：firmware 66、legacy 12、k230 86（2 项缺依赖跳过）、host 18；整轮 28 航点/24 取/24 放/125420 虚拟 ms，11 个故障元组不变",
+      "ARM Release 复用镜像 k230-f407-arm-build：FLASH 73992 B（7.06%）、RAM 32896 B（25.10%），elf/hex/bin SHA-256 已记录",
+      "6 处回退式变异（项 1,3,5,6,7,8）全部被新测试检出；项 8 测试原本空转（默认 30rpm 下精停移动 2 tick 内完成，分不清中止与自然完成），已加强为 move_rpm=3.0 + 急停后 30ms 宽限内真值静止且不漂移>0.05mm，变异下复现 10.68mm/s 持续运动被抓住",
+      "frozen 1561 文件 verify 零错误；gen-config --check 通过（config_id 8512ae22 未变，无新增配置）；car_sil 300 步 BOOT 退出 0 且状态行含 follow_state"
+    ],
+    "remaining": [
+      "plant rpm 量化 1.0 为 ASSUMED 名义值；相对移动中止契约只在主机 plant 验证，STM32 端口未绑定",
+      "保速与平滑到达针对主机 plant（20ms 延迟、3000rpm/s、1rpm 量化）调参，实车步响应需 M1-6/台架标定复核",
+      "相对移动次数为名义参数观测值（整轮 1 次、演练合计 4 次），是证据不是预算",
+      "M1-6 场地地图验证车道余量假设；真实 sigma 下车道门限限制同 m1-5"
+    ],
+    "decisions": [
+      "项 5 的真正机制是赋值顺序而非 v_keep：HEAD 在 arrived 块前赋 v_prev 再由 setup_segment 清零；现实现把 f->v_prev=v_new 移到 arrived 块之后，v_keep 恢复行冗余但无害，保留以明示意图",
+      "stage2 三节点中 node0 是唯一通过节点（航向差 2°、直线段），node1 是 90° 转向停、node2 是坞点；brief 所称'中心节点'按通过节点语义落实为 waypoint==1 处断言，速度全程 250mm/s",
+      "项 6 的到达平滑分三层：arrive_mm 内限减速度、末端 ~16 个加速度步燃尽到零、TURN 阈值 turn_accel*dt + 对齐燃尽解决采样极限环（±0.002rad 偏航在 Profile 余量/dt 下永远达不到阈值）",
+      "drive_ms_per_stage 按 mission==DRIVE 的 tick 计 10ms 统计：{0:20890,1:13630,2:11150,3:13180,4:13300,5:11150,6:13180,7:20880} 合计 117360，与 m1-5 的 115800 差 +1560ms 为第 6 项蠕行收尾的合理增量",
+      "follow_state 分解（M1-6 用）：TURN 43320 / MOVE 71820 / SETTLE 2120 / FINE 20 / DONE 80 ms",
+      "名义相对移动：整轮 1 次（stage7，124650ms，脉冲 [30,3,-5,-32]）；演练 drill1/2/3/7 各 1 次、4/5/6 为 0，合计 4 次——fine_min 1mm/0.2deg 下多数段 settle 直接 DONE"
+    ],
+    "risks": [
+      "项 8 测试依赖 move_rpm=3.0 人为放慢移动；若未来 fine move 脉冲变大或 move_rpm 默认值变化需复核区分度",
+      "通过节点保速依赖 Profile_Speed 的 end_speed=cruise 与赋值顺序，后续重构 move_step 可能重新引入掉速——PASSVIA/MissionDriveContinuity 两处断言是防线",
+      "TURN 燃尽逻辑在 |psi_e|<=arrive_rad 且 |w_prev|>accel*dt 时直接衰减角速度，极端配置（turn_accel 过小）下可能长时间低速旋转，当前配置未触发"
+    ],
+    "next_steps": [
+      "M1-6 用 follow_state/follow_reached 拆分行驶时间并做场地地图验证",
+      "实车标定 drill 1-7 与相对移动中止行为（需人到场、轮端口接好）",
+      "评估实车速度帧量化与 plant rpm_quantum 的一致性"
+    ],
+    "verification": [
+      {
+        "command": "python -B tools/run.py test",
+        "exit_code": 0,
+        "summary": "macOS clang：firmware 66、firmware-legacy 12、k230 86（2 项缺依赖跳过）、host 18，ALL SUITES PASSED；CAR_STEP 整轮 28 航点/24 取/24 放/125420 虚拟 ms",
+        "evidence": [
+          "evidence/m1/m1-5b.json"
+        ]
+      },
+      {
+        "command": "docker python:3.11-slim-bookworm + gcc: python -B tools/run.py test",
+        "exit_code": 0,
+        "summary": "Linux GCC 12.2.0 同四组全过，数字一致",
+        "evidence": [
+          "evidence/m1/m1-5b.json"
+        ]
+      },
+      {
+        "command": "python -B tools/run.py build arm",
+        "exit_code": 0,
+        "summary": "arm-none-eabi-gcc 13.2.1 Release：text 73388 data 544 bss 32352，FLASH 73992（7.06%）、RAM 32896（25.10%），SHA-256 见证据",
+        "evidence": [
+          "evidence/m1/m1-5b.json"
+        ]
+      },
+      {
+        "command": "python -B tools/import_legacy.py --verify && gen-config --check",
+        "exit_code": 0,
+        "summary": "frozen 1561 一致 errors 空；config_id 8512ae22、114 值、21 UNKNOWN（无配置变更）",
+        "evidence": [
+          "evidence/m1/m1-5b.json"
+        ]
+      },
+      {
+        "command": "变异检查 6 处（项 1,3,5,6,7,8）",
+        "exit_code": 0,
+        "summary": "全部被针对性测试检出；项 8 测试已加强（move_rpm=3.0 + 急停后静止断言）",
+        "evidence": [
+          "evidence/m1/m1-5b.json"
+        ]
+      },
+      {
+        "command": "RouteAcceptance 6 组 + 整轮/演练量测",
+        "exit_code": 0,
+        "summary": "6 组全 DONE；最差途经 3.91mm/0.178°（限 20mm/3°），最差停靠 0.62mm/0.134°（限 8mm/1.5°）；整轮 125420ms、行驶 117360ms、8 段见证据；相对移动 整轮1/演练4",
+        "evidence": [
+          "evidence/m1/m1-5b.json"
+        ]
+      }
+    ]
+  }
+}

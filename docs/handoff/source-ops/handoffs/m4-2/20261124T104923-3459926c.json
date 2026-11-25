@@ -1,0 +1,213 @@
+{
+  "schema_version": 1,
+  "project_id": "f9f5f3430f774db6835f4996693126e6",
+  "task": "m4-2",
+  "created_at": "2026-11-24T10:49:23+00:00",
+  "agent": "sidekick",
+  "session": "m4-2-sidekick",
+  "branch": "ops/m4-2",
+  "head": "8757d0cbce64bb2a68f866142e5e6bc4a6f41768",
+  "state": "ready",
+  "files": {
+    "AGENTS.md": "a823579eabcef53ef845ba4ce604d89651d2f03b2133409ad55838a2829fc824",
+    "config/vehicle.json": "c41eb43970dc245285da22001c8096ffe8781d5b663bfe8e86859e379baabab9",
+    "docs/contracts/arm-kinematics.md": "a7d2fe9c30fa5323c37df4bd6372e12f83504c637a0499d630e693e45841dfcf",
+    "docs/plan/07-revisions.md": "6308a50a019411e67e329c12185990e432230d50ad576844b33cc972a73cda8c",
+    "evidence/m4/m4-2.json": "6bc17cab8bc799d96d4ecd582cd0e8555a17509b5e90e5dc66e713d7ef6a2398",
+    "evidence/m4/m4-2/audit_baseline_d2b1e8c.json": "842cd90303b4c965f6a14759f0fdae9c7e56bb79961b4d3655a9e2a20b6fb89e",
+    "evidence/m4/m4-2/audit_nominal.json": "842cd90303b4c965f6a14759f0fdae9c7e56bb79961b4d3655a9e2a20b6fb89e",
+    "firmware/board/car_config.c": "febd42f288f41dffe0a454dc39afa9beeca75c66e7313a73a91a1bd85f07cadd",
+    "firmware/board/config_gen.h": "352d3ddda82a3ac429142f6eabe09d2a5386149eb071a093e9df86f7f96c5b74",
+    "firmware/core/app/car.h": "adcaf1f801d964fc498a3da56fdf576aa8962fc0a4b168d22aab09607915db87",
+    "firmware/core/manip/arm_kin.c": "35b8e0d7477184775dba232c8d1890c4914e607673b9624ca34fd8f8f028615d",
+    "firmware/core/manip/arm_kin.h": "2a4f84500c3035205b7f7502666bbf8fef188a874c040f56bcb931123c8e98f9",
+    "firmware/host/host_car.c": "2908826eec8fc1191948788760722961522f2b2bb7a4f1d45688ad9c4943b90e",
+    "firmware/port/stm32/CMakeLists.txt": "89ed399b7c680e0349329c9e919517e5f9ea98aa59e4b2dbf86db453d79081da",
+    "firmware/tests/c/arm_kin_host.c": "febd1856abc237b70fa3f097c16257a5f5e0d5e0aa5a8a7abfd8c1c62941e14e",
+    "firmware/tests/test_arm_kin.py": "5071877ced75c9d7e4f15a79b6a29e79fe3cdf388d165063f4031e952dca603b",
+    "host/ref/arm_kin.py": "697d9625fdd571e1ba65feea55f07cb5a4617e76418695abde12f672d207026e",
+    "host/sim/kin/binding.py": "043aa621a576242ac8a23e1b3554313b551674cb28e619098884ae1a8ab9edf5",
+    "host/tests/test_teach_arm.py": "430b83c8460b75197430296752e470e8c680ca9da193610773dbddda5a06c494",
+    "host/tools/teach_arm.py": "44297db6e214fea71a4eea6502bda9c671a27693e58cf60912a69ba206a03a3a",
+    "k230/app/config_gen.py": "83cf4e89acecf7524929a79ee04193cb76113da26d6637d18ff74c7349e5976c"
+  },
+  "git_blob_oids": {
+    "AGENTS.md": "2fffa51b48747dd36091b01c9733776b17a6320c",
+    "config/vehicle.json": "9003c8d1b6433418b983ac968cc0742c65ed53e6",
+    "docs/contracts/arm-kinematics.md": "a7df2c645f0caaa5774f3c3f2c2e1048f34ff1c2",
+    "docs/plan/07-revisions.md": "fcd5d699fd9a328f0f79804cf80ca72526380716",
+    "evidence/m4/m4-2.json": "9334052cf568f0c7a19152dd583807307309d196",
+    "evidence/m4/m4-2/audit_baseline_d2b1e8c.json": "d686095b7ed92df0a0f27c315cadc0d9a792d02f",
+    "evidence/m4/m4-2/audit_nominal.json": "d686095b7ed92df0a0f27c315cadc0d9a792d02f",
+    "firmware/board/car_config.c": "5a0df12227c65be0fbca7baa772b24afaefb33e8",
+    "firmware/board/config_gen.h": "84f1e1eac2c7ced9e35c2845bc9d15318fe3fa0d",
+    "firmware/core/app/car.h": "270b6b92478073ae3754661168e69047911b1aed",
+    "firmware/core/manip/arm_kin.c": "b088b93b798243bc7af72f97b9596a001f9e4e0c",
+    "firmware/core/manip/arm_kin.h": "f51079200695377506024f9c9dc49010e0f5278f",
+    "firmware/host/host_car.c": "8de40073a4357cf8ef3695c0c2165ad4845263d0",
+    "firmware/port/stm32/CMakeLists.txt": "2e7fffc338e25eddc5bc2d123460edc9ee1b6b82",
+    "firmware/tests/c/arm_kin_host.c": "979e8f3a32dd1bfa3c2fabeed872dfa1684af114",
+    "firmware/tests/test_arm_kin.py": "7e2723f13f6023dbccba98ffe15c87e4f6add38e",
+    "host/ref/arm_kin.py": "179456e5d7b30ec38cbe767db7da8507e5701ec5",
+    "host/sim/kin/binding.py": "da068f3e339fee470f8a92a54677491366c0ec77",
+    "host/tests/test_teach_arm.py": "704e7eb22af2c685233827bef8daa36297d7125f",
+    "host/tools/teach_arm.py": "43a48f81694abfffeb1a9104678d087248984e40",
+    "k230/app/config_gen.py": "eb56da930f5654bba133ccc391e15abea342d8ca"
+  },
+  "scope_git_blob_oids": {
+    "AGENTS.md": "2fffa51b48747dd36091b01c9733776b17a6320c",
+    "config/vehicle.json": "9003c8d1b6433418b983ac968cc0742c65ed53e6",
+    "docs/contracts/arm-kinematics.md": "a7df2c645f0caaa5774f3c3f2c2e1048f34ff1c2",
+    "docs/plan/07-revisions.md": "fcd5d699fd9a328f0f79804cf80ca72526380716",
+    "evidence/m4/m4-2.json": "9334052cf568f0c7a19152dd583807307309d196",
+    "evidence/m4/m4-2/audit_baseline_d2b1e8c.json": "d686095b7ed92df0a0f27c315cadc0d9a792d02f",
+    "evidence/m4/m4-2/audit_nominal.json": "d686095b7ed92df0a0f27c315cadc0d9a792d02f",
+    "firmware/board/car_config.c": "5a0df12227c65be0fbca7baa772b24afaefb33e8",
+    "firmware/board/config_gen.h": "84f1e1eac2c7ced9e35c2845bc9d15318fe3fa0d",
+    "firmware/core/app/car.h": "270b6b92478073ae3754661168e69047911b1aed",
+    "firmware/core/manip/arm_kin.c": "b088b93b798243bc7af72f97b9596a001f9e4e0c",
+    "firmware/core/manip/arm_kin.h": "f51079200695377506024f9c9dc49010e0f5278f",
+    "firmware/host/host_car.c": "8de40073a4357cf8ef3695c0c2165ad4845263d0",
+    "firmware/port/stm32/CMakeLists.txt": "2e7fffc338e25eddc5bc2d123460edc9ee1b6b82",
+    "firmware/tests/c/arm_kin_host.c": "979e8f3a32dd1bfa3c2fabeed872dfa1684af114",
+    "firmware/tests/test_arm_kin.py": "7e2723f13f6023dbccba98ffe15c87e4f6add38e",
+    "host/ref/arm_kin.py": "179456e5d7b30ec38cbe767db7da8507e5701ec5",
+    "host/sim/kin/binding.py": "da068f3e339fee470f8a92a54677491366c0ec77",
+    "host/tests/test_teach_arm.py": "704e7eb22af2c685233827bef8daa36297d7125f",
+    "host/tools/teach_arm.py": "43a48f81694abfffeb1a9104678d087248984e40",
+    "k230/app/config_gen.py": "eb56da930f5654bba133ccc391e15abea342d8ca"
+  },
+  "scope_fingerprints": {
+    "AGENTS.md": "a823579eabcef53ef845ba4ce604d89651d2f03b2133409ad55838a2829fc824",
+    "config/vehicle.json": "c41eb43970dc245285da22001c8096ffe8781d5b663bfe8e86859e379baabab9",
+    "docs/contracts/arm-kinematics.md": "a7d2fe9c30fa5323c37df4bd6372e12f83504c637a0499d630e693e45841dfcf",
+    "docs/plan/07-revisions.md": "6308a50a019411e67e329c12185990e432230d50ad576844b33cc972a73cda8c",
+    "evidence/m4/m4-2.json": "6bc17cab8bc799d96d4ecd582cd0e8555a17509b5e90e5dc66e713d7ef6a2398",
+    "evidence/m4/m4-2/audit_baseline_d2b1e8c.json": "842cd90303b4c965f6a14759f0fdae9c7e56bb79961b4d3655a9e2a20b6fb89e",
+    "evidence/m4/m4-2/audit_nominal.json": "842cd90303b4c965f6a14759f0fdae9c7e56bb79961b4d3655a9e2a20b6fb89e",
+    "firmware/board/car_config.c": "febd42f288f41dffe0a454dc39afa9beeca75c66e7313a73a91a1bd85f07cadd",
+    "firmware/board/config_gen.h": "352d3ddda82a3ac429142f6eabe09d2a5386149eb071a093e9df86f7f96c5b74",
+    "firmware/core/app/car.h": "adcaf1f801d964fc498a3da56fdf576aa8962fc0a4b168d22aab09607915db87",
+    "firmware/core/manip/arm_kin.c": "35b8e0d7477184775dba232c8d1890c4914e607673b9624ca34fd8f8f028615d",
+    "firmware/core/manip/arm_kin.h": "2a4f84500c3035205b7f7502666bbf8fef188a874c040f56bcb931123c8e98f9",
+    "firmware/host/host_car.c": "2908826eec8fc1191948788760722961522f2b2bb7a4f1d45688ad9c4943b90e",
+    "firmware/port/stm32/CMakeLists.txt": "89ed399b7c680e0349329c9e919517e5f9ea98aa59e4b2dbf86db453d79081da",
+    "firmware/tests/c/arm_kin_host.c": "febd1856abc237b70fa3f097c16257a5f5e0d5e0aa5a8a7abfd8c1c62941e14e",
+    "firmware/tests/test_arm_kin.py": "5071877ced75c9d7e4f15a79b6a29e79fe3cdf388d165063f4031e952dca603b",
+    "host/ref/arm_kin.py": "697d9625fdd571e1ba65feea55f07cb5a4617e76418695abde12f672d207026e",
+    "host/sim/kin/binding.py": "043aa621a576242ac8a23e1b3554313b551674cb28e619098884ae1a8ab9edf5",
+    "host/tests/test_teach_arm.py": "430b83c8460b75197430296752e470e8c680ca9da193610773dbddda5a06c494",
+    "host/tools/teach_arm.py": "44297db6e214fea71a4eea6502bda9c671a27693e58cf60912a69ba206a03a3a",
+    "k230/app/config_gen.py": "83cf4e89acecf7524929a79ee04193cb76113da26d6637d18ff74c7349e5976c"
+  },
+  "report": {
+    "completed": [
+      "docs/contracts/arm-kinematics.md written verbatim from brief (contract text + C interface)",
+      "firmware/core/manip/arm_kin.{h,c}: Arm_Tcp/Arm_Solve/Arm_TcpPixel single-precision no-HAL; status order TOO_CLOSE,YAW_LIMIT,SLIDE_SHORT,SLIDE_LONG,OK; base-move suggestion m=p-q (theta clamped, s mid-travel)",
+      "host/ref/arm_kin.py independent double-precision reference (tcp/solve/tcp_pixel via host.ref.camera)",
+      "config/vehicle.json +arm.tcp_lateral_mm=0 ASSUMED (RB-8 teach); config_id 823b2434->3777f6d4 (177->178)",
+      "CarConfig +arm_geom/arm_reach filled by car_config.c from vehicle.json (unused by core until M4-3); host configure keys arm_geom.*/arm_reach.* verified via CarHost.configure",
+      "arm_kin.c added to stm32 CMakeLists + host/sim/kin binding sources",
+      "host/tools/teach_arm.py stdlib least squares: r0=r_cam+tcp_out & tcp_lat (optional pivot, theta span>=60deg); config patch CALIBRATED + rms/p95/max residuals",
+      "firmware/tests/c/arm_kin_host.c fixture + test_arm_kin.py 12 tests: 2400-case differential, round-trips, self-checks, per-status, base-move re-solve, pixel invariance/formula/lead points",
+      "host/tests/test_teach_arm.py 6 tests: noiseless 1e-6 recovery, noisy 5 seeds, span/<4-sample/singular errors",
+      "07-revisions.md section 15 (A-01 tcp_lateral_mm, A-02 base-move suggestion for M5-1); AGENTS.md teach_arm command",
+      "mutations a-e all caught and reverted; six nominal trace_sha256 identical to baseline d2b1e8c"
+    ],
+    "remaining": [
+      "lead integrates to main and finishes OPS task",
+      "M4-3 will consume arm_geom/arm_reach in core",
+      "H13 real-car landing measurement out of scope"
+    ],
+    "decisions": [
+      "TOO_CLOSE clamps r at 0 before sqrt so theta/slide outputs stay finite (documented in contract doc)",
+      "teach_arm --solve-pivot span check uses raw theta_deg max-min",
+      "noise teach test uses 48 samples for stable P95 (spec fixed sigma=1mm and 5 seeds, not count)",
+      "2-unknown teach system is never singular (u perp n => det=-1); rank guard unit-tested directly",
+      "Xcode license shim broken: used PATH shim to CommandLineTools clang+SDK for all C builds (env-only)"
+    ],
+    "risks": [
+      "arm_geom/arm_reach populated but unread - dead config until M4-3 (per brief)",
+      "teach_arm pivot solve assumes samples span wrap correctly; physical thetas near +/-180 could overstate span"
+    ],
+    "verification": [
+      {
+        "command": "python -B tools/run.py test --suite firmware (macOS)",
+        "exit_code": 0,
+        "summary": "242 tests OK (238.0s) ALL SUITES PASSED; +12 test_arm_kin",
+        "evidence": [
+          "evidence/m4/m4-2.json"
+        ]
+      },
+      {
+        "command": "python -B tools/run.py test --suite host (macOS)",
+        "exit_code": 0,
+        "summary": "150 tests OK +2 dep skips (213.2s) ALL SUITES PASSED; +6 test_teach_arm",
+        "evidence": [
+          "evidence/m4/m4-2.json"
+        ]
+      },
+      {
+        "command": "python -B tools/run.py test --suite k230 (macOS)",
+        "exit_code": 0,
+        "summary": "107 tests OK +2 dep skips",
+        "evidence": [
+          "evidence/m4/m4-2.json"
+        ]
+      },
+      {
+        "command": "python -B tools/run.py test --suite firmware-legacy (macOS)",
+        "exit_code": 0,
+        "summary": "ALL SUITES PASSED (12)",
+        "evidence": [
+          "evidence/m4/m4-2.json"
+        ]
+      },
+      {
+        "command": "docker python:3.11-slim-bookworm+gcc: test --suite firmware && --suite host",
+        "exit_code": 0,
+        "summary": "Linux GCC: firmware 242 OK (248.5s), host 150 OK (225.4s), ALL SUITES PASSED",
+        "evidence": [
+          "evidence/m4/m4-2.json"
+        ]
+      },
+      {
+        "command": "python -B tools/run.py gen-config --check",
+        "exit_code": 0,
+        "summary": "clean, config_id 3777f6d4, 178 values, 21 UNKNOWN",
+        "evidence": [
+          "evidence/m4/m4-2.json"
+        ]
+      },
+      {
+        "command": "python -B tools/import_legacy.py --verify",
+        "exit_code": 0,
+        "summary": "errors[]",
+        "evidence": [
+          "evidence/m4/m4-2.json"
+        ]
+      },
+      {
+        "command": "python -B tools/run.py build arm",
+        "exit_code": 0,
+        "summary": "Release: FLASH 98680 (+72 vs 98608), RAM 44560 (+80 vs 44480); text 98136 data 544 bss 44016",
+        "evidence": [
+          "evidence/m4/m4-2.json"
+        ]
+      },
+      {
+        "command": "sim audit six nominal vs baseline worktree d2b1e8c",
+        "exit_code": 0,
+        "summary": "all 6 trace_sha256 identical, elapsed_ms identical",
+        "evidence": [
+          "evidence/m4/m4-2/audit_baseline_d2b1e8c.json",
+          "evidence/m4/m4-2/audit_nominal.json"
+        ]
+      }
+    ],
+    "next_steps": [
+      "lead review + integrate + finish",
+      "M4-3 consumes arm_geom/arm_reach"
+    ]
+  }
+}

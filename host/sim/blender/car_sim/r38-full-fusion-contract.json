@@ -1,0 +1,23 @@
+{
+  "objective": "Control two complete physical-scene rounds using the R37 no-marker model, wheel observations, modeled Yahboom IMU, and simulated radar",
+  "baseline": "R35 geometry, original two starts and task-code family, original QR and TopFace workcell routines, independent mission judge",
+  "cases": {
+    "start1-geometric": "5000 + north detour + geometric placement",
+    "start2-rigid": "5005 + north detour + MuJoCo R34 rigid stack",
+    "radar-blocked": "unavoidable early obstacle",
+    "imu-gap": "stop receiving Yahboom frames at tick 12",
+    "without-wheel": "R36 requires validated vision at startup before allowing motion"
+  },
+  "measurement": {
+    "camera": "Original moving side camera, calibrated by tracked relative arm pose; one independent Blender 320x180 frame per 0.60 virtual s; 30 ms modeled transport",
+    "imu": "Generated from realized motion plus calibrated-residual bias and noise; protocol 0x51/0x52/0x53 at 100 Hz; none of the declared sensor noise is real-world measured",
+    "wheels": "From realized motion with declared scale and incremental noise, average measured motion propagated on 100 Hz tick; final 20 mm uses existing precision wheel control",
+    "radar": "Original 240 rays max 1.6m every 0.36 virtual s, dynamic obstacles shared with independent evaluator"
+  },
+  "acceptance": {
+    "full": "both start cases finish and independent judge passes including same-color three stacks, safe swept route, 12 confirmed picks and 12 places, empty carrier, park within 8 mm, detour, processed IMU and changed commands due to each localization source",
+    "faults": "correct stop reason with zero material moves and zero velocity"
+  },
+  "scope": "Kinematic plant, scene-derived range, geometric/MuJoCo release, synthetic wheel and IMU. R38 wheel-aided estimator is a host integration candidate, not a board release.",
+  "budget": "2 Blender CPU cases at a time, 800 navigation ticks per leg, local archive under 400 MB, no hardware I/O or actuation."
+}

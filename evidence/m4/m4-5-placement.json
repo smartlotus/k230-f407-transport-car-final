@@ -1,0 +1,54 @@
+{
+  "task": "m4-5-placement",
+  "date": "2026-11-24",
+  "git": "344bbe394813acca0836bb84bfabbfd9c664b1b5",
+  "config_id": "c478259b",
+  "environment": "Ubuntu 24.04 WSL2, CPython 3.12, GCC, ideal actuator and synthetic camera through v2 UART",
+  "runs": [
+    {
+      "name": "m4-5-opt-in-first-layer-process-placements",
+      "command": "python -B tools/run.py test --suite host --pattern test_visual_placement.py",
+      "exit_code": 0,
+      "metrics": {
+        "tests_passed": 3,
+        "full_rounds": 2,
+        "scored_actions_per_round": {"picks": 12, "places": 12},
+        "external_process_placements_per_round": 6,
+        "exact_replays": 1,
+        "fault_cases_with_unchanged_placement_ledger": [
+          "pre-release-frame", "single-repeated-post-release-frame", "wrong-color",
+          "wrong-slot", "missing", "unstable"
+        ]
+      }
+    },
+    {
+      "name": "default-mission-and-fault-matrix",
+      "command": "python -B tools/run.py test --suite firmware --pattern test_car_mission.py",
+      "exit_code": 0,
+      "metrics": {"tests_passed": 2, "default_virtual_round_ms": 76460}
+    },
+    {
+      "name": "raw-visual-pickup-and-gripper-regression",
+      "command": "python -B tools/run.py test --suite host --pattern test_visual_pickup.py; python -B tools/run.py test --suite firmware --pattern test_gripper.py",
+      "exit_code": 0,
+      "metrics": {"visual_pickup_tests_passed": 5, "gripper_tests_passed": 1}
+    }
+  ],
+  "summary": {
+    "flow": "Require the release command acknowledgment, check open empty jaws, raise to the inspection view, wait for a stable arm and chassis and a settled camera, then accept new COLOR pixels within the requested process-slot radius.",
+    "host_geometry": {
+      "source": "ASSUMED",
+      "slot_centers_relative_to_nominal_dock_mm": [[288.05, 33.0], [292.05, 33.0], [296.05, 33.0]],
+      "top_z_mm": 63.0,
+      "inspect_lift_mm": 250.0,
+      "tolerance_mm": 1.5,
+      "settle_ms": 80,
+      "required_distinct_frames": 3
+    },
+    "positive_evidence": "The E telemetry record attributes the confirmation to the current transfer and matching frame. The mission completes and applies its ledger update after retract and stow.",
+    "negative_evidence": "Every tested bad observation leaves the process slot, cargo ledger, operation and placement score at the start-of-VERIFY values. The physical fixture releases successfully and the mission stops on the gripper timeout with load state uncertain."
+  },
+  "verdict": "PASS",
+  "scope": "Opt-in first-layer PROCESS placement with explicit host geometry",
+  "limits": "The host fixture supplies pre-release targeting and actuator contact/hold. The placement geometry and camera pipeline drain require measurement before enabling on hardware. Carrier deposit, putback and buffer stacking lack independent placement verification here. A 2D color match cannot prove the added height of a same-color second layer."
+}

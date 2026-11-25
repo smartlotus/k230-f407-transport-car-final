@@ -1,0 +1,311 @@
+{
+  "task": "m5-blender-workcell",
+  "date": "2026-11-24",
+  "config_id": "C478259B",
+  "assets": {
+    "assets/field/field_gray_v1.blend": "b5bea8c6738bc7ebd8d57cdae34af99d1cf10b3fc782ea9c6c986e8802441e95",
+    "assets/material/material_block.glb": "99c4fa89054623b3d870d594ceb735cd78515389e58dd6339d9b59e97a381858",
+    "assets/models/topface.onnx": "833e5786d3a0385b75ee38638993c56adbcce30165e5f67a02f26ebebd7b0ad4",
+    "assets/models/field_heatmap.onnx": "adc397fb5e96472a6750c9dbf2928c0a455bcb4d27a01559383d9794ae7a73c2"
+  },
+  "archive": {
+    "path": "evidence/m5/blender-pickup-traces.zip",
+    "size": 3179620,
+    "sha256": "7cba15ba63ea934908203694f5900275d65b014c469e4a0a3b0a885e3a67bf48"
+  },
+  "runs": {
+    "z2-red-a07": {
+      "blender": "5.3.0",
+      "zone": 2,
+      "task": "152+312+215+123",
+      "block_omitted": false,
+      "exposure_ev": -2.0,
+      "topface_onnx_sha256": "833e5786d3a0385b75ee38638993c56adbcce30165e5f67a02f26ebebd7b0ad4",
+      "clamp_tolerance_mm": 2.0,
+      "status": {
+        "state": "RUN",
+        "mission": "TARGET",
+        "stage": 1,
+        "mission_fault": null,
+        "grip_fault": null,
+        "elapsed_ms": 15820,
+        "picks": 1,
+        "places": 0
+      },
+      "records": 1909,
+      "exact_replay": true,
+      "telemetry_sha256": "b20886b160b4698c9ef9f1da3a2d6cfae8c6d4e4c718ace57d1f09e4d4f6c50f",
+      "authorisations": {
+        "lower": {
+          "step": 1839,
+          "frame_ids": [
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "aligned": true
+        },
+        "clamp": {
+          "step": 1888,
+          "frame_ids": [
+            14,
+            15,
+            16
+          ],
+          "aligned": true
+        }
+      },
+      "independent_contact": {
+        "reason": "OPPOSED_JAW_CONTACT",
+        "pass": true,
+        "horizontal_error_mm": 1.6658347115902277,
+        "height_mm": 112.64599609375,
+        "fixture_gap_mm": 40.0
+      },
+      "independent_proof": {
+        "holding": true,
+        "reason": "HELD_AFTER_TRIAL_LIFT",
+        "lift_mm": 10.0
+      },
+      "drive_frames": null,
+      "drive_renderer_error": null,
+      "drive_point_fixes": 107,
+      "drive_edge_fixes": 0,
+      "fixture_counts": [
+        1,
+        1
+      ],
+      "pass": true,
+      "rendered_frames": 16,
+      "observations": {
+        "OK": 16
+      },
+      "topface_colors": [
+        1
+      ]
+    },
+    "z2-drive-a07": {
+      "blender": "5.3.0",
+      "zone": 2,
+      "task": "152+312+215+123",
+      "block_omitted": false,
+      "exposure_ev": -2.0,
+      "topface_onnx_sha256": "833e5786d3a0385b75ee38638993c56adbcce30165e5f67a02f26ebebd7b0ad4",
+      "clamp_tolerance_mm": 2.0,
+      "status": {
+        "state": "RUN",
+        "mission": "TARGET",
+        "stage": 1,
+        "mission_fault": null,
+        "grip_fault": null,
+        "elapsed_ms": 14220,
+        "picks": 1,
+        "places": 0
+      },
+      "records": 1749,
+      "exact_replay": true,
+      "telemetry_sha256": "9422359e495dc8f74c416aafe6057902b497678da1e0020389f45cb0e68aa3b0",
+      "authorisations": {
+        "lower": {
+          "step": 1679,
+          "frame_ids": [
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "aligned": true
+        },
+        "clamp": {
+          "step": 1728,
+          "frame_ids": [
+            14,
+            15,
+            16
+          ],
+          "aligned": true
+        }
+      },
+      "independent_contact": {
+        "reason": "OPPOSED_JAW_CONTACT",
+        "pass": true,
+        "horizontal_error_mm": 1.7096269603787193,
+        "height_mm": 112.64599609375,
+        "fixture_gap_mm": 40.0
+      },
+      "independent_proof": {
+        "holding": true,
+        "reason": "HELD_AFTER_TRIAL_LIFT",
+        "lift_mm": 10.0
+      },
+      "drive_frames": 123,
+      "drive_renderer_error": null,
+      "drive_point_fixes": 107,
+      "drive_edge_fixes": 221,
+      "fixture_counts": [
+        1,
+        1
+      ],
+      "pass": true,
+      "rendered_frames": 16,
+      "observations": {
+        "OK": 16
+      },
+      "topface_colors": [
+        1
+      ]
+    },
+    "z2-empty-a07": {
+      "blender": "5.3.0",
+      "zone": 2,
+      "task": "521+231+125+312",
+      "block_omitted": true,
+      "exposure_ev": -2.0,
+      "topface_onnx_sha256": "833e5786d3a0385b75ee38638993c56adbcce30165e5f67a02f26ebebd7b0ad4",
+      "clamp_tolerance_mm": 2.0,
+      "status": {
+        "state": "FAULT",
+        "mission": "FAULT",
+        "stage": 1,
+        "mission_fault": "TIMEOUT",
+        "grip_fault": null,
+        "elapsed_ms": 26620,
+        "picks": 0,
+        "places": 0
+      },
+      "records": 2989,
+      "exact_replay": true,
+      "telemetry_sha256": "80bb3cb44295ed2696e19a2cb92062069bd3bc59d2b8e512ff223281dd1a5961",
+      "authorisations": {},
+      "independent_contact": null,
+      "independent_proof": null,
+      "drive_frames": null,
+      "drive_renderer_error": null,
+      "drive_point_fixes": 107,
+      "drive_edge_fixes": 0,
+      "fixture_counts": [
+        0,
+        0
+      ],
+      "pass": true,
+      "rendered_frames": 120,
+      "observations": {
+        "UNCALIBRATED": 120
+      },
+      "topface_colors": []
+    },
+    "z2-red-a06": {
+      "blender": "5.3.0",
+      "zone": 2,
+      "task": "152+312+215+123",
+      "block_omitted": false,
+      "exposure_ev": -2.0,
+      "topface_onnx_sha256": "833e5786d3a0385b75ee38638993c56adbcce30165e5f67a02f26ebebd7b0ad4",
+      "status": {
+        "state": "FAULT",
+        "mission": "FAULT",
+        "stage": 1,
+        "mission_fault": "TOOL",
+        "grip_fault": "INTERLOCK",
+        "elapsed_ms": 16010,
+        "picks": 0,
+        "places": 0
+      },
+      "records": 1928,
+      "exact_replay": true,
+      "independent_contact": null,
+      "independent_proof": null,
+      "drive_frames": null,
+      "drive_renderer_error": null,
+      "drive_point_fixes": 107,
+      "drive_edge_fixes": 0,
+      "fixture_counts": [
+        0,
+        0
+      ],
+      "pass": false,
+      "rendered_frames": 14,
+      "observations": {
+        "OK": 14
+      },
+      "topface_colors": [
+        1
+      ],
+      "telemetry_sha256": "2f1b8f0a4a40a43ff99f55d9f9fc2ae442d5df1e3ca2c540deda20e9c42669bf"
+    },
+    "z1-black-a06": {
+      "blender": "5.3.0",
+      "zone": 1,
+      "task": "521+231+125+312",
+      "block_omitted": false,
+      "exposure_ev": -2.0,
+      "topface_onnx_sha256": "833e5786d3a0385b75ee38638993c56adbcce30165e5f67a02f26ebebd7b0ad4",
+      "status": {
+        "state": "FAULT",
+        "mission": "FAULT",
+        "stage": 1,
+        "mission_fault": "TIMEOUT",
+        "grip_fault": null,
+        "elapsed_ms": 31220,
+        "picks": 0,
+        "places": 0
+      },
+      "records": 3450,
+      "exact_replay": true,
+      "independent_contact": null,
+      "independent_proof": null,
+      "drive_frames": null,
+      "drive_renderer_error": null,
+      "drive_point_fixes": 167,
+      "drive_edge_fixes": 0,
+      "fixture_counts": [
+        0,
+        0
+      ],
+      "pass": false,
+      "rendered_frames": 120,
+      "observations": {
+        "UNCALIBRATED": 120
+      },
+      "topface_colors": [],
+      "telemetry_sha256": "b1275f41bf4d8760f02186917847be326334b9afe0e955465c45236c60754eeb"
+    }
+  },
+  "limits": [
+    "Full drive and raw pickup use real rendering only in z2-drive-a07. QR, radar and transfer into the carrier use fixtures.",
+    "Rigid geometry independently verifies opposite-jaw contact and proof height. The arm actuator and contact state are fixtures.",
+    "The worktable height and relative placement are based on the Blender model. Clamp planar tolerance is opt-in; the nominal board profile is unchanged.",
+    "Black material at the tested near-coaxial pose produced no admitted observation. Full four-round M5-2 and all competition faults require further work."
+  ],
+  "combined_host_rounds": [
+    {
+      "zone": 1,
+      "task": "521+231+125+312",
+      "elapsed_ms": 79790,
+      "steps": 8307,
+      "sha256": "dde8761e888a6ba06eca60f353b5ea14c8987a2587c26c0e597e5eae4fcfca62",
+      "scored_picks": 12,
+      "scored_places": 12,
+      "raw_vision_pickups": 6,
+      "process_vision_confirmations": 6,
+      "exact_replay": true
+    },
+    {
+      "zone": 2,
+      "task": "152+312+215+123",
+      "elapsed_ms": 75210,
+      "steps": 7848,
+      "sha256": "2eee11a4c29876a1e8cd1ab1e16ae0c124b901e36779b0fa99fafbc0398dbfbd",
+      "scored_picks": 12,
+      "scored_places": 12,
+      "raw_vision_pickups": 6,
+      "process_vision_confirmations": 6,
+      "exact_replay": true
+    }
+  ]
+}
