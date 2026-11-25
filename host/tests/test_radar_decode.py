@@ -1,6 +1,6 @@
 """host/tools/radar_decode.py: synthesized captures end to end.
 
-Byte streams are produced by the REAL C client (CoreClient via radar_core)
+Byte streams are produced by the REAL C client (CoreClient via radar_client)
 talking to the v6 device model — no hand-built frames."""
 import io
 import json
@@ -11,19 +11,8 @@ from pathlib import Path
 
 from host.tools import radar_decode as rd
 from host.ref import radar_v6 as v6
-
-import sys
-sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
-sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "k230"))
-_FW_TESTS = str(Path(__file__).resolve().parents[2] / "firmware" / "tests")
-sys.path.insert(0, _FW_TESTS)
-
-import radar_core                                # noqa: E402
-
-# firmware/tests must not stay on sys.path: its test_telemetry.py would
-# shadow host/tests/test_telemetry.py during suite discovery.
-sys.path.remove(_FW_TESTS)
-from host.sim.kin.radar_peer import RadarPeer    # noqa: E402
+from host.sim.kin import radar_client as radar_core
+from host.sim.kin.radar_peer import RadarPeer
 
 
 def capture(until_ms=20000, scan_ms=0, peer=None):

@@ -7,11 +7,11 @@ import random
 import re
 import unittest
 
-import radar_core
 import radar_ref
 from corepaths import INCLUDES, ROOT, sources
 from radar_cases import car_commands, corrupt, handshake, random_payload
 from host.ref import radar_v6 as v6
+from host.sim.kin import radar_client as radar_core
 from host.sim.kin.radar_peer import RadarPeer
 from tools import hostcc
 
