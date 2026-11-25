@@ -28,11 +28,11 @@
     "macOS 4 suites + Linux GCC firmware/host + gen-config --check + import_legacy --verify + lane/edge audits + ARM Release build"
   ],
   "branch": "ops/m3-1",
-  "state": "planned",
-  "claimed": false,
-  "agent": null,
-  "session": null,
-  "revision": 1,
-  "handoff": null,
-  "updated_at": "2026-11-25T06:57:41+00:00"
+  "state": "ready",
+  "claimed": true,
+  "agent": "devin",
+  "session": "m3-1-20261125-a",
+  "revision": 3,
+  "handoff": ".ops/handoffs/m3-1/20261125T094232-de20f4c4.json",
+  "updated_at": "2026-11-25T09:42:38+00:00"
 }
