@@ -47,8 +47,12 @@ class ArchiveImportTests(unittest.TestCase):
         self.assertEqual(status["TopFace board model directory (topface.kmodel, identity.json, "
                                   "output_contract.json)"], "IMPORTED")
         self.assertEqual(status["R37 float ONNX field_heatmap.onnx"], "IMPORTED")
-        self.assertEqual(status["Radar peer headers radar_v6.h, radar_startup.h, path_plan.h "
-                                  "or a wire capture"], "PARTIAL")
+        # M3-1: the v6 client headers were imported and renamed; the capture is
+        # the remaining missing input.
+        self.assertEqual(status["Radar v6 client headers radar_v6.h, radar_startup.h, "
+                                  "path_plan.h"], "IMPORTED")
+        self.assertEqual(status["Bidirectional radar UART capture and installed "
+                                  "firmware identification"], "MISSING")
 
     def test_not_imported_has_no_unexpected_differences(self):
         reasons = [entry["reason"] for entry in self.manifest["archive"]["not_imported"]]
