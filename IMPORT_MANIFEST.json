@@ -31,14 +31,28 @@
    ]
   },
   {
-   "name": "Radar peer headers radar_v6.h, radar_startup.h, path_plan.h or a wire capture",
-   "target": "docs/hardware/radar/",
-   "sha256": {},
-   "status": "PARTIAL",
+   "name": "Radar v6 client headers radar_v6.h, radar_startup.h, path_plan.h",
+   "target": "docs/hardware/radar/original/",
+   "sha256": {
+    "path_plan.h": "a412bb3f71983205f708f9c46b99064c685f1ec45364e116145b2f5dc48c0d63",
+    "radar_startup.h": "8d94ddf5578f53e6b6b0282fd17ad43076247741a88922583af6f35dcd27dbc1",
+    "radar_v6.h": "d4b1c5227fdd478dd3f0d918027545dea7a542ebc60a0c31207b17013b7e162a"
+   },
+   "status": "IMPORTED",
    "needed_by": [
     "M3-1"
    ],
-   "note": "original client sources radar_v6.c, radar_startup.c and path_plan.c are in docs/hardware/radar/original/; they take LINK_PROTOCOL_VERSION, LINK_CMD_* and LINK_EVT_* from the missing radar_v6.h, so the numeric protocol constants are still unknown"
+   "note": "User-supplied originals. These define the v6 framing constants, command and event IDs, and the original UART5 default."
+  },
+  {
+   "name": "Bidirectional radar UART capture and installed firmware identification",
+   "target": "docs/hardware/radar/wire_captures/",
+   "sha256": {},
+   "status": "MISSING",
+   "needed_by": [
+    "H8"
+   ],
+   "note": "Required for the on-board handshake and scan acceptance. The v6 headers support host protocol work in M3-1."
   }
  ],
  "files": {
@@ -385,6 +399,13 @@
    "kind": "frozen",
    "imported_sha256": "0a19c271b6097248cc4cf922e407aad375cd01154cf8206b737d74b8d2408dd9"
   },
+  "docs/hardware/radar/original/path_plan.h": {
+   "source_path": "radorhead/path_plan.h",
+   "source_origin": "User-supplied on 2026-11-25",
+   "source_sha256": "a412bb3f71983205f708f9c46b99064c685f1ec45364e116145b2f5dc48c0d63",
+   "kind": "frozen",
+   "imported_sha256": "a412bb3f71983205f708f9c46b99064c685f1ec45364e116145b2f5dc48c0d63"
+  },
   "docs/hardware/radar/original/radar_startup.c": {
    "source_commit": "3b7c1dc58eb81b2dec5e6089a17c3ef54dff9655",
    "source_path": "project-archive/handoff/Devin_K230_F407_Handoff_20261121/08_inputs/radar/original_source/fzq/radar_startup.c",
@@ -392,12 +413,26 @@
    "kind": "frozen",
    "imported_sha256": "4f26824e5a180e01c8fd946ae57de619071fbfb26214aaf648f8cf6003cf0e45"
   },
+  "docs/hardware/radar/original/radar_startup.h": {
+   "source_path": "radorhead/radar_startup.h",
+   "source_origin": "User-supplied on 2026-11-25",
+   "source_sha256": "8d94ddf5578f53e6b6b0282fd17ad43076247741a88922583af6f35dcd27dbc1",
+   "kind": "frozen",
+   "imported_sha256": "8d94ddf5578f53e6b6b0282fd17ad43076247741a88922583af6f35dcd27dbc1"
+  },
   "docs/hardware/radar/original/radar_v6.c": {
    "source_commit": "3b7c1dc58eb81b2dec5e6089a17c3ef54dff9655",
    "source_path": "project-archive/handoff/Devin_K230_F407_Handoff_20261121/08_inputs/radar/original_source/fzq/radar_v6.c",
    "source_sha256": "92d1d8c918c0098358c38ac36a6314d943885735cfbc1784592bc1d86e80efab",
    "kind": "frozen",
    "imported_sha256": "92d1d8c918c0098358c38ac36a6314d943885735cfbc1784592bc1d86e80efab"
+  },
+  "docs/hardware/radar/original/radar_v6.h": {
+   "source_path": "radorhead/radar_v6.h",
+   "source_origin": "User-supplied on 2026-11-25",
+   "source_sha256": "d4b1c5227fdd478dd3f0d918027545dea7a542ebc60a0c31207b17013b7e162a",
+   "kind": "frozen",
+   "imported_sha256": "d4b1c5227fdd478dd3f0d918027545dea7a542ebc60a0c31207b17013b7e162a"
   },
   "docs/hardware/radar/rador.zip": {
    "source_commit": "3b7c1dc58eb81b2dec5e6089a17c3ef54dff9655",

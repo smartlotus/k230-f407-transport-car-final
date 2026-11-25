@@ -48,7 +48,7 @@
 | 旧仓库读权限 | 按 `01` 的复用清单导入 | GitHub 私有仓库 |
 | TopFace 板端模型目录（`topface.kmodel`、`identity.json`、`output_contract.json`） | 抓放视觉，KModel SHA-256 应为 `f9bb4021ec0ca812e2dca333953ba72ca775b1c8a18fccf0f9ac0ec87f241f88` | 不在 Git 里，板上 `/sdcard/tfp1116/model` 或开发机 |
 | R37 浮点 ONNX `field_heatmap.onnx`（SHA-256 `adc397fb5e96472a6750c9dbf2928c0a455bcb4d27a01559383d9794ae7a73c2`） | 主机仿真里代替 KModel 推理 | R37 或 R38 交付 ZIP |
-| 雷达端头文件 `radar_v6.h`、`radar_startup.h`、`path_plan.h` 或一段抓包 | 雷达协议常量 | 雷达负责人 |
+| 雷达双向抓包和安装固件版本 | H8 实车握手与扫描验收。M3-1 所需的 [v6 客户端头文件](../hardware/radar/README.md) 已补齐 | 雷达负责人 |
 | 硬件事实表（`05` 的 RB-1） | 电机、接口、引脚、尺寸 | 需要人量和拍照 |
 
 ## 给执行 agent 的启动提示词

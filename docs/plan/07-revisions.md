@@ -10,9 +10,8 @@
 旧仓库 `main` 在 2026-11-21 推进到 `af28b77e4a9d6125fc5c6b392979e13ef920238e`。相对已导入的 `3b7c1dc`，只新增了一份雷达缺件说明
 （`project-archive/handoff/Devin_K230_F407_Handoff_20261121/08_inputs/radar/README.md`）并在归档首页加了链接，没有新的输入文件。
 
-- 雷达端仍然缺与车上固件匹配的 `radar_v6.h`（协议版本、`LINK_CMD_*`、`LINK_EVT_*` 的数值）、`radar_startup.h`、`path_plan.h`，或者一段可核验的双向串口抓包。
-- 拿到后按来源放进 `docs/hardware/radar/peer_firmware/<版本>/` 或 `docs/hardware/radar/wire_captures/<采集批次>/`，登记 SHA-256。抓包要覆盖上电握手、分区选择、扫描命令、ACK、障碍格和状态事件，并记录方向、时间戳、串口参数和固件版本。
-- 在那之前 M3-1 只能用主机夹具验证接收器、超时和状态机，实机协议编号不能定。
+- 2026-11-25 收到 `radar_v6.h`、`radar_startup.h` 和 `path_plan.h`。三个原始头文件与客户端 C 源码放在 [`docs/hardware/radar/original/`](../hardware/radar/original)，并在导入清单登记 SHA-256。M3-1 的主机编解码可按 v6 协议常量推进。
+- H8 双向抓包放在 `docs/hardware/radar/wire_captures/<采集批次>/`。覆盖上电握手、分区选择、扫描命令、ACK、障碍格和状态事件，并记录方向、时间戳、串口参数和安装固件版本。[雷达接续](../hardware/radar/README.md)
 
 ## 2 实现阶段对 `02`、`03` 的修订（已落地）
 

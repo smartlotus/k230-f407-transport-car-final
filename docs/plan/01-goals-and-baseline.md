@@ -56,7 +56,7 @@ G1 和 G2 是底线。G3 到 G5 在 G1、G2 达成之后迭代。
 | 每圈脉冲 | `Gimbal.c` 用 3200，`bsp_can.h` 用 51200 | 待实测（两处不一致） | `Application/src/Gimbal.c`、`Bsp/Include/bsp_can.h` |
 | 导轨、夹爪 | 行程 −25 到 35 mm，张口 60 mm，夹持中心低于镜头约 80 mm | 假设和用户估计；执行器类型和反馈待确认 | `research/car_sim/gripper_dimensions.json` |
 | 车载仓 | 3 位，仿真假设在车体左侧 | 待实测 | `research/car_sim/README.md` |
-| 雷达 | 自带单片机，COBS 加 CRC-16 的 `LR` 帧，25 个障碍格，分区 1/2 | 协议常量待核实，缺对端头文件 | `COMMUNICATION_PROTOCOL.md` 第 3 节 |
+| 雷达 | 自带单片机，COBS 加 CRC-16 的 `LR` 帧，25 个障碍格，分区 1/2 | 已取得 v6 客户端协议常量，实际安装固件待确认 | `COMMUNICATION_PROTOCOL.md` 第 3 节 |
 | 雷达串口 | 候选 USART6（PC6/PC7），原注释写 UART5 | 待实测 | 同上 |
 | IMU | 亚博十轴 AHRS，TTL 串口；需设成 115200、100 Hz | 待实测（实物接口版本、F407 侧用哪个串口） | `research/field_keypoints/YAHBOOM_IMU.md` |
 | 双板串口 | F407 USART3（PB10 TX、PB11 RX），115200 8N1 | 代码值；K230 侧引脚和电平待实测 | `Core/Src/usart.c` |

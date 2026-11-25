@@ -524,6 +524,15 @@
       "sha256": "af0b778619752a5d25fd31388215e209167d7af73dedeba3edda7d9423747207",
       "bytes": 10403517,
       "files": 1063
+    },
+    {
+      "name": "vision-r3-49c78be-source.zip",
+      "source_paths": [
+        "smartlotus/k230-vision-optimized@49c78beda1a8439cbcb05615baba95dd27329bfa"
+      ],
+      "sha256": "a13b7a7c688bd511d264b4f239887d10d2af142a0638dfb3cd2e5738596fc4a5",
+      "bytes": 80262470,
+      "files": 2042
     }
   ],
   "kmodels": [
