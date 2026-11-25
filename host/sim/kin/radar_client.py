@@ -1,9 +1,13 @@
-"""ctypes access to firmware/core/radar/Radar.c for the radar tests."""
+"""ctypes access to firmware/core/radar/Radar.c, shared by tests and bench tools."""
 import ctypes
 import re
 
-from corepaths import CORE, INCLUDES, TESTS_C, sources
 from tools import hostcc
+
+CORE = hostcc.CORE
+INCLUDES = hostcc.core_includes()
+sources = hostcc.core_sources
+HOST_C = hostcc.ROOT / "firmware" / "host" / "radar_host.c"
 
 STATES = ("DISABLED", "HELLO", "SELECT", "READ", "SCAN", "READY", "FAULT")
 ERRORS = ("NONE", "DEVICE", "TIMEOUT", "BAD_EVENT", "LINK_LOST", "ZONE", "OVERFLOW", "PROTOCOL")
@@ -14,8 +18,8 @@ _LIB = None
 def library():
     global _LIB
     if _LIB is None:
-        path = hostcc.build([TESTS_C / "radar_core_host.c", *sources("radar/Radar.c")],
-                            "radar_core", includes=INCLUDES, shared=True)
+        path = hostcc.build([HOST_C, *sources("radar/Radar.c")],
+                            "radar_client", includes=INCLUDES, shared=True)
         lib = ctypes.CDLL(str(path))
         u32, size = ctypes.c_uint32, ctypes.c_size_t
         lib.Core_Begin.argtypes = [ctypes.c_uint8, ctypes.c_uint8, ctypes.c_int, u32]

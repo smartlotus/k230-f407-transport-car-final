@@ -1,4 +1,4 @@
-/* firmware/core/radar/Radar.c behind an in-memory port, for test_radar_v6.py. */
+/* firmware/core/radar/Radar.c behind an in-memory port; shared by the radar tests and the bench tools. */
 #include "Radar.h"
 #include <string.h>
 
