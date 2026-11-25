@@ -118,7 +118,7 @@ typedef struct {
     uint32_t rejected;        /* malformed or over-long frames */
 
     /* Private. */
-    bool parked, connected, sent, ack, event, locked, lock_overflow, discarding;
+    bool parked, sent, ack, event, locked, lock_overflow, discarding;
     uint8_t pending;          /* frame kind offered by the last Radar_Prepare; 0 = none */
     uint8_t overflow_retries;
     uint8_t new_count, new_grids[NAVIGATION_MAX_GRIDS];

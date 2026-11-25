@@ -127,8 +127,11 @@ class RadarPeer:
                 self.scan = None
                 self.scans_done += 1
                 self.scan_sequence += 1
-                self.saved = list(self.grids)
-                self.record += 1
+                if all(grid <= 24 for grid in self.grids):
+                    # Only a legal result is stored; an injected illegal grid event
+                    # must not poison the persisted record read by the next handshake.
+                    self.saved = list(self.grids)
+                    self.record += 1
                 overflow = 1 if self.overflow else 0
                 self.overflow = max(0, self.overflow - 1)
                 grid = (v6.EVT_OBSTACLE_GRID, v6.grid_payload(self.scan_sequence, self.grids))

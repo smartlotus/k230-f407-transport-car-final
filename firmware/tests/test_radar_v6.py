@@ -307,6 +307,39 @@ class ClientTests(unittest.TestCase):
         client.feed(v6.encode(1, v6.EVT_HELLO, 9, v6.hello_payload(1)), START_MS)
         self.assertEqual(client.state, "SELECT")
 
+    def test_zone_confirmation_before_the_select_command_is_sent_does_not_count(self):
+        client, peer = self.start(zone=2, boot_zone=1)
+        client.feed(v6.encode(1, v6.EVT_HELLO, 9, v6.hello_payload(1)), START_MS)
+        self.assertEqual(client.state, "SELECT")
+        early = (v6.encode(1, v6.EVT_ACK, 10, bytes([v6.CMD_SELECT_ZONE, 0]))
+                 + v6.encode(1, v6.EVT_HELLO, 11, v6.hello_payload(2)))
+        client.feed(early, START_MS)
+        self.assertEqual(client.state, "SELECT")
+        self.run_to_ready(client, peer)
+        self.assertEqual(car_commands(peer, after_connect=True),
+                         [(v6.CMD_SELECT_ZONE, bytes([2])), (v6.CMD_GET_PERSISTED_STATE, b""),
+                          (v6.CMD_SINGLE_MEASURE, b"")])
+        self.assertEqual(client.failures, 0)
+
+    def test_select_ack_cannot_pair_with_a_hello_from_before_the_command(self):
+        """The confirming hello must arrive after the command was sent: a hello
+        latched before the command left, paired with the command's own ACK,
+        must not advance SELECT."""
+        client, peer = self.start(zone=2, boot_zone=1)
+        client.feed(v6.encode(1, v6.EVT_HELLO, 9, v6.hello_payload(1)), START_MS)
+        self.assertEqual(client.state, "SELECT")
+        client.feed(v6.encode(1, v6.EVT_HELLO, 10, v6.hello_payload(2)), START_MS)
+        sent = None
+        for now in range(START_MS, START_MS + 2000, 10):
+            client.step(now)
+            sent = client.take()
+            if sent:
+                break
+        self.assertTrue(sent, "client never offered the select command")
+        client.feed(v6.encode(1, v6.EVT_ACK, 12,
+                            bytes([v6.CMD_SELECT_ZONE, 0])), now)
+        self.assertEqual(client.state, "SELECT")
+
     def test_frames_of_another_node_are_counted_but_ignored(self):
         client, peer = self.start(node=1)
         peer.node = 2                      # a device with another id on the same bus
@@ -366,10 +399,10 @@ class ClientTests(unittest.TestCase):
                           if side == "radar" and now - START_MS <= 3000)
         fault = first_time(states, "FAULT")
         self.assertTrue(5000 <= fault - last_answer <= 5020, (fault, last_answer))
-        hello = first_time(states, "HELLO", after=fault)
-        self.assertTrue(500 <= hello - fault <= 520, (hello, fault))
-        retries = [t for t, _, _, _ in frames_from_car(peer, {v6.CMD_HELLO}) if fault < t < 11000]
-        self.assertEqual(retries[0], hello)
+        after_fault = [(t, kind) for t, kind, _, _ in frames_from_car(peer) if fault < t < 11000]
+        self.assertEqual({kind for _, kind in after_fault}, {v6.CMD_HELLO})
+        retries = [t for t, _ in after_fault]
+        self.assertTrue(500 <= retries[0] - fault <= 520, (retries[0], fault))
         self.assertTrue(all(b - a == 200 for a, b in zip(retries, retries[1:])), retries)
         self.assertEqual(states[-1][1], "READY")
         self.assertLessEqual(states[-1][0], 11300)
@@ -437,11 +470,12 @@ class ClientTests(unittest.TestCase):
         fault = first_time(states, "FAULT")
         if fault_at is not None:
             self.assertTrue(fault_at <= fault <= fault_at + 20, (fault, fault_at, states))
-        hello = first_time(states, "HELLO", after=fault)
-        self.assertTrue(500 <= hello - fault <= 520, states)
-        quiet = [t for t, _, _, _ in frames_from_car(peer) if fault < t < hello]
-        self.assertEqual(quiet, [], "frames sent during the back-off")
-        self.assertLessEqual(elapsed, hello + 200)
+        # The back-off is silent and ends with a CMD_HELLO. Read it off the wire: with a
+        # device that answers at once the HELLO state lasts less than one cycle.
+        retry, kind = next((t, kind) for t, kind, _, _ in frames_from_car(peer) if t > fault)
+        self.assertEqual(kind, v6.CMD_HELLO, states)
+        self.assertTrue(500 <= retry - fault <= 520, (fault, retry, states))
+        self.assertLessEqual(elapsed, retry + 200)
         return client, peer, states
 
     def test_refused_commands(self):
@@ -509,6 +543,9 @@ class ClientTests(unittest.TestCase):
             ("count over the bytes", lambda p: p[:10] + bytes([1]) + p[11:]),
             ("id 25", lambda p: p[:10] + bytes([1]) + p[11:] + bytes([25])),
             ("26 ids", lambda p: p[:10] + bytes([26]) + p[11:] + bytes(26)),
+            # The grid-valid flag does not relax the id check (the original checks always).
+            ("valid flag set, id 25", lambda p: p[:9] + bytes([1, 1]) + p[11:] + bytes([25])),
+            ("valid flag clear, id 0xFF", lambda p: p[:9] + bytes([0, 1]) + p[11:] + b"\xff"),
         ]
         for name, change in cases:
             with self.subTest(name):

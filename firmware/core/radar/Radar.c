@@ -212,11 +212,8 @@ static bool valid_grid_event(const RadarFrame *f)
 static bool valid_persisted(const RadarFrame *f)
 {
     const uint8_t *p = f->payload;
-    /* Structure always checked. The stored grid ids are the device's own scan
-     * result only while grid_valid is set: an invalid record carries stale or
-     * unwritten bytes there, which are sanity-checked before accepting. */
     return f->bytes >= 33u && p[10] <= NAVIGATION_MAX_GRIDS &&
-           f->bytes == 33u + p[10] && (p[9] != 0u || valid_grids(p + 33, p[10]));
+           f->bytes == 33u + p[10] && valid_grids(p + 33, p[10]);
 }
 
 static void complete(RadarStartup *link, uint32_t now)
@@ -268,13 +265,10 @@ static void receive(RadarStartup *link, const RadarFrame *f, uint32_t now)
         link->hello.running = p[10] != 0u;
         link->hello.max_scan_points = read16(p + 11);
         if (link->state == RADAR_HELLO) {
-            /* `event` = valid hello awaiting connect. On the cycle that left FAULT
-             * (marked by `connected`) the connect happens in the next Prepare so the
-             * HELLO state stays observable for one control period. */
-            link->event = true;
-            if (!link->connected) connect_hello(link, now);
+            connect_hello(link, now);
         } else if (link->state == RADAR_SELECT) {
-            if (p[3] == link->profile.zone) link->event = true;
+            /* The confirmation counts only after the command went out. */
+            if (link->sent && p[3] == link->profile.zone) link->event = true;
         } else if (link->state >= RADAR_READ && link->state <= RADAR_READY) {
             if (p[3] != link->profile.zone) fail(link, RADAR_ERR_ZONE, p[3], 0u, now);
         }
@@ -381,17 +375,11 @@ static size_t encode_offer(RadarStartup *link, uint8_t type, uint8_t *wire,
 size_t Radar_Prepare(RadarStartup *link, uint32_t now, uint8_t *wire, size_t capacity)
 {
     if (link->parked || link->state == RADAR_DISABLED) return 0;
-    /* `connected` marks the single cycle in which FAULT handed over to HELLO. */
-    link->connected = false;
     /* Time-outs first. */
     if (link->state == RADAR_FAULT) {
         if (now - link->retry_ms < RADAR_RETRY_MS) return 0;
-        link->state = RADAR_HELLO;
-        link->sent = false;
-        link->connected = true;
+        advance(link, RADAR_HELLO);
     }
-    /* A hello stored while HELLO was fresh connects now (one cycle late). */
-    if (link->state == RADAR_HELLO && link->event) connect_hello(link, now);
     if (connected(link) && now - link->last_rx_ms >= RADAR_LINK_TIMEOUT_MS) {
         fail(link, RADAR_ERR_LINK_LOST, 0u, 0u, now);
         return 0;
