@@ -1,0 +1,1368 @@
+{
+  "snapshot_at_local": "2026-11-25T10:52:33+08:00",
+  "time_zone": "Asia/Shanghai",
+  "report_file": "K230搬运车_项目研究交接报告_20261125.md",
+  "scope": "只读汇总。raw result passed 是该用例的裁判结果，包含预期故障用例。缺 result 表示快照时无终态证据。",
+  "repos": {
+    "f407_main": "0582384403d3b6e0fb02a15037b72103c4e0cb09",
+    "f407_cached_origin_main": "0582384403d3b6e0fb02a15037b72103c4e0cb09",
+    "m5_checkout_branch": "ops/m5-round-acceptance",
+    "m5_checkout_head": "cb80dc8aa065bebcc535c1f644f17b22b7f822a7"
+  },
+  "rounds": {
+    "m5-round-b03-dwell": {
+      "source": "m5-experiments:m5-round-b03-dwell/result.json",
+      "sha256": "84cda0175ee5c7a26715c80d4fe9a67ba32e16e93a451455792c32708aa1225e",
+      "bytes": 17718,
+      "result": "RECORDED_RESULT",
+      "zone": 2,
+      "task": "152+312+215+123",
+      "case": "raw-short-dwell",
+      "passed": true,
+      "status": {
+        "state": "FAULT",
+        "stage": 1,
+        "mission_fault": "TOOL",
+        "grip_fault": "TIMEOUT",
+        "elapsed_ms": 18130,
+        "time_up": 0,
+        "picks": 0,
+        "places": 0,
+        "transfer": [
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          1,
+          0
+        ],
+        "operation": 0
+      },
+      "exact_replay": true,
+      "steps": 2140,
+      "telemetry_sha256": "908bf80d20f8faa1e424723429bfc3ad9c74653c0718d0a9cd5720896dccc217",
+      "fixture_error": null,
+      "removed_for_fault": null,
+      "qr_last": {
+        "frame_id": 4,
+        "status": "OK",
+        "reason": null,
+        "payload": "152+312+215+123",
+        "image_sha256": "48baad1f463da01d7b1dd081b2ff26519f7dff76212b7a92a1ad2789bc87e209"
+      },
+      "buffer_deposits": 0,
+      "lane_violation": false,
+      "point_fixes": 108,
+      "edge_fixes": 239
+    },
+    "m5-round-b03-missing": {
+      "source": "m5-experiments:m5-round-b03-missing/result.json",
+      "sha256": "6009339f22a3c18278bbef21d537c6a1679f3bbd9aaeab6684cc79a20a12aebe",
+      "bytes": 104701,
+      "result": "RECORDED_RESULT",
+      "zone": 2,
+      "task": "152+312+215+123",
+      "case": "missing-support",
+      "passed": false,
+      "status": {
+        "state": "FAULT",
+        "stage": 2,
+        "mission_fault": "TIMEOUT",
+        "grip_fault": "INTERLOCK",
+        "elapsed_ms": 53930,
+        "time_up": 0,
+        "picks": 3,
+        "places": 1,
+        "transfer": [
+          10,
+          2,
+          1,
+          5,
+          1,
+          1,
+          0,
+          0
+        ],
+        "operation": 3
+      },
+      "exact_replay": true,
+      "steps": 5720,
+      "telemetry_sha256": "dc1de9358be3275d10f5ae5bb322222513658dd58755b84805c1ae4e2274ae38",
+      "fixture_error": null,
+      "removed_for_fault": null,
+      "qr_last": {
+        "frame_id": 4,
+        "status": "OK",
+        "reason": null,
+        "payload": "152+312+215+123",
+        "image_sha256": "d6d08986ba4247c039a64a175376de5ca31f3ec3c26fe4680c1c457030ee787b"
+      },
+      "buffer_deposits": 0,
+      "lane_violation": false,
+      "point_fixes": 231,
+      "edge_fixes": 386
+    },
+    "m5-round-b03-r37": {
+      "source": "m5-experiments:m5-round-b03-r37/result.json",
+      "sha256": "c8c625d7d63370da2675f0eb02cdbdcab01e3be9801c5acaa0acf8d58f176df8",
+      "bytes": 2672,
+      "result": "RECORDED_RESULT",
+      "zone": 1,
+      "task": "521+231+125+312",
+      "case": "drive-blackout",
+      "passed": true,
+      "status": {
+        "state": "FAULT",
+        "stage": 0,
+        "mission_fault": "POSE",
+        "grip_fault": null,
+        "elapsed_ms": 6900,
+        "time_up": 0,
+        "picks": 0,
+        "places": 0,
+        "transfer": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "operation": 0
+      },
+      "exact_replay": true,
+      "steps": 1018,
+      "telemetry_sha256": "e18ef245391a6641ba196d4b34ab78668cec0c27ccb1cf59e411f75ec8ebe6ce",
+      "fixture_error": null,
+      "removed_for_fault": null,
+      "qr_last": {
+        "frame_id": 1,
+        "status": "NOT_FOUND",
+        "reason": "QR_INVALID_OR_ABSENT",
+        "payload": null,
+        "image_sha256": "f0ac91f5b9656895635b75966f2cc89ba4531e6948be8ad7eecbc683c160bc99"
+      },
+      "buffer_deposits": 0,
+      "lane_violation": false,
+      "point_fixes": 27,
+      "edge_fixes": 52
+    },
+    "m5-round-b03-z1-task1": {
+      "source": "m5-experiments:m5-round-b03-z1-task1/result.json",
+      "sha256": "f3a49037bc6a141ccf616ab8d30f97a2169d225a277afa55a4e6aa9d79d38d25",
+      "bytes": 227988,
+      "result": "RECORDED_RESULT",
+      "zone": 1,
+      "task": "152+312+215+123",
+      "case": "nominal",
+      "passed": false,
+      "status": {
+        "state": "FAULT",
+        "stage": 5,
+        "mission_fault": "TIMEOUT",
+        "grip_fault": null,
+        "elapsed_ms": 145140,
+        "time_up": 0,
+        "picks": 9,
+        "places": 9,
+        "transfer": [
+          37,
+          2,
+          2,
+          2,
+          1,
+          1,
+          1,
+          0
+        ],
+        "operation": 6
+      },
+      "exact_replay": true,
+      "steps": 14842,
+      "telemetry_sha256": "8331077869995d96c5fd5adb3bcc39355cba41f5698375a9be439727b15e4217",
+      "fixture_error": null,
+      "removed_for_fault": null,
+      "qr_last": {
+        "frame_id": 4,
+        "status": "OK",
+        "reason": null,
+        "payload": "152+312+215+123",
+        "image_sha256": "e25f1d5627e9d3d2e917ebbb1b37f9d80a4ca76316d9b244c5b60c269618f5ad"
+      },
+      "buffer_deposits": 3,
+      "lane_violation": false,
+      "point_fixes": 799,
+      "edge_fixes": 910
+    },
+    "m5-round-b03-z1-task2": {
+      "source": "m5-experiments:m5-round-b03-z1-task2/result.json",
+      "sha256": "bce157332f4618ffa90cb136ca0eacb73b2971c2686f9763767c1054e202aa4b",
+      "bytes": 212251,
+      "result": "RECORDED_RESULT",
+      "zone": 1,
+      "task": "521+231+125+312",
+      "case": "nominal",
+      "passed": false,
+      "status": {
+        "state": "FAULT",
+        "stage": 5,
+        "mission_fault": "TOOL",
+        "grip_fault": "INTERLOCK",
+        "elapsed_ms": 147180,
+        "time_up": 0,
+        "picks": 10,
+        "places": 9,
+        "transfer": [
+          39,
+          2,
+          2,
+          2,
+          1,
+          1,
+          1,
+          0
+        ],
+        "operation": 8
+      },
+      "exact_replay": true,
+      "steps": 15046,
+      "telemetry_sha256": "fd4c1f4a22de2cbf476295b8120267619645bf2ca48bb7e417029d8df3cfe2a0",
+      "fixture_error": null,
+      "removed_for_fault": null,
+      "qr_last": {
+        "frame_id": 4,
+        "status": "OK",
+        "reason": null,
+        "payload": "521+231+125+312",
+        "image_sha256": "6b73f051bde12af16a989a625d78926d5f61ccb7ce0840227a763a5d0a21c9e2"
+      },
+      "buffer_deposits": 3,
+      "lane_violation": false,
+      "point_fixes": 840,
+      "edge_fixes": 931
+    },
+    "m5-round-b03-z2-task1": {
+      "source": "m5-experiments:m5-round-b03-z2-task1/result.json",
+      "sha256": "8341ef8fa6baa05251456738d8acdef269afce67b919a8f1a5d4923d37775b25",
+      "bytes": 104693,
+      "result": "RECORDED_RESULT",
+      "zone": 2,
+      "task": "152+312+215+123",
+      "case": "nominal",
+      "passed": false,
+      "status": {
+        "state": "FAULT",
+        "stage": 2,
+        "mission_fault": "TIMEOUT",
+        "grip_fault": "INTERLOCK",
+        "elapsed_ms": 53930,
+        "time_up": 0,
+        "picks": 3,
+        "places": 1,
+        "transfer": [
+          10,
+          2,
+          1,
+          5,
+          1,
+          1,
+          0,
+          0
+        ],
+        "operation": 3
+      },
+      "exact_replay": true,
+      "steps": 5720,
+      "telemetry_sha256": "dc1de9358be3275d10f5ae5bb322222513658dd58755b84805c1ae4e2274ae38",
+      "fixture_error": null,
+      "removed_for_fault": null,
+      "qr_last": {
+        "frame_id": 4,
+        "status": "OK",
+        "reason": null,
+        "payload": "152+312+215+123",
+        "image_sha256": "a7c19bd4e6f4b60232dbda0bd57a047355344117585ec1e929784411376e834f"
+      },
+      "buffer_deposits": 0,
+      "lane_violation": false,
+      "point_fixes": 231,
+      "edge_fixes": 386
+    },
+    "m5-round-b03-z2-task2": {
+      "source": "m5-experiments:m5-round-b03-z2-task2/result.json",
+      "sha256": "97982089d1056ec4a2e4f27870c46d07abeb6d5d0e1ca90f97ebc2ac4c904ac3",
+      "bytes": 276365,
+      "result": "RECORDED_RESULT",
+      "zone": 2,
+      "task": "521+231+125+312",
+      "case": "nominal",
+      "passed": false,
+      "status": {
+        "state": "FAULT",
+        "stage": 6,
+        "mission_fault": "TIMEOUT",
+        "grip_fault": "INTERLOCK",
+        "elapsed_ms": 165460,
+        "time_up": 0,
+        "picks": 12,
+        "places": 9,
+        "transfer": [
+          44,
+          3,
+          2,
+          1,
+          1,
+          2,
+          0,
+          0
+        ],
+        "operation": 1
+      },
+      "exact_replay": true,
+      "steps": 16873,
+      "telemetry_sha256": "654ad09509fe51859fced40c8791f0e12971c0afbe8606a732309feab2b650cf",
+      "fixture_error": null,
+      "removed_for_fault": null,
+      "qr_last": {
+        "frame_id": 4,
+        "status": "OK",
+        "reason": null,
+        "payload": "521+231+125+312",
+        "image_sha256": "12e21d939df986e13113b6448a259f9d325d02dfff4970b69c0035875a1d9a39"
+      },
+      "buffer_deposits": 3,
+      "lane_violation": false,
+      "point_fixes": 887,
+      "edge_fixes": 933
+    },
+    "m5-round-b04-dwell": {
+      "source": "m5-experiments:m5-round-b04-dwell/result.json",
+      "sha256": "446a21466f1cfbdd0b0d249581367e9c2346fc3c4126b720faf49caabd1c19b6",
+      "bytes": 17718,
+      "result": "RECORDED_RESULT",
+      "zone": 2,
+      "task": "152+312+215+123",
+      "case": "raw-short-dwell",
+      "passed": true,
+      "status": {
+        "state": "FAULT",
+        "stage": 1,
+        "mission_fault": "TOOL",
+        "grip_fault": "TIMEOUT",
+        "elapsed_ms": 18130,
+        "time_up": 0,
+        "picks": 0,
+        "places": 0,
+        "transfer": [
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          1,
+          0
+        ],
+        "operation": 0
+      },
+      "exact_replay": true,
+      "steps": 2140,
+      "telemetry_sha256": "908bf80d20f8faa1e424723429bfc3ad9c74653c0718d0a9cd5720896dccc217",
+      "fixture_error": null,
+      "removed_for_fault": null,
+      "qr_last": {
+        "frame_id": 4,
+        "status": "OK",
+        "reason": null,
+        "payload": "152+312+215+123",
+        "image_sha256": "0615dfa2a2fecb634efdffd74d1cf44ea47831bfa0041785e199556cdd2d2b2f"
+      },
+      "buffer_deposits": 0,
+      "lane_violation": false,
+      "point_fixes": 108,
+      "edge_fixes": 239
+    },
+    "m5-round-b04-missing": {
+      "result": "NO_TERMINAL_RESULT_AT_SNAPSHOT"
+    },
+    "m5-round-b04-r37": {
+      "source": "m5-experiments:m5-round-b04-r37/result.json",
+      "sha256": "dc8c233dd65eaa876cc0af29700644741226c1392be06d9b0f93cfabeee3b053",
+      "bytes": 2672,
+      "result": "RECORDED_RESULT",
+      "zone": 1,
+      "task": "521+231+125+312",
+      "case": "drive-blackout",
+      "passed": true,
+      "status": {
+        "state": "FAULT",
+        "stage": 0,
+        "mission_fault": "POSE",
+        "grip_fault": null,
+        "elapsed_ms": 6900,
+        "time_up": 0,
+        "picks": 0,
+        "places": 0,
+        "transfer": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "operation": 0
+      },
+      "exact_replay": true,
+      "steps": 1018,
+      "telemetry_sha256": "e18ef245391a6641ba196d4b34ab78668cec0c27ccb1cf59e411f75ec8ebe6ce",
+      "fixture_error": null,
+      "removed_for_fault": null,
+      "qr_last": {
+        "frame_id": 1,
+        "status": "NOT_FOUND",
+        "reason": "QR_INVALID_OR_ABSENT",
+        "payload": null,
+        "image_sha256": "260d95eb8a1faaa0b556267043c4fd5fecc54006892ea9d9346ead639fed087e"
+      },
+      "buffer_deposits": 0,
+      "lane_violation": false,
+      "point_fixes": 27,
+      "edge_fixes": 52
+    },
+    "m5-round-b04-z1-task1": {
+      "result": "NO_TERMINAL_RESULT_AT_SNAPSHOT"
+    },
+    "m5-round-b04-z1-task2": {
+      "result": "NO_TERMINAL_RESULT_AT_SNAPSHOT"
+    },
+    "m5-round-b04-z2-task1": {
+      "result": "NO_TERMINAL_RESULT_AT_SNAPSHOT"
+    },
+    "m5-round-b04-z2-task2": {
+      "result": "NO_TERMINAL_RESULT_AT_SNAPSHOT"
+    },
+    "m5-round-b05-z1-task2": {
+      "result": "NO_TERMINAL_RESULT_AT_SNAPSHOT"
+    },
+    "m5-round-b06-z1-task1": {
+      "result": "NO_TERMINAL_RESULT_AT_SNAPSHOT"
+    },
+    "m5-round-b06-z1-task2": {
+      "result": "NO_TERMINAL_RESULT_AT_SNAPSHOT"
+    },
+    "m5-round-b06-z2-task2": {
+      "result": "NO_TERMINAL_RESULT_AT_SNAPSHOT"
+    }
+  },
+  "sources": {
+    "E02_R34": {
+      "source": "project-hub:worktrees/continuous-sim-r3/research/car_sim/evidence/r34-final-delivery.json",
+      "sha256": "da10ae88a104676cc0028ed1e60817672379d31e4b9a0ba2c18c9e0c63e47d1b",
+      "bytes": 7410,
+      "top_level_source_fields": [
+        "scope",
+        "campaign_path",
+        "manifest_id",
+        "frozen_source_commit",
+        "status",
+        "queue_verdicts",
+        "reported_gates",
+        "suites",
+        "round_verdicts_by_split_and_mode",
+        "unsafe_rounds",
+        "baseline_same_frame_r2",
+        "model",
+        "sealed",
+        "durability",
+        "durability_reasons",
+        "worker_recovery",
+        "protocol",
+        "labels",
+        "final_storage_reclaim_file_allocation_bytes",
+        "delivery",
+        "references"
+      ],
+      "selected_values": {
+        "status": "TERMINAL",
+        "queue_verdicts": {
+          "PASS": 269,
+          "FAIL": 21
+        },
+        "reported_gates": {
+          "unattended": "PASS",
+          "algorithm": "PASS"
+        },
+        "round_verdicts_by_split_and_mode": {
+          "development/geometric/frozen": {
+            "PASS": 33,
+            "FAIL": 3
+          },
+          "development/rigid/frozen": {
+            "PASS": 33,
+            "FAIL": 3
+          },
+          "validation/geometric/frozen": {
+            "PASS": 12
+          },
+          "validation/rigid/frozen": {
+            "PASS": 12
+          },
+          "sealed/geometric/frozen": {
+            "PASS": 11,
+            "FAIL": 1
+          },
+          "sealed/geometric/selected": {
+            "PASS": 11,
+            "FAIL": 1
+          },
+          "sealed/rigid/frozen": {
+            "PASS": 11,
+            "FAIL": 1
+          },
+          "sealed/rigid/selected": {
+            "PASS": 11,
+            "FAIL": 1
+          },
+          "soak/geometric/selected": {
+            "PASS": 43,
+            "FAIL": 7
+          },
+          "soak/rigid/selected": {
+            "PASS": 46,
+            "FAIL": 4
+          }
+        },
+        "unsafe_rounds": [],
+        "model": {
+          "road": "KEEP_BASELINE",
+          "topface": "KEEP_BASELINE",
+          "weights": {
+            "road": "7e6b6d6b0d58b985d34c178299f256ae57fce958b50f07c6e69ee9872665cbb5",
+            "topface": "833e5786d3a0385b75ee38638993c56adbcce30165e5f67a02f26ebebd7b0ad4"
+          },
+          "provider": "CPUExecutionProvider"
+        }
+      }
+    },
+    "E03_semantic_symmetry": {
+      "source": "project-hub:worktrees/ops-temporal-camera-v1/docs/temporal_camera/map-correction/SEMANTIC_SYMMETRY.json",
+      "sha256": "111f7ccbbf3c3e95258df54f5ebb1c7522654aa278e48efe1d0bb85aa24f2782",
+      "bytes": 4495,
+      "top_level_source_fields": [
+        "status",
+        "manifest_sha256",
+        "field_mask_sha256",
+        "scope",
+        "geometry_agreement_median",
+        "startup_exact_ties",
+        "startup_frames",
+        "startup",
+        "far_rotation_gap",
+        "native_k230"
+      ],
+      "selected_values": {
+        "status": "SIMULATION_ONLY_STATIC_MASK_DIAGNOSTIC",
+        "manifest_sha256": "ec2e617bb3b15df10c80f666aa2166f29d7231741026dc187ddc582887609042",
+        "field_mask_sha256": "fa5f526d741e27af830cc4b5a6c3e945ef48442670db3aabd12bd642def6f8d2",
+        "scope": "True camera projection for diagnosis only, no labels or metadata used for model training or inference",
+        "geometry_agreement_median": {
+          "val": 0.9977083206176758,
+          "test": 0.9975820183753967
+        },
+        "startup_exact_ties": 20,
+        "startup_frames": 20,
+        "startup": [
+          {
+            "sample_id": "gray-pilot-tr0004-000",
+            "split": "val",
+            "true_score": 0.9981250166893005,
+            "opposite_start_score": 0.9981250166893005
+          },
+          {
+            "sample_id": "gray-pilot-tr0005-000",
+            "split": "val",
+            "true_score": 0.9974305629730225,
+            "opposite_start_score": 0.9974305629730225
+          },
+          {
+            "sample_id": "gray-pilot-tr0006-000",
+            "split": "test",
+            "true_score": 0.9979861378669739,
+            "opposite_start_score": 0.9979861378669739
+          },
+          {
+            "sample_id": "gray-pilot-tr0007-000",
+            "split": "test",
+            "true_score": 0.9980555772781372,
+            "opposite_start_score": 0.9980555772781372
+          },
+          {
+            "sample_id": "gray-pilot-tr0012-000",
+            "split": "val",
+            "true_score": 0.9977777600288391,
+            "opposite_start_score": 0.9977777600288391
+          },
+          {
+            "sample_id": "gray-pilot-tr0013-000",
+            "split": "val",
+            "true_score": 0.9972916841506958,
+            "opposite_start_score": 0.9972916841506958
+          },
+          {
+            "sample_id": "gray-pilot-tr0014-000",
+            "split": "test",
+            "true_score": 0.9975000023841858,
+            "opposite_start_score": 0.9975000023841858
+          },
+          {
+            "sample_id": "gray-pilot-tr0015-000",
+            "split": "test",
+            "true_score": 0.9976388812065125,
+            "opposite_start_score": 0.9976388812065125
+          },
+          {
+            "sample_id": "gray-pilot-tr0020-000",
+            "split": "val",
+            "true_score": 0.9984027743339539,
+            "opposite_start_score": 0.9984027743339539
+          },
+          {
+            "sample_id": "gray-pilot-tr0021-000",
+            "split": "val",
+            "true_score": 0.9975694417953491,
+            "opposite_start_score": 0.9975694417953491
+          },
+          {
+            "sample_id": "gray-pilot-tr0022-000",
+            "split": "test",
+            "true_score": 0.9975694417953491,
+            "opposite_start_score": 0.9975694417953491
+          },
+          {
+            "sample_id": "gray-pilot-tr0023-000",
+            "split": "test",
+            "true_score": 0.9979861378669739,
+            "opposite_start_score": 0.9979861378669739
+          },
+          {
+            "sample_id": "gray-pilot-tr0028-000",
+            "split": "val",
+            "true_score": 0.9984722137451172,
+            "opposite_start_score": 0.9984722137451172
+          },
+          {
+            "sample_id": "gray-pilot-tr0029-000",
+            "split": "val",
+            "true_score": 0.9972222447395325,
+            "opposite_start_score": 0.9972222447395325
+          },
+          {
+            "sample_id": "gray-pilot-tr0030-000",
+            "split": "test",
+            "true_score": 0.9962499737739563,
+            "opposite_start_score": 0.9962499737739563
+          },
+          {
+            "sample_id": "gray-pilot-tr0031-000",
+            "split": "test",
+            "true_score": 0.9969444274902344,
+            "opposite_start_score": 0.9969444274902344
+          },
+          {
+            "sample_id": "gray-pilot-tr0036-000",
+            "split": "val",
+            "true_score": 0.997083306312561,
+            "opposite_start_score": 0.997083306312561
+          },
+          {
+            "sample_id": "gray-pilot-tr0037-000",
+            "split": "val",
+            "true_score": 0.9976388812065125,
+            "opposite_start_score": 0.9976388812065125
+          },
+          {
+            "sample_id": "gray-pilot-tr0038-000",
+            "split": "test",
+            "true_score": 0.9981944561004639,
+            "opposite_start_score": 0.9981944561004639
+          },
+          {
+            "sample_id": "gray-pilot-tr0039-000",
+            "split": "test",
+            "true_score": 0.997083306312561,
+            "opposite_start_score": 0.997083306312561
+          }
+        ],
+        "far_rotation_gap": {
+          "val/all": {
+            "frames": 236,
+            "alternative_within_2pp_or_better": 235
+          },
+          "val/visible_mapped_mark": {
+            "frames": 154,
+            "alternative_within_2pp_or_better": 154
+          },
+          "test/all": {
+            "frames": 237,
+            "alternative_within_2pp_or_better": 236
+          },
+          "test/visible_mapped_mark": {
+            "frames": 162,
+            "alternative_within_2pp_or_better": 161
+          }
+        },
+        "native_k230": "NOT RUN"
+      }
+    },
+    "E04_R37": {
+      "source": "project-hub:worktrees/r37-field-keypoints/research/field_keypoints/evidence/r37-results.json",
+      "sha256": "1819eb2dd8de6b9b9d7c184a4aad253ef754c12edd2c408143c5cec511a08f48",
+      "bytes": 42102,
+      "top_level_source_fields": [
+        "training",
+        "sources",
+        "normal",
+        "high_exposure",
+        "onnx",
+        "kmodel",
+        "yahboom_driver_host"
+      ],
+      "selected_values": {}
+    },
+    "E06_R41_LCD_USB": {
+      "source": "project-hub:experiments/r41-k230-lcd-smoke-20261120/run-701f58ce.json",
+      "sha256": "cd55031f1af837b2b760c9b0da3dccbffd8ced3b4ef1f1df17a1bc929ba8a91e",
+      "bytes": 6160,
+      "top_level_source_fields": [
+        "status",
+        "board",
+        "remote_root",
+        "source_commit",
+        "result",
+        "after",
+        "board_after"
+      ],
+      "selected_values": {
+        "status": "PASS",
+        "step_ms": null,
+        "final_ms": null,
+        "after_running": false,
+        "board_after_ready": true,
+        "snapshots": [
+          [
+            null,
+            0,
+            0
+          ],
+          [
+            "651+312+165+213",
+            0,
+            0
+          ],
+          [
+            "651+312+165+213",
+            5,
+            3
+          ],
+          [
+            "651+312+165+213",
+            12,
+            12
+          ]
+        ],
+        "final_mmz": [
+          535822336,
+          0,
+          535822336
+        ],
+        "initial_mmz": [
+          535822336,
+          0,
+          535822336
+        ],
+        "camera_rgb": [
+          [
+            640,
+            360
+          ],
+          [
+            640,
+            360
+          ],
+          [
+            640,
+            360
+          ]
+        ],
+        "cleanup_errors": []
+      }
+    },
+    "E06_R41_LCD_watch": {
+      "source": "project-hub:experiments/r41-k230-lcd-smoke-20261120/run-8fe71167.json",
+      "sha256": "5fe236a90b97be62911e39b7a4843edd1085409a550c4f2648e50cdf2c031785",
+      "bytes": 5945,
+      "top_level_source_fields": [
+        "status",
+        "board",
+        "remote_root",
+        "step_ms",
+        "final_ms",
+        "source_commit",
+        "result",
+        "after",
+        "board_after"
+      ],
+      "selected_values": {
+        "status": "PASS",
+        "step_ms": 3000,
+        "final_ms": 20000,
+        "after_running": false,
+        "board_after_ready": true,
+        "snapshots": [
+          [
+            null,
+            0,
+            0
+          ],
+          [
+            "651+312+165+213",
+            0,
+            0
+          ],
+          [
+            "651+312+165+213",
+            5,
+            3
+          ],
+          [
+            "651+312+165+213",
+            12,
+            12
+          ]
+        ],
+        "final_mmz": [
+          535822336,
+          0,
+          535822336
+        ],
+        "initial_mmz": [
+          535822336,
+          0,
+          535822336
+        ],
+        "camera_rgb": null,
+        "cleanup_errors": []
+      }
+    },
+    "E06_M3_3_display": {
+      "source": "f407-working-tree:evidence/m3/m3-3.json",
+      "sha256": "30f31567625206ddcaf0be8b300dbdc298a814e4c027701661f3b9995ecbeb55",
+      "bytes": 5401,
+      "top_level_source_fields": [
+        "task",
+        "note",
+        "commits",
+        "implementation",
+        "mutations",
+        "config_id",
+        "arm_release",
+        "verification",
+        "deviations",
+        "limits",
+        "observations_unasked"
+      ],
+      "selected_values": {
+        "task": "m3-3",
+        "note": "Display counters and self-check reporting (host side). F407: new mission/status.{c,h} counts picks (completed load-into-carrier) and places (completed field placement), cap 12, places<=picks, reset per round and on Car_Init, held after fault; self_check returns the first failed READY reason in order CONFIG,ESTOP,WHEEL,IMU,BIAS,ROUTE,VISION,ARM,TOOL (drill stops after BIAS). CarStatus, the M frame (real picks/places, BOOT fault = reason name) and telemetry S frame tail picks,places,selfcheck all carry the values; contract, Python reference encoder, parser and host status line synced. K230: app/display/mission_view.py MissionView(lcd, clock_ms) - on_status(decoded M), tick() every loop, round_id change clears, >2000ms without M shows 链路中断 while keeping task/counters, bottom status line (zone, state, selfcheck/fault reason), no redraw when unchanged; MissionLCD gained the status line without moving task/counter positions; runtime calls display.tick() when present; k230/bench/mission_service.py wires it (not runnable on host).",
+        "implementation": {
+          "f407": "firmware/core/mission/status.{c,h}; finish_transfer calls StatusCounters_TransferDone; car.c self_check order + CarStatus/M/S plumbing; telemetry.c S tail; host_car.c status line; host_workcell pose hook for TOOL check",
+          "k230": "app/display/mission_view.py; display_port.py status line + MissionLCD.show_mission; runtime.py tick + last_status tracking; bench/mission_service.py board entry",
+          "host_sim": "binding.py StatusCounters ctypes + workcell pose; rig.py display passthrough"
+        },
+        "verification": {
+          "macos_firmware": "195 tests OK (was 183; +12 mission_status, +4 counter unit tests inside that file's 17 total)",
+          "macos_host": "143 tests, 2 expectations updated for the new S tail (fix_edge no longer last; short-frame tail now selfcheck) - both re-verified OK",
+          "macos_k230": "96 tests OK, 2 skipped (was 86; +10 mission_view)",
+          "macos_firmware_legacy": "ALL SUITES PASSED",
+          "linux_container": "python:3.11-slim-bookworm+gcc: firmware ALL SUITES PASSED, host ALL SUITES PASSED; the 2 updated host tests re-run targeted in container OK",
+          "gen_config_check": "clean, config_id 0ac6818c unchanged",
+          "import_legacy_verify": "errors[]",
+          "lane_audit_check": "all <=0.5mm",
+          "edge_audit_check": "enabled kinds >=95%",
+          "nominal_trace_sha256": "6/6 match a28b22e baseline worktree (vision off)"
+        },
+        "limits": [
+          "telemetry records must be replayed with the firmware that produced them; S frames gained 3 tail fields so pre-M3-3 records parse with None tails but cannot byte-replay",
+          "VisionStatus.picks/places fields already existed (always 0); now carry real values - protocol-v2.md already documented the 0-12/places<=picks rule"
+        ]
+      }
+    },
+    "E08_black_reaim": {
+      "source": "f407-working-tree:evidence/m5/close-view-reaim.json",
+      "sha256": "4b86058f3c6f678426ca65b380f7f409ca8ce61a33f4d286ac30ebfbd4524042",
+      "bytes": 9444,
+      "top_level_source_fields": [
+        "task",
+        "base",
+        "verification_scope",
+        "model_sha256",
+        "clamp_tolerance_mm",
+        "reaim_limit_mm",
+        "cases",
+        "replay_compatibility",
+        "host",
+        "arm",
+        "artifact"
+      ],
+      "selected_values": {
+        "task": "m5-close-view-reaim",
+        "verification_scope": "One black raw pickup with Blender geometry, frozen TopFace and the production wire path. Arm feedback and carrier deposit use a host fixture. The default configuration disables reaim.",
+        "clamp_tolerance_mm": 2.0,
+        "reaim_limit_mm": 4.0,
+        "cases": {
+          "baseline-minus-1.4": {
+            "exposure_ev": -1.4,
+            "status": {
+              "state": "FAULT",
+              "mission": "FAULT",
+              "stage": 1,
+              "mission_fault": "TOOL",
+              "grip_fault": "INTERLOCK",
+              "elapsed_ms": 20610,
+              "picks": 0,
+              "places": 0
+            },
+            "records": 2389,
+            "exact_replay": true,
+            "telemetry_sha256": "a49fa9dce3c349e3c0ca8f8399395f1f7eb28ac04b958d294222d894350a4994",
+            "authorisations": {
+              "lower": {
+                "step": 2300,
+                "frame_ids": [
+                  6,
+                  7,
+                  8,
+                  9,
+                  10,
+                  11
+                ],
+                "aligned": true
+              }
+            },
+            "independent_contact": null,
+            "independent_proof": null,
+            "pass": false,
+            "descents": [
+              2300
+            ],
+            "retry": null,
+            "files": {
+              "baseline-minus-1.4/result.json": {
+                "sha256": "8d69277dc85f14ffcb5d92c7c9116f6092f1d3c235f1df6447ad399a563a0943",
+                "bytes": 3974
+              },
+              "baseline-minus-1.4/replay.json": {
+                "sha256": "d313694678ddb6433ec954c8832bf4fc97c5aa551d40fcd3714bf8586201cca5",
+                "bytes": 443
+              },
+              "baseline-minus-1.4/pickup.tlm": {
+                "sha256": "a49fa9dce3c349e3c0ca8f8399395f1f7eb28ac04b958d294222d894350a4994",
+                "bytes": 636769
+              },
+              "baseline-minus-1.4/pickup.tlm.json": {
+                "sha256": "cc8ee9404d22d6e6412944afcc595ae8f8382817b6854cd2914af1e09abf8d80",
+                "bytes": 869
+              },
+              "baseline-minus-1.4/pickup-first.png": {
+                "sha256": "e830a4cc3a13acb128887d021e4df8fd448edd33ee97919b08995f3bc30413d6",
+                "bytes": 216384
+              },
+              "baseline-minus-1.4/current.png": {
+                "sha256": "ac9b15fa54be0be3bf487ba377b533833ec8b433bb6731ab4ba68f576e4c33de",
+                "bytes": 207436
+              }
+            }
+          },
+          "baseline-minus-2.6": {
+            "exposure_ev": -2.6,
+            "status": {
+              "state": "FAULT",
+              "mission": "FAULT",
+              "stage": 1,
+              "mission_fault": "TOOL",
+              "grip_fault": "INTERLOCK",
+              "elapsed_ms": 20610,
+              "picks": 0,
+              "places": 0
+            },
+            "records": 2389,
+            "exact_replay": true,
+            "telemetry_sha256": "3c5e229a1f2f173fc202aa5a00bfae5d07708eacc330dd074cf84a93021d146d",
+            "authorisations": {
+              "lower": {
+                "step": 2300,
+                "frame_ids": [
+                  6,
+                  7,
+                  8,
+                  9,
+                  10,
+                  11
+                ],
+                "aligned": true
+              }
+            },
+            "independent_contact": null,
+            "independent_proof": null,
+            "pass": false,
+            "descents": [
+              2300
+            ],
+            "retry": null,
+            "files": {
+              "baseline-minus-2.6/result.json": {
+                "sha256": "156b5fb2926a1699e15eecb5be9edfb1a7cafd385e789914ef9b0ca080a19720",
+                "bytes": 3974
+              },
+              "baseline-minus-2.6/replay.json": {
+                "sha256": "48e7441a62d2d453f2a6c7dbd48ba1e0b2ca6ab73e4e97d91085ed7e21bfca4a",
+                "bytes": 441
+              },
+              "baseline-minus-2.6/pickup.tlm": {
+                "sha256": "3c5e229a1f2f173fc202aa5a00bfae5d07708eacc330dd074cf84a93021d146d",
+                "bytes": 636769
+              },
+              "baseline-minus-2.6/pickup.tlm.json": {
+                "sha256": "cc8ee9404d22d6e6412944afcc595ae8f8382817b6854cd2914af1e09abf8d80",
+                "bytes": 869
+              },
+              "baseline-minus-2.6/pickup-first.png": {
+                "sha256": "76d29ea1d29d45c0f31b2cfb1707da569bf7c99d0ea61b013f653875f3748dbc",
+                "bytes": 206023
+              },
+              "baseline-minus-2.6/current.png": {
+                "sha256": "0be9589b45fe5630317666c49d4dfbac15f9a2770152c4462f8eea14a286fce0",
+                "bytes": 196743
+              }
+            }
+          },
+          "reaim-minus-1.4": {
+            "exposure_ev": -1.4,
+            "status": {
+              "state": "RUN",
+              "mission": "TARGET",
+              "stage": 1,
+              "mission_fault": null,
+              "grip_fault": null,
+              "elapsed_ms": 21320,
+              "picks": 1,
+              "places": 0
+            },
+            "records": 2460,
+            "exact_replay": true,
+            "telemetry_sha256": "2cb441234b7a73d57ccc718b4cc0091bf64dc857092922ea54be045f652ab251",
+            "authorisations": {
+              "lower": {
+                "step": 2390,
+                "frame_ids": [
+                  18,
+                  19,
+                  20
+                ],
+                "aligned": true
+              },
+              "clamp": {
+                "step": 2439,
+                "frame_ids": [
+                  23,
+                  24,
+                  25
+                ],
+                "aligned": true
+              }
+            },
+            "independent_contact": {
+              "reason": "OPPOSED_JAW_CONTACT",
+              "pass": true,
+              "horizontal_error_mm": 2.177998904654411,
+              "height_mm": 112.64599609375,
+              "fixture_gap_mm": 40.0
+            },
+            "independent_proof": {
+              "holding": true,
+              "reason": "HELD_AFTER_TRIAL_LIFT",
+              "lift_mm": 10.0
+            },
+            "pass": true,
+            "descents": [
+              2300,
+              2390
+            ],
+            "retry": {
+              "lift_command_step": 2330,
+              "stopped_lift_ack_step": 2331,
+              "lift_mm": 400.0,
+              "raised_aim_command_steps": [
+                2332,
+                2359
+              ]
+            },
+            "files": {
+              "reaim-minus-1.4/result.json": {
+                "sha256": "fe148b84a16b171c7a829c61fb66ca909125ed3da822cb7a04427c2b7ee1f9dd",
+                "bytes": 6709
+              },
+              "reaim-minus-1.4/replay.json": {
+                "sha256": "5ab5e15ecbb82a2d4f9bef5e549836114409f3b103ac30997016ef7266b0594d",
+                "bytes": 432
+              },
+              "reaim-minus-1.4/pickup.tlm": {
+                "sha256": "2cb441234b7a73d57ccc718b4cc0091bf64dc857092922ea54be045f652ab251",
+                "bytes": 674371
+              },
+              "reaim-minus-1.4/pickup.tlm.json": {
+                "sha256": "df54b24a911590258f9f9263b16bdd4e718031d47daf47a6d4f0b1239b3b92c8",
+                "bytes": 909
+              },
+              "reaim-minus-1.4/pickup-first.png": {
+                "sha256": "0fb249fc7bd4580c8a792659a50fe438270969e45d45012dd0b426e4bf4282b3",
+                "bytes": 216371
+              },
+              "reaim-minus-1.4/current.png": {
+                "sha256": "3ec5ef76d358df12964c148c26427c1439351f3e9cecb678d565a5dd268a1e9c",
+                "bytes": 207264
+              }
+            }
+          },
+          "reaim-minus-2.6": {
+            "exposure_ev": -2.6,
+            "status": {
+              "state": "FAULT",
+              "mission": "FAULT",
+              "stage": 1,
+              "mission_fault": "TOOL",
+              "grip_fault": "INTERLOCK",
+              "elapsed_ms": 21510,
+              "picks": 0,
+              "places": 0
+            },
+            "records": 2479,
+            "exact_replay": true,
+            "telemetry_sha256": "4e13ce5ba9875878a3ce5c872f6488a2c6e3202ba65ec7536ae8bdd34934795a",
+            "authorisations": {
+              "lower": {
+                "step": 2390,
+                "frame_ids": [
+                  18,
+                  19,
+                  20
+                ],
+                "aligned": true
+              }
+            },
+            "independent_contact": null,
+            "independent_proof": null,
+            "pass": false,
+            "descents": [
+              2300,
+              2390
+            ],
+            "retry": {
+              "lift_command_step": 2330,
+              "stopped_lift_ack_step": 2331,
+              "lift_mm": 400.0,
+              "raised_aim_command_steps": [
+                2332,
+                2359
+              ]
+            },
+            "files": {
+              "reaim-minus-2.6/result.json": {
+                "sha256": "da5de22d3084dd39a65242c691055a73a05411701b9419b859ee29732f92de0c",
+                "bytes": 5936
+              },
+              "reaim-minus-2.6/replay.json": {
+                "sha256": "a2daea33cf39037e792e89459df8fbebc4e5e8ca30e0ee9a26c8ae733fd12bfe",
+                "bytes": 432
+              },
+              "reaim-minus-2.6/pickup.tlm": {
+                "sha256": "4e13ce5ba9875878a3ce5c872f6488a2c6e3202ba65ec7536ae8bdd34934795a",
+                "bytes": 672005
+              },
+              "reaim-minus-2.6/pickup.tlm.json": {
+                "sha256": "df54b24a911590258f9f9263b16bdd4e718031d47daf47a6d4f0b1239b3b92c8",
+                "bytes": 909
+              },
+              "reaim-minus-2.6/pickup-first.png": {
+                "sha256": "64d782ecbfe575299717e719a4635c3d63e063248e8a0e373d2f6d4132ea8845",
+                "bytes": 206010
+              },
+              "reaim-minus-2.6/current.png": {
+                "sha256": "0120dea3effc49341bfb738c74ecfa48d118469a6ba42829dc8140918122e419",
+                "bytes": 196800
+              }
+            }
+          }
+        },
+        "arm": {
+          "toolchain": "arm-none-eabi-gcc 13.2.1",
+          "flash_text_and_data_bytes": 106312,
+          "ram_bytes": 47376,
+          "elf_sha256": "d7ea478dc2a09933ca24848aee627fb1ebae37e0306341be820d960660a82508",
+          "hex_sha256": "71fa513cc0625879d0061b97dda634a0601d497f8112b3c6ee33edca219a1258",
+          "bin_sha256": "8e088b73e8b0ea20dd318bd466fe87099b1486083c3f108ee563542b437f3e65"
+        }
+      }
+    },
+    "E09_carrier": {
+      "source": "f407-working-tree:evidence/m5/carrier-batch.json",
+      "sha256": "6186cedaf5c021e70a2cc111a7b987cf15430c58db599cb9e81ef37a1a0ef5e0",
+      "bytes": 47181,
+      "top_level_source_fields": [
+        "task",
+        "base",
+        "state",
+        "fixture",
+        "targeted_host_tests_passed",
+        "bay_floor_xyz_mm",
+        "arm",
+        "cases",
+        "members",
+        "archive"
+      ],
+      "selected_values": {
+        "task": "m5-carrier-geometry",
+        "state": "passed",
+        "fixture": "Simulated carrier geometry based on three archived left-deck bays.",
+        "bay_floor_xyz_mm": [
+          [
+            -100.0,
+            65.0,
+            81.0
+          ],
+          [
+            -100.0,
+            -10.0,
+            81.0
+          ],
+          [
+            -100.0,
+            -85.0,
+            81.0
+          ]
+        ],
+        "targeted_host_tests_passed": 17
+      }
+    },
+    "E09_time_budget": {
+      "source": "f407-working-tree:evidence/m5/m5-time-budget.json",
+      "sha256": "3fdd91c8057149cd8d426dafd367ed00a09dcb0733b861e52ec12c52d919e8ed",
+      "bytes": 2118,
+      "top_level_source_fields": [
+        "task",
+        "date",
+        "config_id",
+        "test",
+        "tests_passed",
+        "host_configuration",
+        "return_before_first_grasp",
+        "return_before_departing_raw",
+        "hard_deadline",
+        "arm",
+        "limits"
+      ],
+      "selected_values": {
+        "task": "m5-time-budget",
+        "test": "python -B tools/run.py test --suite host --pattern test_time_budget_return.py",
+        "host_configuration": {
+          "time_budget.transfer_ms": 12000,
+          "time_budget.reserve_ms": 2500,
+          "time_budget.speed_mm_s": 300
+        },
+        "return_before_first_grasp": [
+          {
+            "zone": 1,
+            "limit_ms": 42000,
+            "elapsed_ms": 40690,
+            "outcome": "DONE",
+            "scored_picks": 0,
+            "lane_violation": false,
+            "park_margin_mm": 2.232,
+            "exact_replay_steps": 4397
+          },
+          {
+            "zone": 2,
+            "limit_ms": 42000,
+            "elapsed_ms": 28920,
+            "outcome": "DONE",
+            "scored_picks": 0,
+            "lane_violation": false,
+            "park_margin_mm": 1.976,
+            "exact_replay_steps": 3219
+          }
+        ],
+        "return_before_departing_raw": [
+          {
+            "zone": 1,
+            "limit_ms": 58000,
+            "elapsed_ms": 41610,
+            "outcome": "DONE",
+            "scored_picks": 3,
+            "scored_places": 0,
+            "lane_violation": false
+          },
+          {
+            "zone": 2,
+            "limit_ms": 58000,
+            "elapsed_ms": 29840,
+            "outcome": "DONE",
+            "scored_picks": 3,
+            "scored_places": 0,
+            "lane_violation": false
+          }
+        ],
+        "hard_deadline": {
+          "zone": 1,
+          "limit_ms": 10000,
+          "first_fault_ms": 10000,
+          "fault": "TIMEOUT",
+          "wheel_output_after_fault": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "exact_replay": true
+        },
+        "limits": [
+          "The timing policy is opt-in. Board profile remains disabled pending measured driving and transfer durations.",
+          "An early return starts only from a verified dock with a raised stowed tool and no ambiguous load.",
+          "Reverse travel requires an auditable previously travelled prefix. Reaching the home zone cannot be guaranteed after the hard deadline, a new obstacle, or a loss of localization.",
+          "This uses synthetic localization observations and host workcell feedback. It is not a full M5-1 or M5-2 acceptance."
+        ]
+      }
+    },
+    "E10_b03_archive": {
+      "source": "f407-working-tree:evidence/m5/blender-round.json",
+      "sha256": "5b2a629205a3a94af23a17ac150049c1d62310717cba6546f42b7bdb517e7271",
+      "bytes": 9173,
+      "top_level_source_fields": [
+        "milestone",
+        "acceptance",
+        "fault_controls",
+        "unexpected_ring_stop"
+      ],
+      "selected_values": {
+        "milestone": "M5-2",
+        "acceptance": "INCOMPLETE"
+      }
+    }
+  }
+}

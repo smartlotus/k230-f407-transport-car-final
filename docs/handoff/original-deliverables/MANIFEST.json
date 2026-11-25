@@ -1,0 +1,157 @@
+[
+  {
+    "path": "docs/handoff/original-deliverables/Devin_K230_F407_Handoff_20261121.zip.sha256",
+    "bytes": 104,
+    "sha256": "3c7f693c6b409ba0804d923153ee3f6e51cf61b8fa488f8d64ea42792c2020e0"
+  },
+  {
+    "path": "docs/handoff/original-deliverables/K230_Grasping_Plan_20261118.md",
+    "bytes": 13981,
+    "sha256": "475e79ac388c0831351f4216806ca68ad56303a78c1236b4d15b758e6b03c30c"
+  },
+  {
+    "path": "docs/handoff/original-deliverables/K230_Linux_Handoff_20261118.sha256.json",
+    "bytes": 173,
+    "sha256": "4fec46e60564cf90dfc5b0b2994610569ce90358de462bc3cc5f19f5a625904c"
+  },
+  {
+    "path": "docs/handoff/original-deliverables/K230_Official_Gray_Map_A_TCN4_Board_Bench_R1.SHA256.json",
+    "bytes": 248,
+    "sha256": "2eae2d98f49209ea7ce99d9533fc82ade014320bef946cce3f76be6d864402b2"
+  },
+  {
+    "path": "docs/handoff/original-deliverables/K230_Official_Gray_Map_A_TCN4_Board_Bench_R2.SHA256.json",
+    "bytes": 248,
+    "sha256": "89cede2ce57654fdf7ddd04911709cb4f0e95a9c98b22fd0f28b6b710ea77d96"
+  },
+  {
+    "path": "docs/handoff/original-deliverables/K230_Official_Gray_Map_AI2D_Pilot_A08_Data.SHA256.json",
+    "bytes": 241,
+    "sha256": "5c2e726734c37b816f917d8ea0474fea667a917172e981346fad2edaa3186ec4"
+  },
+  {
+    "path": "docs/handoff/original-deliverables/K230_Official_Gray_Map_AI2D_Sensor_Smoke_R1.SHA256.json",
+    "bytes": 247,
+    "sha256": "945112b08d54b7a4971f80bf71c8b8d68b8fb258c6cedacda6c3aff7a0c97db8"
+  },
+  {
+    "path": "docs/handoff/original-deliverables/K230_Official_Gray_Map_And_1100_Frame_Data_R1.SHA256.json",
+    "bytes": 241,
+    "sha256": "9dbb3ee2d5b4a805cfed018cacdd9ccd49255b5d5c33d47b7a100e2074b61d76"
+  },
+  {
+    "path": "docs/handoff/original-deliverables/K230_Official_Gray_Map_GRU_Fixed_Window_KModels_R1.SHA256.json",
+    "bytes": 255,
+    "sha256": "b6546712bc70bd327ea8f9b80af1172e50efe6bda338795fae718b8963678faa"
+  },
+  {
+    "path": "docs/handoff/original-deliverables/K230_Official_Gray_Map_Pilot_A06_Models.SHA256.json",
+    "bytes": 244,
+    "sha256": "5d74b663edee7f840d6cf1ee6a1d1032c8aaa3ba6949982d74546b7a7d9ff5c8"
+  },
+  {
+    "path": "docs/handoff/original-deliverables/K230_Official_Gray_Map_Pilot_A07_Models.SHA256.json",
+    "bytes": 244,
+    "sha256": "3e427a8635bafc1a70c7d5020c4749cca56867f0060dca7a3351f526c3d8472d"
+  },
+  {
+    "path": "docs/handoff/original-deliverables/K230_Official_Gray_Map_Pilot_A08_Models.SHA256.json",
+    "bytes": 469,
+    "sha256": "f5b30c1d0d80cbba8a39d53415d37c429cd808d6e45420cc21123ed33113e9e4"
+  },
+  {
+    "path": "docs/handoff/original-deliverables/K230_R37_赛道关键点训练与仿真_20261120.sha256.json",
+    "bytes": 1131,
+    "sha256": "9bad0c3b2b37cbf10fcf228b1946734c0b9711f2ce7acd5f6b7cc7fae0c61d11"
+  },
+  {
+    "path": "docs/handoff/original-deliverables/K230_R38_视觉惯导整轮闭环仿真_20261120.sha256.json",
+    "bytes": 10668,
+    "sha256": "a3db46b748913a89ad8b43355c48a77deb4a4f7f2090ae27eb30d36021238ffa"
+  },
+  {
+    "path": "docs/handoff/original-deliverables/K230_Stacking_Simulation_Plan_20261118.md",
+    "bytes": 11329,
+    "sha256": "ed98b4bc926c3f34aae51dc98886bf84ef7ee710ad1a1b5048e7b5493036f53f"
+  },
+  {
+    "path": "docs/handoff/original-deliverables/K230_STM32F407_R36_视觉惯导联调包_20261120.sha256.json",
+    "bytes": 1382,
+    "sha256": "9b83421663c9a9c240e4693f6cf776f3b59bc70f8c6a18267dc62150d5012566"
+  },
+  {
+    "path": "docs/handoff/original-deliverables/K230_STM32F407_R40_联调与赛事资料_20261120.sha256.json",
+    "bytes": 269,
+    "sha256": "4702dd7edc84325dcccf526b66091ce13cfaa3c9a24c7d6f1a4272a53265d738"
+  },
+  {
+    "path": "docs/handoff/original-deliverables/K230_Temporal_Offline_Delivery_R1.json",
+    "bytes": 4118,
+    "sha256": "5c6bb9075edd4642e2cf54015f214684f3316b03a452852e84f1aaff0a3cdaf6"
+  },
+  {
+    "path": "docs/handoff/original-deliverables/K230_Temporal_Offline_Delivery_R1.md",
+    "bytes": 6420,
+    "sha256": "f537cba8b4de8f3a90239b8c19243c95643245363378d3960233e094f679fc58"
+  },
+  {
+    "path": "docs/handoff/original-deliverables/K230_Temporal_Offline_Delivery_R1.sha256",
+    "bytes": 2348,
+    "sha256": "c0244587f9696dc2de1c9792f79064b7c1d3f98d5971673f7896e959270fbd34"
+  },
+  {
+    "path": "docs/handoff/original-deliverables/K230_Temporal_Offline_Models_R1.SHA256.json",
+    "bytes": 236,
+    "sha256": "509d3aeae273943fbde93c37fbb069a2c50a763eee404ad31442e0132470525b"
+  },
+  {
+    "path": "docs/handoff/original-deliverables/K230_Temporal_Offline_Source_And_Evidence_R1.SHA256.json",
+    "bytes": 264,
+    "sha256": "f6af780c011bdbefe564eaf88c0378f8f4dd922831ec5f3f23668ca33f0e2314"
+  },
+  {
+    "path": "docs/handoff/original-deliverables/K230_全流程连续仿真_执行AI计划书_20261119.md",
+    "bytes": 32149,
+    "sha256": "f80107a3c64f09c11b8a2c114bcc13d18e8a0048dc0a174ba8c2bf30fbaa340c"
+  },
+  {
+    "path": "docs/handoff/original-deliverables/K230_视觉与虚拟下位机_执行AI项目计划书_20261118.md",
+    "bytes": 23372,
+    "sha256": "251b097df3eab26c4fc719f72524c1f9ebe7a94a49dd7ab89e8eae59b6e80c22"
+  },
+  {
+    "path": "docs/handoff/original-deliverables/K230搬运车_精简实验记录_20261125.json",
+    "bytes": 43249,
+    "sha256": "9011e66bb486e8ab87baae1f0910a1d9370aae0116070db4df68507231c78701"
+  },
+  {
+    "path": "docs/handoff/original-deliverables/K230搬运车_项目研究交接报告_20261125.md",
+    "bytes": 27614,
+    "sha256": "60179ab80f97ef1ac90225a7a0bf33f813a67c5bf90c531199a0e02eb3ca1fc2"
+  },
+  {
+    "path": "docs/handoff/original-deliverables/R35_联合仿真报告.md",
+    "bytes": 7324,
+    "sha256": "d0e086d148cb227f20e3a34a1a35877204629927efd7ba9c798fe437d78062c4"
+  },
+  {
+    "path": "docs/handoff/original-deliverables/R35_路线与定位.png",
+    "bytes": 119535,
+    "sha256": "572c9cdc7cb1ca65f1ef373a336430c9bc1be67cc6ba7870aa5120c1fce7c05a"
+  },
+  {
+    "path": "docs/handoff/original-deliverables/R36_视觉惯导联调报告.md",
+    "bytes": 3309,
+    "sha256": "99e774f8441882904f519827b3132936d926d270386d37c240bd23d4af6a82e8"
+  },
+  {
+    "path": "docs/handoff/original-deliverables/R38_整轮轨迹与视觉校正.png",
+    "bytes": 191560,
+    "sha256": "061fff479af0965b615b61d44b9a6eb2e54ea2084d451d3ce502ee5ef3cdbf5c"
+  },
+  {
+    "path": "docs/handoff/original-deliverables/R38_视觉惯导整轮仿真报告.md",
+    "bytes": 4596,
+    "sha256": "dce58f9aef167ba52137003a30a91a2f0679e30ae76b27028bfbde1022f2eab2"
+  }
+]

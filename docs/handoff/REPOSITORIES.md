@@ -23,8 +23,11 @@
 | 当前模型 | [KModel](../../k230/models) · [ONNX](../../assets/models) |
 | 历史训练和板端模型 | [Git 中的 KModel](../../research/model-archive) · [来源与哈希](archive-index.json) |
 | 原始 ZIP、训练数据与导出、旧固件、已验收 ARM 编译产物 | [本仓库历史归档发布](https://github.com/smartlotus/k230-f407-transport-car-final/releases/tag/archive-20261125) · [下载文件清单](archive-index.json) |
+| 原交付说明、报告、校验摘要 | [原交付资料](original-deliverables) |
 | 仿真证据和早期来源记录 | [M5-2](../../evidence/m5/blender-round.json) · [原版任务交接](source-ops) · [导入清单](../../IMPORT_MANIFEST.json) |
 
 新仓库以完整验收文件快照开始独立 Git 历史。源仓库的提交、分支与后续扩展保留在固定来源链接。原 OPS 交接和历史研究快照留作查证，本仓库用独立 OPS 项目身份。启动、下载和仿真均以本仓库的文件为入口。
+
+`continuous-sim-af28b77-source.zip` 固定了上游源码树。按 `archive-index.json` 的 `continuous_sim_lfs_sources` 表，用发布附件还原其中的 LFS 指针文件。`vision-topface-b38864c-research.zip` 保存 TopFace 研究来源的资料、脚本和环境依赖。
 
 雷达原始头文件 `radar_v6.h`、`radar_startup.h`、对应的 `path_plan.h` 和实车双向抓包仍待提供。`rador.zip` 内是三个原始 `.c` 文件，已归档。正式实车验收待硬件事实、双板握手和底盘标定。[实车接续](HANDOFF.md#10-建议的下一步)

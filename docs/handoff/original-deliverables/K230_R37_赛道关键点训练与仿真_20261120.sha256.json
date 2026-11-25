@@ -1,0 +1,39 @@
+{
+  "release": "R37",
+  "file": "K230_R37_赛道关键点训练与仿真_20261120.zip",
+  "bytes": 75192567,
+  "sha256": "d2280f479eb7faf759ff36704e44b2f27db2b602648b9e4876fa57b7a09e140d",
+  "source_commit": "b2e495d64d97510741975819268a076f0108d711",
+  "archive_members_hash_verified": 432,
+  "replay": {
+    "status": "PASS",
+    "exact_replay_json_sha256": "89d1a241dd261ae006242fc2a61cc25bfa9f4adea741b115e7e686f1caa853e8",
+    "nominal_visual_fixes": 165,
+    "east_gray_pose_loss_ms": 2910,
+    "blackout_pose_loss_ms": 1610
+  },
+  "retrain": {
+    "status": "PASS",
+    "identical_fields": [
+      "epoch",
+      "threshold",
+      "validation",
+      "test",
+      "external",
+      "parameter_count"
+    ],
+    "test_f1": 0.8796296296296297,
+    "external_f1": 0.9608938547486033
+  },
+  "kmodel": {
+    "sha256": "2a3825cc6059cc7ce676497923f6253b30a8f7b94c5fb6abc6a866c02d27d26e",
+    "simulator_heldout_frames": 250,
+    "simulator_f1": 0.8744186046511628,
+    "hardware_validation": "NOT_RUN"
+  },
+  "uart": {
+    "status": "PASS",
+    "host_fixtures": 7,
+    "physical_uart_pins_and_installation": "unconfigured"
+  }
+}

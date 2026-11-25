@@ -19,6 +19,7 @@
 /research/** -text
 /docs/hardware/radar/** -text
 /docs/hardware/handoff-20261121/** -text
+/docs/handoff/original-deliverables/** -text
 /evidence/m2/blender-loop-traces.zip filter=lfs diff=lfs merge=lfs -text
 /evidence/m5/blender-round-traces/b04-missing.zip filter=lfs diff=lfs merge=lfs -text
 /evidence/m5/blender-round-traces/b04-z2-task1.zip filter=lfs diff=lfs merge=lfs -text

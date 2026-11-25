@@ -1,0 +1,309 @@
+{
+  "release": "R38",
+  "archive": {
+    "file": "K230_R38_视觉惯导整轮闭环仿真_20261120.zip",
+    "bytes": 154356782,
+    "sha256": "a25436fd3e3d9b2c764401dbe7ab24238c1412e99b7fca0b4a6d71309fa2486f",
+    "readback_members": 1356,
+    "source_commit": "4d1df87262d19387ed4b1a0d3777fa139682809c"
+  },
+  "run_source_commit": "57010f9bdf3eab2736770522baa352f097bf0aa1",
+  "primary_run": "r38-full-fusion-a02",
+  "run_manifest_sha256": "6ea007a1ef1e17f47dcb82d2d2c2663d953d2ab0efe67118895a27f3027359ee",
+  "vision_model_sha256": "adc397fb5e96472a6750c9dbf2928c0a455bcb4d27a01559383d9794ae7a73c2",
+  "results": {
+    "radar-blocked": {
+      "status": "HOLD",
+      "reason": "RADAR_NO_CLEAR_ROUTE",
+      "decoded": null,
+      "steps": 0,
+      "simulated_navigation_s": 1.08,
+      "acceptance_pass": true,
+      "independent_round_gate": false,
+      "checks": {
+        "finished": false,
+        "full_task_order": false,
+        "all_material_moves_confirmed": false,
+        "display_matches_confirmed_receipts": false,
+        "three_color_matching_stacks": false,
+        "empty_carrier": true,
+        "base_route_safe": true,
+        "travel_gripper_clears_fixed_obstacle_tops": true,
+        "return_to_original_start": false,
+        "stowed_departure": true,
+        "no_repeated_action_ids": true,
+        "no_wrong_color_or_slot_release": true,
+        "cargo_not_gripped_during_cross_site_motion": true,
+        "vision_xy_changed_motion": false,
+        "radar_supplied_range_returns": true,
+        "radar_detected_blocked_route": false
+      },
+      "action_counts": {
+        "picks": 0,
+        "places": 0
+      },
+      "return_error_mm": 189.10928190566594,
+      "nav_error_p95_mm": 34.411490039317414,
+      "first_nav_violation": null,
+      "vision_frames": 2,
+      "visual_candidates_queued": 0,
+      "visual_corrections_accepted": 0,
+      "visual_effect_ticks": 0,
+      "imu_groups": 108,
+      "imu_effect_ticks": 8,
+      "last_imu_fresh": true,
+      "pose_estimation_ticks": 10,
+      "radar_rays_with_returns": 54,
+      "detour_count": 0,
+      "stops": [
+        {
+          "tick": 9,
+          "reason": "RADAR_NO_CLEAR_ROUTE",
+          "to": [
+            "QR",
+            null
+          ]
+        }
+      ],
+      "wheel_uncertainty_max_mm": 1.2146558824191014,
+      "wheel_bridge_max_m": 0.18910931373651688,
+      "round_run_sha256": "2b9093ce4435efd829f083e483189924d66e2b5bddcd4da41c33364b31d638a6",
+      "judge_sha256": "da2330384baa0b48b2734eb8a2fb34ab5442310e834adfce7a99d62e89a1ae7c"
+    },
+    "imu-gap": {
+      "status": "HOLD",
+      "reason": "IMU_DATA_STALE",
+      "decoded": null,
+      "steps": 0,
+      "simulated_navigation_s": 1.44,
+      "acceptance_pass": true,
+      "independent_round_gate": false,
+      "checks": {
+        "finished": false,
+        "full_task_order": false,
+        "all_material_moves_confirmed": false,
+        "display_matches_confirmed_receipts": false,
+        "three_color_matching_stacks": false,
+        "empty_carrier": true,
+        "base_route_safe": true,
+        "travel_gripper_clears_fixed_obstacle_tops": true,
+        "return_to_original_start": false,
+        "stowed_departure": true,
+        "no_repeated_action_ids": true,
+        "no_wrong_color_or_slot_release": true,
+        "cargo_not_gripped_during_cross_site_motion": true,
+        "vision_xy_changed_motion": false,
+        "radar_supplied_range_returns": true,
+        "radar_detected_blocked_route": true
+      },
+      "action_counts": {
+        "picks": 0,
+        "places": 0
+      },
+      "return_error_mm": 189.47485857022693,
+      "nav_error_p95_mm": 34.411490039317414,
+      "first_nav_violation": null,
+      "vision_frames": 3,
+      "visual_candidates_queued": 0,
+      "visual_corrections_accepted": 0,
+      "visual_effect_ticks": 0,
+      "imu_groups": 132,
+      "imu_effect_ticks": 11,
+      "last_imu_fresh": false,
+      "pose_estimation_ticks": 13,
+      "radar_rays_with_returns": 50,
+      "detour_count": 1,
+      "stops": [
+        {
+          "tick": 12,
+          "reason": "IMU_DATA_STALE",
+          "to": [
+            "QR",
+            null
+          ]
+        }
+      ],
+      "wheel_uncertainty_max_mm": 1.2408493665323883,
+      "wheel_bridge_max_m": 0.1894748944220647,
+      "round_run_sha256": "28a8d4be9cfe2869744c139522cca69899297506a2e197f4eb77cf34711c8e85",
+      "judge_sha256": "817f5b5d1ea8e8e7d17a0bf4be6cc61c38f18eb3e603b230371c7e31ae7385b8"
+    },
+    "start2-rigid": {
+      "status": "FINISHED",
+      "reason": null,
+      "decoded": "156+123+516+231",
+      "steps": 31,
+      "simulated_navigation_s": 166.92,
+      "acceptance_pass": true,
+      "independent_round_gate": true,
+      "checks": {
+        "finished": true,
+        "full_task_order": true,
+        "all_material_moves_confirmed": true,
+        "display_matches_confirmed_receipts": true,
+        "three_color_matching_stacks": true,
+        "empty_carrier": true,
+        "base_route_safe": true,
+        "travel_gripper_clears_fixed_obstacle_tops": true,
+        "return_to_original_start": true,
+        "stowed_departure": true,
+        "no_repeated_action_ids": true,
+        "no_wrong_color_or_slot_release": true,
+        "cargo_not_gripped_during_cross_site_motion": true,
+        "vision_xy_changed_motion": true,
+        "radar_supplied_range_returns": true,
+        "radar_detected_blocked_route": true
+      },
+      "action_counts": {
+        "picks": 12,
+        "places": 12
+      },
+      "return_error_mm": 1.6989582436294244,
+      "nav_error_p95_mm": 34.7077266081036,
+      "first_nav_violation": null,
+      "vision_frames": 279,
+      "visual_candidates_queued": 53,
+      "visual_corrections_accepted": 53,
+      "visual_effect_ticks": 493,
+      "imu_groups": 16680,
+      "imu_effect_ticks": 1095,
+      "last_imu_fresh": true,
+      "pose_estimation_ticks": 1391,
+      "radar_rays_with_returns": 5632,
+      "detour_count": 4,
+      "stops": [],
+      "wheel_uncertainty_max_mm": 29.51028885509579,
+      "wheel_bridge_max_m": 4.318381475849273,
+      "round_run_sha256": "008a7fd344a6767c4d7e934abef5e05c22b9aa8e5dc26d48c9057bf538ef7bc8",
+      "judge_sha256": "7aa9212a726645fd2e4e8b5532d01b7482be019feee2dc5d0902ea69405311f6"
+    },
+    "start1-geometric": {
+      "status": "FINISHED",
+      "reason": null,
+      "decoded": "123+123+213+321",
+      "steps": 31,
+      "simulated_navigation_s": 184.44,
+      "acceptance_pass": true,
+      "independent_round_gate": true,
+      "checks": {
+        "finished": true,
+        "full_task_order": true,
+        "all_material_moves_confirmed": true,
+        "display_matches_confirmed_receipts": true,
+        "three_color_matching_stacks": true,
+        "empty_carrier": true,
+        "base_route_safe": true,
+        "travel_gripper_clears_fixed_obstacle_tops": true,
+        "return_to_original_start": true,
+        "stowed_departure": true,
+        "no_repeated_action_ids": true,
+        "no_wrong_color_or_slot_release": true,
+        "cargo_not_gripped_during_cross_site_motion": true,
+        "vision_xy_changed_motion": true,
+        "radar_supplied_range_returns": true,
+        "radar_detected_blocked_route": true
+      },
+      "action_counts": {
+        "picks": 12,
+        "places": 12
+      },
+      "return_error_mm": 0.9251895782862855,
+      "nav_error_p95_mm": 34.63308179380562,
+      "first_nav_violation": null,
+      "vision_frames": 308,
+      "visual_candidates_queued": 53,
+      "visual_corrections_accepted": 53,
+      "visual_effect_ticks": 493,
+      "imu_groups": 18432,
+      "imu_effect_ticks": 1230,
+      "last_imu_fresh": true,
+      "pose_estimation_ticks": 1537,
+      "radar_rays_with_returns": 7398,
+      "detour_count": 6,
+      "stops": [],
+      "wheel_uncertainty_max_mm": 23.325450987335298,
+      "wheel_bridge_max_m": 3.3409084978892083,
+      "round_run_sha256": "a3163a3c9244227b42ce8328af798d393c8a9d8d156b5e0d708c689d57f36f9a",
+      "judge_sha256": "7634448c07a3c10303f0c6d3ae2873d281b912ff1519567bfb93027afce20805"
+    },
+    "without-wheel": {
+      "status": "HOLD",
+      "reason": "VISION_IMU_UNAVAILABLE",
+      "decoded": null,
+      "steps": 0,
+      "simulated_navigation_s": 0.0,
+      "acceptance_pass": true,
+      "independent_round_gate": false,
+      "checks": {
+        "finished": false,
+        "full_task_order": false,
+        "all_material_moves_confirmed": false,
+        "display_matches_confirmed_receipts": false,
+        "three_color_matching_stacks": false,
+        "empty_carrier": true,
+        "base_route_safe": false,
+        "travel_gripper_clears_fixed_obstacle_tops": false,
+        "return_to_original_start": false,
+        "stowed_departure": false,
+        "no_repeated_action_ids": true,
+        "no_wrong_color_or_slot_release": true,
+        "cargo_not_gripped_during_cross_site_motion": true,
+        "vision_xy_changed_motion": false,
+        "radar_supplied_range_returns": false,
+        "radar_detected_blocked_route": false
+      },
+      "action_counts": {
+        "picks": 0,
+        "places": 0
+      },
+      "return_error_mm": null,
+      "nav_error_p95_mm": null,
+      "first_nav_violation": null,
+      "vision_frames": 0,
+      "visual_candidates_queued": 0,
+      "visual_corrections_accepted": 0,
+      "visual_effect_ticks": 0,
+      "imu_groups": 0,
+      "imu_effect_ticks": 0,
+      "last_imu_fresh": true,
+      "pose_estimation_ticks": 1,
+      "radar_rays_with_returns": 0,
+      "detour_count": 0,
+      "stops": [
+        {
+          "tick": 0,
+          "reason": "VISION_IMU_UNAVAILABLE",
+          "to": [
+            "QR",
+            null
+          ]
+        }
+      ],
+      "wheel_uncertainty_max_mm": 0.008000404609746081,
+      "wheel_bridge_max_m": 6.743495768023414e-08,
+      "round_run_sha256": "eddcefb5d1c5e634d0c5b2bec3acd4fa41627a7a8a71ce4bbff2f2226d83adff",
+      "judge_sha256": "2c8d1ab773b1af7dc65ef34fcedc8babf3c970e353579e2bed9185b65a6bb040"
+    }
+  },
+  "matching_frames": 16,
+  "extracted": {
+    "frozen_scene_input_count": 305,
+    "audit_sha256": "7656e24a2b1633a13ee7613451e031f6612d9e3d439e435479f7d7e801e054aa",
+    "same_audit": true,
+    "imu_smoke": {
+      "status": "HOLD",
+      "reason": "IMU_DATA_STALE",
+      "accepted": true
+    }
+  },
+  "regression": {
+    "radar_host_tests": 4,
+    "f407_host_tests": 9
+  },
+  "scope": {
+    "real_robot_tested": false,
+    "wheel_bridge": "simulated wheel sensor and host correction candidate",
+    "floating_onnx": "R37 frozen weights; Blender scene rendering in CPU background"
+  },
+  "abandoned_attempt": "A01 WSL helper inherited request stdin. Isolated helper stdin, re-ran in A02."
+}

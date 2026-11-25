@@ -4,7 +4,8 @@
     {
       "name": "01-TopFaceNet-V1.1-Complete-a01.zip",
       "source_paths": [
-        "TopFaceNet-V1.1-Complete-a01.zip"
+        "TopFaceNet-V1.1-Complete-a01.zip",
+        "smartlotus/k230-continuous-sim@af28b77e4a9d6125fc5c6b392979e13ef920238e:project-archive/training-releases/TopFaceNet-V1.1-Complete-a01.zip"
       ],
       "sha256": "783d2616972bd5b0aad5a154cefdda7bb17e08bea16c065e98dcc3fea522ef9d",
       "bytes": 23610866,
@@ -13,7 +14,8 @@
     {
       "name": "02-TopFaceNet-V1.1-Formal-Preview-a01.zip",
       "source_paths": [
-        "TopFaceNet-V1.1-Formal-Preview-a01.zip"
+        "TopFaceNet-V1.1-Formal-Preview-a01.zip",
+        "smartlotus/k230-continuous-sim@af28b77e4a9d6125fc5c6b392979e13ef920238e:project-archive/training-releases/TopFaceNet-V1.1-Formal-Preview-a01.zip"
       ],
       "sha256": "2b61d484706b5285d7de814d151626a2bfa9df1855563c95eaf3ec9697fd33aa",
       "bytes": 21544274,
@@ -22,7 +24,8 @@
     {
       "name": "03-Devin_K230_F407_Handoff_20261121.zip",
       "source_paths": [
-        "deliverables/Devin_K230_F407_Handoff_20261121.zip"
+        "deliverables/Devin_K230_F407_Handoff_20261121.zip",
+        "smartlotus/k230-continuous-sim@af28b77e4a9d6125fc5c6b392979e13ef920238e:project-archive/deliverables/Devin_K230_F407_Handoff_20261121.zip"
       ],
       "sha256": "2585f01ab8d83794d87b23e72a6e84b247ba281886e622a3d13aa6b4987a4acc",
       "bytes": 149352997,
@@ -40,7 +43,8 @@
     {
       "name": "05-K230_Car_Blender_R1.zip",
       "source_paths": [
-        "deliverables/K230_Car_Blender_R1.zip"
+        "deliverables/K230_Car_Blender_R1.zip",
+        "smartlotus/k230-continuous-sim@af28b77e4a9d6125fc5c6b392979e13ef920238e:project-archive/deliverables/K230_Car_Blender_R1.zip"
       ],
       "sha256": "913ad21a02dfffbaf5bb975195a63b5c8cdbb3bc1ec6ddf0234337e896c4953a",
       "bytes": 61904343,
@@ -49,7 +53,8 @@
     {
       "name": "06-K230_Car_Blender_R2.zip",
       "source_paths": [
-        "deliverables/K230_Car_Blender_R2.zip"
+        "deliverables/K230_Car_Blender_R2.zip",
+        "smartlotus/k230-continuous-sim@af28b77e4a9d6125fc5c6b392979e13ef920238e:project-archive/deliverables/K230_Car_Blender_R2.zip"
       ],
       "sha256": "bb8a4c4eae6a0f3a7d7b6a833874910dad445e31504d73d1c7173fd5b6fe46c9",
       "bytes": 65613089,
@@ -58,7 +63,8 @@
     {
       "name": "07-K230_Linux_Handoff_20261118.zip",
       "source_paths": [
-        "deliverables/K230_Linux_Handoff_20261118.zip"
+        "deliverables/K230_Linux_Handoff_20261118.zip",
+        "smartlotus/k230-continuous-sim@af28b77e4a9d6125fc5c6b392979e13ef920238e:project-archive/deliverables/K230_Linux_Handoff_20261118.zip"
       ],
       "sha256": "04611498e44250edb3828c636fe286b579ce3c5cba310624937c63d892e052be",
       "bytes": 55040385,
@@ -67,7 +73,8 @@
     {
       "name": "08-K230_Official_Gray_Map_AI2D_Pilot_A08_Data.zip",
       "source_paths": [
-        "deliverables/K230_Official_Gray_Map_AI2D_Pilot_A08_Data.zip"
+        "deliverables/K230_Official_Gray_Map_AI2D_Pilot_A08_Data.zip",
+        "smartlotus/k230-continuous-sim@af28b77e4a9d6125fc5c6b392979e13ef920238e:project-archive/deliverables/K230_Official_Gray_Map_AI2D_Pilot_A08_Data.zip"
       ],
       "sha256": "e81f521659a658f0559fd6c737ac9181f9dadfbf3803907f8dc5215df98b933a",
       "bytes": 17890563,
@@ -76,7 +83,8 @@
     {
       "name": "09-K230_Official_Gray_Map_AI2D_Sensor_Smoke_R1.zip",
       "source_paths": [
-        "deliverables/K230_Official_Gray_Map_AI2D_Sensor_Smoke_R1.zip"
+        "deliverables/K230_Official_Gray_Map_AI2D_Sensor_Smoke_R1.zip",
+        "smartlotus/k230-continuous-sim@af28b77e4a9d6125fc5c6b392979e13ef920238e:project-archive/deliverables/K230_Official_Gray_Map_AI2D_Sensor_Smoke_R1.zip"
       ],
       "sha256": "2490de6d51bebf3ab359681df74fddecb3852f7830b3ce2ae94ec8ab744a4015",
       "bytes": 20834547,
@@ -103,7 +111,8 @@
     {
       "name": "12-K230_Official_Gray_Map_And_1100_Frame_Data_R1.zip",
       "source_paths": [
-        "deliverables/K230_Official_Gray_Map_And_1100_Frame_Data_R1.zip"
+        "deliverables/K230_Official_Gray_Map_And_1100_Frame_Data_R1.zip",
+        "smartlotus/k230-continuous-sim@af28b77e4a9d6125fc5c6b392979e13ef920238e:project-archive/deliverables/K230_Official_Gray_Map_And_1100_Frame_Data_R1.zip"
       ],
       "sha256": "eef0db1d543fe74b2be060ac5e2f5a07622272df64b60f19b23b5f361ccc9833",
       "bytes": 19393537,
@@ -112,7 +121,8 @@
     {
       "name": "13-K230_Official_Gray_Map_GRU_Fixed_Window_KModels_R1.zip",
       "source_paths": [
-        "deliverables/K230_Official_Gray_Map_GRU_Fixed_Window_KModels_R1.zip"
+        "deliverables/K230_Official_Gray_Map_GRU_Fixed_Window_KModels_R1.zip",
+        "smartlotus/k230-continuous-sim@af28b77e4a9d6125fc5c6b392979e13ef920238e:project-archive/deliverables/K230_Official_Gray_Map_GRU_Fixed_Window_KModels_R1.zip"
       ],
       "sha256": "ea51a05d7954a75eb2fd6fa0f634c5f4629100325d7798837475fa558ff04172",
       "bytes": 12678622,
@@ -121,7 +131,8 @@
     {
       "name": "14-K230_Official_Gray_Map_Pilot_A06_Models.zip",
       "source_paths": [
-        "deliverables/K230_Official_Gray_Map_Pilot_A06_Models.zip"
+        "deliverables/K230_Official_Gray_Map_Pilot_A06_Models.zip",
+        "smartlotus/k230-continuous-sim@af28b77e4a9d6125fc5c6b392979e13ef920238e:project-archive/deliverables/K230_Official_Gray_Map_Pilot_A06_Models.zip"
       ],
       "sha256": "544699078b05d5264abc8ab0ffb1c8519e7cdc9fb50da07458a94739963fdb87",
       "bytes": 73961219,
@@ -130,7 +141,8 @@
     {
       "name": "15-K230_Official_Gray_Map_Pilot_A07_Models.zip",
       "source_paths": [
-        "deliverables/K230_Official_Gray_Map_Pilot_A07_Models.zip"
+        "deliverables/K230_Official_Gray_Map_Pilot_A07_Models.zip",
+        "smartlotus/k230-continuous-sim@af28b77e4a9d6125fc5c6b392979e13ef920238e:project-archive/deliverables/K230_Official_Gray_Map_Pilot_A07_Models.zip"
       ],
       "sha256": "2a04796217efb2073fbfb3d8fcc1acc4ad1f91a91266b0dfcafea7a38edf7688",
       "bytes": 73964928,
@@ -139,7 +151,8 @@
     {
       "name": "16-K230_Official_Gray_Map_Pilot_A08_Models.zip",
       "source_paths": [
-        "deliverables/K230_Official_Gray_Map_Pilot_A08_Models.zip"
+        "deliverables/K230_Official_Gray_Map_Pilot_A08_Models.zip",
+        "smartlotus/k230-continuous-sim@af28b77e4a9d6125fc5c6b392979e13ef920238e:project-archive/deliverables/K230_Official_Gray_Map_Pilot_A08_Models.zip"
       ],
       "sha256": "8ae867de0bf057d861a225c50e0f0b2efa429db4d6530122fb95ac9f5ef64648",
       "bytes": 55094688,
@@ -148,7 +161,8 @@
     {
       "name": "17-K230_R34_Local_Simulation.zip",
       "source_paths": [
-        "deliverables/K230_R34_Local_Simulation.zip"
+        "deliverables/K230_R34_Local_Simulation.zip",
+        "smartlotus/k230-continuous-sim@af28b77e4a9d6125fc5c6b392979e13ef920238e:project-archive/deliverables/K230_R34_Local_Simulation.zip"
       ],
       "sha256": "c5734d65b51e65dae6fc9c34e327092d86f277a8cb0095e29b289efa547620ce",
       "bytes": 109292665,
@@ -157,7 +171,8 @@
     {
       "name": "18-K230_R34_Validated_Source.zip",
       "source_paths": [
-        "deliverables/K230_R34_Validated_Source.zip"
+        "deliverables/K230_R34_Validated_Source.zip",
+        "smartlotus/k230-continuous-sim@af28b77e4a9d6125fc5c6b392979e13ef920238e:project-archive/deliverables/K230_R34_Validated_Source.zip"
       ],
       "sha256": "a9c3976398c00c1dcf7265427fa68a0367dc174253443ce80788696deb53abd5",
       "bytes": 65881783,
@@ -166,7 +181,8 @@
     {
       "name": "19-K230_R35_-XY-_20261120.zip",
       "source_paths": [
-        "deliverables/K230_R35_视觉XY与雷达联合仿真_20261120.zip"
+        "deliverables/K230_R35_视觉XY与雷达联合仿真_20261120.zip",
+        "smartlotus/k230-continuous-sim@af28b77e4a9d6125fc5c6b392979e13ef920238e:project-archive/deliverables/K230_R35_视觉XY与雷达联合仿真_20261120.zip"
       ],
       "sha256": "3b765a54d9af5a3cb65b824ecf686f58a2307ee95379e76a513018aa3cc0579e",
       "bytes": 290217980,
@@ -175,7 +191,8 @@
     {
       "name": "20-K230_R37_-_20261120.zip",
       "source_paths": [
-        "deliverables/K230_R37_赛道关键点训练与仿真_20261120.zip"
+        "deliverables/K230_R37_赛道关键点训练与仿真_20261120.zip",
+        "smartlotus/k230-continuous-sim@af28b77e4a9d6125fc5c6b392979e13ef920238e:project-archive/deliverables/K230_R37_赛道关键点训练与仿真_20261120.zip"
       ],
       "sha256": "d2280f479eb7faf759ff36704e44b2f27db2b602648b9e4876fa57b7a09e140d",
       "bytes": 75192567,
@@ -184,7 +201,8 @@
     {
       "name": "21-K230_R38_-_20261120.zip",
       "source_paths": [
-        "deliverables/K230_R38_视觉惯导整轮闭环仿真_20261120.zip"
+        "deliverables/K230_R38_视觉惯导整轮闭环仿真_20261120.zip",
+        "smartlotus/k230-continuous-sim@af28b77e4a9d6125fc5c6b392979e13ef920238e:project-archive/deliverables/K230_R38_视觉惯导整轮闭环仿真_20261120.zip"
       ],
       "sha256": "a25436fd3e3d9b2c764401dbe7ab24238c1412e99b7fca0b4a6d71309fa2486f",
       "bytes": 154356782,
@@ -193,7 +211,8 @@
     {
       "name": "22-K230_STM32F407_R2_-_20261120.zip",
       "source_paths": [
-        "deliverables/K230_STM32F407_R2_电控联调包_20261120.zip"
+        "deliverables/K230_STM32F407_R2_电控联调包_20261120.zip",
+        "smartlotus/k230-continuous-sim@af28b77e4a9d6125fc5c6b392979e13ef920238e:project-archive/deliverables/K230_STM32F407_R2_电控联调包_20261120.zip"
       ],
       "sha256": "425bed68c764d938941960c8a36750190f8773414af340144297a7d24a63f43a",
       "bytes": 12795668,
@@ -202,7 +221,8 @@
     {
       "name": "23-K230_STM32F407_R36_-_20261120.zip",
       "source_paths": [
-        "deliverables/K230_STM32F407_R36_视觉惯导联调包_20261120.zip"
+        "deliverables/K230_STM32F407_R36_视觉惯导联调包_20261120.zip",
+        "smartlotus/k230-continuous-sim@af28b77e4a9d6125fc5c6b392979e13ef920238e:project-archive/deliverables/K230_STM32F407_R36_视觉惯导联调包_20261120.zip"
       ],
       "sha256": "3778bdb32cf72a3f91699555ee5dcb117c34dfa68cae734c6de48d8b8e6164b2",
       "bytes": 12796689,
@@ -211,7 +231,9 @@
     {
       "name": "24-K230_STM32F407_R40_-_20261120.zip",
       "source_paths": [
-        "deliverables/K230_STM32F407_R40_联调与赛事资料_20261120.zip"
+        "deliverables/K230_STM32F407_R40_联调与赛事资料_20261120.zip",
+        "smartlotus/k230-continuous-sim@af28b77e4a9d6125fc5c6b392979e13ef920238e:project-archive/deliverables/K230_STM32F407_R40_联调与赛事资料_20261120.zip",
+        "smartlotus/k230-continuous-sim@af28b77e4a9d6125fc5c6b392979e13ef920238e:project-archive/handoff/Devin_K230_F407_Handoff_20261121/07_legacy_reference/R40_board_integration_original.zip"
       ],
       "sha256": "adf03b111ce32c5886640e2f6c5dee6b38a33286e46e1cc33687f46976c993b2",
       "bytes": 79668124,
@@ -220,7 +242,8 @@
     {
       "name": "25-K230_STM32F407_Transport_car_R1.zip",
       "source_paths": [
-        "deliverables/K230_STM32F407_Transport_car_R1.zip"
+        "deliverables/K230_STM32F407_Transport_car_R1.zip",
+        "smartlotus/k230-continuous-sim@af28b77e4a9d6125fc5c6b392979e13ef920238e:project-archive/deliverables/K230_STM32F407_Transport_car_R1.zip"
       ],
       "sha256": "6441dfae2f947af02a453edb038aeac7b975da5f91dc8bb614546d0b54a7e294",
       "bytes": 12623536,
@@ -229,7 +252,8 @@
     {
       "name": "26-K230_STM32F407_Transport_car_R2.zip",
       "source_paths": [
-        "deliverables/K230_STM32F407_Transport_car_R2.zip"
+        "deliverables/K230_STM32F407_Transport_car_R2.zip",
+        "smartlotus/k230-continuous-sim@af28b77e4a9d6125fc5c6b392979e13ef920238e:project-archive/deliverables/K230_STM32F407_Transport_car_R2.zip"
       ],
       "sha256": "b0a5637502526f246485dd92742a51ab65e28b63b3190e631f9ed628353276dd",
       "bytes": 12692035,
@@ -238,7 +262,8 @@
     {
       "name": "27-K230_Temporal_Offline_Models_R1.zip",
       "source_paths": [
-        "deliverables/K230_Temporal_Offline_Models_R1.zip"
+        "deliverables/K230_Temporal_Offline_Models_R1.zip",
+        "smartlotus/k230-continuous-sim@af28b77e4a9d6125fc5c6b392979e13ef920238e:project-archive/deliverables/K230_Temporal_Offline_Models_R1.zip"
       ],
       "sha256": "0bc879613621fd9832a6f6f91ddc1c2a4dbb38cef6fe5bf2a682b7ff40fb6be7",
       "bytes": 70694236,
@@ -292,7 +317,9 @@
     {
       "name": "33-Transport_car.zip",
       "source_paths": [
-        "stm32/Transport_car.zip"
+        "stm32/Transport_car.zip",
+        "smartlotus/k230-continuous-sim@af28b77e4a9d6125fc5c6b392979e13ef920238e:project-archive/handoff/Devin_K230_F407_Handoff_20261121/07_legacy_reference/Transport_car_original.zip",
+        "smartlotus/k230-continuous-sim@af28b77e4a9d6125fc5c6b392979e13ef920238e:project-archive/original-inputs/stm32/Transport_car.zip"
       ],
       "sha256": "b6d8dbe34058460b50a6f3dea9d513a43b7872428f346a5d8ea3bb9c4d9b2bbb",
       "bytes": 26834196,
@@ -375,6 +402,128 @@
       ],
       "sha256": "d968f8718c35d3d968b6bdb21cd57eacbe624626fa69bf4fcb6fa809431d8568",
       "bytes": 111172
+    },
+    {
+      "name": "upstream-board-and-snapshots-01.zip",
+      "sha256": "de79971874bf41f8f62227f7de1e517ec65f8058f37494b51030314052a37a74",
+      "bytes": 280418297,
+      "source_paths": [
+        "smartlotus/k230-continuous-sim@af28b77e4a9d6125fc5c6b392979e13ef920238e:project-archive/supplemental/board-and-snapshots-01.zip"
+      ]
+    },
+    {
+      "name": "upstream-board-and-snapshots-02.zip",
+      "sha256": "f3ba9ab6cf72441042fc1a1e5c24f1ece414528fbd53a718d35fd7dba6a76eaf",
+      "bytes": 25200078,
+      "source_paths": [
+        "smartlotus/k230-continuous-sim@af28b77e4a9d6125fc5c6b392979e13ef920238e:project-archive/supplemental/board-and-snapshots-02.zip"
+      ]
+    },
+    {
+      "name": "upstream-experiments-01.zip",
+      "sha256": "c14082b79c27662f4d09317b1dc1ee26977f24d44447a63074524153e2a80eb1",
+      "bytes": 392434611,
+      "source_paths": [
+        "smartlotus/k230-continuous-sim@af28b77e4a9d6125fc5c6b392979e13ef920238e:project-archive/supplemental/experiments-01.zip"
+      ]
+    },
+    {
+      "name": "upstream-experiments-02.zip",
+      "sha256": "a6ef814edadfb39c962f48dae0f07f5c250681fe3457ae70076e0b1a5bfa8b85",
+      "bytes": 377595253,
+      "source_paths": [
+        "smartlotus/k230-continuous-sim@af28b77e4a9d6125fc5c6b392979e13ef920238e:project-archive/supplemental/experiments-02.zip"
+      ]
+    },
+    {
+      "name": "upstream-experiments-03.zip",
+      "sha256": "3cf7ba21c22b4a57c80d17dcfe408b3e30d5e2bd3846b8444d4e9d92f57e3332",
+      "bytes": 280203758,
+      "source_paths": [
+        "smartlotus/k230-continuous-sim@af28b77e4a9d6125fc5c6b392979e13ef920238e:project-archive/supplemental/experiments-03.zip"
+      ]
+    },
+    {
+      "name": "upstream-experiments-04.zip",
+      "sha256": "e4b9e06eb25fba8df4eb11fd2cda21a88fcac1e10b3a7d66e4c888e281360d74",
+      "bytes": 275178587,
+      "source_paths": [
+        "smartlotus/k230-continuous-sim@af28b77e4a9d6125fc5c6b392979e13ef920238e:project-archive/supplemental/experiments-04.zip"
+      ]
+    },
+    {
+      "name": "upstream-experiments-05.zip",
+      "sha256": "07c57cdfc8520148f693239f070466b7b23de4ce193a76f5e6bb8b03837c69a9",
+      "bytes": 201868583,
+      "source_paths": [
+        "smartlotus/k230-continuous-sim@af28b77e4a9d6125fc5c6b392979e13ef920238e:project-archive/supplemental/experiments-05.zip"
+      ]
+    },
+    {
+      "name": "upstream-experiments-06.zip",
+      "sha256": "6405d755830170c13650fb3ce62595905a71d5cbdefd0e84705da010f7f01f26",
+      "bytes": 251173785,
+      "source_paths": [
+        "smartlotus/k230-continuous-sim@af28b77e4a9d6125fc5c6b392979e13ef920238e:project-archive/supplemental/experiments-06.zip"
+      ]
+    },
+    {
+      "name": "upstream-experiments-07.zip",
+      "sha256": "ccd8169c4df63fda9bc4ade38b1ba627848457a951b2df3f145d5426e0cae0cb",
+      "bytes": 253910076,
+      "source_paths": [
+        "smartlotus/k230-continuous-sim@af28b77e4a9d6125fc5c6b392979e13ef920238e:project-archive/supplemental/experiments-07.zip"
+      ]
+    },
+    {
+      "name": "upstream-training-materials-01.zip",
+      "sha256": "5d914fd1c16470d9bdadd372d0535f12d21a9555f90b4c0c87a8cfb5123ae1d8",
+      "bytes": 370195149,
+      "source_paths": [
+        "smartlotus/k230-continuous-sim@af28b77e4a9d6125fc5c6b392979e13ef920238e:project-archive/supplemental/training-materials-01.zip"
+      ]
+    },
+    {
+      "name": "upstream-training-materials-02.zip",
+      "sha256": "5866a651ba15d10bf50742477fe5f29a32f781e9d5a2d71bcadfec4c199214c6",
+      "bytes": 317732950,
+      "source_paths": [
+        "smartlotus/k230-continuous-sim@af28b77e4a9d6125fc5c6b392979e13ef920238e:project-archive/supplemental/training-materials-02.zip"
+      ]
+    },
+    {
+      "name": "upstream-training-materials-03.zip",
+      "sha256": "c79463e549b421e45c1ecaeb4be8b835797b7462b1b97c4c0ec338679c7fed5f",
+      "bytes": 367249420,
+      "source_paths": [
+        "smartlotus/k230-continuous-sim@af28b77e4a9d6125fc5c6b392979e13ef920238e:project-archive/supplemental/training-materials-03.zip"
+      ]
+    },
+    {
+      "name": "upstream-training-materials-04.zip",
+      "sha256": "8f9aa303e53c5da7cc1b9cc0c8eecbaad372af34936d2c33d6461ae6d17b0d0b",
+      "bytes": 162668781,
+      "source_paths": [
+        "smartlotus/k230-continuous-sim@af28b77e4a9d6125fc5c6b392979e13ef920238e:project-archive/supplemental/training-materials-04.zip"
+      ]
+    },
+    {
+      "name": "continuous-sim-af28b77-source.zip",
+      "source_paths": [
+        "smartlotus/k230-continuous-sim@af28b77e4a9d6125fc5c6b392979e13ef920238e"
+      ],
+      "sha256": "a5817a431e1b00433cccf75f94b4171b66b2a2a77271f6f65829d7bd8997d1e3",
+      "bytes": 217074621,
+      "files": 928
+    },
+    {
+      "name": "vision-topface-b38864c-research.zip",
+      "source_paths": [
+        "smartlotus/k230-vision-optimized@b38864cf0fc11638a1943da17c98dfa878e0128e:docs,scripts,requirements-research.txt"
+      ],
+      "sha256": "af0b778619752a5d25fd31388215e209167d7af73dedeba3edda7d9423747207",
+      "bytes": 10403517,
+      "files": 1063
     }
   ],
   "kmodels": [
@@ -936,5 +1085,247 @@
       "sha256": "faf4f9083e3766c2bb18404b617f79d6e50c9adecf117a5e9ca7424e9e94c4ac"
     }
   ],
-  "unique_kmodel_sha256_count": 44
+  "unique_kmodel_sha256_count": 44,
+  "continuous_sim_lfs_sources": [
+    {
+      "path": "project-archive/deliverables/Devin_K230_F407_Handoff_20261121.zip",
+      "asset": "03-Devin_K230_F407_Handoff_20261121.zip",
+      "sha256": "2585f01ab8d83794d87b23e72a6e84b247ba281886e622a3d13aa6b4987a4acc",
+      "bytes": 149352997
+    },
+    {
+      "path": "project-archive/deliverables/K230_Car_Blender_R1.zip",
+      "asset": "05-K230_Car_Blender_R1.zip",
+      "sha256": "913ad21a02dfffbaf5bb975195a63b5c8cdbb3bc1ec6ddf0234337e896c4953a",
+      "bytes": 61904343
+    },
+    {
+      "path": "project-archive/deliverables/K230_Car_Blender_R2.zip",
+      "asset": "06-K230_Car_Blender_R2.zip",
+      "sha256": "bb8a4c4eae6a0f3a7d7b6a833874910dad445e31504d73d1c7173fd5b6fe46c9",
+      "bytes": 65613089
+    },
+    {
+      "path": "project-archive/deliverables/K230_Linux_Handoff_20261118.zip",
+      "asset": "07-K230_Linux_Handoff_20261118.zip",
+      "sha256": "04611498e44250edb3828c636fe286b579ce3c5cba310624937c63d892e052be",
+      "bytes": 55040385
+    },
+    {
+      "path": "project-archive/deliverables/K230_Official_Gray_Map_AI2D_Pilot_A08_Data.zip",
+      "asset": "08-K230_Official_Gray_Map_AI2D_Pilot_A08_Data.zip",
+      "sha256": "e81f521659a658f0559fd6c737ac9181f9dadfbf3803907f8dc5215df98b933a",
+      "bytes": 17890563
+    },
+    {
+      "path": "project-archive/deliverables/K230_Official_Gray_Map_AI2D_Sensor_Smoke_R1.zip",
+      "asset": "09-K230_Official_Gray_Map_AI2D_Sensor_Smoke_R1.zip",
+      "sha256": "2490de6d51bebf3ab359681df74fddecb3852f7830b3ce2ae94ec8ab744a4015",
+      "bytes": 20834547
+    },
+    {
+      "path": "project-archive/deliverables/K230_Official_Gray_Map_And_1100_Frame_Data_R1.zip",
+      "asset": "12-K230_Official_Gray_Map_And_1100_Frame_Data_R1.zip",
+      "sha256": "eef0db1d543fe74b2be060ac5e2f5a07622272df64b60f19b23b5f361ccc9833",
+      "bytes": 19393537
+    },
+    {
+      "path": "project-archive/deliverables/K230_Official_Gray_Map_GRU_Fixed_Window_KModels_R1.zip",
+      "asset": "13-K230_Official_Gray_Map_GRU_Fixed_Window_KModels_R1.zip",
+      "sha256": "ea51a05d7954a75eb2fd6fa0f634c5f4629100325d7798837475fa558ff04172",
+      "bytes": 12678622
+    },
+    {
+      "path": "project-archive/deliverables/K230_Official_Gray_Map_Pilot_A06_Models.zip",
+      "asset": "14-K230_Official_Gray_Map_Pilot_A06_Models.zip",
+      "sha256": "544699078b05d5264abc8ab0ffb1c8519e7cdc9fb50da07458a94739963fdb87",
+      "bytes": 73961219
+    },
+    {
+      "path": "project-archive/deliverables/K230_Official_Gray_Map_Pilot_A07_Models.zip",
+      "asset": "15-K230_Official_Gray_Map_Pilot_A07_Models.zip",
+      "sha256": "2a04796217efb2073fbfb3d8fcc1acc4ad1f91a91266b0dfcafea7a38edf7688",
+      "bytes": 73964928
+    },
+    {
+      "path": "project-archive/deliverables/K230_Official_Gray_Map_Pilot_A08_Models.zip",
+      "asset": "16-K230_Official_Gray_Map_Pilot_A08_Models.zip",
+      "sha256": "8ae867de0bf057d861a225c50e0f0b2efa429db4d6530122fb95ac9f5ef64648",
+      "bytes": 55094688
+    },
+    {
+      "path": "project-archive/deliverables/K230_R34_Local_Simulation.zip",
+      "asset": "17-K230_R34_Local_Simulation.zip",
+      "sha256": "c5734d65b51e65dae6fc9c34e327092d86f277a8cb0095e29b289efa547620ce",
+      "bytes": 109292665
+    },
+    {
+      "path": "project-archive/deliverables/K230_R34_Validated_Source.zip",
+      "asset": "18-K230_R34_Validated_Source.zip",
+      "sha256": "a9c3976398c00c1dcf7265427fa68a0367dc174253443ce80788696deb53abd5",
+      "bytes": 65881783
+    },
+    {
+      "path": "project-archive/deliverables/K230_R35_视觉XY与雷达联合仿真_20261120.zip",
+      "asset": "19-K230_R35_-XY-_20261120.zip",
+      "sha256": "3b765a54d9af5a3cb65b824ecf686f58a2307ee95379e76a513018aa3cc0579e",
+      "bytes": 290217980
+    },
+    {
+      "path": "project-archive/deliverables/K230_R37_赛道关键点训练与仿真_20261120.zip",
+      "asset": "20-K230_R37_-_20261120.zip",
+      "sha256": "d2280f479eb7faf759ff36704e44b2f27db2b602648b9e4876fa57b7a09e140d",
+      "bytes": 75192567
+    },
+    {
+      "path": "project-archive/deliverables/K230_R38_视觉惯导整轮闭环仿真_20261120.zip",
+      "asset": "21-K230_R38_-_20261120.zip",
+      "sha256": "a25436fd3e3d9b2c764401dbe7ab24238c1412e99b7fca0b4a6d71309fa2486f",
+      "bytes": 154356782
+    },
+    {
+      "path": "project-archive/deliverables/K230_STM32F407_R2_电控联调包_20261120.zip",
+      "asset": "22-K230_STM32F407_R2_-_20261120.zip",
+      "sha256": "425bed68c764d938941960c8a36750190f8773414af340144297a7d24a63f43a",
+      "bytes": 12795668
+    },
+    {
+      "path": "project-archive/deliverables/K230_STM32F407_R36_视觉惯导联调包_20261120.zip",
+      "asset": "23-K230_STM32F407_R36_-_20261120.zip",
+      "sha256": "3778bdb32cf72a3f91699555ee5dcb117c34dfa68cae734c6de48d8b8e6164b2",
+      "bytes": 12796689
+    },
+    {
+      "path": "project-archive/deliverables/K230_STM32F407_R40_联调与赛事资料_20261120.zip",
+      "asset": "24-K230_STM32F407_R40_-_20261120.zip",
+      "sha256": "adf03b111ce32c5886640e2f6c5dee6b38a33286e46e1cc33687f46976c993b2",
+      "bytes": 79668124
+    },
+    {
+      "path": "project-archive/deliverables/K230_STM32F407_Transport_car_R1.zip",
+      "asset": "25-K230_STM32F407_Transport_car_R1.zip",
+      "sha256": "6441dfae2f947af02a453edb038aeac7b975da5f91dc8bb614546d0b54a7e294",
+      "bytes": 12623536
+    },
+    {
+      "path": "project-archive/deliverables/K230_STM32F407_Transport_car_R2.zip",
+      "asset": "26-K230_STM32F407_Transport_car_R2.zip",
+      "sha256": "b0a5637502526f246485dd92742a51ab65e28b63b3190e631f9ed628353276dd",
+      "bytes": 12692035
+    },
+    {
+      "path": "project-archive/deliverables/K230_Temporal_Offline_Models_R1.zip",
+      "asset": "27-K230_Temporal_Offline_Models_R1.zip",
+      "sha256": "0bc879613621fd9832a6f6f91ddc1c2a4dbb38cef6fe5bf2a682b7ff40fb6be7",
+      "bytes": 70694236
+    },
+    {
+      "path": "project-archive/handoff/Devin_K230_F407_Handoff_20261121/07_legacy_reference/R40_board_integration_original.zip",
+      "asset": "24-K230_STM32F407_R40_-_20261120.zip",
+      "sha256": "adf03b111ce32c5886640e2f6c5dee6b38a33286e46e1cc33687f46976c993b2",
+      "bytes": 79668124
+    },
+    {
+      "path": "project-archive/handoff/Devin_K230_F407_Handoff_20261121/07_legacy_reference/Transport_car_original.zip",
+      "asset": "33-Transport_car.zip",
+      "sha256": "b6d8dbe34058460b50a6f3dea9d513a43b7872428f346a5d8ea3bb9c4d9b2bbb",
+      "bytes": 26834196
+    },
+    {
+      "path": "project-archive/original-inputs/stm32/Transport_car.zip",
+      "asset": "33-Transport_car.zip",
+      "sha256": "b6d8dbe34058460b50a6f3dea9d513a43b7872428f346a5d8ea3bb9c4d9b2bbb",
+      "bytes": 26834196
+    },
+    {
+      "path": "project-archive/supplemental/board-and-snapshots-01.zip",
+      "asset": "upstream-board-and-snapshots-01.zip",
+      "sha256": "de79971874bf41f8f62227f7de1e517ec65f8058f37494b51030314052a37a74",
+      "bytes": 280418297
+    },
+    {
+      "path": "project-archive/supplemental/board-and-snapshots-02.zip",
+      "asset": "upstream-board-and-snapshots-02.zip",
+      "sha256": "f3ba9ab6cf72441042fc1a1e5c24f1ece414528fbd53a718d35fd7dba6a76eaf",
+      "bytes": 25200078
+    },
+    {
+      "path": "project-archive/supplemental/experiments-01.zip",
+      "asset": "upstream-experiments-01.zip",
+      "sha256": "c14082b79c27662f4d09317b1dc1ee26977f24d44447a63074524153e2a80eb1",
+      "bytes": 392434611
+    },
+    {
+      "path": "project-archive/supplemental/experiments-02.zip",
+      "asset": "upstream-experiments-02.zip",
+      "sha256": "a6ef814edadfb39c962f48dae0f07f5c250681fe3457ae70076e0b1a5bfa8b85",
+      "bytes": 377595253
+    },
+    {
+      "path": "project-archive/supplemental/experiments-03.zip",
+      "asset": "upstream-experiments-03.zip",
+      "sha256": "3cf7ba21c22b4a57c80d17dcfe408b3e30d5e2bd3846b8444d4e9d92f57e3332",
+      "bytes": 280203758
+    },
+    {
+      "path": "project-archive/supplemental/experiments-04.zip",
+      "asset": "upstream-experiments-04.zip",
+      "sha256": "e4b9e06eb25fba8df4eb11fd2cda21a88fcac1e10b3a7d66e4c888e281360d74",
+      "bytes": 275178587
+    },
+    {
+      "path": "project-archive/supplemental/experiments-05.zip",
+      "asset": "upstream-experiments-05.zip",
+      "sha256": "07c57cdfc8520148f693239f070466b7b23de4ce193a76f5e6bb8b03837c69a9",
+      "bytes": 201868583
+    },
+    {
+      "path": "project-archive/supplemental/experiments-06.zip",
+      "asset": "upstream-experiments-06.zip",
+      "sha256": "6405d755830170c13650fb3ce62595905a71d5cbdefd0e84705da010f7f01f26",
+      "bytes": 251173785
+    },
+    {
+      "path": "project-archive/supplemental/experiments-07.zip",
+      "asset": "upstream-experiments-07.zip",
+      "sha256": "ccd8169c4df63fda9bc4ade38b1ba627848457a951b2df3f145d5426e0cae0cb",
+      "bytes": 253910076
+    },
+    {
+      "path": "project-archive/supplemental/training-materials-01.zip",
+      "asset": "upstream-training-materials-01.zip",
+      "sha256": "5d914fd1c16470d9bdadd372d0535f12d21a9555f90b4c0c87a8cfb5123ae1d8",
+      "bytes": 370195149
+    },
+    {
+      "path": "project-archive/supplemental/training-materials-02.zip",
+      "asset": "upstream-training-materials-02.zip",
+      "sha256": "5866a651ba15d10bf50742477fe5f29a32f781e9d5a2d71bcadfec4c199214c6",
+      "bytes": 317732950
+    },
+    {
+      "path": "project-archive/supplemental/training-materials-03.zip",
+      "asset": "upstream-training-materials-03.zip",
+      "sha256": "c79463e549b421e45c1ecaeb4be8b835797b7462b1b97c4c0ec338679c7fed5f",
+      "bytes": 367249420
+    },
+    {
+      "path": "project-archive/supplemental/training-materials-04.zip",
+      "asset": "upstream-training-materials-04.zip",
+      "sha256": "8f9aa303e53c5da7cc1b9cc0c8eecbaad372af34936d2c33d6461ae6d17b0d0b",
+      "bytes": 162668781
+    },
+    {
+      "path": "project-archive/training-releases/TopFaceNet-V1.1-Complete-a01.zip",
+      "asset": "01-TopFaceNet-V1.1-Complete-a01.zip",
+      "sha256": "783d2616972bd5b0aad5a154cefdda7bb17e08bea16c065e98dcc3fea522ef9d",
+      "bytes": 23610866
+    },
+    {
+      "path": "project-archive/training-releases/TopFaceNet-V1.1-Formal-Preview-a01.zip",
+      "asset": "02-TopFaceNet-V1.1-Formal-Preview-a01.zip",
+      "sha256": "2b61d484706b5285d7de814d151626a2bfa9df1855563c95eaf3ec9697fd33aa",
+      "bytes": 21544274
+    }
+  ]
 }

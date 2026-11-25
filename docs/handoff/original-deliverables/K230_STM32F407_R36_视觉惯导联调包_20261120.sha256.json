@@ -1,0 +1,39 @@
+{
+  "release": "R36",
+  "device": "STM32F407ZGT6 + K230 CanMV",
+  "source_commit": "08e1749c232ce37cf466b53404c98c174becd97a",
+  "archive": {
+    "name": "K230_STM32F407_R36_视觉惯导联调包_20261120.zip",
+    "bytes": 12796689,
+    "sha256": "3778bdb32cf72a3f91699555ee5dcb117c34dfa68cae734c6de48d8b8e6164b2",
+    "verified_file_count": 1649
+  },
+  "extracted_package_checks": {
+    "host_unittest_count": 9,
+    "full_round": {
+      "waypoints": 28,
+      "pickups": 24,
+      "releases": 24,
+      "return_to_park": true,
+      "virtual_ms": 111100
+    },
+    "blender_cpu_replay_sha256": "5d99a415acbf4fae6436716664bd077afea288c7f0873f10480fe9b44339ac95",
+    "planar_camera_replay_sha256": "276fa2e7581c8461f8db15043642d402d2d613265a466809df4452bc81fe049e",
+    "firmware": {
+      "compiler": "arm-none-eabi-gcc 13.2.1",
+      "flash_bytes": 76088,
+      "ram_bytes": 32336,
+      "same_hex_bin": {
+        "hex": "79a836a8e47bf5833ae2fffb0b788fb027090b89466af52d85587689698eb2aa",
+        "bin": "f52fb3f036aa366d164b87b6a98f5e3f4968552227d621a9fcff980df5e79364"
+      }
+    }
+  },
+  "scope": {
+    "physical_tested": false,
+    "imu_driver_included": false,
+    "default_mode": "diagnostics",
+    "blender": "separate four-waypoint CPU camera-rendered localization course",
+    "full_round": "software-in-loop synthetic radar, camera, IMU and actuator feedback"
+  }
+}
