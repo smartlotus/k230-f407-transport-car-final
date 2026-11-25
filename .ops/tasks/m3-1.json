@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "project_id": "b36741e5603d4467a810f92a3a434ad8",
+  "id": "m3-1",
+  "title": "M3-1: radar v6 client from the original headers, start-button rescan, host reference tests",
+  "paths": [
+    "firmware/core",
+    "firmware/board",
+    "firmware/host",
+    "firmware/tests",
+    "firmware/port/stm32/CMakeLists.txt",
+    "firmware/port/stm32/port_car.c",
+    "host",
+    "k230/app/config_gen.py",
+    "config",
+    "docs",
+    "evidence/m3",
+    "tools/docker",
+    "AGENTS.md"
+  ],
+  "lane": "serial",
+  "resources": [],
+  "depends": [],
+  "acceptance": [
+    "core Radar client speaks protocol v6 with the IDs of docs/hardware/radar/original/radar_v6.h; encoder/decoder agree with the unmodified original client on random and corrupted streams",
+    "original client and core client reach the same grid against the same device model in the nominal matrix; documented retry behaviour in the failure matrix",
+    "start button triggers a fresh grid scan; route rebuilt before departure; timeout falls back to the pre-start route; radar loss after departure does not stop the mission",
+    "macOS 4 suites + Linux GCC firmware/host + gen-config --check + import_legacy --verify + lane/edge audits + ARM Release build"
+  ],
+  "branch": "ops/m3-1",
+  "state": "planned",
+  "claimed": false,
+  "agent": null,
+  "session": null,
+  "revision": 1,
+  "handoff": null,
+  "updated_at": "2026-11-25T06:57:41+00:00"
+}
