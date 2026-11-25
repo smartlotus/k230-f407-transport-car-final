@@ -1,0 +1,105 @@
+{
+ "task": "m3-1",
+ "note": "Core radar client rewritten to radar protocol v6 (docs/contracts/radar-v6.md): state machine DISABLED -> HELLO -> SELECT -> READ -> SCAN -> READY -> FAULT over the COBS/CRC 'LR' wire format, implemented against host/ref/radar_v6.py and the v6 RadarPeer. Car integration: the route is rebuilt for every accepted scan; a stalled or unroutable scan in BOOT/READY re-arms CMD_SINGLE_MEASURE about every 3 s; accepting the start button arms a fresh rescan concurrently with launch phases 1-2 and a new launch phase 3 holds departure until the scan lands or launch.radar_scan_timeout_ms (6000 ms ASSUMED) expires, rebuilding into route_scratch and committing route/route_scan only on success so a failed rescan keeps the boot route; mission_started() parks the radar and in.radar_ready/fb.enabled stop consulting radar state once round_id is set, so a silent radar can no longer stop a running mission. CarStatus/S frame/status line gain radar_scans (accepted scans) and route_scan (scan index that built the committed route). Config adds radar_node=1 (DATASHEET), radar_baud=115200 (DATASHEET), radar.uart stays UNKNOWN, launch.radar_rescan=1 and launch.radar_scan_timeout_ms=6000 (ASSUMED); config_id c478259b -> ee0b8356 (182 -> 186 values, 21 UNKNOWN). Rig/scenario pass a radar spec dict through to RadarPeer; binding.radar_encode removed. New host/tools/radar_decode.py decodes --f407/--radar raw captures, --log timestamped captures and --tlm records (radar direction only) with the named checks hello_answered/protocol_6/zone_selected/persisted_read/scan_acked/grid_received/locked_status, n/a when the input cannot decide.",
+ "branch": "ops/m3-1",
+ "base_commit": "79473a0",
+ "commits": [
+  "aaab28b",
+  "0f27de7",
+  "bc4e0d1",
+  "a3d14b2",
+  "9b05129"
+ ],
+ "files_changed": [
+  "AGENTS.md",
+  "config/board.json",
+  "config/mission.json",
+  "docs/contracts/telemetry.md",
+  "firmware/board/car_config.c",
+  "firmware/board/config_gen.h",
+  "firmware/core/app/car.c",
+  "firmware/core/app/car.h",
+  "firmware/core/app/telemetry.c",
+  "firmware/core/radar/Radar.c",
+  "firmware/host/host_car.c",
+  "firmware/tests/c/telemetry_host.c",
+  "firmware/tests/test_car_core.py",
+  "firmware/tests/test_car_radar.py",
+  "firmware/tests/test_telemetry.py",
+  "host/sim/kin/binding.py",
+  "host/sim/kin/rig.py",
+  "host/sim/kin/scenario.py",
+  "host/tests/data/latency-true-0.tlm",
+  "host/tests/data/latency-true-0.tlm.json",
+  "host/tests/data/latency-true-25.tlm",
+  "host/tests/data/latency-true-25.tlm.json",
+  "host/tests/data/latency-true-60.tlm",
+  "host/tests/data/latency-true-60.tlm.json",
+  "host/tests/data/no-vision.tlm",
+  "host/tests/data/no-vision.tlm.json",
+  "host/tests/test_import_manifest.py",
+  "host/tests/test_loc_update_edges_integration.py",
+  "host/tests/test_radar_decode.py",
+  "host/tests/test_telemetry.py",
+  "host/tools/radar_decode.py",
+  "host/tools/telemetry.py",
+  "k230/app/config_gen.py"
+ ],
+ "config": {
+  "config_id_before": "c478259b",
+  "config_id_after": "ee0b8356",
+  "values": 186,
+  "unknown": 21,
+  "new_keys": "board.radar_node=1 DATASHEET, board.radar_baud=115200 DATASHEET, mission.launch.radar_rescan=1 ASSUMED, mission.launch.radar_scan_timeout_ms=6000 ASSUMED"
+ },
+ "verification": [
+  {"command": "python3.11 -B tools/run.py test --suite firmware", "exit_code": 0, "result": "Ran 331 tests, OK", "note": "baseline main f32ab59 = 257; branch base added the lead's radar suites (test_radar_v6 48, test_radar_ref); this work adds test_car_radar 9"},
+  {"command": "python3.11 -B tools/run.py test --suite host", "exit_code": 0, "result": "Ran 176 tests, OK (skipped=4)", "note": "baseline 170 + new test_radar_decode 6; the one known baseline error test_import_manifest...test_missing_inputs_statuses fixed per brief"},
+  {"command": "python3.11 -B tools/run.py test --suite k230", "exit_code": 0, "result": "Ran 115 tests, OK (skipped=3)"},
+  {"command": "python3.11 -B tools/run.py test --suite firmware-legacy", "exit_code": 0, "result": "ALL SUITES PASSED (12)"},
+  {"command": "python3.11 -B tools/run.py gen-config --check", "exit_code": 0, "result": "config_id ee0b8356, 186 values, 21 UNKNOWN"},
+  {"command": "python3.11 -B tools/import_legacy.py --verify", "exit_code": 0, "result": "errors []"},
+  {"command": "python3.11 -B host/tools/lane_audit.py --check", "exit_code": 0},
+  {"command": "python3.11 -B host/tools/edge_audit.py --check", "exit_code": 0},
+  {"command": "python3.11 -B -m host.tools.gen_radar_vectors --check", "exit_code": 0, "result": "radar-v6-vectors.json up to date, 27 vectors"},
+  {"command": "docker run --rm -v $PWD:/src -w /src k230-f407-host-gcc python -B tools/run.py test --suite firmware", "exit_code": 0, "result": "Ran 331 tests in 225.4s, OK, ALL SUITES PASSED"},
+  {"command": "docker run --rm -v $PWD:/src -w /src k230-f407-host-gcc python -B tools/run.py test --suite host", "exit_code": 0, "result": "Ran 176 tests in 216.6s, OK (skipped=4), ALL SUITES PASSED"},
+  {"command": "python3.11 -B tools/run.py build arm", "exit_code": 0, "result": "arm-none-eabi-gcc 13.2.1 via k230-f407-arm-build"}
+ ],
+ "arm_size": {
+  "before": {"source": "evidence/m5/blender-round-traces/close-confirmation-build.json", "commit": "721cdda", "flash_text_and_data_bytes": 111112, "ram_bytes": 48184},
+  "after": {"flash_text_and_data_bytes": 112280, "ram_bytes": 51056, "delta_flash": 1168, "delta_ram": 2872, "note": "RAM delta is mostly the v6 Radar state (frame/status history, pending queue), route_scratch double buffer and radar profile fields"}
+ },
+ "nominal_audit_elapsed_ms": {
+  "note": "python3.11 -B tools/run.py sim audit --json; all six equal to the main baseline required by the brief",
+  "1-none": 70340, "1-3": 76460, "1-3-7": 86170, "2-none": 70310, "2-3": 70520, "2-3-7": 75260
+ },
+ "mutations": [
+  {"id": "M1", "mutation": "HELLO retry moved off the 2000 ms probe cadence", "detected_by": "test_radar_v6 (4 failures)", "reverted": true},
+  {"id": "M2", "mutation": "overflow rescan retry limit raised", "detected_by": "test_radar_v6 (21 failures)", "reverted": true},
+  {"id": "M3", "mutation": "EVT_HELLO hello-defer guard 'if(!link->connected)' made unconditional", "detected_by": "test_radar_v6 (19 errors)", "reverted": true},
+  {"id": "M4", "mutation": "persisted grid-id range check applied unconditionally", "detected_by": "test_radar_v6 (2 failures)", "reverted": true},
+  {"id": "M5", "mutation": "grid event id bound 24 -> 25", "detected_by": "test_radar_v6 (2 failures)", "reverted": true},
+  {"id": "M6", "mutation": "sequence wrap seq==0 -> seq>1", "detected_by": "test_radar_v6 (1 failure)", "reverted": true},
+  {"id": "M7", "mutation": "Radar_Park call removed from mission_started()", "detected_by": "test_car_radar (no radar frames after departure)", "reverted": true},
+  {"id": "M8", "mutation": "rescan arming at button accept skipped", "detected_by": "test_car_radar (2 failures)", "reverted": true},
+  {"id": "M9", "mutation": "BOOT/READY rescan retry removed", "detected_by": "test_car_radar (1 failure)", "reverted": true},
+  {"id": "M10", "mutation": "route committed unconditionally after rescan", "detected_by": "test_car_radar (1 failure: failed rescan kept boot route)", "reverted": true}
+ ],
+ "changed_expectations": [
+  {"file": "firmware/tests/test_car_core.py::test_silent_radar_never_leaves_boot", "old": "radar reaches FAULT and stays silent", "new": "radar cycles HELLO -> FAULT (fresh CMD_HELLO re-issued on each FAULT->HELLO transition per the v6 spec) and never reaches READY", "reason": "v6 HELLO state retries; brief case 1"},
+  {"file": "firmware/tests/test_car_core.py::test_radar_loss_after_ready_faults_link", "old": "radar loss after READY faulted the mission link", "new": "removed; replaced by the silent-after-departure case in test_car_radar.py asserting the mission continues", "reason": "radar is parked at mission start and no longer a motion condition; brief Part B"},
+  {"file": "host/tests/test_import_manifest.py", "old": "\"Radar v6 client headers radar_v6.h, radar_startup.h, path_plan.h\" MISSING; \"Bidirectional radar UART capture and installed firmware identification\" IMPORTED", "new": "first entry IMPORTED, second MISSING", "reason": "header import renamed the manifest entry (brief explicitly lists this expectation)"},
+  {"file": "firmware/tests/test_telemetry.py, host/tests/test_telemetry.py, host/tests/test_loc_update_edges_integration.py, docs/contracts/telemetry.md, firmware/tests/c/telemetry_host.c, host/tools/telemetry.py", "old": "S frame tail ends ...fix_edge,picks,places,selfcheck,launch,qr_search", "new": "...fix_edge,picks,places,selfcheck,launch,qr_search,radar_scans,route_scan", "reason": "two new status fields appended at the tail"},
+  {"file": "host/tests/data/{latency-true-0,latency-true-25,latency-true-60,no-vision}.tlm(+json)", "old": "recorded with the old radar dialect", "new": "re-recorded with identical scenarios under v6", "reason": "radar wire dialect changed; test_calib_latency passes on the new records with unchanged tolerances"}
+ ],
+ "deviations": [
+  "With an unroutable boot scan the ROUTE selfcheck cannot be reached: Loc_Reset only runs after a route successfully builds, so bias never accumulates and selfcheck reports BIAS first (pre-existing ordering). Brief case 9 was adapted: the test asserts the ~3 s rescan cadence and eventual READY once the field becomes routable instead of a ROUTE selfcheck entry.",
+  "firmware suite count 331 vs main baseline 257: branch base 79473a0 already carried the lead's radar acceptance suites (test_radar_v6 48 + radar_ref); this work adds test_car_radar 9.",
+  "k230/app/config_gen.py was regenerated by gen-config and committed as its own commit (9b05129) after the main config commit."
+ ],
+ "not_verified": [
+  "Real radar hardware / STM32 UART binding (radar.uart stays UNKNOWN; host-only task per brief)",
+  "test_radar_v6.py, test_car_radar.py run under the macOS hostcc dylib path; no hardware capture replayed through radar_decode.py (no real capture exists yet)"
+ ]
+}
