@@ -164,7 +164,7 @@ typedef struct {
     uint8_t launch;                     /* 0 none, 1 expand, 2 wait-fix (M3-4), 3 radar scan wait (M3-1) */
     uint8_t qr_search;                  /* 0 not searching, else QR offset index + 1 (M3-2) */
     uint16_t radar_scans;               /* accepted grid scans since Radar_Begin (M3-1) */
-    uint8_t route_scan;                 /* radar_scans value the current route was built from, 0 none */
+    uint16_t route_scan;                /* radar_scans value the current route was built from, 0 none */
 } CarStatus;
 
 void Car_Init(const CarConfig *config, const CarPorts *ports);

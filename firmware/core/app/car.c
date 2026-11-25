@@ -20,7 +20,7 @@ static bool radar_started;
  * value the current route was built from (0 = none); route_attempt_scan is the
  * last scans value a build was tried for. route_scratch holds a candidate route
  * until a build succeeds. */
-static uint8_t route_scan;
+static uint16_t route_scan;
 static uint16_t route_attempt_scan;
 static NavigationRoute route_scratch;
 static VisionLink vision;
@@ -537,20 +537,33 @@ static void radar_begin(uint32_t now)
 }
 
 /* Build a candidate route for scan id `scan` into route_scratch and commit it
- * only on success. False keeps the previous route (if any) and clears
- * route_ready. */
-static bool build_route(uint16_t scan)
+ * only on success (route, route_ready, route_scan). A failed build changes
+ * nothing: the previous route stays committed. */
+static bool commit_route(uint16_t scan)
 {
     route_attempt_scan = scan;
     if (!Navigation_Build(&route_scratch, &config.field[zone - 1u], true,
-                          radar.grids, radar.grid_count, site.raw_dock_dx_mm)) {
-        route_ready = false;
+                          radar.grids, radar.grid_count, site.raw_dock_dx_mm))
         return false;
-    }
     route = route_scratch;
     route_ready = true;
-    route_scan = (uint8_t)scan;
+    route_scan = scan;
     return true;
+}
+
+/* M3-1 launch phase 3 bookkeeping: a fresh grid scan runs concurrently with
+ * the expand/wait-fix phases. A new accepted scan ends the wait and rebuilds;
+ * a failed or timed-out rescan keeps the old route. */
+static void launch_scan_step(uint32_t now)
+{
+    if (!launch_scan_wait) return;
+    if (radar.scans != launch_scan_mark) {
+        launch_scan_wait = false;
+        (void)commit_route(radar.scans);
+    } else if ((uint32_t)(now - launch_start_ms) >=
+               config.launch.radar_scan_timeout_ms) {
+        launch_scan_wait = false;
+    }
 }
 
 static float lane_normal_rad(void)
@@ -592,9 +605,13 @@ static void update_lane(void)
 }
 
 /* READY self-check from 3.1 step 5, returning the first failed reason in the
- * M3-3 order CONFIG, ESTOP, WHEEL, IMU, BIAS, ROUTE, VISION, ARM, TOOL
+ * M3-3 order CONFIG, ESTOP, WHEEL, IMU, ROUTE, BIAS, VISION, ARM, TOOL
  * (SELF_OK when all pass). Drill mode checks only the first five: config,
- * estop, fresh wheel/IMU samples and learned gyro bias. */
+ * estop, fresh wheel/IMU samples and learned gyro bias. ROUTE outranks BIAS
+ * because bias learning only starts at the first route's Loc_Reset: a car
+ * without a routable scan must not point whoever debugs the radar link at
+ * the gyro. The radar itself is a condition only before the round starts -
+ * after departure it is parked and must not produce ROUTE reports. */
 static uint8_t self_check(const ArmFeedback *arm, uint32_t now, bool estop)
 {
     if (!config_ok()) return SELF_CONFIG;
@@ -603,9 +620,11 @@ static uint8_t self_check(const ArmFeedback *arm, uint32_t now, bool estop)
         return SELF_WHEEL;
     if (!have_gyro || now - last_gyro_ms > config.localizer.sensor_timeout_ms)
         return SELF_IMU;
+    if (!config.drill &&
+        (!route_ready || (round_id == 0u && radar.state != RADAR_READY)))
+        return SELF_ROUTE;
     if (!Loc_BiasReady(&loc)) return SELF_BIAS;   /* M1-9: bias_ready_ms learned */
     if (config.drill) return SELF_OK;
-    if (!route_ready || radar.state != RADAR_READY) return SELF_ROUTE;
     if (!vision.diagnostics.peer_alive) return SELF_VISION;
     if (!arm->valid || arm->limit_fault) return SELF_ARM;
     if (fabsf(arm->actual.lift_mm - config.tool.travel_mm) > 2.0f ||
@@ -1309,10 +1328,12 @@ void Car_Step(void)
     /* 2. Links: radar startup, route rebuild per accepted scan, feature frames
      * dropped. Drill mode never builds a route: its local frame origin must not
      * be reset. A failed build keeps retrying with a fresh scan every 3 s
-     * (counted from the device's own scan timestamp) until one is routable. */
+     * (counted from when the last scan was accepted locally) until one is
+     * routable. */
     if (!config.drill && radar_started &&
         (state == CAR_BOOT || state == CAR_READY) && radar.state == RADAR_READY) {
-        if (radar.scans != route_attempt_scan) (void)build_route(radar.scans);
+        if (radar.scans != route_attempt_scan && !commit_route(radar.scans))
+            route_ready = false;
         if (!route_ready && now - radar.scan_ms >= 3000u) {
             (void)Radar_Rescan(&radar, now);
         }
@@ -1512,31 +1533,13 @@ void Car_Step(void)
          * visual update (camera valid only) before Mission_Start. The car is
          * stationary and the M frame already reports RUN. */
         if (launch_phase != 0u) {
+            launch_scan_step(now);
             if (estop) {
                 launch_phase = 0u;
                 launch_scan_wait = false;
                 state = CAR_FAULT;
                 fault_estop = true;
-            } else {
-            /* M3-1: the post-press grid scan runs concurrently. A new accepted
-             * scan ends the wait: rebuild into route_scratch and commit only on
-             * success (a failed or timed-out rescan keeps the old route). */
-            if (launch_scan_wait) {
-                if (radar.scans != launch_scan_mark) {
-                    launch_scan_wait = false;
-                    route_attempt_scan = radar.scans;
-                    if (Navigation_Build(&route_scratch, &config.field[zone - 1u], true,
-                                         radar.grids, radar.grid_count,
-                                         site.raw_dock_dx_mm)) {
-                        route = route_scratch;
-                        route_scan = (uint8_t)radar.scans;
-                    }
-                } else if ((uint32_t)(now - launch_start_ms) >=
-                           config.launch.radar_scan_timeout_ms) {
-                    launch_scan_wait = false;
-                }
-            }
-            if (launch_phase == 1u) {
+            } else if (launch_phase == 1u) {
                 if (ports.arm_command) {
                     ArmCommand command;
                     command.id = LAUNCH_CMD_ID;
@@ -1611,7 +1614,6 @@ void Car_Step(void)
                         fault_estop = false;
                     }
                 }
-            }
             }
         }
         /* M3-2 QR search controller: runs before Mission_Tick so this tick's
