@@ -105,8 +105,10 @@ S,step,state,stop,zone,round_id,elapsed_ms,idle_ms,flags,loc,x,y,yaw,sigma_major
   mission,mission_fault,stage,waypoint,operation,transfer×8,base_x,base_y,base_yaw,grip_stage,grip_fault,
   cargo×3,process×3,buffer×3,layers×3,task,drill,follow_state,follow_reached,now_ms,
   loc_mode,fix_pose,fix_point,fix_rejected,fix_dropped,fix_shift_mm,fix_edge,
-  picks,places,selfcheck,launch,qr_search
+  picks,places,selfcheck,launch,qr_search,radar_scans,route_scan
 ```
+
+`launch`：0 无启动流程、1 展开、2 等视觉修正、3 等雷达重扫（M3-1）。`radar_scans` 是雷达累计接受的方格扫描数，`route_scan` 是当前路线由第几次扫描建成（0 = 无）。
 
 （实际是一行。）取自 `CarStatus`，以实现时 `CarStatus` 的全部字段为准，之后新增的字段追加在末尾并同步改本节：枚举和整数写十进制数值，浮点写位模式，`task` 为空时写 `-`，`transfer×8` 和主机状态行里的八个数相同。
 `flags`：time_up 1，stationary 2，wheels_still 4，slip 8，motion_allowed 16，motors_enabled 32，route_ready 64，vision_alive 128，vision_mode_confirmed 256，may_hold 512，holding 1024，bias_ready 2048。

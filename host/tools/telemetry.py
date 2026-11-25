@@ -57,7 +57,8 @@ S_NAMES = ["state", "stop", "zone", "round_id", "elapsed_ms", "idle_ms",
            "buffer0", "buffer1", "buffer2", "layers0", "layers1", "layers2",
            "task", "drill", "follow_state", "follow_reached", "now_ms",
            "loc_mode", "fix_pose", "fix_point", "fix_rejected", "fix_dropped",
-           "fix_shift_mm", "fix_edge", "picks", "places", "selfcheck", "launch", "qr_search"]
+           "fix_shift_mm", "fix_edge", "picks", "places", "selfcheck", "launch", "qr_search",
+           "radar_scans", "route_scan"]
 
 # S frames only ever gain fields at the tail, so a record from an older
 # firmware parses when it carries at least the M1-7 layout (64 names +
@@ -499,6 +500,7 @@ class ReferenceEncoder:
             st.get("picks", 0), st.get("places", 0),
             _selfcheck_code(st.get("selfcheck", 0)),
             st.get("launch", 0), st.get("qr_search", 0),
+            st.get("radar_scans", 0), st.get("route_scan", 0),
         ]
         return [str(v) for v in values]
 
