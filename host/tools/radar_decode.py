@@ -22,8 +22,7 @@ import argparse
 import json
 import sys
 
-sys.path.insert(0, __file__.rsplit("/", 3)[0])
-from host.ref import radar_v6 as v6          # noqa: E402
+from host.ref import radar_v6 as v6
 
 CHECKS = ("hello_answered", "protocol_6", "zone_selected", "persisted_read",
           "scan_acked", "grid_received", "locked_status")
@@ -67,10 +66,8 @@ def chunks_tlm(path):
     for step in sorted(steps):
         now = None
         for fr in steps[step]:
-            if fr.type == "S":
-                fields = tlm.frame_dict(fr)["s_fields"]
-                if fields and fields[-1] is not None:
-                    now = int(fields[-1])
+            if fr.type == "I":
+                now = tlm.frame_dict(fr)["now_ms"]
         if now is None:
             now = step * 10
         for fr in steps[step]:
@@ -94,13 +91,6 @@ def decode(chunks):
     return events, good, bad
 
 
-def _ev_after(events, index, direction, msg_type):
-    for ev in events[index + 1:]:
-        if ev[1] == direction and ev[3] == msg_type:
-            return ev
-    return None
-
-
 def _ack_for(events, index, command):
     """First EVT_ACK after `index` acknowledging `command` (any direction order)."""
     for ev in events[index + 1:]:
@@ -110,17 +100,21 @@ def _ack_for(events, index, command):
 
 
 def analyze(events, good, bad):
-    """Facts + named check results for a decoded event list."""
+    """Facts + named check results for a decoded event list.
+
+    Every event the radar emits is visible in the R direction, so all named
+    checks are decided from R frames alone and report "n/a" only when there
+    is no R data."""
     have_f = any(ev[1] == "F" for ev in events)
     have_r = any(ev[1] == "R" for ev in events)
     facts = {"good_frames": good, "bad_frames": bad}
 
-    hellos = [ev for ev in events if ev[3] == v6.EVT_HELLO]
-    first_hello = None
-    for ev in hellos:
-        first_hello = v6.parse_hello(ev[5])
-        if first_hello:
-            break
+    hellos = [ev for ev in events if ev[1] == "R" and ev[3] == v6.EVT_HELLO]
+    hello_valid = [(i, v6.parse_hello(ev[5]))
+                   for i, ev in enumerate(events)
+                   if ev[1] == "R" and ev[3] == v6.EVT_HELLO]
+    hello_valid = [(i, h) for i, h in hello_valid if h]
+    first_hello = hello_valid[0][1] if hello_valid else None
     if first_hello:
         facts["firmware"] = "%d.%d" % first_hello["firmware"]
         facts["protocol"] = first_hello["protocol"]
@@ -130,9 +124,13 @@ def analyze(events, good, bad):
         facts["node"] = hellos[0][2]
 
     persisted = None
+    persisted_legal = False
     for ev in events:
-        if ev[3] == v6.EVT_PERSISTED_STATE:
-            persisted = v6.parse_persisted(ev[5])
+        if ev[1] == "R" and ev[3] == v6.EVT_PERSISTED_STATE:
+            parsed = v6.parse_persisted(ev[5])
+            if parsed:
+                persisted = parsed
+                persisted_legal = True
     if persisted:
         facts["persisted_zone1"] = list(persisted["zone1"][:2]) + \
             [round(persisted["zone1"][2] / 64.0, 2)]
@@ -140,15 +138,18 @@ def analyze(events, good, bad):
             [round(persisted["zone2"][2] / 64.0, 2)]
         facts["persisted_grids"] = persisted["grids"]
 
+    grid_legal = False
     for ev in events:
-        if ev[3] == v6.EVT_OBSTACLE_GRID:
+        if ev[1] == "R" and ev[3] == v6.EVT_OBSTACLE_GRID:
             grid = v6.parse_grid(ev[5])
             if grid:
+                grid_legal = True
                 facts["grids"] = grid["grids"]
                 facts["scan_sequence"] = grid["scan_sequence"]
 
     statuses = [v6.parse_status(ev[5]) for ev in events
-                if ev[3] == v6.EVT_STATUS and v6.parse_status(ev[5])]
+                if ev[1] == "R" and ev[3] == v6.EVT_STATUS
+                and v6.parse_status(ev[5])]
     if statuses:
         facts["status_codes"] = sorted({s["status"] for s in statuses})
 
@@ -169,53 +170,69 @@ def analyze(events, good, bad):
         gaps = [b - a for a, b in zip(idle_ms, idle_ms[1:])]
         facts["status_period_ms"] = min(gaps)
 
-    # scan duration: CMD_SINGLE_MEASURE ACK -> locked EVT_STATUS
+    # scan duration (R side): each accepted CMD_SINGLE_MEASURE -> next locked
+    # EVT_STATUS. Works for --tlm where only the radar direction exists.
     durations = []
     for i, ev in enumerate(events):
-        if ev[3] == v6.CMD_SINGLE_MEASURE:
-            ack = _ack_for(events, i, v6.CMD_SINGLE_MEASURE)
-            if ack is None or ack[0] is None:
-                continue
-            for ev2 in events[i + 1:]:
-                if ev2[3] == v6.EVT_STATUS:
-                    s = v6.parse_status(ev2[5])
-                    if s and s["status"] == v6.STATUS_LOCKED and ev2[0] is not None:
-                        durations.append(ev2[0] - ack[0])
-                        break
+        if ev[1] != "R" or ev[3] != v6.EVT_ACK or ev[0] is None:
+            continue
+        if len(ev[5]) < 2 or ev[5][0] != v6.CMD_SINGLE_MEASURE or ev[5][1] != 0:
+            continue
+        for ev2 in events[i + 1:]:
+            if ev2[1] == "R" and ev2[3] == v6.EVT_STATUS:
+                s = v6.parse_status(ev2[5])
+                if s and s["status"] == v6.STATUS_LOCKED and ev2[0] is not None:
+                    durations.append(ev2[0] - ev[0])
+                    break
     if durations:
         facts["scan_ms"] = durations
 
+    scan_acks = [ev for ev in events
+                 if ev[1] == "R" and ev[3] == v6.EVT_ACK and
+                 len(ev[5]) >= 2 and ev[5][0] == v6.CMD_SINGLE_MEASURE]
+
     checks = {}
-    checks["hello_answered"] = bool(hellos) if have_r else "n/a"
-    if first_hello:
-        checks["protocol_6"] = first_hello["protocol"] == v6.VERSION
-    elif events:
-        checks["protocol_6"] = True   # parse only accepts version-6 frames
-    else:
-        checks["protocol_6"] = "n/a"
-    hello_zones = {v6.parse_hello(ev[5])["zone"] for ev in hellos
-                   if v6.parse_hello(ev[5])}
-    sel_ok = any(ev[3] == v6.CMD_SELECT_ZONE and ev[5][:1] in (b"\x01", b"\x02")
-                 for ev in events)
-    checks["zone_selected"] = (bool(hello_zones & {1, 2}) or sel_ok) \
-        if events else "n/a"
-    checks["persisted_read"] = (persisted is not None if have_r else
-                                any(ev[3] == v6.CMD_GET_PERSISTED_STATE
-                                    for ev in events) if have_f else "n/a")
-    if not have_f:
-        checks["scan_acked"] = "n/a"
-    else:
-        for i, ev in enumerate(events):
-            if ev[3] == v6.CMD_SINGLE_MEASURE:
-                ack = _ack_for(events, i, v6.CMD_SINGLE_MEASURE)
-                checks["scan_acked"] = bool(ack and ack[5][1] == 0)
-                break
+    if not have_r:
+        checks = {name_: "n/a" for name_ in CHECKS}
+        return facts, checks
+
+    # hello_answered: a valid EVT_HELLO exists; with F data also a CMD_HELLO.
+    checks["hello_answered"] = bool(hello_valid) and (
+        not have_f or
+        any(ev[1] == "F" and ev[3] == v6.CMD_HELLO for ev in events))
+
+    # protocol_6: a 13-byte EVT_HELLO exists and carries protocol byte 6.
+    hellos13 = [ev for ev in hellos if len(ev[5]) == 13]
+    checks["protocol_6"] = "n/a" if not hellos13 else \
+        any(ev[5][2] == v6.VERSION for ev in hellos13)
+
+    # zone_selected: a valid hello with zone 1/2. When a select command or its
+    # ACK is visible, the LAST such ACK must be accepted and a later valid
+    # hello must carry zone 1/2 - a select only sent, or refused, cannot pass.
+    z12 = [(i, ev) for i, ev in enumerate(events)
+           if ev[1] == "R" and ev[3] == v6.EVT_HELLO
+           and (h := v6.parse_hello(ev[5])) and h["zone"] in (1, 2)]
+    sel_cmds = [i for i, ev in enumerate(events)
+                if ev[1] == "F" and ev[3] == v6.CMD_SELECT_ZONE]
+    sel_acks = [(i, ev) for i, ev in enumerate(events)
+                if ev[1] == "R" and ev[3] == v6.EVT_ACK
+                and ev[5][:1] == bytes([v6.CMD_SELECT_ZONE])]
+    ok = bool(z12)
+    if sel_cmds or sel_acks:
+        if not sel_acks:
+            ok = False
         else:
-            checks["scan_acked"] = "n/a"
-    checks["grid_received"] = (any(ev[3] == v6.EVT_OBSTACLE_GRID
-                                   for ev in events) if have_r else "n/a")
-    checks["locked_status"] = (any(s["status"] == v6.STATUS_LOCKED
-                                   for s in statuses) if have_r else "n/a")
+            last_i, last_ack = sel_acks[-1]
+            ok = (len(last_ack[5]) >= 2 and last_ack[5][1] == 0
+                  and any(i > last_i for i, _ in z12))
+    checks["zone_selected"] = ok
+
+    checks["persisted_read"] = persisted_legal
+    checks["scan_acked"] = any(len(ev[5]) >= 2 and ev[5][1] == 0
+                             for ev in scan_acks)
+    checks["grid_received"] = grid_legal
+    checks["locked_status"] = any(s["status"] == v6.STATUS_LOCKED
+                                for s in statuses)
     return facts, checks
 
 
