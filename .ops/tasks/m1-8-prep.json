@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "project_id": "b36741e5603d4467a810f92a3a434ad8",
+  "id": "m1-8-prep",
+  "title": "m1-8-prep: lateral and gyro scale in the core, odometry calibration tool validated in the kin simulation",
+  "paths": [
+    "firmware/core",
+    "firmware/board",
+    "firmware/host",
+    "firmware/tests",
+    "host",
+    "config",
+    "k230/app/config_gen.py",
+    "evidence/m1",
+    "AGENTS.md",
+    "tools"
+  ],
+  "lane": "serial",
+  "resources": [],
+  "depends": [],
+  "acceptance": [
+    "default configuration bit-identical (six audit timings)",
+    "calib_odometry recovers injected radius, lateral and gyro scale errors from simulated drills within the brief tolerances and never reports a parameter it cannot identify",
+    "applying the patch brings the drill closure error under 3 mm and 0.3 degree in simulation"
+  ],
+  "branch": "ops/m1-8-prep",
+  "state": "planned",
+  "claimed": false,
+  "agent": null,
+  "session": null,
+  "revision": 1,
+  "handoff": null,
+  "updated_at": "2026-11-26T10:29:17+00:00"
+}
