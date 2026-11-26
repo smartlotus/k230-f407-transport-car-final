@@ -88,13 +88,15 @@ static void kinematics(void)
     /* RB-3 lateral scale: forward multiplies dx, inverse/delta divide the sideways term. */
     MecanumConfig lat = car;
     lat.lateral_scale = 0.9f;
-    /* Hand-computed: strafe-right ideal 100 mm/s -> left = -vx/lat, wheels [-l, +l, +l, -l]/4 pattern. */
+    /* Hand-computed: strafe-right ideal 100 mm/s -> left = -vx/lat; wheel
+     * frame rolls [+, -, -, +], the mirrored right side flips motor rpm. */
     Mecanum_Inverse(&lat, &(BodyTwist){100.0f, 0.0f, 0.0f}, rpm);
     const float lx = 100.0f / 0.9f * s;
-    assert(fabsf(rpm[0] - lx) < 1e-2f && fabsf(rpm[1] + lx) < 1e-2f &&
-           fabsf(rpm[2] + lx) < 1e-2f && fabsf(rpm[3] - lx) < 1e-2f);
-    /* Forward: the same pulses decode to 0.9x the ideal sideways travel; dy unaffected. */
-    Mecanum_Forward(&lat, (int32_t[4]){3200, -3200, -3200, 3200}, &one);
+    assert(fabsf(rpm[0] - lx) < 1e-2f && fabsf(rpm[1] - lx) < 1e-2f &&
+           fabsf(rpm[2] + lx) < 1e-2f && fabsf(rpm[3] + lx) < 1e-2f);
+    /* Forward: one signed revolution on every wheel decodes to one
+     * circumference of sideways travel times the scale; dy unaffected. */
+    Mecanum_Forward(&lat, (int32_t[4]){3200, 3200, -3200, -3200}, &one);
     assert(fabsf(one.dx_mm - 0.9f * 6.2831853f * 34.0f) < 0.02f && fabsf(one.dy_mm) < 1e-3f);
     /* Round trip at non-unit scale returns the input. */
     {
