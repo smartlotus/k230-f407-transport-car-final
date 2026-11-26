@@ -215,5 +215,19 @@
   "The 1 ms motor task and the 10 ms control task shared the driver state without protection; critical sections added.",
   "Port-owned TX DMA handles had no Parent link (NULL dereference on the first DMA transmit on UART4, UART5, USART6); the TX queue was shared with the TX-complete interrupt without masking.",
   "Inputs were floating; start and zone now pull to the inactive level, estop to the active level."
- ]
+ ],
+ "pty_serial_checks": {
+  "what": "The three bench tools run as subprocesses through pyserial on a pseudo-terminal pair, device models on the other end (scripts in evidence/m1/hw-ports-data/). Run by the lead on main 6532782 with .venv/bin/python.",
+  "radar_probe": "exit 0; handshake, two scans, idle phase; all seven checks pass; scan durations reported 1415 and 1399 ms against a model scan of 1400 ms",
+  "zdt_probe": {
+   "scan": "exit 0; addresses 1-4 answer, address 5 reported as no answer",
+   "watch": "exit 0",
+   "jog_without_flag": "exit 2, refused",
+   "jog": "exit 0; 30 rpm for 1 s measured as 29.7 rpm, 0.504 turns",
+   "drive": "exit 0; 247 rounds, 988 replies, 0 timeouts, 0 stray bytes; all motors at 0 rpm afterwards; every round counted as an overrun"
+  },
+  "imu_probe": "exit 0; 250 groups in 3 s from a stream written every 10 ms, 0 checksum errors, accelerometer norm 9.807",
+  "finding": "From a PC a bus round takes longer than its 10 ms period (serial round trip of a few milliseconds per request), so zdt_probe drive always reports overruns. The tool now says so, RB-H1 no longer uses the overrun count as a criterion, and assumption Z-08 is checked on the F407 instead.",
+  "limits": "A pseudo-terminal has no baud rate and no USB latency; no real adapter or device was involved."
+ }
 }

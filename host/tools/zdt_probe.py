@@ -237,6 +237,8 @@ def drive(port, rpm, seconds, clock_ms=_ms, sleep_ms=_sleep, addresses=(1, 2, 3,
     echo("cycles=%d overruns=%d timeouts=%d stray=%d replies=%d errors=%d"
          % (stats["cycles"], stats["overruns"], stats["timeouts"],
             stats["stray"], stats["replies"], stats["errors"]))
+    echo("note: through a USB serial adapter a round takes longer than its 10 ms period, so "
+         "overruns are expected here; round timing is judged on the F407, not from a PC")
     if sample:
         wheel = [sample["pulses"][i] * signs[i] for i in range(4)]
         echo("feedback set at %d ms, wheel-frame pulses=%s"

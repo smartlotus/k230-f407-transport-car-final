@@ -601,5 +601,10 @@
     "without_scan_ms": 173610
    }
   ]
+ },
+ "traces": {
+  "results": "evidence/m5/blender-robustness-data/results.zip (result.json, replay.json and sidecars of the 12 matrix runs and the 6 after-merge runs)",
+  "telemetry": "release evidence-20261126, blender-robustness-traces.zip, SHA-256 1d3b6dd9a61183fac827a11e41d58397633269ee316cfa88682bfa6cd47b9a71 (adds every round.tlm)",
+  "note": "Matrix runs were recorded with config_id ee0b8356 (prototype on 8817b20), after-merge runs with 879e857f."
  }
 }
