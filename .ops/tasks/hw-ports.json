@@ -26,11 +26,14 @@
     "zdt_probe and imu_probe run every subcommand against fake ports; motion commands refuse without --i-am-present"
   ],
   "branch": "ops/hw-ports",
-  "state": "ready",
+  "state": "integrated",
   "claimed": false,
   "agent": "devin",
   "session": "hw-ports-20261126-a",
-  "revision": 4,
+  "revision": 5,
   "handoff": ".ops/handoffs/hw-ports/20261126T090128-4f962913.json",
-  "updated_at": "2026-11-26T09:01:51+00:00"
+  "updated_at": "2026-11-26T09:02:41+00:00",
+  "integrated_commit": "5e9bc3942ac9f9af405344c0fcba11185acbda3c",
+  "source_commit": "f3aeaf135bd3bc1181c74b6d6abb16cae206daf6",
+  "integration_evidence": "evidence/m1/hw-ports.json"
 }
