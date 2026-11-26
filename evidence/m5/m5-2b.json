@@ -1,0 +1,103 @@
+{
+ "task": "m5-2b",
+ "note": "Productionised the lead's Blender determinism prototype: stateless Cycles rendering, explicit render seed, acquisition-height ladder for unloaded process retrieval, plus the round_matrix tool. Part C reproduction: the recorded z2/t2/s0 round reruns byte-for-byte modulo the config_id (879e857f vs ee0b8356, which changed because hw-ports landed after the recording at 8817b20).",
+ "branch": "ops/m5-2b",
+ "base_commit": "1b4774a",
+ "commits": [
+  "d00d9c1 m5-2b: stateless Cycles rendering, explicit render seed, batch CLI options",
+  "4ab8ab7 m5-2b: acquisition-height ladder for unloaded process retrieval",
+  "5198486 m5-2b: round_matrix seeded matrix runner + summary"
+ ],
+ "verification": [
+  {
+   "command": "python3.11 -B tools/run.py test (macOS, bare interpreter)",
+   "exit_code": 0,
+   "result": "firmware 375 OK, firmware-legacy 12 OK, k230 115 OK (skipped=3), host 216 OK (skipped=4); ALL SUITES PASSED"
+  },
+  {
+   "command": "docker k230-f407-host-gcc: python3 -B tools/run.py test --suite firmware / --suite host",
+   "exit_code": 0,
+   "result": "firmware 375 OK, host 216 OK (skipped=4); ALL SUITES PASSED"
+  },
+  {
+   "command": "python3.11 -B host/tools/gen_config.py --check",
+   "exit_code": 0,
+   "result": "config_id 879e857f, 197 values, 28 UNKNOWN (unchanged from hw-ports)"
+  },
+  {
+   "command": "python3.11 -B tools/run.py sim audit --json",
+   "exit_code": 0,
+   "result": "six direct timings unchanged: 70340 76460 86170 70310 70520 75260"
+  },
+  {
+   "command": "python3.11 -B tools/run.py build arm (Release, default config)",
+   "exit_code": 0,
+   "result": "FLASH 114240 B (text+data 114180), RAM 55456 B; baseline was 113920 / 55400"
+  },
+  {
+   "command": "process_batch --zone 2 --task 521+231+125+312 --seed 0 --render-drive --render-buffer --render-qr",
+   "exit_code": 0,
+   "result": "passed, state DONE, elapsed_ms 173610, steps 17689, telemetry_sha256 43cde4da9215e6a0779270f8a249f4098c2a14e6056f4ec01a94e8ac9b169f89",
+   "note": "build/m52b/M-z2-t2-s0 (rerun) and build/m52b/z2-t2-s0 (first run, identical sha)"
+  },
+  {
+   "command": "process_closed_loop --blender BLENDER --case missing --out build/m52b-missing",
+   "exit_code": 0,
+   "result": "scenario=missing frames=35 status=FAULT pass=True (documented outcome for the missing-block case)"
+  }
+ ],
+ "reproduction": {
+  "recorded": {
+   "dir": "/tmp/tc-main/build/m52/M-z2-t2-s0",
+   "telemetry_sha256": "1fd3f7bd4f0065925ebee1b1cdf02eaa3a22cdcbd14a0dfad03ac55690ed66db",
+   "elapsed_ms": 173610
+  },
+  "ours": {
+   "dir": "build/m52b/M-z2-t2-s0",
+   "telemetry_sha256": "43cde4da9215e6a0779270f8a249f4098c2a14e6056f4ec01a94e8ac9b169f89",
+   "elapsed_ms": 173610
+  },
+  "sha_match": false,
+  "explanation": "Both round.tlm files are 5,701,347 bytes and 66,628 lines. Exactly 36 lines differ: 35 $T,H heartbeat frames carrying the config_id field, and one $T,O frame at step 1 whose vision_out_crc covers the F407 HELLO write \"$C,0,HELLO,<ver>,<config_id>,-\" (firmware/core/link/vision_link.c:267). config_id is 879e857f here vs ee0b8356 in the recording because hw-ports added board.* config keys after commit 8817b20. Every other byte - all mission, arm, vision and radar frames - is identical."
+ },
+ "mutations": [
+  {
+   "id": "M1",
+   "mutation": "view_retry_ms wait shortened to /9 before stepping to the next rung",
+   "detected_by": "test_pick_ladder::test_ladder_walks_in_order_to_first_visible_rung (timing bounds)",
+   "reverted": true
+  },
+  {
+   "id": "M2",
+   "mutation": "target_survey_rung = 0 reset removed",
+   "detected_by": "test_pick_ladder::test_ladder_resets_for_each_pick",
+   "reverted": true
+  },
+  {
+   "id": "M3",
+   "mutation": "ladder contiguity check (ladder_ended) removed from valid_placement_config",
+   "detected_by": "test_pick_ladder::test_ladder_config_validation",
+   "reverted": true
+  },
+  {
+   "id": "M4",
+   "mutation": "!loaded guard removed from the ladder step in target_survey_tick",
+   "detected_by": "ESCAPED - unobservable: the only loaded call path is the buffer layer-2 support survey, and buffer_place ladder keys are rejected by Host_Configure, so pick_ladder_mm[rung] == 0 blocks the step anyway. The guard is defense in depth.",
+   "reverted": true
+  }
+ ],
+ "nominal_audit_elapsed_ms": [70340, 76460, 86170, 70310, 70520, 75260],
+ "arm_size": {"flash_bytes": 114240, "ram_bytes": 55456, "baseline_flash": 113920, "baseline_ram": 55400},
+ "changed_expectations": "Six kin-rig audit timings bit-identical. Firmware suite count 375 (+7 pick_ladder tests), host suite count 216 (+5 round_matrix tests).",
+ "deviations": [
+  "M-z1-t1-s0 style non-zero buffer_place ladder keys are rejected at Host_Configure (config-level guarantee behind the !loaded guard).",
+  "round_matrix summarise mode infers render_seed from the -s<N> directory tag; directories without the tag report render_seed null.",
+  "process_batch --ladder default is 350,185,235 matching the lead's runs; the board default leaves the ladder off (all-zero).",
+  "BUF_SLOTS in the test fixture needed >12 mm slot spacing (strict separation check) while staying inside slide reach; x=294.05 mm exceeded slide_max 35 mm by 0.01 mm and produced an unreachable ring-aim timeout, so slots sit at 264.05/278.05/292.05."
+ ],
+ "not_verified": [
+  "Byte-identical telemetry_sha256 against a run recorded with config ee0b8356 - impossible while hw-ports config keys are present; proven byte-identical except the two places the config_id is printed (H frames and the HELLO payload CRC).",
+  "round_matrix end-to-end with real Blender (subprocess path is the same process_batch invocation used for the reproduction run; the matrix expansion/skip logic is covered by fake-runner tests).",
+  "Real-hardware behaviour of the ladder (sim only, per task scope)."
+ ]
+}
