@@ -13,6 +13,8 @@ typedef struct {
     volatile uint8_t  rx_started, failed, rx_event;
     volatile uint8_t  rx_irq_byte;
     uint8_t  port_owned;
+    uint8_t *q;                       /* TX block queue storage (EnableTxQueue) */
+    size_t   q_cap, q_head, q_len;
     uint32_t last_retry;
     PortUartStats stats;
     char name[8];
@@ -20,6 +22,34 @@ typedef struct {
 
 static PortUart chans[PORT_UART_MAX_CHANNELS];
 static UART_HandleTypeDef huart4, huart5;   /* port-owned, Cube does not know them */
+/* Port-owned TX DMA for the UARTs the Cube project left without one.
+ * Free streams (Cube takes DMA1 1,3,5,6 and DMA2 2,7): UART4_TX -> DMA1 S4
+ * (ch 4), UART5_TX -> DMA1 S7 (ch 4), USART6_TX -> DMA2 S6 (ch 5). */
+static DMA_HandleTypeDef hdma_uart4_tx, hdma_uart5_tx, hdma_usart6_tx;
+
+static DMA_HandleTypeDef *port_tx_dma(DMA_HandleTypeDef *h, DMA_Stream_TypeDef *s,
+                                      uint32_t channel, IRQn_Type irqn)
+{
+    memset(h, 0, sizeof(*h));
+    h->Instance = s;
+    h->Init.Channel = channel;
+    h->Init.Direction = DMA_MEMORY_TO_PERIPH;
+    h->Init.PeriphInc = DMA_PINC_DISABLE;
+    h->Init.MemInc = DMA_MINC_ENABLE;
+    h->Init.PeriphDataAlignment = DMA_PDATAALIGN_BYTE;
+    h->Init.MemDataAlignment = DMA_MDATAALIGN_BYTE;
+    h->Init.Mode = DMA_NORMAL;
+    h->Init.Priority = DMA_PRIORITY_HIGH;
+    h->Init.FIFOMode = DMA_FIFOMODE_DISABLE;
+    if (HAL_DMA_Init(h) != HAL_OK) return NULL;
+    HAL_NVIC_SetPriority(irqn, 5, 0);
+    HAL_NVIC_EnableIRQ(irqn);
+    return h;
+}
+
+void DMA1_Stream4_IRQHandler(void) { HAL_DMA_IRQHandler(&hdma_uart4_tx); }
+void DMA1_Stream7_IRQHandler(void) { HAL_DMA_IRQHandler(&hdma_uart5_tx); }
+void DMA2_Stream6_IRQHandler(void) { HAL_DMA_IRQHandler(&hdma_usart6_tx); }
 
 static PortUart *channel_of(unsigned channel)
 {
@@ -128,12 +158,18 @@ int PortUart_Open(unsigned channel, const char *name, unsigned baud)
         c->uart = &huart3; c->rx_dma = &hdma_usart3_rx;
     } else if (!strcmp(name, "USART6")) {
         c->uart = &huart6;
+        c->uart->hdmatx =
+            port_tx_dma(&hdma_usart6_tx, DMA2_Stream6, DMA_CHANNEL_5, DMA2_Stream6_IRQn);
     } else if (!strcmp(name, "UART4")) {
         if (!port_uart_hw_init(&huart4, UART4, baud)) return 0;
         c->uart = &huart4; c->port_owned = 1u;
+        c->uart->hdmatx =
+            port_tx_dma(&hdma_uart4_tx, DMA1_Stream4, DMA_CHANNEL_4, DMA1_Stream4_IRQn);
     } else if (!strcmp(name, "UART5")) {
         if (!port_uart_hw_init(&huart5, UART5, baud)) return 0;
         c->uart = &huart5; c->port_owned = 1u;
+        c->uart->hdmatx =
+            port_tx_dma(&hdma_uart5_tx, DMA1_Stream7, DMA_CHANNEL_4, DMA1_Stream7_IRQn);
     } else {
         return 0;
     }
@@ -191,10 +227,58 @@ int PortUart_Write(unsigned channel, const uint8_t *data, size_t size)
     return 1;
 }
 
+/* ---- TX block queue ----------------------------------------------------*/
+
+static void txq_pump(PortUart *c)
+{
+    if (!c->q || !c->q_len || c->failed || !c->rx_started ||
+        c->uart->gState != HAL_UART_STATE_READY) return;
+    size_t n = c->q_len;
+    if (n > c->q_cap - c->q_head) n = c->q_cap - c->q_head;   /* contiguous run */
+    const HAL_StatusTypeDef st = c->uart->hdmatx
+        ? HAL_UART_Transmit_DMA(c->uart, c->q + c->q_head, (uint16_t)n)
+        : HAL_UART_Transmit_IT(c->uart, c->q + c->q_head, (uint16_t)n);
+    if (st == HAL_OK) {
+        c->q_head = (c->q_head + n) % c->q_cap;
+        c->q_len -= n;
+        c->stats.tx_bytes += n;
+    }
+}
+
+int PortUart_EnableTxQueue(unsigned channel, uint8_t *storage, size_t bytes)
+{
+    PortUart *c = channel_of(channel);
+    if (!c || !storage || !bytes) return 0;
+    c->q = storage;
+    c->q_cap = bytes;
+    c->q_head = c->q_len = 0u;
+    return 1;
+}
+
+int PortUart_Queue(unsigned channel, const uint8_t *data, size_t size)
+{
+    PortUart *c = channel_of(channel);
+    if (!c || !c->q || !size || c->failed || size > c->q_cap - c->q_len) return 0;
+    const size_t tail = (c->q_head + c->q_len) % c->q_cap;
+    const size_t first = size < c->q_cap - tail ? size : c->q_cap - tail;
+    memcpy(c->q + tail, data, first);
+    memcpy(c->q, data + first, size - first);
+    c->q_len += size;
+    txq_pump(c);
+    return 1;
+}
+
+void PortUart_OnTxDone(UART_HandleTypeDef *huart)
+{
+    PortUart *c = channel_by_uart(huart);
+    if (c) txq_pump(c);
+}
+
 void PortUart_Tick(unsigned channel, uint32_t now_ms)
 {
     PortUart *c = channel_of(channel);
     if (!c) return;
+    txq_pump(c);    /* a missed TX-complete doorbell does not stall the queue */
     if ((!c->rx_started || c->failed) && now_ms - c->last_retry >= PORT_UART_RETRY_MS) {
         c->last_retry = now_ms;
         rx_start(c);
@@ -259,4 +343,10 @@ void HAL_UART_ErrorCallback(UART_HandleTypeDef *huart)
 void HAL_UART_RxCpltCallback(UART_HandleTypeDef *huart)
 {
     PortUart_OnRxByte(huart);
+}
+
+void HAL_UART_TxCpltCallback(UART_HandleTypeDef *huart)
+{
+    huart->gState = HAL_UART_STATE_READY;
+    PortUart_OnTxDone(huart);
 }

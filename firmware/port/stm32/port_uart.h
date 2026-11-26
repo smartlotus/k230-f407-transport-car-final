@@ -26,6 +26,11 @@ typedef struct {
 int  PortUart_Open(unsigned channel, const char *name, unsigned baud);
 size_t PortUart_Read(unsigned channel, uint8_t *buffer, size_t capacity);
 int  PortUart_Write(unsigned channel, const uint8_t *data, size_t size);
+/* All-or-nothing TX block queue for bursty channels (telemetry): a block is
+ * accepted only when it fits the free space whole, then a pump feeds it to the
+ * UART in contiguous chunks from the TX-complete callback and PortUart_Tick. */
+int  PortUart_EnableTxQueue(unsigned channel, uint8_t *storage, size_t bytes);
+int  PortUart_Queue(unsigned channel, const uint8_t *data, size_t size);
 void PortUart_Tick(unsigned channel, uint32_t now_ms);
 const PortUartStats *PortUart_Stats(unsigned channel);
 int  PortUart_Failed(unsigned channel);         /* 1 after an error until restart */
@@ -35,7 +40,11 @@ int  PortUart_Failed(unsigned channel);         /* 1 after an error until restar
 void PortUart_OnRxEvent(UART_HandleTypeDef *huart, uint16_t size);
 void PortUart_OnError(UART_HandleTypeDef *huart);
 void PortUart_OnRxByte(UART_HandleTypeDef *huart);
+void PortUart_OnTxDone(UART_HandleTypeDef *huart);
 void UART4_IRQHandler(void);
 void UART5_IRQHandler(void);
+void DMA1_Stream4_IRQHandler(void);   /* port-owned UART4_TX */
+void DMA1_Stream7_IRQHandler(void);   /* port-owned UART5_TX */
+void DMA2_Stream6_IRQHandler(void);   /* port-owned USART6_TX */
 
 #endif

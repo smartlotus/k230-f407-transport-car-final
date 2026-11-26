@@ -146,5 +146,11 @@
   "unit": "",
   "source": "UNKNOWN",
   "note": "RB-1"
+ },
+ "wheel_baud": {
+  "value": 115200,
+  "unit": "bit/s",
+  "source": "ASSUMED",
+  "note": "legacy USART1 setting"
  }
 }

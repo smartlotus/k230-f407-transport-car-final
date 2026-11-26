@@ -9,6 +9,7 @@
 static USART_TypeDef us1, us2, us3, us6;
 USART_TypeDef shim_uart4, shim_uart5;
 static DMA_Stream_TypeDef dma1rx, dma2rx, dma3rx, dma1tx, dma2tx, dma3tx;
+DMA_Stream_TypeDef shim_dma1_s4, shim_dma1_s7, shim_dma2_s6;
 static DMA_HandleTypeDef tx1 = {.Instance = &dma1tx};
 static DMA_HandleTypeDef tx2 = {.Instance = &dma2tx};
 static DMA_HandleTypeDef tx3 = {.Instance = &dma3tx};
@@ -27,6 +28,7 @@ GPIO_TypeDef shim_gpio_a = {0}, shim_gpio_b = {1}, shim_gpio_c = {2},
              shim_gpio_d = {3}, shim_gpio_e = {4};
 static int gpio_level[5][16];
 static int gpio_inited[5][16];
+static int gpio_pull[5][16];
 
 static uint32_t shim_now;
 static uint8_t *rx_dma_buf[8];
@@ -94,7 +96,10 @@ HAL_StatusTypeDef HAL_DMA_DeInit(DMA_HandleTypeDef *h) { (void)h; return HAL_OK;
 void HAL_GPIO_Init(GPIO_TypeDef *p, GPIO_InitTypeDef *g)
 {
     for (int i = 0; i < 16; ++i)
-        if (g->Pin & (1u << i)) gpio_inited[p->index][i] = 1;
+        if (g->Pin & (1u << i)) {
+            gpio_inited[p->index][i] = 1;
+            gpio_pull[p->index][i] = (int)g->Pull;
+        }
 }
 GPIO_PinState HAL_GPIO_ReadPin(GPIO_TypeDef *p, uint16_t pin)
 {
@@ -105,6 +110,9 @@ GPIO_PinState HAL_GPIO_ReadPin(GPIO_TypeDef *p, uint16_t pin)
 void HAL_NVIC_SetPriority(int irq, int a, int b) { (void)irq; (void)a; (void)b; }
 void HAL_NVIC_EnableIRQ(int irq) { (void)irq; }
 void HAL_UART_IRQHandler(UART_HandleTypeDef *h) { (void)h; }
+void HAL_DMA_IRQHandler(DMA_HandleTypeDef *h) { (void)h; }
+osThreadId_t osThreadGetId(void) { return (osThreadId_t)1; }
+int osThreadSetPriority(osThreadId_t t, osPriority_t p) { (void)t; (void)p; return 0; }
 
 /* ---- test hooks ---------------------------------------------------------*/
 void Shim_FeedDma(UART_HandleTypeDef *h, const uint8_t *data, int n)
@@ -122,11 +130,12 @@ void Shim_FeedByte(UART_HandleTypeDef *h, uint8_t b)
     HAL_UART_RxCpltCallback(h);
 }
 void Shim_UartError(UART_HandleTypeDef *h) { HAL_UART_ErrorCallback(h); }
-void Shim_TxDone(UART_HandleTypeDef *h) { h->gState = HAL_UART_STATE_READY; }
+void Shim_TxDone(UART_HandleTypeDef *h) { HAL_UART_TxCpltCallback(h); }
 const uint8_t *Shim_TxLog(int *n) { *n = (int)tx_log_len; return tx_log; }
 void Shim_TxLogClear(void) { tx_log_len = 0; }
 void Shim_GpioSet(GPIO_TypeDef *p, int pin, int level) { gpio_level[p->index][pin] = level; }
 int Shim_GpioInited(GPIO_TypeDef *p, int pin) { return gpio_inited[p->index][pin]; }
+int Shim_GpioPull(GPIO_TypeDef *p, int pin) { return gpio_pull[p->index][pin]; }
 
 /* ---- car-core stubs (OS_NavigationCallback is never called in tests) -----*/
 #include "app/car.h"

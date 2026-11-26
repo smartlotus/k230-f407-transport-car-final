@@ -27,6 +27,25 @@ typedef struct {
 
 #define DMA_NORMAL 0u
 #define DMA_CIRCULAR 1u
+#define DMA_CHANNEL_4 4u
+#define DMA_CHANNEL_5 5u
+#define DMA_MEMORY_TO_PERIPH 1u
+#define DMA_PERIPH_TO_MEMORY 0u
+#define DMA_PINC_DISABLE 0u
+#define DMA_MINC_ENABLE 1u
+#define DMA_PDATAALIGN_BYTE 0u
+#define DMA_MDATAALIGN_BYTE 0u
+#define DMA_PRIORITY_LOW 0u
+#define DMA_PRIORITY_MEDIUM 1u
+#define DMA_PRIORITY_HIGH 2u
+#define DMA_FIFOMODE_DISABLE 0u
+extern DMA_Stream_TypeDef shim_dma1_s4, shim_dma1_s7, shim_dma2_s6;
+#define DMA1_Stream4 (&shim_dma1_s4)
+#define DMA1_Stream7 (&shim_dma1_s7)
+#define DMA2_Stream6 (&shim_dma2_s6)
+#define __HAL_LINKDMA(h, field, dma) do { (h)->field = (dma); } while (0)
+typedef enum { DMA1_Stream4_IRQn = 15, DMA1_Stream7_IRQn = 17, DMA2_Stream6_IRQn = 68 } PortIrqn;
+#define IRQn_Type int
 #define UART_WORDLENGTH_8B 0u
 #define UART_STOPBITS_1 0u
 #define UART_PARITY_NONE 0u
@@ -62,13 +81,13 @@ extern USART_TypeDef shim_uart4, shim_uart5;
 #define UART4 (&shim_uart4)
 #define UART5 (&shim_uart5)
 enum { UART4_IRQn = 52, UART5_IRQn = 53 };
-#define __HAL_RCC_GPIOA_CLK_ENABLE()
-#define __HAL_RCC_GPIOB_CLK_ENABLE()
-#define __HAL_RCC_GPIOC_CLK_ENABLE()
-#define __HAL_RCC_GPIOD_CLK_ENABLE()
-#define __HAL_RCC_GPIOE_CLK_ENABLE()
-#define __HAL_RCC_UART4_CLK_ENABLE()
-#define __HAL_RCC_UART5_CLK_ENABLE()
+#define __HAL_RCC_GPIOA_CLK_ENABLE() do { } while (0)
+#define __HAL_RCC_GPIOB_CLK_ENABLE() do { } while (0)
+#define __HAL_RCC_GPIOC_CLK_ENABLE() do { } while (0)
+#define __HAL_RCC_GPIOD_CLK_ENABLE() do { } while (0)
+#define __HAL_RCC_GPIOE_CLK_ENABLE() do { } while (0)
+#define __HAL_RCC_UART4_CLK_ENABLE() do { } while (0)
+#define __HAL_RCC_UART5_CLK_ENABLE() do { } while (0)
 
 uint32_t HAL_GetTick(void);
 HAL_StatusTypeDef HAL_UART_Init(UART_HandleTypeDef *h);
@@ -84,6 +103,8 @@ GPIO_PinState HAL_GPIO_ReadPin(GPIO_TypeDef *p, uint16_t pin);
 void HAL_NVIC_SetPriority(int irq, int a, int b);
 void HAL_NVIC_EnableIRQ(int irq);
 void HAL_UART_IRQHandler(UART_HandleTypeDef *h);
+void HAL_DMA_IRQHandler(DMA_HandleTypeDef *h);
+void HAL_UART_TxCpltCallback(UART_HandleTypeDef *h);
 
 void HAL_UARTEx_RxEventCallback(UART_HandleTypeDef *h, uint16_t size);
 void HAL_UART_ErrorCallback(UART_HandleTypeDef *h);

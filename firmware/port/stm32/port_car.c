@@ -24,12 +24,14 @@
 #include "drivers/zdt_bus.h"
 #include "usart.h"
 #include "cmsis_os2.h"
+#include "FreeRTOS.h"
+#include "task.h"
 #include "stm32f4xx_hal.h"
 #include <string.h>
 
 enum { CH_VISION = 0, CH_RADAR, CH_IMU, CH_TELEM, CH_WHEEL };
 
-#define static CarConfig car_config;
+static CarConfig car_config;
 static CarPorts car_ports;
 
 /* ---- config presence ----------------------------------------------------*/
@@ -95,9 +97,10 @@ static bool port_radar_write(const uint8_t *data, size_t size)
 #endif
 
 #ifdef BIND_TELEM
+static uint8_t telem_queue[16384];   /* a level-2 step p99 is ~0.8 KB; tl_buf 8 KB */
 static bool port_telemetry(const uint8_t *data, size_t size)
 {
-    return PortUart_Write(CH_TELEM, data, size) != 0;
+    return PortUart_Queue(CH_TELEM, data, size) != 0;
 }
 #endif
 
@@ -158,29 +161,45 @@ static bool port_estop_active(void) { return true; }   /* unbound: fail safe */
 #ifdef BIND_WHEELS
 static ZdtBus wheel_bus;
 static const uint8_t wheel_addr[] = CFG_BOARD_WHEEL_ADDRESSES;
+static volatile bool wheel_bus_ready;   /* set after ZdtBus_Init + PortUart_Open;
+                                           the 1 ms task only steps the bus then */
+/* The 1 ms motor task and the 10 ms control task share the ZdtBus state;
+ * every driver call on either side is a microseconds-long critical section. */
 
 static bool port_wheels_set_rpm(const float rpm[4])
 {
 #ifdef BIND_IMU
     memcpy(imu_cmd_rpm, rpm, sizeof(imu_cmd_rpm));
 #endif
+    taskENTER_CRITICAL();
     ZdtBus_SetRpm(&wheel_bus, rpm);
+    taskEXIT_CRITICAL();
     return true;
 }
 
 static bool port_wheels_move_rel(const int32_t pulses[4], uint32_t move_id)
 {
-    return ZdtBus_MoveRel(&wheel_bus, pulses, move_id);
+    bool ok;
+    taskENTER_CRITICAL();
+    ok = ZdtBus_MoveRel(&wheel_bus, pulses, move_id);
+    taskEXIT_CRITICAL();
+    return ok;
 }
 
 static bool port_wheels_read(WheelSample *out)
 {
-    return ZdtBus_Read(&wheel_bus, out);
+    bool ok;
+    taskENTER_CRITICAL();
+    ok = ZdtBus_Read(&wheel_bus, out);
+    taskEXIT_CRITICAL();
+    return ok;
 }
 
 static void port_motors_enable(bool on)
 {
+    taskENTER_CRITICAL();
     ZdtBus_Enable(&wheel_bus, on);
+    taskEXIT_CRITICAL();
 }
 #else
 static bool port_wheels_set_rpm(const float rpm[4])
@@ -215,20 +234,46 @@ static bool port_arm_read(ArmFeedback *out)
     return false;
 }
 
+static void open_buttons(void)
+{
+#ifdef BIND_START
+    /* Pulled toward the INACTIVE level: a floating button cannot press itself. */
+    start_pin.pin = PortPin_Open(CFG_BOARD_START_BUTTON_PIN,
+        CFG_BOARD_START_BUTTON_ACTIVE_LEVEL ? PORT_PIN_DOWN : PORT_PIN_UP);
+#endif
+#ifdef BIND_ZONE
+    zone_pin.pin = PortPin_Open(CFG_BOARD_ZONE_SWITCH_PIN,
+        CFG_BOARD_ZONE_SWITCH_ACTIVE_LEVEL ? PORT_PIN_DOWN : PORT_PIN_UP);
+#endif
+#ifdef BIND_ESTOP
+    /* Pulled toward the ACTIVE level: a broken wire reads as estop. */
+    estop_pin.pin = PortPin_Open(CFG_BOARD_ESTOP_PIN,
+        CFG_BOARD_ESTOP_ACTIVE_LEVEL ? PORT_PIN_UP : PORT_PIN_DOWN);
+#endif
+}
+
 /* ---- 1 ms wheel-bus task (weak OS_MotorCallback in the Cube skeleton) ------*/
 
 void OS_MotorCallback(void *argument)
 {
     (void)argument;
 #ifdef BIND_WHEELS
+    /* Above the control task so the 1 ms cadence holds while Car_Step runs. */
+    (void)osThreadSetPriority(osThreadGetId(), osPriorityAboveNormal);
     uint32_t wake = osKernelGetTickCount();
     for (;;) {
-        uint8_t rx[64], tx[ZDT_BUS_FRAME_MAX];
-        const uint32_t now = osKernelGetTickCount();
-        const size_t rn = PortUart_Read(CH_WHEEL, rx, sizeof(rx));
-        const size_t tn = ZdtBus_Step(&wheel_bus, now, rx, rn, tx, sizeof(tx));
-        if (tn) (void)PortUart_Write(CH_WHEEL, tx, tn);
-        PortUart_Tick(CH_WHEEL, now);
+        /* wheel_bus_ready gates the first Step: until the control task has run
+         * ZdtBus_Init and PortUart_Open there is no bus state to touch. */
+        if (wheel_bus_ready) {
+            uint8_t rx[64], tx[ZDT_BUS_FRAME_MAX];
+            const uint32_t now = osKernelGetTickCount();
+            const size_t rn = PortUart_Read(CH_WHEEL, rx, sizeof(rx));
+            taskENTER_CRITICAL();
+            const size_t tn = ZdtBus_Step(&wheel_bus, now, rx, rn, tx, sizeof(tx));
+            taskEXIT_CRITICAL();
+            if (tn) (void)PortUart_Write(CH_WHEEL, tx, tn);
+            PortUart_Tick(CH_WHEEL, now);
+        }
         wake += 1u;
         (void)osDelayUntil(wake);
     }
@@ -274,19 +319,12 @@ void OS_NavigationCallback(void *argument)
 #endif
 #ifdef BIND_TELEM
     PortUart_Open(CH_TELEM, CFG_BOARD_TELEMETRY_UART, CFG_BOARD_TELEMETRY_BAUD);
+    PortUart_EnableTxQueue(CH_TELEM, telem_queue, sizeof(telem_queue));
 #endif
 #ifdef BIND_WHEELS
-    PortUart_Open(CH_WHEEL, CFG_BOARD_WHEEL_UART, 115200u);   /* ZDT bus baud (contract Z-01) */
+    PortUart_Open(CH_WHEEL, CFG_BOARD_WHEEL_UART, CFG_BOARD_WHEEL_BAUD);
 #endif
-#ifdef BIND_START
-    start_pin.pin = PortPin_Open(CFG_BOARD_START_BUTTON_PIN, PORT_PIN_NOPULL);
-#endif
-#ifdef BIND_ZONE
-    zone_pin.pin = PortPin_Open(CFG_BOARD_ZONE_SWITCH_PIN, PORT_PIN_NOPULL);
-#endif
-#ifdef BIND_ESTOP
-    estop_pin.pin = PortPin_Open(CFG_BOARD_ESTOP_PIN, PORT_PIN_NOPULL);
-#endif
+    open_buttons();
 #ifdef BIND_WHEELS
     {
         ZdtBusConfig cfg;
@@ -296,6 +334,7 @@ void OS_NavigationCallback(void *argument)
         cfg.counts_per_rev = CFG_BOARD_WHEEL_COUNTS_PER_REV;
         cfg.steps_per_rev = CFG_BOARD_WHEEL_STEPS_PER_REV;
         ZdtBus_Init(&wheel_bus, &cfg, HAL_GetTick());
+        wheel_bus_ready = true;    /* the 1 ms task may step the bus now */
     }
 #endif
     Car_Init(&car_config, &car_ports);
@@ -341,4 +380,5 @@ int PortCar_TestWheelsSetRpm(const float rpm[4])
 }
 int PortCar_TestWheelChannel(void) { return CH_WHEEL; }
 int PortCar_TestStartPressed(void) { return port_start_pressed() ? 1 : 0; }
+void PortCar_TestOpenButtons(void) { open_buttons(); }
 #endif

@@ -12,6 +12,43 @@ SHIM = Path(__file__).parent / "c" / "hal_shim"
 PORT = hostcc.ROOT / "firmware" / "port" / "stm32"
 
 _lib = None
+_bound = None
+
+
+def bound_library():
+    """port_car.c rebuilt with the three buttons bound (PE2/PE3/PE4)."""
+    global _bound
+    if _bound is None:
+        lib = ctypes.CDLL(str(hostcc.build(
+            [str(SHIM / "shim.c"),
+             str(PORT / "port_uart.c"),
+             str(PORT / "port_gpio.c"),
+             str(PORT / "port_car.c")],
+            "port_stm32_bound",
+            includes=[SHIM, PORT, hostcc.ROOT / "firmware" / "core",
+                      hostcc.ROOT / "firmware" / "board"] +
+                     [hostcc.ROOT / "firmware" / "core" / d for d in
+                      ("app", "drivers", "est", "geom", "link", "manip",
+                       "mission", "motion", "nav", "radar")],
+            defines=["PORT_TEST",
+                     'CFG_BOARD_START_BUTTON_PIN="PE2"',
+                     "CFG_BOARD_START_BUTTON_ACTIVE_LEVEL=0",
+                     'CFG_BOARD_ZONE_SWITCH_PIN="PE3"',
+                     "CFG_BOARD_ZONE_SWITCH_ACTIVE_LEVEL=1",
+                     'CFG_BOARD_ESTOP_PIN="PE4"',
+                     "CFG_BOARD_ESTOP_ACTIVE_LEVEL=0"],
+            shared=True)))
+        u8p = ctypes.POINTER(ctypes.c_uint8)
+        lib.Shim_GpioPull.argtypes = [ctypes.c_void_p, ctypes.c_int]
+        lib.PortPin_Open.argtypes = [ctypes.c_char_p, ctypes.c_int]
+        _bound = lib
+    return _bound
+
+
+def gpio_of(lib, name):
+    sym = "shim_gpio_" + name[4:].lower()
+    return ctypes.cast(ctypes.addressof(ctypes.c_int.in_dll(lib, sym)),
+                       ctypes.c_void_p)
 
 
 class _Uart(ctypes.Structure):
@@ -56,6 +93,8 @@ def library():
         lib.PortUart_Stats.restype = ctypes.c_void_p
         lib.PortPin_Open.argtypes = [ctypes.c_char_p, ctypes.c_int]
         lib.PortPin_DebounceRead.argtypes = [ctypes.POINTER(_Debounce), ctypes.c_uint32]
+        lib.PortUart_EnableTxQueue.argtypes = [ctypes.c_uint, u8p, ctypes.c_size_t]
+        lib.PortUart_Queue.argtypes = [ctypes.c_uint, ctypes.c_char_p, ctypes.c_size_t]
         _lib = lib
     return _lib
 
@@ -66,9 +105,7 @@ def huart(i):
 
 
 def gpio(name):       # "GPIOE" -> &shim_gpio_e (the header's macro target)
-    sym = "shim_gpio_" + name[4:].lower()
-    return ctypes.cast(ctypes.addressof(ctypes.c_int.in_dll(library(), sym)),
-                       ctypes.c_void_p)
+    return gpio_of(library(), name)
 
 
 def stats(ch):
@@ -187,6 +224,93 @@ class TestPortCar(unittest.TestCase):
             lib.PortUart_Tick(wheel_ch, lib.HAL_GetTick())
         self.assertEqual(tx_log(), b"")
         self.assertEqual(stats(wheel_ch)["tx_bytes"], 0)
+
+
+class TestTxQueue(unittest.TestCase):
+    def _open(self, qcap):
+        lib = library()
+        lib.PortUart_Open(1, b"USART1", 115200)
+        buf = (ctypes.c_uint8 * qcap)()
+        self.assertEqual(lib.PortUart_EnableTxQueue(1, buf, qcap), 1)
+        return lib, buf
+
+    def _drain(self, h, rounds=64):
+        lib = library()
+        for _ in range(rounds):                    # each TxDone frees one chunk
+            lib.Shim_TxDone(h)
+
+    def test_big_block_in_order(self):
+        lib, _buf = self._open(4096)
+        lib.Shim_TxLogClear()
+        h = huart(1)
+        block = bytes((i % 256) for i in range(4000))
+        self.assertEqual(lib.PortUart_Queue(1, block, len(block)), 1)
+        self._drain(h)
+        self.assertEqual(tx_log(), block)
+        self.assertEqual(stats(1)["tx_bytes"], 4000)
+
+    def test_refused_whole_and_refill(self):
+        lib, _buf = self._open(1024)
+        lib.Shim_TxLogClear()
+        h = huart(1)
+        self.assertEqual(lib.PortUart_Queue(1, b"x" * 2000, 2000), 0)   # > cap
+        self.assertEqual(tx_log(), b"")
+        lib.PortUart_Write(1, b"go", 2)          # UART busy: the queue must hold
+        self.assertEqual(lib.PortUart_Queue(1, b"a" * 600, 600), 1)
+        self.assertEqual(lib.PortUart_Queue(1, b"b" * 600, 600), 0)     # 424 free only
+        self._drain(h)
+        self.assertEqual(tx_log(), b"go" + b"a" * 600)                  # none of b's
+        self.assertEqual(lib.PortUart_Queue(1, b"b" * 600, 600), 1)
+        self._drain(h)
+        self.assertEqual(tx_log(), b"go" + b"a" * 600 + b"b" * 600)
+
+    def test_queue_wraps(self):
+        lib, _buf = self._open(1024)
+        lib.Shim_TxLogClear()
+        h = huart(1)
+        self.assertEqual(lib.PortUart_Queue(1, b"p" * 700, 700), 1)
+        self._drain(h)
+        q2 = bytes((i % 97) for i in range(700))                        # head nears cap
+        self.assertEqual(lib.PortUart_Queue(1, q2, 700), 1)
+        self._drain(h)
+        self.assertEqual(tx_log(), b"p" * 700 + q2)
+
+
+class TestBoundPins(unittest.TestCase):
+    def test_pull_selection(self):
+        lib = bound_library()
+        lib.PortCar_TestOpenButtons()
+        # start active=0 -> pulled DOWN? inactive is 1: pull UP. zone active=1 ->
+        # pull DOWN. estop active=0 -> pull DOWN (floating reads active).
+        self.assertEqual(lib.Shim_GpioPull(gpio_of(lib, "GPIOE"), 2), 1)   # UP
+        self.assertEqual(lib.Shim_GpioPull(gpio_of(lib, "GPIOE"), 3), 2)   # DOWN
+        self.assertEqual(lib.Shim_GpioPull(gpio_of(lib, "GPIOE"), 4), 2)   # DOWN
+
+
+class TestSourceHygiene(unittest.TestCase):
+    KEYWORDS = set("""auto break case char const continue default do double else
+        enum extern float for goto if int long register restrict return short
+        signed sizeof static struct switch typedef union unsigned void volatile
+        while _Atomic _Bool _Complex _Generic _Imaginary _Noreturn
+        _Static_assert _Thread_local""".split())
+
+    def test_no_keyword_macro_names(self):
+        roots = [hostcc.ROOT / "firmware" / d for d in
+                 ("core", "board", "host", "tests/c")]
+        roots.append(hostcc.ROOT / "firmware" / "port" / "stm32")
+        bad = []
+        for root in roots:
+            for src in sorted(root.rglob("*.[ch]")):
+                if "cube" in src.parts or "legacy" in src.parts:
+                    continue
+                for ln, line in enumerate(src.read_text().splitlines(), 1):
+                    stripped = line.strip()
+                    if not stripped.startswith("#define"):
+                        continue
+                    parts = stripped.split()
+                    if len(parts) > 1 and parts[1].split("(")[0] in self.KEYWORDS:
+                        bad.append("%s:%d %s" % (src, ln, stripped))
+        self.assertEqual(bad, [])
 
 
 if __name__ == "__main__":
