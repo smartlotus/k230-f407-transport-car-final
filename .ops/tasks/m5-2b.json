@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "project_id": "b36741e5603d4467a810f92a3a434ad8",
+  "id": "m5-2b",
+  "title": "m5-2b: reproducible Blender rounds (stateless render, seed), acquisition height ladder, seeded robustness matrix",
+  "paths": [
+    "firmware/core/app",
+    "firmware/host",
+    "firmware/tests",
+    "host",
+    "evidence/m5",
+    "AGENTS.md"
+  ],
+  "lane": "serial",
+  "resources": [],
+  "depends": [],
+  "acceptance": [
+    "the same request renders the same pixels regardless of render history; a seed selects the noise realisation",
+    "process retrieval steps through further acquisition heights when the target is not found; default configuration bit-identical",
+    "round_matrix tool reproduces the lead's recorded run byte for byte (telemetry SHA-256) and reports the seeded matrix"
+  ],
+  "branch": "ops/m5-2b",
+  "state": "planned",
+  "claimed": false,
+  "agent": null,
+  "session": null,
+  "revision": 1,
+  "handoff": null,
+  "updated_at": "2026-11-26T09:03:44+00:00"
+}
