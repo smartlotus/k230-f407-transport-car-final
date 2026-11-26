@@ -18,10 +18,10 @@
   ],
   "branch": "ops/h-followup",
   "state": "ready",
-  "claimed": true,
+  "claimed": false,
   "agent": "devin",
   "session": "h-followup-20261126-a",
-  "revision": 3,
+  "revision": 4,
   "handoff": ".ops/handoffs/h-followup/20261126T114811-a6d34dda.json",
-  "updated_at": "2026-11-26T11:48:18+00:00"
+  "updated_at": "2026-11-26T11:48:26+00:00"
 }
