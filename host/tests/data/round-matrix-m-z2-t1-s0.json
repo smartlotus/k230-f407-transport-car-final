@@ -1,0 +1,166 @@
+{
+ "zone": 2,
+ "task": "152+312+215+123",
+ "passed": false,
+ "exact_replay": true,
+ "telemetry_sha256": "014413ead3d293127e01640c8ba12a035d31ccebf41339af36fca9769b30a450",
+ "fixture_error": "Carrier load 38 missed bay 1: clearance=1.0, error=4.33523438507602",
+ "status": {
+  "state": "RUN",
+  "stage": 5,
+  "mission_fault": null,
+  "grip_fault": null,
+  "elapsed_ms": 126790,
+  "time_up": 0,
+  "picks": 9,
+  "places": 9,
+  "transfer": [
+   38,
+   2,
+   2,
+   2,
+   1,
+   1,
+   0,
+   1
+  ],
+  "operation": 7
+ },
+ "retrievals": {
+  "13": {
+   "contact_error_mm": 0.473245746837559
+  },
+  "15": {
+   "contact_error_mm": 0.9059266488530839
+  },
+  "17": {
+   "contact_error_mm": 3.7860044555474563
+  },
+  "37": {
+   "contact_error_mm": 4.335238921140685
+  }
+ },
+ "carrier": {
+  "loads": {
+   "2": {
+    "error_mm": 0.22940522796501978
+   },
+   "4": {
+    "error_mm": 0.3097662160266427
+   },
+   "6": {
+    "error_mm": 0.3344813767162964
+   },
+   "14": {
+    "error_mm": 0.47323664742090266
+   },
+   "16": {
+    "error_mm": 0.90598377506902
+   },
+   "18": {
+    "error_mm": 3.7860358195719397
+   },
+   "26": {
+    "error_mm": 0.33654074783517
+   },
+   "28": {
+    "error_mm": 0.20618601635730072
+   },
+   "30": {
+    "error_mm": 0.4780285066156152
+   }
+  }
+ },
+ "camera_frames": [
+  {
+   "grip": "13-PICK-DONE",
+   "lift_mm": 400.0
+  },
+  {
+   "grip": "13-PICK-DONE",
+   "lift_mm": 400.0
+  },
+  {
+   "grip": "13-PICK-DONE",
+   "lift_mm": 400.0
+  },
+  {
+   "grip": "15-PICK-DONE",
+   "lift_mm": 400.0
+  },
+  {
+   "grip": "15-PICK-DONE",
+   "lift_mm": 400.0
+  },
+  {
+   "grip": "15-PICK-DONE",
+   "lift_mm": 400.0
+  },
+  {
+   "grip": "17-PICK-DONE",
+   "lift_mm": 400.0
+  },
+  {
+   "grip": "17-PICK-DONE",
+   "lift_mm": 400.0
+  },
+  {
+   "grip": "17-PICK-DONE",
+   "lift_mm": 400.0
+  },
+  {
+   "grip": "37-PICK-DONE",
+   "lift_mm": 400.0
+  },
+  {
+   "grip": "37-PICK-DONE",
+   "lift_mm": 400.0
+  },
+  {
+   "grip": "37-PICK-DONE",
+   "lift_mm": 400.0
+  },
+  {
+   "grip": "37-PICK-DONE",
+   "lift_mm": 400.0
+  },
+  {
+   "grip": "37-PICK-DONE",
+   "lift_mm": 400.0
+  },
+  {
+   "grip": "37-PICK-DONE",
+   "lift_mm": 400.0
+  },
+  {
+   "grip": "37-PICK-DONE",
+   "lift_mm": 400.0
+  },
+  {
+   "grip": "37-PICK-DONE",
+   "lift_mm": 400.0
+  },
+  {
+   "grip": "37-PICK-DONE",
+   "lift_mm": 400.0
+  },
+  {
+   "grip": "37-PICK-DONE",
+   "lift_mm": 200.0
+  },
+  {
+   "grip": "37-PICK-DONE",
+   "lift_mm": 200.0
+  },
+  {
+   "grip": "37-PICK-DONE",
+   "lift_mm": 200.0
+  }
+ ],
+ "drive": {
+  "judge": {
+   "lane_min_clearance_mm": 19.924,
+   "park_margin_mm": -1041.06
+  }
+ }
+}

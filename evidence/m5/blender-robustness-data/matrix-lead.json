@@ -1,0 +1,251 @@
+[
+ {
+  "zone": 1,
+  "task": "152+312+215+123",
+  "render_seed": 0,
+  "passed": true,
+  "state": "DONE",
+  "elapsed_ms": 178320,
+  "picks": 12,
+  "places": 12,
+  "exact_replay": true,
+  "telemetry_sha256": "bbe11f831565d97bc6f3b3b2a3a826124c74c6ba66d244c7739d06dc2277699a",
+  "max_retrieval_contact_error_mm": 3.78,
+  "max_carrier_bay_error_mm": 3.78,
+  "lane_min_clearance_mm": 19.869,
+  "park_margin_mm": 2.252,
+  "acquisition_heights_mm": [
+   290.0,
+   350.0,
+   400.0
+  ],
+  "failure": null
+ },
+ {
+  "zone": 1,
+  "task": "152+312+215+123",
+  "render_seed": 1,
+  "passed": false,
+  "state": "RUN",
+  "elapsed_ms": 66650,
+  "picks": 5,
+  "places": 3,
+  "exact_replay": true,
+  "telemetry_sha256": "95c9621756688f3f74660830467def0a6f7019dc41a7d5cec38d0fd858fd44d3",
+  "max_retrieval_contact_error_mm": 4.17,
+  "max_carrier_bay_error_mm": 0.77,
+  "lane_min_clearance_mm": 20.068,
+  "park_margin_mm": -2149.68,
+  "acquisition_heights_mm": [
+   400.0
+  ],
+  "failure": "carrier bay offset over 4 mm: Carrier load 18 missed bay 3: clearance=1.0, error=4.172188886369073"
+ },
+ {
+  "zone": 1,
+  "task": "152+312+215+123",
+  "render_seed": 2,
+  "passed": true,
+  "state": "DONE",
+  "elapsed_ms": 175620,
+  "picks": 12,
+  "places": 12,
+  "exact_replay": true,
+  "telemetry_sha256": "595bd41e97a4d626e6d3830f122d8b281a57d83232b16c153782cc8c206ab164",
+  "max_retrieval_contact_error_mm": 3.48,
+  "max_carrier_bay_error_mm": 3.48,
+  "lane_min_clearance_mm": 19.9,
+  "park_margin_mm": 2.103,
+  "acquisition_heights_mm": [
+   400.0
+  ],
+  "failure": null
+ },
+ {
+  "zone": 1,
+  "task": "521+231+125+312",
+  "render_seed": 0,
+  "passed": false,
+  "state": "DONE",
+  "elapsed_ms": 180000,
+  "picks": 12,
+  "places": 12,
+  "exact_replay": true,
+  "telemetry_sha256": "51720446b036ce3f3d185607253ab2db74c611b57c15693841c662a7bc7c53e4",
+  "max_retrieval_contact_error_mm": 2.14,
+  "max_carrier_bay_error_mm": 2.14,
+  "lane_min_clearance_mm": 20.013,
+  "park_margin_mm": 2.159,
+  "acquisition_heights_mm": [
+   290.0,
+   400.0
+  ],
+  "failure": "all 12 picks and places done but the round ran past 180 s"
+ },
+ {
+  "zone": 1,
+  "task": "521+231+125+312",
+  "render_seed": 1,
+  "passed": false,
+  "state": "DONE",
+  "elapsed_ms": 182120,
+  "picks": 12,
+  "places": 12,
+  "exact_replay": true,
+  "telemetry_sha256": "baee667e802996981b12b0531a6a8585a6512fb197caaa2d6afa8c5f5ddb52dd",
+  "max_retrieval_contact_error_mm": 1.84,
+  "max_carrier_bay_error_mm": 1.84,
+  "lane_min_clearance_mm": 19.945,
+  "park_margin_mm": 2.268,
+  "acquisition_heights_mm": [
+   200.0,
+   400.0
+  ],
+  "failure": "all 12 picks and places done but the round ran past 180 s"
+ },
+ {
+  "zone": 1,
+  "task": "521+231+125+312",
+  "render_seed": 2,
+  "passed": true,
+  "state": "DONE",
+  "elapsed_ms": 179300,
+  "picks": 12,
+  "places": 12,
+  "exact_replay": true,
+  "telemetry_sha256": "6b3be1c992804e72aaaf0d2091544476fc11c5596cd95b9c15cea8a859369874",
+  "max_retrieval_contact_error_mm": 1.77,
+  "max_carrier_bay_error_mm": 1.77,
+  "lane_min_clearance_mm": 19.761,
+  "park_margin_mm": 2.393,
+  "acquisition_heights_mm": [
+   190.0,
+   290.0,
+   400.0
+  ],
+  "failure": null
+ },
+ {
+  "zone": 2,
+  "task": "152+312+215+123",
+  "render_seed": 0,
+  "passed": false,
+  "state": "RUN",
+  "elapsed_ms": 126790,
+  "picks": 9,
+  "places": 9,
+  "exact_replay": true,
+  "telemetry_sha256": "014413ead3d293127e01640c8ba12a035d31ccebf41339af36fca9769b30a450",
+  "max_retrieval_contact_error_mm": 4.34,
+  "max_carrier_bay_error_mm": 3.79,
+  "lane_min_clearance_mm": 19.924,
+  "park_margin_mm": -1041.06,
+  "acquisition_heights_mm": [
+   200.0,
+   400.0
+  ],
+  "failure": "carrier bay offset over 4 mm: Carrier load 38 missed bay 1: clearance=1.0, error=4.33523438507602"
+ },
+ {
+  "zone": 2,
+  "task": "152+312+215+123",
+  "render_seed": 1,
+  "passed": false,
+  "state": "FAULT",
+  "elapsed_ms": 162270,
+  "picks": 12,
+  "places": 9,
+  "exact_replay": true,
+  "telemetry_sha256": "7cef6ff6ff5fa0da6733ddfa0429f0897db7d51465f984c90db82087fe2adb3f",
+  "max_retrieval_contact_error_mm": 4.0,
+  "max_carrier_bay_error_mm": 4.0,
+  "lane_min_clearance_mm": 20.03,
+  "park_margin_mm": -2149.323,
+  "acquisition_heights_mm": [
+   400.0
+  ],
+  "failure": "mission fault TIMEOUT at stage 6"
+ },
+ {
+  "zone": 2,
+  "task": "152+312+215+123",
+  "render_seed": 2,
+  "passed": true,
+  "state": "DONE",
+  "elapsed_ms": 169880,
+  "picks": 12,
+  "places": 12,
+  "exact_replay": true,
+  "telemetry_sha256": "92aaa3d0b618b31ee6ff65600f73630dc16ed972a4cf341fb0dae9de047966d5",
+  "max_retrieval_contact_error_mm": 3.43,
+  "max_carrier_bay_error_mm": 3.43,
+  "lane_min_clearance_mm": 19.771,
+  "park_margin_mm": 1.821,
+  "acquisition_heights_mm": [
+   400.0
+  ],
+  "failure": null
+ },
+ {
+  "zone": 2,
+  "task": "521+231+125+312",
+  "render_seed": 0,
+  "passed": true,
+  "state": "DONE",
+  "elapsed_ms": 173610,
+  "picks": 12,
+  "places": 12,
+  "exact_replay": true,
+  "telemetry_sha256": "1fd3f7bd4f0065925ebee1b1cdf02eaa3a22cdcbd14a0dfad03ac55690ed66db",
+  "max_retrieval_contact_error_mm": 2.19,
+  "max_carrier_bay_error_mm": 2.19,
+  "lane_min_clearance_mm": 20.05,
+  "park_margin_mm": 1.867,
+  "acquisition_heights_mm": [
+   190.0,
+   200.0,
+   400.0
+  ],
+  "failure": null
+ },
+ {
+  "zone": 2,
+  "task": "521+231+125+312",
+  "render_seed": 1,
+  "passed": true,
+  "state": "DONE",
+  "elapsed_ms": 172940,
+  "picks": 12,
+  "places": 12,
+  "exact_replay": true,
+  "telemetry_sha256": "68deca15798908e0ae36cc7a4c5fe03f105d52b6131aa4cc05250b603cd75ba0",
+  "max_retrieval_contact_error_mm": 2.13,
+  "max_carrier_bay_error_mm": 2.13,
+  "lane_min_clearance_mm": 19.826,
+  "park_margin_mm": 1.099,
+  "acquisition_heights_mm": [
+   400.0
+  ],
+  "failure": null
+ },
+ {
+  "zone": 2,
+  "task": "521+231+125+312",
+  "render_seed": 2,
+  "passed": true,
+  "state": "DONE",
+  "elapsed_ms": 172190,
+  "picks": 12,
+  "places": 12,
+  "exact_replay": true,
+  "telemetry_sha256": "0e3ab3327cc677f55bc85762ce0544a863051edfb2e56cc94e4cd0683a3a88c2",
+  "max_retrieval_contact_error_mm": 2.76,
+  "max_carrier_bay_error_mm": 2.76,
+  "lane_min_clearance_mm": 19.738,
+  "park_margin_mm": 1.88,
+  "acquisition_heights_mm": [
+   400.0
+  ],
+  "failure": null
+ }
+]

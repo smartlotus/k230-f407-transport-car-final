@@ -33,6 +33,9 @@ static uint32_t station_command_id, station_still_ms;
 static bool station_still;
 static uint32_t target_survey_transfer;
 static ArmCommand target_survey;
+static uint8_t target_survey_rung;      /* next pick_ladder_mm entry */
+static bool target_survey_settled;
+static uint32_t target_survey_at_ms;    /* arrival at the current survey height */
 static struct {
     uint32_t transfer_id, frame_id;
     unsigned matches;
@@ -113,10 +116,12 @@ static bool valid_placement_config(const VisualPlacementConfig *cfg, bool stacke
                         cfg->pick_survey_mm[2] != 0.0f;
     const bool aim_view = cfg->pick_aim_view_mm[0] != 0.0f || cfg->pick_aim_view_mm[1] != 0.0f ||
                           cfg->pick_aim_view_mm[2] != 0.0f;
+    const bool ladder = cfg->pick_ladder_mm[0] != 0.0f || cfg->pick_ladder_mm[1] != 0.0f ||
+                        cfg->pick_ladder_mm[2] != 0.0f;
     if (cfg->pick_aim_prefer_travel & ~7u) return false;
     if (!cfg->enabled) return !cfg->ring_aim && cfg->pick_lift_mm == 0.0f &&
         cfg->inspect_alt_mm == 0.0f && cfg->support_survey_mm == 0.0f &&
-        !survey && !aim_view && !cfg->pick_aim_prefer_travel && !cfg->pick_keep_close_target;
+        !survey && !aim_view && !ladder && !cfg->pick_aim_prefer_travel && !cfg->pick_keep_close_target;
     if (!Cam_Valid(&config.camera) || !isfinite(cfg->top_z_mm) ||
         cfg->top_z_mm <= 0.0f || !isfinite(cfg->inspect_lift_mm) ||
         cfg->inspect_lift_mm <= cfg->top_z_mm || cfg->inspect_lift_mm < config.tool.lift_min_mm ||
@@ -144,7 +149,7 @@ static bool valid_placement_config(const VisualPlacementConfig *cfg, bool stacke
     if (cfg->pick_keep_close_target &&
         !(cfg->pick_lift_mm > 0.0f && cfg->pick_reaim_mm > cfg->pick_clamp_mm &&
           cfg->pick_reaim_mm <= cfg->tolerance_mm)) return false;
-    if (cfg->inspect_alt_mm != 0.0f || survey) {
+    if (cfg->inspect_alt_mm != 0.0f || survey || ladder) {
         const float clear_height = cfg->top_z_mm + config.arm_geom.tcp_below_mm;
         if (!(cfg->view_retry_ms > cfg->settle_ms && cfg->view_retry_ms < 2000u &&
               config.arm_geom.tcp_below_mm > 0.0f)) return false;
@@ -152,12 +157,22 @@ static bool valid_placement_config(const VisualPlacementConfig *cfg, bool stacke
             !(cfg->inspect_alt_mm >= config.tool.lift_min_mm &&
               cfg->inspect_alt_mm > clear_height && cfg->inspect_alt_mm > cfg->release_lift_mm + 2.0f &&
               cfg->inspect_alt_mm < cfg->inspect_lift_mm - 2.0f && cfg->ring_aim)) return false;
+        bool ladder_ended = false;
         for (unsigned i = 0u; i < 3u; ++i) {
             const float lift = cfg->pick_survey_mm[i];
             if (lift != 0.0f &&
                 !(cfg->pick_lift_mm > 0.0f && lift >= config.tool.lift_min_mm &&
                   lift > fmaxf(clear_height, cfg->pick_lift_mm + config.tool.proof_mm) &&
                   lift < config.tool.travel_mm - 2.0f)) return false;
+            const float rung = cfg->pick_ladder_mm[i];
+            /* Same range checks as pick_survey_mm, and a ladder needs a ring
+             * fallback height; entries are contiguous from index 0. */
+            if (rung != 0.0f &&
+                !(survey && cfg->pick_lift_mm > 0.0f && rung >= config.tool.lift_min_mm &&
+                  rung > fmaxf(clear_height, cfg->pick_lift_mm + config.tool.proof_mm) &&
+                  rung < config.tool.travel_mm - 2.0f)) return false;
+            if (rung == 0.0f) ladder_ended = true;
+            else if (ladder_ended) return false;
         }
     }
     for (unsigned i = 0u; i < 3u; ++i) {
@@ -470,6 +485,8 @@ static bool target_survey_tick(const VisualPlacementConfig *cfg, const ArmFeedba
     if (target_survey_transfer != mission.transfer.id) {
         target_survey_transfer = mission.transfer.id;
         target_survey.id = 0u;
+        target_survey_rung = 0u;
+        target_survey_settled = false;
     }
     const bool safe_gap = loaded ? arm->actual.gap_mm > 2.0f &&
                                    arm->actual.gap_mm < config.tool.open_mm - 2.0f :
@@ -483,8 +500,24 @@ static bool target_survey_tick(const VisualPlacementConfig *cfg, const ArmFeedba
             Mission_Stop(&mission, MISSION_TOOL);
             return false;
         }
-        return usable && !arm->moving && arm->applied_id == target_survey.id &&
-               fabsf(arm->actual.lift_mm - height) <= 2.0f;
+        if (arm->moving || arm->applied_id != target_survey.id ||
+            fabsf(arm->actual.lift_mm - target_survey.target.lift_mm) > 2.0f) {
+            target_survey_settled = false;
+            return false;
+        }
+        if (!target_survey_settled) {
+            target_survey_settled = true;
+            target_survey_at_ms = now;
+        }
+        if (usable) return true;
+        /* Nothing usable from this height either: step to the next ladder height. */
+        if (!loaded && target_survey_rung < 3u && cfg->pick_ladder_mm[target_survey_rung] != 0.0f &&
+            now - target_survey_at_ms >= cfg->view_retry_ms) {
+            target_survey = (ArmCommand){.id = ++mission.gripper.next_id, .axes = GRIP_LIFT,
+                                         .target = {.lift_mm = cfg->pick_ladder_mm[target_survey_rung++]}};
+            target_survey_settled = false;
+        }
+        return false;
     }
     if (!usable && safe_arm && fb->enabled && fb->base_valid && fb->base_stopped &&
         fb->tool_clear_for_drive && fb->gripper.vision_alive &&
@@ -1178,6 +1211,8 @@ void Car_Init(const CarConfig *cfg, const CarPorts *p)
     station_still = false;
     target_survey_transfer = 0u;
     target_survey.id = 0u;
+    target_survey_rung = 0u;
+    target_survey_settled = false;
     ring_votes.transfer_id = 0u;
     ring_votes.frame_id = 0u;
     ring_votes.matches = 0u;

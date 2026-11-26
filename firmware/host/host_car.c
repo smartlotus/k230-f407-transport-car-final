@@ -446,6 +446,12 @@ int Host_Configure(const char *key, double value)
         else if (!strcmp(k, "support_survey_mm")) p->support_survey_mm = (float)value;
         else if (!strncmp(k, "slot", 4) && k[4] >= '1' && k[4] <= '3' &&
                  !strcmp(k + 5, "_survey_mm")) p->pick_survey_mm[k[4] - '1'] = (float)value;
+        else if (!strncmp(k, "ladder", 6) && k[6] >= '1' && k[6] <= '3' &&
+                 !strcmp(k + 7, "_mm")) {
+            /* The ladder only serves unloaded process retrieval. */
+            if (buffer && value != 0.0) return 0;
+            p->pick_ladder_mm[k[6] - '1'] = (float)value;
+        }
         else if (!strncmp(k, "slot", 4) && k[4] >= '1' && k[4] <= '3' &&
                  !strcmp(k + 5, "_aim_view_mm")) p->pick_aim_view_mm[k[4] - '1'] = (float)value;
         else if (!strcmp(k, "pick_aim_prefer_travel")) {
