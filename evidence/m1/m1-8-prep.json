@@ -1,114 +1,157 @@
 {
-  "task": "m1-8-prep",
-  "note": "RB-3 odometry calibration prep: two new core parameters (wheels.lateral_scale, localizer.gyro_scale), host/tools/calib_odometry.py fitting radius/lateral/half-span/gyro scales from recorded drill runs + tape-measured poses by replay through the real core, and a sim kin --drill recording flag.",
-  "branch": "ops/m1-8-prep",
-  "base_commit": "f22fbb5",
-  "commits": [
-    "4301574 m1-8-prep: lateral_scale + gyro_scale calibration parameters in the core",
-    "c272e98 m1-8-prep: calib_odometry fits RB-3 parameters by replaying drill records",
-    "c0920b6 m1-8-prep: fix chassis lateral-scale assertions (motor-frame signs)"
-  ],
-  "config": {
-    "config_id": "2f6f2043",
-    "values": 199,
-    "unknown": 28,
-    "note": "changed from 879e857f: two new leaves wheels.lateral_scale and imu.gyro_scale; k230/app/config_gen.py regenerated"
+ "task": "m1-8-prep",
+ "note": "RB-3 odometry calibration prep: two new core parameters (wheels.lateral_scale, localizer.gyro_scale), host/tools/calib_odometry.py fitting radius/lateral/half-span/gyro scales from recorded drill runs + tape-measured poses by replay through the real core, and a sim kin --drill recording flag.",
+ "branch": "ops/m1-8-prep",
+ "base_commit": "f22fbb5",
+ "commits": [
+  "4301574 m1-8-prep: lateral_scale + gyro_scale calibration parameters in the core",
+  "c272e98 m1-8-prep: calib_odometry fits RB-3 parameters by replaying drill records",
+  "c0920b6 m1-8-prep: fix chassis lateral-scale assertions (motor-frame signs)"
+ ],
+ "config": {
+  "config_id": "2f6f2043",
+  "values": 199,
+  "unknown": 28,
+  "note": "changed from 879e857f: two new leaves wheels.lateral_scale and imu.gyro_scale; k230/app/config_gen.py regenerated"
+ },
+ "parameters": {
+  "wheels.lateral_scale": {
+   "config_leaf": "vehicle.wheels.lateral_scale",
+   "range": [
+    0.5,
+    1.5
+   ],
+   "default": 1.0,
+   "semantics": "real sideways travel per ideal sideways travel; divides the sideways term in Mecanum_Inverse/Mecanum_DeltaToPulses and multiplies it in Mecanum_Forward"
   },
-  "parameters": {
-    "wheels.lateral_scale": {
-      "config_leaf": "vehicle.wheels.lateral_scale",
-      "range": [0.5, 1.5],
-      "default": 1.0,
-      "semantics": "real sideways travel per ideal sideways travel; divides the sideways term in Mecanum_Inverse/Mecanum_DeltaToPulses and multiplies it in Mecanum_Forward"
-    },
-    "localizer.gyro_scale": {
-      "config_leaf": "vehicle.imu.gyro_scale",
-      "configure_key": "localizer.gyro_scale",
-      "range": [0.9, 1.1],
-      "default": 1.0,
-      "semantics": "multiplies the bias-corrected rate when integrating yaw: pending_yaw += gyro_scale * (raw_rate - gyro_bias) * dt"
-    }
+  "localizer.gyro_scale": {
+   "config_leaf": "vehicle.imu.gyro_scale",
+   "configure_key": "localizer.gyro_scale",
+   "range": [
+    0.9,
+    1.1
+   ],
+   "default": 1.0,
+   "semantics": "multiplies the bias-corrected rate when integrating yaw: pending_yaw += gyro_scale * (raw_rate - gyro_bias) * dt"
+  }
+ },
+ "calib_odometry": {
+  "method": "replay each level-2 record through the real core under a candidate scale-factor vector; Gauss-Newton on numeric derivatives minimises the weighted believed-vs-tape-measured final-pose residual (1 mm = 0.2 deg); identifiability via Jacobian column norm (<1.0 mm-equivalent per unit factor => not_estimated)",
+  "recovery_test_1": {
+   "injected": "radius_scale 1.012 all wheels, lateral_eff 0.93, half_span_scale 1.02, imu scale 0.99; drills 1-7 x2",
+   "fitted": {
+    "radius_scale": 1.01202,
+    "lateral_scale": 0.93,
+    "gyro_scale": 1.0101,
+    "half_span_scale": "not_estimated"
+   },
+   "half_span_reason": "no run's believed pose responds to half_span_scale: with a live gyro the believed heading comes from the gyro and the wheel-odometry decode that half_span feeds is unused",
+   "rms": "21.913 -> 0.005"
   },
-  "calib_odometry": {
-    "method": "replay each level-2 record through the real core under a candidate scale-factor vector; Gauss-Newton on numeric derivatives minimises the weighted believed-vs-tape-measured final-pose residual (1 mm = 0.2 deg); identifiability via Jacobian column norm (<1.0 mm-equivalent per unit factor => not_estimated)",
-    "recovery_test_1": {
-      "injected": "radius_scale 1.012 all wheels, lateral_eff 0.93, half_span_scale 1.02, imu scale 0.99; drills 1-7 x2",
-      "fitted": {"radius_scale": 1.01202, "lateral_scale": 0.93000, "gyro_scale": 1.01010,
-                 "half_span_scale": "not_estimated"},
-      "half_span_reason": "no run's believed pose responds to half_span_scale: with a live gyro the believed heading comes from the gyro and the wheel-odometry decode that half_span feeds is unused",
-      "rms": "21.913 -> 0.005"
-    },
-    "recovery_test_2": {
-      "tape_noise": "uniform +/-1 mm, +/-0.3 deg (seed 7)",
-      "fitted_within": "radius 0.3%, lateral 0.6%, gyro 0.3% of the values above"
-    },
-    "closure_test_3": {
-      "drill_6": "45.01 mm / 3.635 deg -> 0.02 mm / 0.001 deg after applying the patch",
-      "drill_7": "0.02 mm / 0.000 deg -> 0.00 mm / 0.000 deg (the symmetric square cancels lateral error; drill 2 is the informative single-leg case)"
-    },
-    "identifiability_test_4": "drill-1-only: lateral_scale, gyro_scale and half_span_scale all not_estimated; radius_scale fitted",
-    "validation_test_5": "corrupt record, level-1 record and a drill that never reaches DONE each exit 2 naming the file"
+  "recovery_test_2": {
+   "tape_noise": "uniform +/-1 mm, +/-0.3 deg (seed 7)",
+   "fitted_within": "radius 0.3%, lateral 0.6%, gyro 0.3% of the values above"
   },
-  "equivalence_pairs": {
-    "drill_2_lateral": "plant lateral_eff 0.9 + core wheels.lateral_scale 0.9: believed-vs-truth 0.02 mm; unscaled core: 99.99 mm",
-    "drill_6_gyro": "imu scale 0.98 + core localizer.gyro_scale 1/0.98: 0.01 mm / 0.000 deg; unscaled: 89.18 mm / 7.351 deg"
+  "closure_test_3": {
+   "drill_6": "45.01 mm / 3.635 deg -> 0.02 mm / 0.001 deg after applying the patch",
+   "drill_7": "0.02 mm / 0.000 deg -> 0.00 mm / 0.000 deg (the symmetric square cancels lateral error; drill 2 is the informative single-leg case)"
   },
-  "mutations": [
-    {"name": "wrong axis (vy divided instead of vx)", "detected_by": "test_odometry_scale (2 failures)"},
-    {"name": "inverse multiplies instead of divides", "detected_by": "test_chassis hand-computed rpm assertion"},
-    {"name": "scale applied before bias subtraction", "detected_by": "test_localizer test_gyro_scale_integrates_bias_corrected_rate (2 failures)"}
-  ],
-  "verification": [
-    {
-      "command": "python3.11 -B tools/run.py test (macOS, bare interpreter)",
-      "exit_code": 0,
-      "result": "firmware 379 OK, firmware-legacy 12 OK, k230 115 OK (skipped=3), host 221 OK (skipped=4); firmware suite rerun after the chassis assertion fix: 379 OK, ALL SUITES PASSED"
-    },
-    {
-      "command": "docker k230-f407-host-gcc: python3 tools/run.py test --suite firmware / --suite host",
-      "exit_code": 0,
-      "result": "firmware 379 OK, host 221 OK (skipped=4); ALL SUITES PASSED"
-    },
-    {
-      "command": "python3.11 -B host/tools/gen_config.py --check",
-      "exit_code": 0,
-      "result": "config_id 2f6f2043, 199 values, 28 UNKNOWN"
-    },
-    {
-      "command": "python3.11 -B tools/import_legacy.py --verify; lane_audit --check; edge_audit --check",
-      "exit_code": 0,
-      "result": "import verify OK; lane clearances within 0.5 mm; all enabled edge kinds >= 95%"
-    },
-    {
-      "command": "python3.11 -B tools/run.py sim audit",
-      "exit_code": 0,
-      "result": "six nominal timings unchanged: 70340, 76460, 86170, 70310, 70520, 75260 (defaults keep every result identical)"
-    },
-    {
-      "command": "python3.11 -B tools/run.py build arm (docker arm-none-eabi-gcc 13.2.1 Release)",
-      "exit_code": 0,
-      "result": "FLASH 114316, RAM 55480 (baseline 114240/55456; +76/+24 for the two new config fields and scale code)"
-    },
-    {
-      "command": "python3.11 -B tools/run.py sim kin --drill 2 --record /tmp/m18-drill2.tlm",
-      "exit_code": 0,
-      "result": "level-2 drill record 179922 bytes + sidecar; Part C flag verified end-to-end"
-    }
-  ],
-  "nominal_audit_elapsed_ms": [70340, 76460, 86170, 70310, 70520, 75260],
-  "arm_size": {"flash": 114316, "ram": 55480, "baseline_flash": 114240, "baseline_ram": 55456},
-  "changed_expectations": [
-    "config_id 879e857f -> 2f6f2043 (two new config leaves); k230/app/config_gen.py regenerated",
-    "firmware suite 375 -> 379 tests, host suite 216 -> 221 tests"
-  ],
-  "deviations": [
-    "calib_odometry.py runs on the standard library only (no numpy); the solver is a small dense Gauss-Newton",
-    "'fewer than two runs per estimated parameter' is implemented as 3 residuals per run >= 2 per estimated parameter: a single drill-1 run still fits radius alone, matching validation case 4",
-    "the DONE check applies to the baseline replay only; under a wrong candidate the replayed controller may still be RUN when the recorded inputs end, while the believed pose (pure input integration) is still the correct residual"
-  ],
-  "not_verified": [
-    "on-car fitting against real hardware records (RB-3 not yet run)",
-    "half_span recovery from wheel-odometry-only records (no gyro): the identifiability path would estimate it, but no such record exists in the sim since the IMU is always live",
-    "calib_odometry CLI on board-captured records (source=board sidecars)"
+  "identifiability_test_4": "drill-1-only: lateral_scale, gyro_scale and half_span_scale all not_estimated; radius_scale fitted",
+  "validation_test_5": "corrupt record, level-1 record and a drill that never reaches DONE each exit 2 naming the file"
+ },
+ "equivalence_pairs": {
+  "drill_2_lateral": "plant lateral_eff 0.9 + core wheels.lateral_scale 0.9: believed-vs-truth 0.02 mm; unscaled core: 99.99 mm",
+  "drill_6_gyro": "imu scale 0.98 + core localizer.gyro_scale 1/0.98: 0.01 mm / 0.000 deg; unscaled: 89.18 mm / 7.351 deg"
+ },
+ "mutations": [
+  {
+   "name": "wrong axis (vy divided instead of vx)",
+   "detected_by": "test_odometry_scale (2 failures)"
+  },
+  {
+   "name": "inverse multiplies instead of divides",
+   "detected_by": "test_chassis hand-computed rpm assertion"
+  },
+  {
+   "name": "scale applied before bias subtraction",
+   "detected_by": "test_localizer test_gyro_scale_integrates_bias_corrected_rate (2 failures)"
+  }
+ ],
+ "verification": [
+  {
+   "command": "python3.11 -B tools/run.py test (macOS, bare interpreter)",
+   "exit_code": 0,
+   "result": "firmware 379 OK, firmware-legacy 12 OK, k230 115 OK (skipped=3), host 221 OK (skipped=4); firmware suite rerun after the chassis assertion fix: 379 OK, ALL SUITES PASSED"
+  },
+  {
+   "command": "docker k230-f407-host-gcc: python3 tools/run.py test --suite firmware / --suite host",
+   "exit_code": 0,
+   "result": "firmware 379 OK, host 221 OK (skipped=4); ALL SUITES PASSED"
+  },
+  {
+   "command": "python3.11 -B host/tools/gen_config.py --check",
+   "exit_code": 0,
+   "result": "config_id 2f6f2043, 199 values, 28 UNKNOWN"
+  },
+  {
+   "command": "python3.11 -B tools/import_legacy.py --verify; lane_audit --check; edge_audit --check",
+   "exit_code": 0,
+   "result": "import verify OK; lane clearances within 0.5 mm; all enabled edge kinds >= 95%"
+  },
+  {
+   "command": "python3.11 -B tools/run.py sim audit",
+   "exit_code": 0,
+   "result": "six nominal timings unchanged: 70340, 76460, 86170, 70310, 70520, 75260 (defaults keep every result identical)"
+  },
+  {
+   "command": "python3.11 -B tools/run.py build arm (docker arm-none-eabi-gcc 13.2.1 Release)",
+   "exit_code": 0,
+   "result": "FLASH 114316, RAM 55480 (baseline 114240/55456; +76/+24 for the two new config fields and scale code)"
+  },
+  {
+   "command": "python3.11 -B tools/run.py sim kin --drill 2 --record /tmp/m18-drill2.tlm",
+   "exit_code": 0,
+   "result": "level-2 drill record 179922 bytes + sidecar; Part C flag verified end-to-end"
+  }
+ ],
+ "nominal_audit_elapsed_ms": [
+  70340,
+  76460,
+  86170,
+  70310,
+  70520,
+  75260
+ ],
+ "arm_size": {
+  "flash": 114316,
+  "ram": 55480,
+  "baseline_flash": 114240,
+  "baseline_ram": 55456
+ },
+ "changed_expectations": [
+  "config_id 879e857f -> 2f6f2043 (two new config leaves); k230/app/config_gen.py regenerated",
+  "firmware suite 375 -> 379 tests, host suite 216 -> 221 tests"
+ ],
+ "deviations": [
+  "calib_odometry.py runs on the standard library only (no numpy); the solver is a small dense Gauss-Newton",
+  "'fewer than two runs per estimated parameter' is implemented as 3 residuals per run >= 2 per estimated parameter: a single drill-1 run still fits radius alone, matching validation case 4",
+  "the DONE check applies to the baseline replay only; under a wrong candidate the replayed controller may still be RUN when the recorded inputs end, while the believed pose (pure input integration) is still the correct residual"
+ ],
+ "not_verified": [
+  "on-car fitting against real hardware records (RB-3 not yet run)",
+  "half_span recovery from wheel-odometry-only records (no gyro): the identifiability path would estimate it, but no such record exists in the sim since the IMU is always live",
+  "calib_odometry CLI on board-captured records (source=board sidecars)"
+ ],
+ "lead_gate": {
+  "commit": "d58c82b",
+  "linux_gcc_firmware": "379 OK, ALL SUITES PASSED (rerun by the lead)",
+  "sim_audit_elapsed_ms": [
+   70340,
+   76460,
+   86170,
+   70310,
+   70520,
+   75260
   ]
+ }
 }
