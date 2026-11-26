@@ -1,0 +1,241 @@
+{
+ "zone": 2,
+ "task": "521+231+125+312",
+ "passed": true,
+ "exact_replay": true,
+ "telemetry_sha256": "1fd3f7bd4f0065925ebee1b1cdf02eaa3a22cdcbd14a0dfad03ac55690ed66db",
+ "fixture_error": null,
+ "status": {
+  "state": "DONE",
+  "stage": 7,
+  "mission_fault": null,
+  "grip_fault": null,
+  "elapsed_ms": 173610,
+  "time_up": 0,
+  "picks": 12,
+  "places": 12,
+  "transfer": [
+   48,
+   3,
+   2,
+   5,
+   2,
+   2,
+   0,
+   0
+  ],
+  "operation": 0
+ },
+ "retrievals": {
+  "13": {
+   "contact_error_mm": 0.3042034654333228
+  },
+  "15": {
+   "contact_error_mm": 0.7711968328796794
+  },
+  "17": {
+   "contact_error_mm": 0.10698560346879558
+  },
+  "37": {
+   "contact_error_mm": 0.5422221599581034
+  },
+  "39": {
+   "contact_error_mm": 1.7382774215012697
+  },
+  "41": {
+   "contact_error_mm": 2.1925063982827635
+  }
+ },
+ "carrier": {
+  "loads": {
+   "2": {
+    "error_mm": 0.32211507783761983
+   },
+   "4": {
+    "error_mm": 0.34079709740571307
+   },
+   "6": {
+    "error_mm": 0.228922504883203
+   },
+   "14": {
+    "error_mm": 0.30419469117306236
+   },
+   "16": {
+    "error_mm": 0.771143307152275
+   },
+   "18": {
+    "error_mm": 0.10693647144787059
+   },
+   "26": {
+    "error_mm": 0.1984592651056094
+   },
+   "28": {
+    "error_mm": 0.3676608424691437
+   },
+   "30": {
+    "error_mm": 0.2907916531698962
+   },
+   "38": {
+    "error_mm": 0.5422255977506087
+   },
+   "40": {
+    "error_mm": 1.7382827276416974
+   },
+   "42": {
+    "error_mm": 2.19254777871968
+   }
+  }
+ },
+ "camera_frames": [
+  {
+   "grip": "13-PICK-DONE",
+   "lift_mm": 400.0
+  },
+  {
+   "grip": "13-PICK-DONE",
+   "lift_mm": 400.0
+  },
+  {
+   "grip": "13-PICK-DONE",
+   "lift_mm": 400.0
+  },
+  {
+   "grip": "13-PICK-DONE",
+   "lift_mm": 400.0
+  },
+  {
+   "grip": "13-PICK-DONE",
+   "lift_mm": 400.0
+  },
+  {
+   "grip": "13-PICK-DONE",
+   "lift_mm": 400.0
+  },
+  {
+   "grip": "13-PICK-DONE",
+   "lift_mm": 400.0
+  },
+  {
+   "grip": "13-PICK-DONE",
+   "lift_mm": 400.0
+  },
+  {
+   "grip": "13-PICK-DONE",
+   "lift_mm": 400.0
+  },
+  {
+   "grip": "13-PICK-DONE",
+   "lift_mm": 190.0
+  },
+  {
+   "grip": "13-PICK-DONE",
+   "lift_mm": 190.0
+  },
+  {
+   "grip": "13-PICK-DONE",
+   "lift_mm": 190.0
+  },
+  {
+   "grip": "15-PICK-DONE",
+   "lift_mm": 400.0
+  },
+  {
+   "grip": "15-PICK-DONE",
+   "lift_mm": 400.0
+  },
+  {
+   "grip": "15-PICK-DONE",
+   "lift_mm": 400.0
+  },
+  {
+   "grip": "17-PICK-DONE",
+   "lift_mm": 400.0
+  },
+  {
+   "grip": "17-PICK-DONE",
+   "lift_mm": 400.0
+  },
+  {
+   "grip": "17-PICK-DONE",
+   "lift_mm": 400.0
+  },
+  {
+   "grip": "37-PICK-DONE",
+   "lift_mm": 400.0
+  },
+  {
+   "grip": "37-PICK-DONE",
+   "lift_mm": 400.0
+  },
+  {
+   "grip": "37-PICK-DONE",
+   "lift_mm": 400.0
+  },
+  {
+   "grip": "39-PICK-DONE",
+   "lift_mm": 400.0
+  },
+  {
+   "grip": "39-PICK-DONE",
+   "lift_mm": 400.0
+  },
+  {
+   "grip": "39-PICK-DONE",
+   "lift_mm": 400.0
+  },
+  {
+   "grip": "39-PICK-DONE",
+   "lift_mm": 400.0
+  },
+  {
+   "grip": "39-PICK-DONE",
+   "lift_mm": 400.0
+  },
+  {
+   "grip": "39-PICK-DONE",
+   "lift_mm": 400.0
+  },
+  {
+   "grip": "39-PICK-DONE",
+   "lift_mm": 400.0
+  },
+  {
+   "grip": "39-PICK-DONE",
+   "lift_mm": 400.0
+  },
+  {
+   "grip": "39-PICK-DONE",
+   "lift_mm": 400.0
+  },
+  {
+   "grip": "39-PICK-DONE",
+   "lift_mm": 200.0
+  },
+  {
+   "grip": "39-PICK-DONE",
+   "lift_mm": 200.0
+  },
+  {
+   "grip": "39-PICK-DONE",
+   "lift_mm": 200.0
+  },
+  {
+   "grip": "41-PICK-DONE",
+   "lift_mm": 400.0
+  },
+  {
+   "grip": "41-PICK-DONE",
+   "lift_mm": 400.0
+  },
+  {
+   "grip": "41-PICK-DONE",
+   "lift_mm": 400.0
+  }
+ ],
+ "drive": {
+  "judge": {
+   "lane_min_clearance_mm": 20.05,
+   "park_margin_mm": 1.867
+  }
+ }
+}
