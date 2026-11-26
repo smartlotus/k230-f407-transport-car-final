@@ -67,6 +67,7 @@ typedef struct {
     float pick_aim_mm, pick_reaim_mm;   /* high-plane tolerance and optional close-view retry */
     float inspect_alt_mm, support_survey_mm;  /* loaded view for upper-layer support */
     float pick_survey_mm[3];          /* fallback acquisition height by ring, zero disables */
+    float pick_ladder_mm[3];          /* further acquisition heights tried in order after the ring's fallback, zero ends */
     float pick_aim_view_mm[3];        /* alignment height after aiming at travel, zero disables */
     uint32_t view_retry_ms;            /* one alternate lift-only view, within the existing timeouts */
     uint32_t settle_ms;             /* camera pipeline drain after the inspection lift */
