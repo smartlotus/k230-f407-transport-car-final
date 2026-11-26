@@ -1,0 +1,100 @@
+"""Driver-in-the-loop wheel bus in the kin rig (hw-ports Part C).
+
+The default path must stay bit-identical; the bus path is a measurement.
+test_kin_runs already runs and times all six nominal combos; this file keeps
+one default timing anchor plus the bus-specific behaviour."""
+import unittest
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+from host.sim.kin.binding import CarHost
+from host.sim.kin.rig import Rig
+from host.sim.kin.scenario import run_scenario
+from host.tools.replay import replay
+
+READY, RUN, DONE, FAULT = "READY", "RUN", "DONE", "FAULT"
+
+
+class TestConfigure(unittest.TestCase):
+    def test_bus_requires_65536_counts(self):
+        car = CarHost()
+        car.reset()
+        self.assertFalse(car.configure("wheel_bus", 1))      # default 3200: rejected
+        self.assertTrue(car.configure("wheels.pulses_per_rev", 65536.0))
+        self.assertTrue(car.configure("wheel_bus", 1))
+        self.assertFalse(car.configure("wheels.pulses_per_rev", 3200.0))
+        self.assertTrue(car.configure("wheels.pulses_per_rev", 65536.0))
+
+    def test_rig_rejects_unknown_bus_option(self):
+        with self.assertRaises(ValueError):
+            Rig(wheel_bus={"bogus": 1})
+
+
+class TestBusRuns(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.direct = run_scenario({"zone": 2, "grids": []})
+        cls._tmp = TemporaryDirectory()
+        cls.record = str(Path(cls._tmp.name) / "bus.tlm")
+        cls.bused = run_scenario({"zone": 2, "grids": [], "wheel_bus": {}},
+                                 record=cls.record)
+
+    @classmethod
+    def tearDownClass(cls):
+        cls._tmp.cleanup()
+
+    def test_default_run_unchanged(self):
+        # the six audit timings (test_kin_runs) are the guard; keep one anchor here
+        self.assertEqual(self.direct["outcome"], "DONE")
+        self.assertEqual(self.direct["elapsed_ms"], 70310)
+
+    def test_bus_run_reaches_done(self):
+        bused = self.bused
+        self.assertEqual(bused["outcome"], "DONE", bused["mission_fault"])
+        stats = bused["bus"]
+        self.assertGreater(stats["cycles"], 1000)
+        self.assertEqual(stats["overruns"], 0)
+        print("wheel-bus zone2 grids=[]: elapsed_ms=%d (direct %d) stats=%s"
+              % (bused["elapsed_ms"], self.direct["elapsed_ms"], stats))
+
+    def test_recorded_bus_run_replays_exactly(self):
+        # I/O frames sit at the port boundary, so the wire protocol is invisible
+        # to replay: the recorded run must stay bit-consistent.
+        check = replay(self.record)
+        self.assertTrue(check["consistent"], check.get("first_divergence"))
+
+
+class TestBusDropout(unittest.TestCase):
+    def test_silent_address_keeps_boot_wheel(self):
+        rig = Rig(wheel_bus={"silent_address": 1})
+        seen = set()
+        def hook(r, st):
+            seen.add((st["state"], st["selfcheck"]))
+        rig.on_tick = hook
+        rig.advance(8000)
+        st = rig.status()
+        self.assertEqual(st["state"], "BOOT")
+        self.assertIn(("BOOT", "WHEEL"), seen)
+        self.assertFalse(rig.car.motors_enabled())
+
+    def test_motor_gone_silent_stops_the_car(self):
+        rig = Rig(wheel_bus={})
+        dropped = [False]
+
+        def hook(r, st):
+            if st["state"] == READY:
+                r.buttons["start"] = 1
+            if not dropped[0] and st["mission"] == "DRIVE" and st["waypoint"] >= 1:
+                r.car.configure("zdt.silent_address", 1)
+                dropped[0] = True
+        rig.on_tick = hook
+        st = rig.run(max_iterations=90000)
+        self.assertTrue(dropped[0])
+        self.assertEqual(st["state"], FAULT)
+        self.assertEqual(st["mission_fault"], "POSE")
+        self.assertEqual(st["loc"], "LOST")
+        self.assertGreater(rig.car.bus_stats()["timeouts"], 0)
+
+
+if __name__ == "__main__":
+    unittest.main()

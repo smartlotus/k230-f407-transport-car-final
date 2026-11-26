@@ -124,21 +124,39 @@ def kin(argv):
 def audit(argv):
     parser = argparse.ArgumentParser(prog="sim audit")
     parser.add_argument("--json", dest="json_path", default=None)
+    parser.add_argument("--wheel-bus", action="store_true",
+                        help="measurement: rerun each combo through the ZDT "
+                             "wheel bus and report both (no acceptance gate)")
     args = parser.parse_args(argv)
     results = []
     all_clean = True
     for zone, grids in _AUDIT_COMBOS:
-        result = run_scenario({"zone": zone, "grids": list(grids)})
-        results.append(result)
+        spec = {"zone": zone, "grids": list(grids)}
+        result = run_scenario(spec)
         j = result["judge"]
-        all_clean &= result["clean"]
         lane = j.get("lane_min_clearance_mm")
-        print("zone=%d grids=%s outcome=%s clean=%s elapsed_ms=%d "
-              "lane_min=%s stage_min=%s" %
-              (zone, grids, result["outcome"], result["clean"],
-               result["elapsed_ms"], _fmt(lane, 2),
-               [None if v is None else round(v, 1)
-                for v in j["stage_min_clearance_mm"]]))
+        line = ("zone=%d grids=%s outcome=%s clean=%s elapsed_ms=%d "
+                "lane_min=%s stage_min=%s" %
+                (zone, grids, result["outcome"], result["clean"],
+                 result["elapsed_ms"], _fmt(lane, 2),
+                 [None if v is None else round(v, 1)
+                  for v in j["stage_min_clearance_mm"]]))
+        entry = {"direct": result}
+        if args.wheel_bus:
+            bused = run_scenario(dict(spec, wheel_bus={}))
+            bj = bused["judge"]
+            stats = bused["bus"] or {}
+            line += (" | bus: outcome=%s clean=%s elapsed_ms=%d lane_min=%s "
+                     "overruns=%d timeouts=%d stray=%d" %
+                     (bused["outcome"], bused["clean"], bused["elapsed_ms"],
+                      _fmt(bj.get("lane_min_clearance_mm"), 2),
+                      stats.get("overruns", 0), stats.get("timeouts", 0),
+                      stats.get("stray", 0)))
+            entry["wheel_bus"] = bused
+        results.append(entry if args.wheel_bus else result)
+        print(line)
+    for r in results:
+        all_clean &= (r["direct"] if args.wheel_bus else r)["clean"]
     _write_json(args.json_path, results)
     return 0 if all_clean else 1
 

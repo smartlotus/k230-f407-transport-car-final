@@ -39,11 +39,13 @@ def _sources():
             "motion/mecanum.c", "motion/profile.c", "motion/follower.c",
             "nav/Navigation.c", "nav/path_plan.c", "nav/site.c",
             "radar/Radar.c", "link/vision_link.c", "link/protocol.c",
-            "geom/camera.c"]
+            "geom/camera.c",
+            "drivers/zdt_frame.c", "drivers/zdt_bus.c"]
     return (hostcc.core_sources(*core)
             + [ROOT / "firmware" / "board" / "car_config.c",
                ROOT / "firmware" / "host" / "host_car.c",
-               ROOT / "firmware" / "host" / "host_workcell.c"])
+               ROOT / "firmware" / "host" / "host_workcell.c",
+               ROOT / "firmware" / "host" / "zdt_sim.c"])
 
 
 def library():
@@ -91,6 +93,10 @@ def library():
         lib.Host_WheelRpm.restype = ctypes.c_int
         lib.Host_MotorsEnabled.argtypes = []
         lib.Host_MotorsEnabled.restype = ctypes.c_int
+        lib.Host_BusRpm.argtypes = [ctypes.POINTER(ctypes.c_float)]
+        lib.Host_BusRpm.restype = ctypes.c_int
+        lib.Host_BusStats.argtypes = [ctypes.POINTER(ctypes.c_uint32)]
+        lib.Host_BusStats.restype = None
         lib.Host_TakeVision.argtypes = [ctypes.c_char_p, ctypes.c_size_t]
         lib.Host_TakeVision.restype = ctypes.c_size_t
         lib.Host_TakeRadar.argtypes = [ctypes.c_char_p, ctypes.c_size_t]
@@ -227,6 +233,17 @@ class CarHost:
 
     def motors_enabled(self):
         return bool(self.lib.Host_MotorsEnabled())
+
+    def bus_rpm(self):
+        """Actual motor rpm the ZdtSim model runs at; None when the bus is off."""
+        arr = (ctypes.c_float * 4)()
+        return list(arr) if self.lib.Host_BusRpm(arr) else None
+
+    def bus_stats(self):
+        out = (ctypes.c_uint32 * 6)()
+        self.lib.Host_BusStats(out)
+        keys = ("cycles", "overruns", "timeouts", "stray", "replies", "errors")
+        return dict(zip(keys, out))
 
     def take_vision(self, capacity=8192):
         buf = ctypes.create_string_buffer(capacity)

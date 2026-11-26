@@ -28,6 +28,10 @@ void Host_FeedRadar(const uint8_t *data, size_t size);
 void Host_Step(void);                                /* Car_Step */
 int  Host_WheelRpm(float rpm[4]);                    /* newest wheels_set_rpm; 1 if written this step */
 int  Host_MotorsEnabled(void);
+/* Wheel-bus mode ("wheel_bus" configure): actual motor rpm the model is
+ * running at (wire sign convention), 0 when the bus is off. */
+int  Host_BusRpm(float rpm[4]);
+void Host_BusStats(uint32_t out[6]);                 /* cycles,overruns,timeouts,stray,replies,errors */
 size_t Host_TakeVision(uint8_t *out, size_t capacity);
 size_t Host_TakeRadar(uint8_t *out, size_t capacity);
 size_t Host_StatusLine(char *out, size_t capacity);  /* "key=value key=value ..." of CarStatus */

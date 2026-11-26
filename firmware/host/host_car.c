@@ -1,8 +1,10 @@
 #include "host_car.h"
 #include "app/car.h"
 #include "car_config.h"
+#include "drivers/zdt_bus.h"
 #include "host_workcell.h"
 #include "status.h"
+#include "zdt_sim.h"
 #include <math.h>
 #include <stdio.h>
 #include <string.h>
@@ -37,6 +39,16 @@ static bool move_pending;
 static int position_mode = 1;
 static bool arm_absent;
 
+/* Optional driver-in-the-loop wheel bus ("wheel_bus" configure key): the wheel
+ * ports go through the real ZdtBus driver talking to the ZdtSim motor model on
+ * a byte-timed wire instead of the in-memory WheelSample. Default off. */
+static bool wheel_bus;
+static ZdtBus zdt;
+static ZdtSim zdt_motors;
+static uint32_t bus_ms;                 /* bus wall clock, == now_ms while stepping */
+static uint8_t zdt_ack, zdt_accel, zdt_sync = 1, zdt_silent;
+static uint16_t zdt_period_ms = 10;
+
 /* M1-7b: port-set mask applied at Host_Init (H-frame "ports" on replay), the
  * board-profile reset, and a test knob that makes read ports write garbage
  * and then return false. */
@@ -62,6 +74,7 @@ static bool port_wheels_set_rpm(const float rpm[4])
     memcpy(wheel_rpm, rpm, sizeof(wheel_rpm));
     wheel_rpm_fresh = true;
     if (replay_mode) return (replay_write_calls & 2u) != 0;
+    if (wheel_bus) ZdtBus_SetRpm(&zdt, rpm);
     return true;
 }
 
@@ -69,6 +82,8 @@ static bool port_wheels_move_rel(const int32_t pulses[4], uint32_t move_id)
 {
     if (replay_mode) {
         if (!(replay_write_calls & 8u)) return false;
+    } else if (wheel_bus) {
+        return ZdtBus_MoveRel(&zdt, pulses, move_id);
     } else if (!position_mode) {
         return false;
     }
@@ -84,12 +99,17 @@ static bool port_wheels_read(WheelSample *out)
         memset(out, 0xA5, sizeof(*out));   /* test: dirty write, then false */
         return false;
     }
+    if (wheel_bus) return ZdtBus_Read(&zdt, out);
     if (!wheel_valid) return false;
     *out = wheel;
     return true;
 }
 
-static void port_motors_enable(bool on) { motors_enabled = on; }
+static void port_motors_enable(bool on)
+{
+    motors_enabled = on;
+    if (wheel_bus) ZdtBus_Enable(&zdt, on);
+}
 
 static bool port_imu_take(PoseImuSample *out)
 {
@@ -228,6 +248,11 @@ void Host_Reset(void)
     move_pending = false;
     position_mode = 1;
     arm_absent = false;
+    wheel_bus = false;
+    bus_ms = 0;
+    zdt_ack = zdt_accel = zdt_silent = 0;
+    zdt_sync = 1;
+    zdt_period_ms = 10;
     ports_mask = 0xFFFFu;
     dirty_reads = false;
     fifo_reset(&tlm_tx);
@@ -244,7 +269,26 @@ int Host_Configure(const char *key, double value)
 {
     if (!strcmp(key, "wheels.radius_mm")) config.wheels.radius_mm = (float)value;
     else if (!strcmp(key, "wheels.half_span_mm")) config.wheels.half_span_mm = (float)value;
-    else if (!strcmp(key, "wheels.pulses_per_rev")) config.wheels.pulses_per_rev = (float)value;
+    else if (!strcmp(key, "wheels.pulses_per_rev")) {
+        if (wheel_bus && value != 65536.0) return 0;   /* bus counts are 65536/rev */
+        config.wheels.pulses_per_rev = (float)value;
+    }
+    else if (!strcmp(key, "wheel_bus")) {
+        if (value != 0.0 && value != 1.0) return 0;
+        if (value != 0.0 && config.wheels.pulses_per_rev != 65536.0f) return 0;
+        wheel_bus = value != 0.0;
+    }
+    else if (!strcmp(key, "zdt.ack")) zdt_ack = (uint8_t)value;
+    else if (!strcmp(key, "zdt.accel")) zdt_accel = (uint8_t)value;
+    else if (!strcmp(key, "zdt.sync")) zdt_sync = (uint8_t)value;
+    else if (!strcmp(key, "zdt.period_ms")) {
+        if (!(value >= 1.0 && value <= 1000.0)) return 0;
+        zdt_period_ms = (uint16_t)value;
+    }
+    else if (!strcmp(key, "zdt.silent_address")) {
+        zdt_silent = (uint8_t)value;
+        zdt_motors.cfg.silent_addr = zdt_silent;   /* live: mid-run dropout knob */
+    }
     else if (!strcmp(key, "ignore_lane_clearance")) config.ignore_lane_clearance = value != 0.0;
     else if (!strcmp(key, "lane_clearance_mm")) config.lane_clearance_mm = (float)value;
     else if (!strcmp(key, "start_sigma_mm")) config.start_sigma_mm = (float)value;
@@ -561,6 +605,24 @@ void Host_Init(void)
     if (!(ports_mask & 8192u)) masked.estop_active = NULL;
     if (!(ports_mask & 16384u)) masked.start_zone = NULL;
     if (!(ports_mask & 32768u)) masked.telemetry = NULL;
+    if (wheel_bus) {
+        ZdtBusConfig bus_cfg;
+        ZdtBus_DefaultConfig(&bus_cfg);
+        static const uint8_t addr[4] = {1u, 2u, 3u, 4u};
+        memcpy(bus_cfg.address, addr, sizeof(addr));
+        for (unsigned i = 0u; i < 4u; ++i) bus_cfg.sign[i] = config.wheels.sign[i];
+        bus_cfg.accel = zdt_accel;
+        bus_cfg.ack = zdt_ack;
+        bus_cfg.sync = zdt_sync;
+        bus_cfg.period_ms = zdt_period_ms;
+        ZdtBus_Init(&zdt, &bus_cfg, now_ms);
+        ZdtSimConfig sim_cfg;
+        ZdtSim_DefaultConfig(&sim_cfg);
+        memcpy(sim_cfg.address, addr, sizeof(addr));
+        sim_cfg.silent_addr = zdt_silent;
+        ZdtSim_Init(&zdt_motors, &sim_cfg, now_ms * 1000.0);
+        bus_ms = now_ms;
+    }
     Car_Init(&config, &masked);
 }
 
@@ -614,9 +676,35 @@ void Host_FeedRadar(const uint8_t *data, size_t size)
 
 void Host_Step(void)
 {
+    if (wheel_bus) {
+        /* Advance the bus for the elapsed milliseconds: one millisecond of
+         * wire time per iteration, driver frame out before the model sees it. */
+        uint8_t rx[64], tx[ZDT_BUS_FRAME_MAX];
+        while (bus_ms != now_ms) {
+            const size_t rn = ZdtSim_Poll(&zdt_motors, bus_ms * 1000.0, rx, sizeof(rx));
+            const size_t tn = ZdtBus_Step(&zdt, bus_ms, rx, rn, tx, sizeof(tx));
+            if (tn) ZdtSim_Feed(&zdt_motors, tx, tn, bus_ms * 1000.0);
+            ZdtSim_Advance(&zdt_motors, (bus_ms + 1u) * 1000.0);
+            ++bus_ms;
+        }
+    }
     wheel_rpm_fresh = false;
     ++host_step_no;
     Car_Step();
+}
+
+int Host_BusRpm(float rpm[4])
+{
+    if (!wheel_bus) return 0;
+    for (unsigned i = 0u; i < 4u; ++i) rpm[i] = (float)ZdtSim_Rpm(&zdt_motors, (int)i);
+    return 1;
+}
+
+void Host_BusStats(uint32_t out[6])
+{
+    const ZdtBusStats *s = ZdtBus_Stats(&zdt);
+    out[0] = s->cycles; out[1] = s->overruns; out[2] = s->timeouts;
+    out[3] = s->stray; out[4] = s->replies; out[5] = s->errors;
 }
 
 int Host_WheelRpm(float rpm[4])
