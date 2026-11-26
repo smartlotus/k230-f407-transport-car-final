@@ -25,10 +25,10 @@
   ],
   "branch": "ops/m1-8-prep",
   "state": "ready",
-  "claimed": true,
+  "claimed": false,
   "agent": "devin",
   "session": "m1-8-prep-20261126-a",
-  "revision": 3,
+  "revision": 4,
   "handoff": ".ops/handoffs/m1-8-prep/20261126T112746-0c2931ba.json",
-  "updated_at": "2026-11-26T11:27:52+00:00"
+  "updated_at": "2026-11-26T11:27:59+00:00"
 }
