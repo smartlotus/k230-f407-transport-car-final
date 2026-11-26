@@ -25,7 +25,9 @@ REQUIRED_FOR_VEHICLE = (
     "vehicle.wheels.pulses_per_rev", "camera_arm.device", "camera_arm.fx_px", "camera_arm.fy_px",
     "camera_arm.cx_px", "camera_arm.cy_px", "camera_arm.k1", "camera_arm.k2", "camera_arm.mount",
     "camera_arm.latency_ms", "camera_qr.device", "board.k230_uart_id", "board.k230_tx_pin",
-    "board.k230_rx_pin", "board.radar_uart", "board.imu_uart", "board.wheel_bus",
+    "board.k230_rx_pin", "board.radar_uart", "board.imu_uart", "board.wheel_uart",
+    "board.wheel_addresses", "board.wheel_ack", "board.wheel_counts_per_rev",
+    "board.wheel_steps_per_rev", "board.wheel_output",
     "board.start_button_pin", "board.zone_switch_pin",
 )
 
@@ -157,9 +159,21 @@ def main(argv=None):
     cli.add_argument("--config", help="folder with the JSON files (default: config/)")
     cli.add_argument("--target", choices=("host", "vehicle"), default="host")
     cli.add_argument("--check", action="store_true")
+    cli.add_argument("--override",
+                     help="JSON object {dotted leaf path: value} applied after validation")
+    cli.add_argument("--out", help="write generated files into DIR (names unchanged)")
     args = cli.parse_args(argv)
     try:
         values = validate(load(args.config))
+        if args.override:
+            patch = json.loads(Path(args.override).read_text(encoding="utf-8"))
+            if not isinstance(patch, dict):
+                raise ConfigError("override file must be a JSON object {path: value}")
+            patch = {k: v for k, v in patch.items() if not k.startswith("_")}
+            unknown_paths = sorted(p for p in patch if p not in values)
+            if unknown_paths:
+                raise ConfigError("override names no config leaf: " + ", ".join(unknown_paths))
+            values.update(patch)
     except (ConfigError, OSError, ValueError) as error:
         print("config error: %s" % error, file=sys.stderr)
         return 2
@@ -168,7 +182,9 @@ def main(argv=None):
         if missing:
             print("UNKNOWN values block a vehicle build:\n  " + "\n  ".join(missing), file=sys.stderr)
             return 1
-    outputs = ((HEADER, render_header(values)), (K230, render_k230(values)))
+    out_dir = Path(args.out) if args.out else None
+    outputs = (((out_dir / HEADER.name) if out_dir else HEADER, render_header(values)),
+               ((out_dir / K230.name) if out_dir else K230, render_k230(values)))
     if args.check:
         stale = [str(path.relative_to(ROOT)) for path, text in outputs
                  if not path.exists() or path.read_text(encoding="utf-8") != text]

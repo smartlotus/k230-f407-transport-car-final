@@ -1,0 +1,219 @@
+{
+ "task": "hw-ports",
+ "note": "ZDT wheel-bus driver + motor model + driver-in-loop rig mode + STM32 port (config-driven UART/GPIO bindings) + bench probes. Wheel commands stay off the wire until wheel_output=1. Round 4: linked port-owned TX DMA handles to their UART (hdma->Parent, NULL-safe storage keeping interrupt TX on failure; shim Transmit_DMA refuses an unlinked Parent) and made the telemetry TX queue ISR-safe (PRIMASK-masked bookkeeping windows in PortUart_Queue/txq_pump, chunk committed before Transmit, rollback on failure; shim counts disable/restore pairs and can fire the TX-done callback re-entrantly inside Transmit). Lead reran the full macOS+Linux gate on dc14858; numbers to be filled in by the lead.",
+ "branch": "ops/hw-ports",
+ "base_commit": "8817b20",
+ "commits": [
+  "5f8392b",
+  "2f305f4",
+  "ba98144",
+  "5e39330",
+  "9a32848",
+  "3ac2ec9",
+  "8136bfb",
+  "aa80ff5"
+ ],
+ "files_changed": [
+  "firmware/core/drivers/zdt_bus.{h,c}",
+  "firmware/core/drivers/zdt_frame.{c,h} (pre-existing)",
+  "firmware/host/{zdt_sim,zdt_host,imu_host}.c",
+  "firmware/host/{host_car,host_car.h}",
+  "host/sim/kin/{zdt_client,imu_client,rig,scenario,binding}.py",
+  "host/sim/kin/cli.py",
+  "host/tools/{zdt_probe,imu_probe,replay}.py",
+  "firmware/tests/{test_zdt_bus,test_port_stm32}.py",
+  "firmware/tests/c/hal_shim/",
+  "host/tests/{test_wheel_bus_rig,test_bench_tools}.py",
+  "firmware/port/stm32/{port_uart,port_gpio}.{h,c}",
+  "firmware/port/stm32/port_car.c",
+  "firmware/port/stm32/CMakeLists.txt",
+  "firmware/core/est/imu_convert.c (added to ARM sources)",
+  "config/board.json",
+  "config/overrides/bench-all-bound.json",
+  "host/tools/gen_config.py",
+  "firmware/board/config_gen.h",
+  "k230/app/config_gen.py",
+  "AGENTS.md"
+ ],
+ "config": {
+  "config_id": "879e857f",
+  "values": 197,
+  "unknown": 28,
+  "new_board_keys": [
+   "wheel_uart(ASSUMED USART1)",
+   "wheel_addresses[1-4]",
+   "wheel_ack/wheel_counts_per_rev/wheel_steps_per_rev(UNKNOWN)",
+   "wheel_output(ASSUMED 0)",
+   "wheel_baud(115200 ASSUMED)",
+   "imu_baud/telemetry_baud(UNKNOWN)",
+   "*_active_level(UNKNOWN)"
+  ],
+  "replaced": "board.wheel_bus"
+ },
+ "verification": [
+  {
+   "command": "test --suite firmware (macOS, py3.11)",
+   "exit_code": 0,
+   "result": "360 OK — lead on 8136bfb; +14 port_stm32 tests added since"
+  },
+  {
+   "command": "test --suite host (macOS, py3.11)",
+   "exit_code": 0,
+   "result": "211 OK, 4 skipped — lead on 8136bfb"
+  },
+  {
+   "command": "test --suite firmware-legacy",
+   "exit_code": 0,
+   "result": "12 OK — lead"
+  },
+  {
+   "command": "test --suite k230",
+   "exit_code": 0,
+   "result": "115 OK, 3 skipped — lead"
+  },
+  {
+   "command": "docker k230-f407-host-gcc test --suite host",
+   "exit_code": 0,
+   "result": "211 OK — lead"
+  },
+  {
+   "command": "docker k230-f407-host-gcc test --suite firmware",
+   "exit_code": 1,
+   "result": "FAILED 9 errors (shim empty-body macro) on 8136bfb; after fix: firmware.tests.test_port_stm32 14 OK under GCC (aa80ff5)"
+  },
+  {
+   "command": "gen-config --check",
+   "exit_code": 0,
+   "result": "config_id 879e857f, 197 values, 28 UNKNOWN"
+  },
+  {
+   "command": "sim audit (six direct)",
+   "exit_code": 0,
+   "result": "70340/76460/86170/70310/70520/75260 — unchanged"
+  },
+  {
+   "command": "build arm default",
+   "exit_code": 0,
+   "result": "FLASH 113764, RAM 55400"
+  },
+  {
+   "command": "build arm + bench-all-bound override",
+   "exit_code": 0,
+   "result": "FLASH 119264, RAM 72176 (compile check only)"
+  },
+  {
+   "command": "firmware.tests.test_port_stm32 (macOS + GCC)",
+   "exit_code": 0,
+   "result": "14 OK both"
+  },
+  {
+   "command": "python3.11 -B -m unittest firmware.tests.test_port_stm32 (round-4, bare interpreter)",
+   "exit_code": 0,
+   "result": "17 tests OK on macOS after the round-4 fixes"
+  },
+  {
+   "command": "docker run --rm -v $PWD:/src -w /src k230-f407-host-gcc python -B -m unittest firmware.tests.test_port_stm32 (round-4)",
+   "exit_code": 0,
+   "result": "17 tests OK under Linux GCC"
+  },
+  {
+   "command": "ninja -C build/arm/Release (default config, round-4)",
+   "exit_code": 0,
+   "result": "FLASH 113920 B, RAM 55400 B (round-3 was 113764/55400; +156 B flash, RAM unchanged)"
+  },
+  {
+   "command": "gen-config --override config/overrides/bench-all-bound.json + ninja (round-4)",
+   "exit_code": 0,
+   "result": "FLASH 119420 B, RAM 72176 B; compile-check only"
+  }
+ ],
+ "arm_size": {
+  "default": {
+   "FLASH": 113920,
+   "RAM": 55400
+  },
+  "override": {
+   "FLASH": 119420,
+   "RAM": 72176,
+   "note": "compile check only"
+  }
+ },
+ "nominal_audit_elapsed_ms": [
+  70340,
+  76460,
+  86170,
+  70310,
+  70520,
+  75260
+ ],
+ "wheel_bus_audit": {
+  "zone1_g0": 71250,
+  "zone1_g3": 77250,
+  "zone1_g37": 87270,
+  "zone2_g0": 71220,
+  "zone2_g3": 71200,
+  "zone2_g37": 76240,
+  "note": "all DONE/clean, overruns/timeouts/stray 0; +0.7-1.1s vs direct"
+ },
+ "mutations": [
+  "direction bit inverted -> detected by test_speed_and_position_direction_bits",
+  "M1 sign-dropped / M2 staleness / M4 SetRpm-abort / M5 reply-tail: detected (round 1)",
+  "M3 two-frames-per-call: unobservable at 1ms stepping (noted, +5ms pacing variant trips)"
+ ],
+ "changed_expectations": [
+  "none this round"
+ ],
+ "deviations": [
+  "wheel_baud added as config entry per review (ASSUMED 115200)",
+  "telemetry TX queue: 16KB static ring, all-or-nothing accept, chunked DMA/IT pump from TxCplt + Tick",
+  "UART4_TX DMA1 S4 / UART5_TX DMA1 S7 / USART6_TX DMA2 S6 taken by the port (no Cube collision: Cube uses DMA1 1,3,5,6 + DMA2 2,7)",
+  "radar/IMU/telemetry bound paths are compile-checked (override build) but never ran on hardware or in a task"
+ ],
+ "not_verified": [
+  "Nothing in this task has run on the board. The STM32 port was compiled for ARM (default and all-bound override) and its logic was exercised against a HAL shim on the host; interrupt timing, DMA stream availability and pin alternate functions are unverified until a board runs it.",
+  "Every RECALLED frame in docs/contracts/zdt-bus.md (position read, enable, stop, sync trigger, version, flags, parameters) and the motor model are assumptions; zdt_probe is the first thing that will check them.",
+  "zdt_probe and imu_probe were run against fake ports only; no serial port was opened.",
+  "The wheel_output = 1 path has never executed outside the host model.",
+  "Arm actuators are not bound (slide and jaw hardware is unknown)."
+ ],
+ "commits_note": "",
+ "lead_gate": {
+  "commit": "87d426f",
+  "interpreter": "bare python3.11 (no numpy, OpenCV or pyserial)",
+  "macos": {
+   "firmware": "368 OK",
+   "firmware-legacy": "12 OK",
+   "k230": "115 OK (3 skipped)",
+   "host": "211 OK (4 skipped)",
+   "exit_code": 0
+  },
+  "linux_gcc": {
+   "firmware": "OK, ALL SUITES PASSED",
+   "host": "211 OK (4 skipped)",
+   "exit_code": 0
+  },
+  "gen_config_check": "config_id 879e857f, 197 values, 28 UNKNOWN",
+  "import_legacy_verify": "pass",
+  "lane_audit": "pass",
+  "edge_audit": "pass",
+  "radar_vectors": "27 up to date",
+  "sim_audit_elapsed_ms": [
+   70340,
+   76460,
+   86170,
+   70310,
+   70520,
+   75260
+  ],
+  "arm_default_build": "pass (text 113316 B, RAM 55400 B reported by tools/run.py build arm)",
+  "history": "The Linux GCC firmware suite failed twice before this commit (empty-body macro in the HAL shim at 8136bfb, unused shim variable at dc14858); both were found by the lead's gate runs and fixed."
+ },
+ "lead_review_findings": [
+  "The first driver applied vehicle.wheels.sign a second time (the lead's contract said so); the kin rig hid it by compensating. Removed: the driver works in the motor frame.",
+  "port_car.c contained '#define static CarConfig car_config;' (keyword redefined for the rest of the file); restored and guarded by a source-hygiene test.",
+  "Telemetry blocks larger than 384 bytes were refused by the port; a 16 KB TX queue with DMA transmit was added.",
+  "The 1 ms motor task and the 10 ms control task shared the driver state without protection; critical sections added.",
+  "Port-owned TX DMA handles had no Parent link (NULL dereference on the first DMA transmit on UART4, UART5, USART6); the TX queue was shared with the TX-complete interrupt without masking.",
+  "Inputs were floating; start and zone now pull to the inactive level, estop to the active level."
+ ]
+}

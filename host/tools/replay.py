@@ -277,6 +277,10 @@ def _record_setup(tlm_path, overrides):
     merged = dict(sidecar.get("configure") or {})
     if overrides:
         merged.update(overrides)
+    # The wheel bus produced the recorded port values; replay injects them at
+    # the port boundary, so the bus must stay off even when the record ran it.
+    merged.pop("wheel_bus", None)
+    merged = {k: v for k, v in merged.items() if not k.startswith("zdt.")}
     for key, value in merged.items():
         if not car.configure(key, value):
             meta.setdefault("configure_warnings", []).append(

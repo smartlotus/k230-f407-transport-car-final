@@ -58,12 +58,6 @@
   "source": "UNKNOWN",
   "note": "RB-1"
  },
- "wheel_bus": {
-  "value": null,
-  "unit": "",
-  "source": "UNKNOWN",
-  "note": "USART1 today; CAN1 if feedback needs it"
- },
  "start_button_pin": {
   "value": null,
   "unit": "",
@@ -81,5 +75,82 @@
   "unit": "",
   "source": "UNKNOWN",
   "note": "RB-1"
+ },
+ "wheel_uart": {
+  "value": "USART1",
+  "unit": "",
+  "source": "ASSUMED",
+  "note": "legacy bsp_usart.c"
+ },
+ "wheel_addresses": {
+  "value": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "unit": "",
+  "source": "ASSUMED",
+  "note": "front-left, front-right, rear-left, rear-right"
+ },
+ "wheel_ack": {
+  "value": null,
+  "unit": "",
+  "source": "UNKNOWN",
+  "note": "RB-1"
+ },
+ "wheel_counts_per_rev": {
+  "value": null,
+  "unit": "",
+  "source": "UNKNOWN",
+  "note": "RB-1"
+ },
+ "wheel_steps_per_rev": {
+  "value": null,
+  "unit": "",
+  "source": "UNKNOWN",
+  "note": "RB-1"
+ },
+ "wheel_output": {
+  "value": 0,
+  "unit": "",
+  "source": "ASSUMED",
+  "note": "set to 1 only after RB-H1; 0 keeps every wheel command off the wire"
+ },
+ "imu_baud": {
+  "value": null,
+  "unit": "bit/s",
+  "source": "UNKNOWN",
+  "note": "RB-1"
+ },
+ "telemetry_baud": {
+  "value": null,
+  "unit": "bit/s",
+  "source": "UNKNOWN",
+  "note": "RB-1"
+ },
+ "start_button_active_level": {
+  "value": null,
+  "unit": "",
+  "source": "UNKNOWN",
+  "note": "RB-1: GPIO level while pressed, 0 or 1"
+ },
+ "zone_switch_active_level": {
+  "value": null,
+  "unit": "",
+  "source": "UNKNOWN",
+  "note": "RB-1"
+ },
+ "estop_active_level": {
+  "value": null,
+  "unit": "",
+  "source": "UNKNOWN",
+  "note": "RB-1"
+ },
+ "wheel_baud": {
+  "value": 115200,
+  "unit": "bit/s",
+  "source": "ASSUMED",
+  "note": "legacy USART1 setting"
  }
 }

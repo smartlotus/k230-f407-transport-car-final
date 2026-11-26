@@ -26,6 +26,7 @@ DEFAULT = {
     "vision": {"enabled": False, "pixel_sigma": 0.0},
     "site": {},
     "radar": {},
+    "wheel_bus": None,
     "start": [0.0, 0.0, 0.0],
     "start_delay_ms": 0,
     "stop_at_stage": None,
@@ -76,6 +77,7 @@ VISION_KEYS = frozenset({
 SITE_KEYS = frozenset({"qr_dy_mm", "qr_view_half_mm", "raw_dx_mm",
                        "qr_board_y_mm"})
 RADAR_KEYS = frozenset({"scan_ms", "heartbeat_ack", "status_period_ms", "boot_zone"})
+WHEEL_BUS_KEYS = frozenset({"ack", "accel", "sync", "period_ms", "silent_address"})
 
 _MASK = None
 _HALF_W = None
@@ -146,6 +148,12 @@ def _validate(spec):
     for key in (radar_in or {}):
         if key not in RADAR_KEYS:
             raise ValueError("unknown radar key " + str(key))
+    bus_in = spec.get("wheel_bus")
+    if bus_in is not None and not isinstance(bus_in, dict):
+        raise ValueError("wheel_bus must be a mapping")
+    for key in (bus_in or {}):
+        if key not in WHEEL_BUS_KEYS:
+            raise ValueError("unknown wheel_bus key " + str(key))
     if spec.get("stop_at_stage") is not None and (
             not isinstance(spec["stop_at_stage"], int)
             or not 1 <= spec["stop_at_stage"] <= 7):
@@ -177,6 +185,15 @@ def run_scenario(spec, record=None, *, feature_factory=None):
     rng = random.Random(seed)
 
     configure = dict(full["configure"])
+    bus_in = full["wheel_bus"]
+    if bus_in is not None:
+        # Apply through `configure` (before "wheel_bus" itself) so the record's
+        # sidecar carries the pulse domain the core ran with; replay strips the
+        # bus keys but needs the count domain for odometry.
+        configure["wheels.pulses_per_rev"] = 65536.0
+        configure["wheel_bus"] = 1
+        for k, v in bus_in.items():
+            configure["zdt." + k] = v
     vision_in = full["vision"]
     vision_on = bool(vision_in.get("enabled"))
     latency_ms = None
@@ -221,7 +238,8 @@ def run_scenario(spec, record=None, *, feature_factory=None):
     rig = Rig(zone=zone, grids=grids, fault=str(full["fault"]),
               configure=configure, plant_kwargs=plant_kw,
               imu=imu, start_offset=tuple(float(v) for v in full["start"]),
-              task=str(full["task"]), site=full["site"], radar=full["radar"])
+              task=str(full["task"]), site=full["site"], radar=full["radar"],
+              wheel_bus=full["wheel_bus"])
     if vision_on:
         factory = feature_factory or LandmarkFeatures
         rig.features = factory(rig, vision=vision_in, seed=seed)
@@ -425,6 +443,7 @@ def run_scenario(spec, record=None, *, feature_factory=None):
             "reloc_entries": acc["loc_mode_entries"][2],
         },
         "stop_pose": acc["stop_pose"],
+        "bus": (rig.car.bus_stats() if full["wheel_bus"] is not None else None),
         "loc_mode_final": int(st.get("loc_mode") or 0),
         "pose_fault_via": (
             None if st["mission_fault"] != "POSE" else

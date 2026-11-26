@@ -34,7 +34,6 @@ Safety rule that must hold in every build: the car cannot command a wheel unless
 #define ZDT_BUS_WHEELS 4
 typedef struct {
     uint8_t  address[ZDT_BUS_WHEELS];   /* front-left, front-right, rear-left, rear-right */
-    int8_t   sign[ZDT_BUS_WHEELS];      /* +1 or -1 */
     uint8_t  accel;                     /* speed-frame acceleration byte */
     uint8_t  ack;                       /* 1: write commands are answered and waited for */
     uint8_t  sync;                      /* 1: speed and position frames buffered + broadcast trigger */
@@ -64,7 +63,7 @@ const ZdtBusStats *ZdtBus_Stats(const ZdtBus *bus);
 
 Behaviour is contract section 3. Defaults: period 10, reply timeout 3, feedback timeout 100,
 counts 65536, steps 3200, move rpm 60, settle 50, tolerance 200, accel 0, ack 0, sync 1,
-addresses 1..4, signs from the caller. Unsigned-subtraction time arithmetic (tests cross the
+addresses 1..4. The driver works in the motor frame: no sign table (the core's mecanum layer applies `vehicle.wheels.sign`). Unsigned-subtraction time arithmetic (tests cross the
 32-bit wrap). `WheelSample` comes from `ports.h`.
 
 ## Part B: motor model `firmware/host/zdt_sim.{h,c}` and harness
@@ -75,14 +74,14 @@ the driver and the model to Python: step both on a virtual clock with byte-time 
 set model options, read stats, actual motor rpm and positions.
 
 Tests `firmware/tests/test_zdt_bus.py` (assert on bytes and observable state):
-1. Golden bytes: the speed frames for rpm (10.4, -10.6, 3000.9, 0) with signs (1,-1,1,-1) equal
+1. Golden bytes: the speed frames for rpm (10.4, -10.6, 3000.9, 0) equal
    `Zdt_EncodeSpeed` output and the legacy layout; rounding and the 3000 clamp.
 2. One cycle on the wire with `ack=0, sync=1`: exact frame order (4 speed, trigger, 4 reads),
    one frame in flight at a time, the cycle completes in under 10 ms of bus time at 115200.
 3. `ack=1` with an answering model: every write waits for its answer; with a model that does
    not answer writes: each wait ends at the timeout, `timeouts` counts, reads still happen.
 4. Feedback: `ZdtBus_Read` is false before the first complete set, true once per set, pulses
-   are `sign × counts`, `ms` is the newest receive time; one silent address makes it false
+   are the motor counts, `ms` is the newest receive time; one silent address makes it false
    after `feedback_timeout_ms` and true again within two cycles after the address answers.
 5. Garbage, truncated and wrong-address answers: counted in `stray`, never accepted, driver
    keeps cycling. Random byte streams for 10^5 steps: no crash, no hang (frame offered at
@@ -95,7 +94,7 @@ Tests `firmware/tests/test_zdt_bus.py` (assert on bytes and observable state):
    between first and last sample matches 60 rpm within one count per ms of timestamp error;
    `overruns == 0`.
 9. Clock wrap: all of the above timing still holds when `now_ms` starts at `0xFFFFF000`.
-Mutation checks (revert each): rounding to truncation, sign not applied to feedback, reply
+Mutation checks (revert each): rounding to truncation, direction bit inverted, reply
 accepted for the wrong address, timeout never expiring, speed frames sent during a move.
 
 ## Part C: wheel bus in the kin rig

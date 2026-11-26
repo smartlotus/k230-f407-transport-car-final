@@ -35,6 +35,12 @@ set(CAR_FIRMWARE_SOURCES
     ${CMAKE_CURRENT_SOURCE_DIR}/../../core/link/protocol.c
     ${CMAKE_CURRENT_SOURCE_DIR}/../../core/geom/camera.c
     ${CMAKE_CURRENT_SOURCE_DIR}/../../board/car_config.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/../../core/drivers/zdt_frame.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/../../core/drivers/zdt_bus.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/../../core/drivers/yahboom_imu.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/../../core/est/imu_convert.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/port_uart.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/port_gpio.c
     ${CMAKE_CURRENT_SOURCE_DIR}/port_car.c
 )
 

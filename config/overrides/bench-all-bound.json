@@ -1,0 +1,18 @@
+{
+ "_comment": "compile check only: binds every bench port for `gen-config --override`; not the car's wiring facts",
+ "board.radar_uart": "UART5",
+ "board.imu_uart": "UART4",
+ "board.imu_baud": 115200,
+ "board.telemetry_uart": "USART6",
+ "board.telemetry_baud": 460800,
+ "board.start_button_pin": "PE2",
+ "board.start_button_active_level": 0,
+ "board.zone_switch_pin": "PE3",
+ "board.zone_switch_active_level": 0,
+ "board.estop_pin": "PE4",
+ "board.estop_active_level": 0,
+ "board.wheel_ack": 1,
+ "board.wheel_counts_per_rev": 65536,
+ "board.wheel_steps_per_rev": 3200,
+ "board.wheel_output": 1
+}

@@ -153,11 +153,21 @@ class Rig:
     def __init__(self, fault="", zone=1, grids=None, radar_silent=False,
                  configure=None, config_id=None, wheel_radius_mm=None,
                  plant_kwargs=None, imu=None, start_offset=(0.0, 0.0, 0.0),
-                 task=TASK, site=None, radar=None):
+                 task=TASK, site=None, radar=None, wheel_bus=None):
         self.fault = fault
         self.clock = [0]
         self.car = CarHost()
         self.car.reset()
+        self._wheel_bus = wheel_bus is not None
+        if self._wheel_bus:
+            # The bus reports encoder counts, not pulses_per_rev domain.
+            if not self.car.configure("wheels.pulses_per_rev", 65536.0):
+                raise ValueError("wheels.pulses_per_rev must be 65536 on the bus")
+            if not self.car.configure("wheel_bus", 1):
+                raise ValueError("wheel_bus rejected by Host_Configure")
+            for key, value in wheel_bus.items():
+                if not self.car.configure("zdt." + key, value):
+                    raise ValueError("unknown wheel_bus option " + key)
         for key, value in (configure or {}).items():
             if not self.car.configure(key, value):
                 raise ValueError("unknown configure key " + key)
@@ -165,6 +175,8 @@ class Rig:
         plant_params = dict(radius_mm=WHEEL_RADIUS_MM, half_span_mm=WHEEL_HALF_SPAN_MM,
                             pulses_per_rev=WHEEL_PULSES_PER_REV, signs=WHEEL_SIGNS)
         plant_params.update(plant_kwargs or {})
+        if self._wheel_bus:
+            plant_params["pulses_per_rev"] = 65536.0
         self.plant = Plant(**plant_params)
         self.plant.place_at_route_initial(ZONE_INITIAL.get(zone, ZONE_INITIAL[1]))
         if wheel_radius_mm is not None:
@@ -231,15 +243,25 @@ class Rig:
                              self.buttons["zone"])
         # The plant always steps on the last rpm command; wheels_on/imu_on only gate
         # whether the samples reach the car (encoder/IMU drop-out vs. stalled wheels).
-        move = self.car.wheel_move()
-        if move is not None:
-            self.plant.start_move(*move)
-        pulses, yaw_rate = self.plant.step(self.rpm, STEP_MS / 1000.0, now,
-                                           rpm_written=self._rpm_written)
+        # With the wheel bus on, the plant integrates the model's actual motor
+        # speed (already in the motor frame the driver and wheel_rpm use) and
+        # feedback reaches the car only through bytes the driver parsed, so
+        # set_wheels/wheel_move are bypassed here; dropouts are driven via
+        # zdt.silent_address.
+        if self._wheel_bus:
+            rpm = self.car.bus_rpm() or [0.0] * 4
+        else:
+            rpm = self.rpm
+            move = self.car.wheel_move()
+            if move is not None:
+                self.plant.start_move(*move)
+        pulses, yaw_rate = self.plant.step(rpm, STEP_MS / 1000.0, now,
+                                           rpm_written=self._rpm_written
+                                           and not self._wheel_bus)
         self.truth_hist.append((now,) + self.plant.truth())
         if len(self.truth_hist) > 240:
             del self.truth_hist[:len(self.truth_hist) - 240]
-        if self.wheels_on:
+        if self.wheels_on and not self._wheel_bus:
             self.car.set_wheels(now, pulses, self.plant.move_id,
                                 1 if self.plant.move_done else 0)
         if self.imu_on:
