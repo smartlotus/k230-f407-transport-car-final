@@ -24,11 +24,14 @@
     "applying the patch brings the drill closure error under 3 mm and 0.3 degree in simulation"
   ],
   "branch": "ops/m1-8-prep",
-  "state": "ready",
+  "state": "integrated",
   "claimed": false,
   "agent": "devin",
   "session": "m1-8-prep-20261126-a",
-  "revision": 4,
+  "revision": 5,
   "handoff": ".ops/handoffs/m1-8-prep/20261126T112746-0c2931ba.json",
-  "updated_at": "2026-11-26T11:27:59+00:00"
+  "updated_at": "2026-11-26T11:28:16+00:00",
+  "integrated_commit": "63e4e54f35405022d7e55f211bbf5490d6e20223",
+  "source_commit": "24346b64edf1bb2fe79c021321a763f0afa3cd39",
+  "integration_evidence": "evidence/m1/m1-8-prep.json"
 }
