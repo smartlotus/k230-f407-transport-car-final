@@ -149,6 +149,16 @@ class TestUartNames(unittest.TestCase):
         # 100 unread from feed 1 (300-399) then the new 100 (400-499)
         self.assertEqual(read(0, 400), data[300:] + data[300:])
 
+    def test_port_owned_tx_dma_parent_link(self):
+        """UART4/5/6 TX DMA must carry hdma->Parent = huart: HAL's DMA
+        callbacks dereference it. A missing link fails Transmit (shim)."""
+        lib = library()
+        for name in (b"UART4", b"UART5", b"USART6"):
+            lib.Shim_TxLogClear()
+            self.assertEqual(lib.PortUart_Open(0, name, 115200), 1, name)
+            self.assertEqual(lib.PortUart_Write(0, b"xy", 2), 1, name)
+            self.assertEqual(tx_log(), b"xy", name)
+
     def test_irq_ring_overflow(self):
         lib = library()
         self.assertEqual(lib.PortUart_Open(0, b"USART6", 115200), 1)
@@ -274,6 +284,45 @@ class TestTxQueue(unittest.TestCase):
         self.assertEqual(lib.PortUart_Queue(1, q2, 700), 1)
         self._drain(h)
         self.assertEqual(tx_log(), b"p" * 700 + q2)
+
+
+class TestTxQueueIsrSafety(unittest.TestCase):
+    def test_irq_nesting_balanced(self):
+        lib = library()
+        lib.PortUart_Open(1, b"USART1", 115200)
+        buf = (ctypes.c_uint8 * 1024)()
+        lib.PortUart_EnableTxQueue(1, buf, 1024)
+        lib.PortUart_Queue(1, b"a" * 600, 600)
+        for _ in range(10):
+            lib.Shim_TxDone(huart(1))
+        self.assertEqual(lib.Shim_IrqNesting(), 0)
+
+    def test_reentrant_txdone_200_blocks(self):
+        """The TX-complete ISR fires inside Transmit (inside the task's pump):
+        200 random-size blocks must still leave whole, in order, none twice."""
+        import random
+        lib = library()
+        lib.PortUart_Open(1, b"USART1", 115200)
+        buf = (ctypes.c_uint8 * 4096)()
+        lib.PortUart_EnableTxQueue(1, buf, 4096)
+        lib.Shim_TxLogClear()
+        lib.Shim_TxReenter(1 << 20)          # every Transmit nests its callback
+        h = huart(1)
+        rng = random.Random(7)
+        expected = bytearray()
+        for _ in range(200):
+            n = rng.randint(1, 280)   # stays inside the shim 64 KB tx log
+            block = bytes(rng.randrange(256) for _ in range(n))
+            while not lib.PortUart_Queue(1, block, n):
+                lib.Shim_TxDone(h)          # queue full: drain once, retry
+            expected += block
+            for _ in range(4):
+                lib.Shim_TxDone(h)          # drain aggressively between blocks
+        for _ in range(64):
+            lib.Shim_TxDone(h)
+        lib.Shim_TxReenter(0)
+        self.assertEqual(tx_log(), bytes(expected))
+        self.assertEqual(lib.Shim_IrqNesting(), 0)
 
 
 class TestBoundPins(unittest.TestCase):

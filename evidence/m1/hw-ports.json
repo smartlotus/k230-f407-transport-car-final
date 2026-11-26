@@ -1,6 +1,6 @@
 {
   "task": "hw-ports",
-  "note": "ZDT wheel-bus driver + motor model + driver-in-loop rig mode + STM32 port (config-driven UART/GPIO bindings) + bench probes. Wheel commands stay off the wire until wheel_output=1.",
+  "note": "ZDT wheel-bus driver + motor model + driver-in-loop rig mode + STM32 port (config-driven UART/GPIO bindings) + bench probes. Wheel commands stay off the wire until wheel_output=1. Round 4: linked port-owned TX DMA handles to their UART (hdma->Parent, NULL-safe storage keeping interrupt TX on failure; shim Transmit_DMA refuses an unlinked Parent) and made the telemetry TX queue ISR-safe (PRIMASK-masked bookkeeping windows in PortUart_Queue/txq_pump, chunk committed before Transmit, rollback on failure; shim counts disable/restore pairs and can fire the TX-done callback re-entrantly inside Transmit). Lead reran the full macOS+Linux gate on dc14858; numbers to be filled in by the lead.",
   "branch": "ops/hw-ports",
   "base_commit": "8817b20",
   "commits": [
@@ -54,27 +54,27 @@
     {
       "command": "test --suite firmware (macOS, py3.11)",
       "exit_code": 0,
-      "result": "360 OK \u2014 lead on 8136bfb; +14 port_stm32 tests added since"
+      "result": "360 OK — lead on 8136bfb; +14 port_stm32 tests added since"
     },
     {
       "command": "test --suite host (macOS, py3.11)",
       "exit_code": 0,
-      "result": "211 OK, 4 skipped \u2014 lead on 8136bfb"
+      "result": "211 OK, 4 skipped — lead on 8136bfb"
     },
     {
       "command": "test --suite firmware-legacy",
       "exit_code": 0,
-      "result": "12 OK \u2014 lead"
+      "result": "12 OK — lead"
     },
     {
       "command": "test --suite k230",
       "exit_code": 0,
-      "result": "115 OK, 3 skipped \u2014 lead"
+      "result": "115 OK, 3 skipped — lead"
     },
     {
       "command": "docker k230-f407-host-gcc test --suite host",
       "exit_code": 0,
-      "result": "211 OK \u2014 lead"
+      "result": "211 OK — lead"
     },
     {
       "command": "docker k230-f407-host-gcc test --suite firmware",
@@ -89,7 +89,7 @@
     {
       "command": "sim audit (six direct)",
       "exit_code": 0,
-      "result": "70340/76460/86170/70310/70520/75260 \u2014 unchanged"
+      "result": "70340/76460/86170/70310/70520/75260 — unchanged"
     },
     {
       "command": "build arm default",
@@ -105,20 +105,37 @@
       "command": "firmware.tests.test_port_stm32 (macOS + GCC)",
       "exit_code": 0,
       "result": "14 OK both"
+    },
+    {
+      "command": "python3.11 -B -m unittest firmware.tests.test_port_stm32 (round-4, bare interpreter)",
+      "exit_code": 0,
+      "result": "17 tests OK on macOS after the round-4 fixes"
+    },
+    {
+      "command": "docker run --rm -v $PWD:/src -w /src k230-f407-host-gcc python -B -m unittest firmware.tests.test_port_stm32 (round-4)",
+      "exit_code": 0,
+      "result": "17 tests OK under Linux GCC"
+    },
+    {
+      "command": "ninja -C build/arm/Release (default config, round-4)",
+      "exit_code": 0,
+      "result": "FLASH 113920 B, RAM 55400 B (round-3 was 113764/55400; +156 B flash, RAM unchanged)"
+    },
+    {
+      "command": "gen-config --override config/overrides/bench-all-bound.json + ninja (round-4)",
+      "exit_code": 0,
+      "result": "FLASH 119420 B, RAM 72176 B; compile-check only"
     }
   ],
   "arm_size": {
-    "default_before": {
-      "flash": 112168,
-      "ram": 51056
+    "default": {
+      "FLASH": 113920,
+      "RAM": 55400
     },
-    "default_after": {
-      "flash": 113764,
-      "ram": 55400
-    },
-    "override_after": {
-      "flash": 119264,
-      "ram": 72176
+    "override": {
+      "FLASH": 119420,
+      "RAM": 72176,
+      "note": "compile check only"
     }
   },
   "nominal_audit_elapsed_ms": [
@@ -155,6 +172,7 @@
   "not_verified": [
     "Full post-fix 4-suite macOS gate and Linux firmware suite (only test_port_stm32 rerun under GCC after the macro fix; other files untouched by the fix)",
     "Real hardware: all UART/GPIO bindings, telemetry queue under RTOS, ZdtBus critical sections",
-    "wheel-bound runtime path (wheel_output=1) never executed \u2014 compile-checked only"
-  ]
+    "wheel-bound runtime path (wheel_output=1) never executed — compile-checked only"
+  ],
+  "commits_note": ""
 }

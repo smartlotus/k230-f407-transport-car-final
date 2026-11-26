@@ -22,6 +22,7 @@ UART_HandleTypeDef huart2 = {.Instance = &us2, .gState = HAL_UART_STATE_READY,
                              .hdmarx = &hdma_usart2_rx, .hdmatx = &tx2};
 UART_HandleTypeDef huart3 = {.Instance = &us3, .gState = HAL_UART_STATE_READY,
                              .hdmarx = &hdma_usart3_rx, .hdmatx = &tx3};
+static UART_HandleTypeDef *const tx_owner[] = {&huart1, &huart2, &huart3};
 UART_HandleTypeDef huart6 = {.Instance = &us6, .gState = HAL_UART_STATE_READY};
 
 GPIO_TypeDef shim_gpio_a = {0}, shim_gpio_b = {1}, shim_gpio_c = {2},
@@ -31,6 +32,24 @@ static int gpio_inited[5][16];
 static int gpio_pull[5][16];
 
 static uint32_t shim_now;
+static uint32_t primask_state;
+static int irq_dis, irq_set;         /* every disable must pair with a restore */
+uint32_t __get_PRIMASK(void) { return primask_state; }
+void __disable_irq(void) { primask_state = 1u; ++irq_dis; }
+void __set_PRIMASK(uint32_t primask) { primask_state = primask; ++irq_set; }
+int Shim_IrqNesting(void) { return irq_dis - irq_set; }
+static int tx_reenter;              /* remaining re-entrant TX-done callbacks */
+static int in_tx_cplt;              /* depth guard: at most one level */
+void Shim_TxReenter(int n) { tx_reenter = n; }
+static void maybe_reenter_txdone(UART_HandleTypeDef *h)
+{
+    if (tx_reenter > 0 && !in_tx_cplt) {
+        --tx_reenter;
+        in_tx_cplt = 1;
+        HAL_UART_TxCpltCallback(h);   /* ISR fires inside the task's Transmit */
+        in_tx_cplt = 0;
+    }
+}
 static uint8_t *rx_dma_buf[8];
 static uint16_t rx_dma_size[8];
 static uint8_t *rx_it_buf[8];
@@ -56,6 +75,8 @@ HAL_StatusTypeDef HAL_UART_Init(UART_HandleTypeDef *h)
 {
     h->gState = HAL_UART_STATE_READY;
     (void)slot(h);
+    for (int i = 0; i < 3; ++i)
+        if (tx_owner[i] == h && h->hdmatx) h->hdmatx->Parent = h;  /* __HAL_LINKDMA */
     return HAL_OK;
 }
 HAL_StatusTypeDef HAL_UARTEx_ReceiveToIdle_DMA(UART_HandleTypeDef *h, uint8_t *b, uint16_t n)
@@ -79,9 +100,12 @@ static uint8_t tx_log[65536];
 static size_t tx_log_len;
 HAL_StatusTypeDef HAL_UART_Transmit_DMA(UART_HandleTypeDef *h, const uint8_t *b, uint16_t n)
 {
+    /* DMA cplt callbacks read hdma->Parent: an unlinked handle is a bug. */
+    if (!h->hdmatx || h->hdmatx->Parent != h) return HAL_ERROR;
     h->gState = HAL_UART_STATE_BUSY_TX;
     memcpy(tx_log + tx_log_len, b, n);
     tx_log_len += n;
+    maybe_reenter_txdone(h);
     return HAL_OK;
 }
 HAL_StatusTypeDef HAL_UART_Transmit_IT(UART_HandleTypeDef *h, const uint8_t *b, uint16_t n)
@@ -89,6 +113,7 @@ HAL_StatusTypeDef HAL_UART_Transmit_IT(UART_HandleTypeDef *h, const uint8_t *b, 
     h->gState = HAL_UART_STATE_BUSY_TX;
     memcpy(tx_log + tx_log_len, b, n);
     tx_log_len += n;
+    maybe_reenter_txdone(h);
     return HAL_OK;
 }
 HAL_StatusTypeDef HAL_DMA_Init(DMA_HandleTypeDef *h) { (void)h; return HAL_OK; }
@@ -136,6 +161,7 @@ void Shim_TxLogClear(void) { tx_log_len = 0; }
 void Shim_GpioSet(GPIO_TypeDef *p, int pin, int level) { gpio_level[p->index][pin] = level; }
 int Shim_GpioInited(GPIO_TypeDef *p, int pin) { return gpio_inited[p->index][pin]; }
 int Shim_GpioPull(GPIO_TypeDef *p, int pin) { return gpio_pull[p->index][pin]; }
+
 
 /* ---- car-core stubs (OS_NavigationCallback is never called in tests) -----*/
 #include "app/car.h"

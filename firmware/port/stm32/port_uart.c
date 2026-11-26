@@ -27,7 +27,8 @@ static UART_HandleTypeDef huart4, huart5;   /* port-owned, Cube does not know th
  * (ch 4), UART5_TX -> DMA1 S7 (ch 4), USART6_TX -> DMA2 S6 (ch 5). */
 static DMA_HandleTypeDef hdma_uart4_tx, hdma_uart5_tx, hdma_usart6_tx;
 
-static DMA_HandleTypeDef *port_tx_dma(DMA_HandleTypeDef *h, DMA_Stream_TypeDef *s,
+static DMA_HandleTypeDef *port_tx_dma(UART_HandleTypeDef *uart,
+                                      DMA_HandleTypeDef *h, DMA_Stream_TypeDef *s,
                                       uint32_t channel, IRQn_Type irqn)
 {
     memset(h, 0, sizeof(*h));
@@ -42,6 +43,7 @@ static DMA_HandleTypeDef *port_tx_dma(DMA_HandleTypeDef *h, DMA_Stream_TypeDef *
     h->Init.Priority = DMA_PRIORITY_HIGH;
     h->Init.FIFOMode = DMA_FIFOMODE_DISABLE;
     if (HAL_DMA_Init(h) != HAL_OK) return NULL;
+    h->Parent = uart;   /* __HAL_LINKDMA in reverse: DMA cplt callbacks need it */
     HAL_NVIC_SetPriority(irqn, 5, 0);
     HAL_NVIC_EnableIRQ(irqn);
     return h;
@@ -106,6 +108,17 @@ static bool port_uart_hw_init(UART_HandleTypeDef *huart,
 void UART4_IRQHandler(void) { HAL_UART_IRQHandler(&huart4); }
 void UART5_IRQHandler(void) { HAL_UART_IRQHandler(&huart5); }
 
+/* The queue state below is shared between task context (PortUart_Queue/Tick)
+ * and the TX-complete ISR (PortUart_OnTxDone): mask interrupts for the
+ * bookkeeping windows. */
+static inline uint32_t irq_lock(void)
+{
+    const uint32_t primask = __get_PRIMASK();
+    __disable_irq();
+    return primask;
+}
+static inline void irq_unlock(uint32_t primask) { __set_PRIMASK(primask); }
+
 /* ---- RX ------------------------------------------------------------*/
 
 static void rx_start(PortUart *c)
@@ -158,18 +171,30 @@ int PortUart_Open(unsigned channel, const char *name, unsigned baud)
         c->uart = &huart3; c->rx_dma = &hdma_usart3_rx;
     } else if (!strcmp(name, "USART6")) {
         c->uart = &huart6;
-        c->uart->hdmatx =
-            port_tx_dma(&hdma_usart6_tx, DMA2_Stream6, DMA_CHANNEL_5, DMA2_Stream6_IRQn);
+        {
+            DMA_HandleTypeDef *d =
+                port_tx_dma(c->uart, &hdma_usart6_tx, DMA2_Stream6,
+                            DMA_CHANNEL_5, DMA2_Stream6_IRQn);
+            if (d) c->uart->hdmatx = d;   /* failure keeps interrupt TX */
+        }
     } else if (!strcmp(name, "UART4")) {
         if (!port_uart_hw_init(&huart4, UART4, baud)) return 0;
         c->uart = &huart4; c->port_owned = 1u;
-        c->uart->hdmatx =
-            port_tx_dma(&hdma_uart4_tx, DMA1_Stream4, DMA_CHANNEL_4, DMA1_Stream4_IRQn);
+        {
+            DMA_HandleTypeDef *d =
+                port_tx_dma(c->uart, &hdma_uart4_tx, DMA1_Stream4,
+                            DMA_CHANNEL_4, DMA1_Stream4_IRQn);
+            if (d) c->uart->hdmatx = d;
+        }
     } else if (!strcmp(name, "UART5")) {
         if (!port_uart_hw_init(&huart5, UART5, baud)) return 0;
         c->uart = &huart5; c->port_owned = 1u;
-        c->uart->hdmatx =
-            port_tx_dma(&hdma_uart5_tx, DMA1_Stream7, DMA_CHANNEL_4, DMA1_Stream7_IRQn);
+        {
+            DMA_HandleTypeDef *d =
+                port_tx_dma(c->uart, &hdma_uart5_tx, DMA1_Stream7,
+                            DMA_CHANNEL_4, DMA1_Stream7_IRQn);
+            if (d) c->uart->hdmatx = d;
+        }
     } else {
         return 0;
     }
@@ -231,18 +256,31 @@ int PortUart_Write(unsigned channel, const uint8_t *data, size_t size)
 
 static void txq_pump(PortUart *c)
 {
+    /* One chunk in flight per channel; the whole decision runs under the mask
+     * so an ISR pump cannot interleave with a task-side one. */
+    const uint32_t m = irq_lock();
     if (!c->q || !c->q_len || c->failed || !c->rx_started ||
-        c->uart->gState != HAL_UART_STATE_READY) return;
+        c->uart->gState != HAL_UART_STATE_READY) {
+        irq_unlock(m);
+        return;
+    }
     size_t n = c->q_len;
     if (n > c->q_cap - c->q_head) n = c->q_cap - c->q_head;   /* contiguous run */
+    const uint8_t *chunk = c->q + c->q_head;
+    /* Commit the chunk before handing it to HAL: a TX-complete ISR nested
+     * inside the transmit call can legitimately pump the remainder. */
+    c->q_head = (c->q_head + n) % c->q_cap;
+    c->q_len -= n;
+    c->stats.tx_bytes += n;
     const HAL_StatusTypeDef st = c->uart->hdmatx
-        ? HAL_UART_Transmit_DMA(c->uart, c->q + c->q_head, (uint16_t)n)
-        : HAL_UART_Transmit_IT(c->uart, c->q + c->q_head, (uint16_t)n);
-    if (st == HAL_OK) {
-        c->q_head = (c->q_head + n) % c->q_cap;
-        c->q_len -= n;
-        c->stats.tx_bytes += n;
+        ? HAL_UART_Transmit_DMA(c->uart, (uint8_t *)chunk, (uint16_t)n)
+        : HAL_UART_Transmit_IT(c->uart, (uint8_t *)chunk, (uint16_t)n);
+    if (st != HAL_OK) {   /* nothing was transmitted: take the chunk back */
+        c->q_head = (c->q_head + c->q_cap - n) % c->q_cap;
+        c->q_len += n;
+        c->stats.tx_bytes -= n;
     }
+    irq_unlock(m);
 }
 
 int PortUart_EnableTxQueue(unsigned channel, uint8_t *storage, size_t bytes)
@@ -258,12 +296,18 @@ int PortUart_EnableTxQueue(unsigned channel, uint8_t *storage, size_t bytes)
 int PortUart_Queue(unsigned channel, const uint8_t *data, size_t size)
 {
     PortUart *c = channel_of(channel);
-    if (!c || !c->q || !size || c->failed || size > c->q_cap - c->q_len) return 0;
+    if (!c || !c->q || !size) return 0;
+    const uint32_t m = irq_lock();
+    if (c->failed || size > c->q_cap - c->q_len) {
+        irq_unlock(m);
+        return 0;
+    }
     const size_t tail = (c->q_head + c->q_len) % c->q_cap;
     const size_t first = size < c->q_cap - tail ? size : c->q_cap - tail;
     memcpy(c->q + tail, data, first);
     memcpy(c->q, data + first, size - first);
     c->q_len += size;
+    irq_unlock(m);
     txq_pump(c);
     return 1;
 }

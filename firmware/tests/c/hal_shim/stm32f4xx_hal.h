@@ -16,6 +16,7 @@ typedef struct DMA_HandleTypeDef {
     DMA_Stream_TypeDef *Instance;
     struct { uint32_t Channel, Direction, PeriphInc, MemInc, PeriphDataAlignment,
              MemDataAlignment, Mode, Priority, FIFOMode; } Init;
+    void *Parent;                    /* the UART (or other peripheral) handle */
 } DMA_HandleTypeDef;
 typedef struct {
     struct { uint32_t BaudRate, WordLength, StopBits, Parity, Mode, HwFlowCtl,
@@ -46,6 +47,9 @@ extern DMA_Stream_TypeDef shim_dma1_s4, shim_dma1_s7, shim_dma2_s6;
 #define __HAL_LINKDMA(h, field, dma) do { (h)->field = (dma); } while (0)
 typedef enum { DMA1_Stream4_IRQn = 15, DMA1_Stream7_IRQn = 17, DMA2_Stream6_IRQn = 68 } PortIrqn;
 #define IRQn_Type int
+uint32_t __get_PRIMASK(void);
+void __disable_irq(void);
+void __set_PRIMASK(uint32_t primask);
 #define UART_WORDLENGTH_8B 0u
 #define UART_STOPBITS_1 0u
 #define UART_PARITY_NONE 0u
