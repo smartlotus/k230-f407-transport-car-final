@@ -51,14 +51,18 @@ def show_materials(specs):
         block.hide_render = False
 
 
-def setup(samples, exposure):
+def setup(samples, exposure, seed=None):
     scene = bpy.context.scene
     scene.camera.animation_data_clear()
     scene.render.engine = "CYCLES"
     scene.cycles.device = "CPU"
     scene.cycles.samples = samples
     scene.cycles.use_denoising = False
-    scene.render.use_persistent_data = True
+    if seed is not None:
+        scene.cycles.seed = seed
+    scene.cycles.use_animated_seed = False
+    # Stateless rendering: the same request must always give the same pixels.
+    scene.render.use_persistent_data = False
     scene.render.resolution_x, scene.render.resolution_y = 640, 360
     scene.render.resolution_percentage = 100
     scene.render.threads_mode, scene.render.threads = "FIXED", 4
@@ -153,8 +157,9 @@ def emit(response):
 
 
 def main():
-    samples, exposure = sys.argv[sys.argv.index("--") + 1:]
-    scene = setup(int(samples), float(exposure))
+    args = sys.argv[sys.argv.index("--") + 1:]
+    seed = int(args[2]) if len(args) > 2 else None   # default: the scene's own seed
+    scene = setup(int(args[0]), float(args[1]), seed)
     emit({"blender": bpy.app.version_string})
     for line in sys.stdin:
         request = json.loads(line)

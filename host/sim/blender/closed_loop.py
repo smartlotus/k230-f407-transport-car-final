@@ -23,11 +23,12 @@ RESPONSE = "K230_RENDER "
 
 
 class BlenderCamera:
-    def __init__(self, executable, output, samples, exposure):
+    def __init__(self, executable, output, samples, exposure, seed=None):
         self.executable = shutil.which(executable) or str(Path(executable).resolve())
         self.output = output
         self.samples = samples
         self.exposure = exposure
+        self.seed = seed
         self.proc = None
         self.messages = Queue()
         self.diagnostics = deque(maxlen=12)
@@ -62,10 +63,13 @@ class BlenderCamera:
     def __enter__(self):
         script = Path(__file__).with_name("render_drive.py")
         self.worker_output = self._worker_path(self.output)
+        worker_args = [self.executable, "-b", self._worker_path(SCENE), "--disable-autoexec",
+                       "--python-exit-code", "1", "--python", self._worker_path(script), "--",
+                       str(self.samples), str(self.exposure)]
+        if self.seed is not None:
+            worker_args.append(str(self.seed))
         self.proc = subprocess.Popen(
-            [self.executable, "-b", self._worker_path(SCENE), "--disable-autoexec",
-             "--python-exit-code", "1", "--python", self._worker_path(script), "--",
-             str(self.samples), str(self.exposure)],
+            worker_args,
             stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
             encoding="utf-8", errors="replace",
         )

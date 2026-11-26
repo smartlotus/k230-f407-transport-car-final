@@ -222,6 +222,14 @@ def main(argv=None):
     cli.add_argument("--case", choices=("nominal", "missing-retrieval", "repeated-aim",
                                         "drive-blackout", "raw-short-dwell", "missing-support"),
                      default="nominal")
+    cli.add_argument("--seed", type=int, default=None,
+                     help="Cycles render seed (default: the scene's own seed)")
+    cli.add_argument("--radar-scan-ms", type=int, default=0,
+                     help="device-model radar scan duration, 0 = instant")
+    cli.add_argument("--ladder", default="350,185,235",
+                     help="extra process-pick acquisition heights in mm, comma separated; empty disables")
+    cli.add_argument("--set", dest="overrides", action="append", default=[], metavar="KEY=VALUE",
+                     help="override one Host_Configure key after all built-in configuration")
     args = cli.parse_args(argv)
     blackout_at = 6300 if args.case == "drive-blackout" else None
     render_drive = args.render_drive or blackout_at is not None
@@ -235,6 +243,9 @@ def main(argv=None):
                    "process_place.pick_aim_prefer_travel": 0b010,
                    "process_dock.slot1_dx_mm": -20., "process_dock.slot1_dy_mm": 20.,
                    "process_dock.slot1_sweep_mm": 34.})
+    if args.ladder:
+        config.update({f"process_place.ladder{i + 1}_mm": float(v)
+                       for i, v in enumerate(args.ladder.split(","))})
     render_buffer = args.render_buffer or args.case == "missing-support"
     track_carrier = args.physical_carrier or render_buffer
     render_raw = args.render_raw or track_carrier or args.case == "raw-short-dwell"
@@ -254,16 +265,22 @@ def main(argv=None):
                            "process_place.pick_keep_close_target": 1,
                            "process_dock.speed_mm_s": 130.,
                            "buffer_dock.speed_mm_s": 130.})
+    for item in args.overrides:
+        key, sep, value = item.partition("=")
+        if not sep:
+            cli.error("--set expects KEY=VALUE, got %r" % item)
+        config[key] = float(value)
     out = args.out.resolve()
     out.mkdir(parents=True)
     record = out / "round.tlm"
     record.with_suffix(".tlm.json").write_text(json.dumps({"configure": config}), encoding="utf-8")
-    rig = Rig(zone=args.zone, task=args.task, configure=config)
+    rig = Rig(zone=args.zone, task=args.task, configure=config,
+              radar={"scan_ms": args.radar_scan_ms} if args.radar_scan_ms else None)
     rig.features = LandmarkFeatures(rig, {"edges": True})
     rig.k230_config["LOOP_YIELD_MS"] = 100
     drive = None
     fixture_error = None
-    with record.open("wb") as stream, BlenderCamera(args.blender, out / "current.png", 4, -2.6) as camera:
+    with record.open("wb") as stream, BlenderCamera(args.blender, out / "current.png", 4, -2.6, seed=args.seed) as camera:
         if render_drive:
             drive = RenderedFeatures(rig, {"edges": True, "period_ms": 100}, 0,
                                      camera, OnnxDetector(MODEL), out, blackout_at)
