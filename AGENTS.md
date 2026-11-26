@@ -9,6 +9,7 @@
 - 环境自检：`python -B tools/run.py doctor`
 - 全部主机测试：`python -B tools/run.py test`（`--suite firmware|firmware-legacy|k230|host` 只跑一组）
 - 主机核心库：`python -B tools/run.py build host`；ARM 固件：`python -B tools/run.py build arm`
+- Blender 整轮矩阵：`python -B -m host.sim.blender.round_matrix --blender BLENDER --out 目录 [--seeds 0,1,2] [--jobs 2]`（需 `requirements-host.txt` 的依赖；`--summarise 目录` 只汇总已有结果），步骤见 `docs/runbooks/RB-Blender-workcell.md`
 - 运动学仿真：`python -B tools/run.py sim kin`（闭环量测：`sim kin` 单场景、`sim audit` 六组名义审计、`sim sweep` 单因素扫描、`sim mc` 蒙特卡洛，均支持 `--json`；`sim kin --record 文件.tlm` 录遥测；`sim kin --vision` 打开理想 K 帧视觉更新，场景里也可用 `vision` 参数，`vision.edges`/`vision.points` 控制边与点通道）
 - 地图审计：`python -B host/tools/lane_audit.py --check`（路径净空）、`python -B host/tools/edge_audit.py --check`（地图边端点顺序，启用类别 ≥95%）
 - 雷达协议 v6：`python -B -m host.tools.gen_radar_vectors --check`（黄金向量）；`python -B -m host.tools.radar_decode --f407 f.bin --radar r.bin | --log 捕获.txt | --tlm run.tlm [--json]` 解码雷达串口捕获，契约在 `docs/contracts/radar-v6.md`；台架工具（均需 pyserial）：`python -B -m host.tools.radar_capture --f407 串口A --radar 串口B --out 捕获.txt` 只监听录线，`python -B -m host.tools.radar_sim --port 串口 [--grids 3,7] [--scan-ms 1400]` 让 PC 扮演雷达，`python -B -m host.tools.radar_probe --port 串口 --zone 1` 在 PC 上跑真实 C 客户端对接真雷达（电机不动、激光头会转、每次扫描写入雷达自身 flash）

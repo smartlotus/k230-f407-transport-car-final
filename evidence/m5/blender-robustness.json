@@ -544,5 +544,12 @@
   "The three fault-control rounds (drive blackout, short dwell, missing support) were not rerun.",
   "No round was run with a non-zero radar scan time in Blender.",
   "The Windows result was not reproduced on Windows; only its recorded evidence was read."
- ]
+ ],
+ "reproduction_after_productionising": {
+  "what": "zone 2, task 521+231+125+312, seed 0 rerun twice with the committed interfaces (ops/m5-2b)",
+  "elapsed_ms": 173610,
+  "passed": true,
+  "telemetry": "66629 lines, 37 differ from the lead's record: 36 H frames (config_id ee0b8356 at recording time, 879e857f after hw-ports added board entries) and one O frame whose vision CRC covers the HELLO that carries the config_id. Every other byte is identical.",
+  "checked_by_lead": "line-by-line comparison of both reruns against /tmp/tc-main/build/m52/M-z2-t2-s0/round.tlm"
+ }
 }

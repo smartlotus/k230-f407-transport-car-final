@@ -203,3 +203,22 @@ done
 ## 验收边界
 
 单原料块台架选择近光轴的夹取姿态，任务码由主机夹具提供。整轮使用 `--render-qr` 时，由 Blender 提供码板图像。原料台高度来自 Blender 场地，夹持中心比镜头低 100 mm 来自用户。逐帧渲染排除训练场景中已烘焙的物块。独立裁判用仿真夹爪位姿和 CAD 计算夹指对向接触与试提有效性。雷达回执和机构反馈由主机夹具驱动。赛场工位尺寸、台面承托、接触动力学、采集帧龄和实际照明须经实车验收。
+
+## 带种子的整轮矩阵
+
+上面“整轮闭环矩阵”的四轮结果来自 Windows 上的一条确定性轨迹，在 macOS arm64 上不能复现。原因和量测见[稳健性记录](../../evidence/m5/blender-robustness.json)和[修订第 19 节](../plan/07-revisions.md)。现在的口径是带渲染种子的矩阵：
+
+```sh
+export PYTHONPATH=.:k230:host/sim/blender/k230_transport_mvp
+python -B -m host.sim.blender.round_matrix --blender "$BLENDER" --out build/round-matrix \
+  --zones 1,2 --tasks 152+312+215+123,521+231+125+312 --seeds 0,1,2 --jobs 2 --json build/round-matrix.json
+python -B -m host.sim.blender.round_matrix --summarise build/round-matrix
+```
+
+一轮在这台机器上要 10–20 分钟。已有 `result.json` 的组合会跳过。每行给出是否通过、用时、夹持偏心和入仓偏心的最大值、车道和停车余量、取回时用过的视位高度、没通过的原因。
+
+单轮入口 `process_batch` 的新选项：`--seed N` 选渲染噪声样本（不给时用场景自带的种子）；`--radar-scan-ms N` 设雷达设备模型的扫描时长；`--ladder 350,185,235` 是加工区取回的高度梯，空串关闭；`--set 键=值` 在全部内置配置之后覆盖一项。
+
+渲染进程不再保留上一帧的场景数据，同一个请求在任何时候都得到同一张图。
+
+2026-11-26 在 macOS arm64 上 12 轮里 7 轮通过，各轮的数值和没通过的原因在稳健性记录里。这是没有调过任何门限的结果。
