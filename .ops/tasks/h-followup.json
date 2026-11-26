@@ -17,11 +17,11 @@
     "documents state what the PC probe can and cannot judge"
   ],
   "branch": "ops/h-followup",
-  "state": "planned",
+  "state": "ready",
   "claimed": false,
-  "agent": null,
-  "session": null,
-  "revision": 1,
-  "handoff": null,
-  "updated_at": "2026-11-26T11:39:54+00:00"
+  "agent": "devin",
+  "session": "h-followup-20261126-a",
+  "revision": 4,
+  "handoff": ".ops/handoffs/h-followup/20261126T114811-a6d34dda.json",
+  "updated_at": "2026-11-26T11:48:26+00:00"
 }
