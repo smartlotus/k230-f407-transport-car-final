@@ -11,6 +11,7 @@ typedef struct {
     float half_span_mm;     /* (track + wheelbase) / 2 between wheel centres */
     float pulses_per_rev;
     int8_t sign[4];         /* +1 when a positive motor command rolls the wheel forward, else -1 */
+    float lateral_scale;    /* real sideways travel per ideal sideways travel (RB-3 step 3); 1.0 ideal */
 } MecanumConfig;
 
 typedef struct { float vx_mm_s, vy_mm_s, yaw_rate_rad_s; } BodyTwist;

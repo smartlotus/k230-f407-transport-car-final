@@ -84,7 +84,7 @@ void Loc_Gyro(Localizer *loc, uint32_t ms, float raw_rate)
         }
         /* A gap longer than the timeout is not integrated; Loc_State reports the loss. */
         if (dt_ms <= loc->cfg.sensor_timeout_ms && !loc->stationary)
-            loc->pending_yaw += (raw_rate - loc->gyro_bias) * (float)dt_ms * 0.001f;
+            loc->pending_yaw += loc->cfg.gyro_scale * (raw_rate - loc->gyro_bias) * (float)dt_ms * 0.001f;
         /* Bias learns only from samples inside the steady window while stationary. */
         if (loc->stationary && in_window) {
             loc->gyro_bias += loc->cfg.bias_gain * (raw_rate - loc->gyro_bias);

@@ -6,7 +6,7 @@
 #include <stdio.h>
 #include <string.h>
 
-static const MecanumConfig car = {34.0f, 221.0f, 3200.0f, {1, -1, 1, -1}};
+static const MecanumConfig car = {34.0f, 221.0f, 3200.0f, {1, -1, 1, -1}, 1.0f};
 
 static void frames(void)
 {
@@ -84,6 +84,33 @@ static void kinematics(void)
     for (unsigned i = 0u; i < 4u; ++i) step[i] = (int32_t)lroundf(rpm[i] / 60.0f * car.pulses_per_rev);
     Mecanum_Forward(&car, step, &one);
     assert(fabsf(one.dx_mm - 60.0f) < 0.2f && fabsf(one.dy_mm + 140.0f) < 0.2f && fabsf(one.dyaw_rad - 0.35f) < 0.002f);
+
+    /* RB-3 lateral scale: forward multiplies dx, inverse/delta divide the sideways term. */
+    MecanumConfig lat = car;
+    lat.lateral_scale = 0.9f;
+    /* Hand-computed: strafe-right ideal 100 mm/s -> left = -vx/lat, wheels [-l, +l, +l, -l]/4 pattern. */
+    Mecanum_Inverse(&lat, &(BodyTwist){100.0f, 0.0f, 0.0f}, rpm);
+    const float lx = 100.0f / 0.9f * s;
+    assert(fabsf(rpm[0] - lx) < 1e-2f && fabsf(rpm[1] + lx) < 1e-2f &&
+           fabsf(rpm[2] + lx) < 1e-2f && fabsf(rpm[3] - lx) < 1e-2f);
+    /* Forward: the same pulses decode to 0.9x the ideal sideways travel; dy unaffected. */
+    Mecanum_Forward(&lat, (int32_t[4]){3200, -3200, -3200, 3200}, &one);
+    assert(fabsf(one.dx_mm - 0.9f * 6.2831853f * 34.0f) < 0.02f && fabsf(one.dy_mm) < 1e-3f);
+    /* Round trip at non-unit scale returns the input. */
+    {
+        int32_t pulses[4];
+        BodyDelta back;
+        const BodyDelta mv = {250.0f, 1000.0f, 0.0f};
+        Mecanum_DeltaToPulses(&lat, &mv, pulses);
+        Mecanum_Forward(&lat, pulses, &back);
+        assert(fabsf(back.dx_mm - mv.dx_mm) < 0.2f && fabsf(back.dy_mm - mv.dy_mm) < 0.2f);
+    }
+    /* Range: 0.5..1.5 accepted, outside rejected. */
+    broken = car; broken.lateral_scale = 0.5f;  assert(Mecanum_ConfigValid(&broken));
+    broken = car; broken.lateral_scale = 1.5f;  assert(Mecanum_ConfigValid(&broken));
+    broken = car; broken.lateral_scale = 0.49f; assert(!Mecanum_ConfigValid(&broken));
+    broken = car; broken.lateral_scale = 1.51f; assert(!Mecanum_ConfigValid(&broken));
+    broken = car; broken.lateral_scale = 0.0f;  assert(!Mecanum_ConfigValid(&broken));
 }
 
 int main(void)
