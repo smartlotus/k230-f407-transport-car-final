@@ -20,11 +20,14 @@
     "round_matrix tool reproduces the lead's recorded run byte for byte (telemetry SHA-256) and reports the seeded matrix"
   ],
   "branch": "ops/m5-2b",
-  "state": "ready",
+  "state": "integrated",
   "claimed": false,
   "agent": "devin",
   "session": "m5-2b-20261126-a",
-  "revision": 4,
+  "revision": 5,
   "handoff": ".ops/handoffs/m5-2b/20261126T102834-a530df74.json",
-  "updated_at": "2026-11-26T10:28:45+00:00"
+  "updated_at": "2026-11-26T10:28:59+00:00",
+  "integrated_commit": "29b926110de6b7f23675db0c3243bc6ba2d936a6",
+  "source_commit": "949f0a1e4e9a0cf123da49a36fe7988afe58255b",
+  "integration_evidence": "evidence/m5/m5-2b.json"
 }
