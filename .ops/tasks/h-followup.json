@@ -17,11 +17,14 @@
     "documents state what the PC probe can and cannot judge"
   ],
   "branch": "ops/h-followup",
-  "state": "ready",
+  "state": "integrated",
   "claimed": false,
   "agent": "devin",
   "session": "h-followup-20261126-a",
-  "revision": 4,
+  "revision": 5,
   "handoff": ".ops/handoffs/h-followup/20261126T114811-a6d34dda.json",
-  "updated_at": "2026-11-26T11:48:26+00:00"
+  "updated_at": "2026-11-26T11:48:47+00:00",
+  "integrated_commit": "f9bd98ba222e88221e6d47b5fdb30893d79a0863",
+  "source_commit": "0c5ebfbfc3e656a22b6770bf1b0776d2b06dd895",
+  "integration_evidence": "evidence/m1/hw-ports.json"
 }
