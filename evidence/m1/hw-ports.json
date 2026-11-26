@@ -1,0 +1,111 @@
+{
+  "task": "hw-ports",
+  "branch": "ops/hw-ports",
+  "parts": {
+    "A": "firmware/core/drivers/zdt_bus.{h,c}: 10ms rounds, one frame in flight, addr+cmd reply matching, stray/timeout/overrun stats, fresh[] feedback, MoveRel settle, Enable with zero-speed round; motor frame (no sign table)",
+    "B": "firmware/host/zdt_sim.{h,c} 4-motor model + zdt_client.py ctypes harness; test_zdt_bus.py",
+    "C": "host_car.c wheel_bus mode + rig/scenario passthrough + sim audit --wheel-bus; test_wheel_bus_rig.py",
+    "D": "firmware/port/stm32/port_uart.{h,c} (config-named channels, circular-DMA or byte-IRQ rings, TX DMA/IT, 20ms restart), port_gpio.{h,c} (PE3-style names + 20ms debounce), port_car.c config-driven bindings (vision/radar/IMU/telemetry/buttons/wheels; wheel_output gate), config entries replacing board.wheel_bus, gen-config --override/--out, test_port_stm32.py + HAL shim",
+    "E": "host/tools/zdt_probe.py (scan/info/watch/jog/drive, refusal guards, driver-independent stop) + imu_probe.py (stats, --scan-baud, --turn, --replay) + imu_host.c/imu_client.py; test_bench_tools.py"
+  },
+  "verification": {
+    "firmware_suite_macos": "ALL SUITES PASSED (.venv/bin/python)",
+    "host_suite_macos": "213 tests OK, exit 0 (.venv/bin/python)",
+    "six_audit_elapsed_ms_direct": [
+      70340,
+      76460,
+      86170,
+      70310,
+      70520,
+      75260
+    ],
+    "wheel_bus_audit": {
+      "zone1_g0": {
+        "direct": 70340,
+        "bus": 71250,
+        "bus_outcome": "DONE",
+        "overruns": 0,
+        "timeouts": 0,
+        "stray": 0,
+        "lane_min": 45.37
+      },
+      "zone1_g3": {
+        "direct": 76460,
+        "bus": 77250,
+        "bus_outcome": "DONE",
+        "overruns": 0,
+        "timeouts": 0,
+        "stray": 0,
+        "lane_min": 44.89
+      },
+      "zone1_g37": {
+        "direct": 86170,
+        "bus": 87270,
+        "bus_outcome": "DONE",
+        "overruns": 0,
+        "timeouts": 0,
+        "stray": 0,
+        "lane_min": 45.68
+      },
+      "zone2_g0": {
+        "direct": 70310,
+        "bus": 71220,
+        "bus_outcome": "DONE",
+        "overruns": 0,
+        "timeouts": 0,
+        "stray": 0,
+        "lane_min": 48.05
+      },
+      "zone2_g3": {
+        "direct": 70520,
+        "bus": 71200,
+        "bus_outcome": "DONE",
+        "overruns": 0,
+        "timeouts": 0,
+        "stray": 0,
+        "lane_min": 47.92
+      },
+      "zone2_g37": {
+        "direct": 75260,
+        "bus": 76240,
+        "bus_outcome": "DONE",
+        "overruns": 0,
+        "timeouts": 0,
+        "stray": 0,
+        "lane_min": 47.68
+      }
+    },
+    "arm_build_default": {
+      "flash": 113428,
+      "ram": 55032,
+      "toolchain": "arm-none-eabi-gcc 13.2.1"
+    },
+    "arm_build_all_bound_override": {
+      "flash": 118384,
+      "ram": 55416,
+      "note": "compile check only (config/overrides/bench-all-bound.json)"
+    },
+    "gen_config": {
+      "config_id": "8c3735b1",
+      "values": 196,
+      "unknown": 28
+    },
+    "port_shim_tests": "9 OK (name parsing, DMA+IRQ rings/overflow, busy-write, 20ms restart, debounce, estop fail-safe, wheel_output gate 1000 steps)"
+  },
+  "mutations": {
+    "direction_bit_inverted": "detected by test_speed_and_position_direction_bits",
+    "earlier_round": [
+      "sign-dropped: detected",
+      "staleness: detected",
+      "SetRpm-abort: detected",
+      "reply-tail: detected (test_bad_tail_ack_rejected)",
+      "two-frames-per-call: unobservable at 1ms stepping (noted)"
+    ]
+  },
+  "notes": [
+    "Bus adds ~0.7-1.1s per run vs direct (feedback/rpm quantization latency); measurement only, not tuned",
+    "USQUARE6/UART4/UART5 are byte-IRQ channels; USART1/2 RX DMA switched to circular at open; USART3 already circular",
+    "wheel UART baud hardwired 115200 per contract Z-01 (no config entry specified)",
+    "test interpreter: .venv/bin/python (pyserial present); suite numbers are from .venv"
+  ]
+}
