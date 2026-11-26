@@ -32,6 +32,7 @@ int  Host_MotorsEnabled(void);
  * running at (wire sign convention), 0 when the bus is off. */
 int  Host_BusRpm(float rpm[4]);
 void Host_BusStats(uint32_t out[6]);                 /* cycles,overruns,timeouts,stray,replies,errors */
+size_t Host_BusWire(uint8_t *out, size_t capacity); /* drain driver->model frames, len-prefixed */
 size_t Host_TakeVision(uint8_t *out, size_t capacity);
 size_t Host_TakeRadar(uint8_t *out, size_t capacity);
 size_t Host_StatusLine(char *out, size_t capacity);  /* "key=value key=value ..." of CarStatus */

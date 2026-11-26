@@ -22,7 +22,6 @@ void ZdtBus_DefaultConfig(ZdtBusConfig *out)
     memset(out, 0, sizeof(*out));
     for (uint8_t i = 0u; i < ZDT_BUS_WHEELS; ++i) {
         out->address[i] = (uint8_t)(i + 1u);
-        out->sign[i] = 1;
     }
     out->accel = 0u;
     out->ack = 0u;
@@ -42,14 +41,13 @@ bool ZdtBus_Init(ZdtBus *bus, const ZdtBusConfig *config, uint32_t now_ms)
     if (!bus || !config) return false;
     for (uint8_t i = 0u; i < ZDT_BUS_WHEELS; ++i) {
         if (!config->address[i]) return false;
-        if (config->sign[i] != 1 && config->sign[i] != -1) return false;
     }
     if (!config->period_ms || !config->reply_timeout_ms || !config->feedback_timeout_ms ||
         !config->counts_per_rev || !config->steps_per_rev || !config->move_rpm) return false;
     memset(bus, 0, sizeof(*bus));
     bus->cfg = *config;
     bus->enabled = 1u;                  /* Z-07: motors power up enabled (unverified) */
-    bus->move_enter_ms = 0u;
+    bus->move_entered = 0u;
     bus->round_start_ms = now_ms - config->period_ms;  /* first Step opens a round */
     bus->next_send_ms = now_ms;
     bus->pos_ms[0] = bus->pos_ms[1] = bus->pos_ms[2] = bus->pos_ms[3] = 0u;
@@ -76,7 +74,7 @@ bool ZdtBus_MoveRel(ZdtBus *bus, const int32_t counts[ZDT_BUS_WHEELS], uint32_t 
     bus->move_active = 1u;
     bus->move_pending = 1u;             /* frames go out with the next round */
     bus->move_done = 0u;
-    bus->move_enter_ms = 0u;
+    bus->move_entered = 0u;
     return true;
 }
 
@@ -150,7 +148,7 @@ static size_t frame_for(const ZdtBus *bus, const ZdtBusAction *act, uint8_t *out
     const uint8_t w = act->wheel;
     switch (act->kind) {
     case ZDT_ACT_SPEED:
-        return Zdt_EncodeSpeed(c->address[w], bus->rpm[w] * (float)c->sign[w],
+        return Zdt_EncodeSpeed(c->address[w], bus->rpm[w],
                                c->accel, c->sync != 0u, out, ZDT_BUS_FRAME_MAX);
     case ZDT_ACT_POSITION: {
         const int64_t pulses = (int64_t)bus->move_counts[w] * (int64_t)c->steps_per_rev
@@ -160,7 +158,7 @@ static size_t frame_for(const ZdtBus *bus, const ZdtBusAction *act, uint8_t *out
     }
     case ZDT_ACT_ENABLE:
         out[0] = c->address[w]; out[1] = CMD_ENABLE; out[2] = 0xABu;
-        out[3] = bus->pending_enable_on; out[4] = c->sync; out[5] = TAIL;
+        out[3] = bus->enabled; out[4] = c->sync; out[5] = TAIL;
         return 6u;
     case ZDT_ACT_TRIGGER:
         out[0] = 0u; out[1] = CMD_SYNC; out[2] = 0x66u; out[3] = TAIL;
@@ -226,7 +224,7 @@ static void reply_done(ZdtBus *bus, uint32_t now)
         if (bus->fresh[0] && bus->fresh[1] && bus->fresh[2] && bus->fresh[3]) {
             uint32_t newest = bus->pos_ms[0];
             for (uint8_t i = 1u; i < ZDT_BUS_WHEELS; ++i)
-                if (bus->pos_ms[i] > newest) newest = bus->pos_ms[i];
+                if ((int32_t)(bus->pos_ms[i] - newest) > 0) newest = bus->pos_ms[i];
             bus->stats.last_set_ms = newest;
         }
         bus->stats.replies++;
@@ -283,8 +281,8 @@ static void move_check(ZdtBus *bus, uint32_t now)
                 delta > (int64_t)bus->cfg.move_tol_counts) inside = 0u;
         }
     }
-    if (!inside) { bus->move_enter_ms = 0u; return; }
-    if (!bus->move_enter_ms) { bus->move_enter_ms = now; return; }
+    if (!inside) { bus->move_entered = 0u; return; }
+    if (!bus->move_entered) { bus->move_enter_ms = now; bus->move_entered = 1u; return; }
     if (now - bus->move_enter_ms >= bus->cfg.move_settle_ms) bus->move_done = 1u;
 }
 
@@ -349,10 +347,10 @@ bool ZdtBus_Read(ZdtBus *bus, WheelSample *out)
     }
     uint32_t newest = bus->pos_ms[0];
     for (uint8_t i = 1u; i < ZDT_BUS_WHEELS; ++i)
-        if (bus->pos_ms[i] > newest) newest = bus->pos_ms[i];
+        if ((int32_t)(bus->pos_ms[i] - newest) > 0) newest = bus->pos_ms[i];
     out->ms = newest;
     for (uint8_t i = 0u; i < ZDT_BUS_WHEELS; ++i) {
-        out->pulses[i] = bus->pos_counts[i] * bus->cfg.sign[i];
+        out->pulses[i] = bus->pos_counts[i];
         bus->fresh[i] = 0u;
     }
     out->move_id = bus->move_id;

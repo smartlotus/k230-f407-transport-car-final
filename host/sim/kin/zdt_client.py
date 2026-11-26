@@ -30,7 +30,7 @@ def library():
                                  ctypes.POINTER(ctypes.c_int32),
                                  ctypes.POINTER(ctypes.c_uint32),
                                  ctypes.POINTER(ctypes.c_float))
-        lib.Zdt_BusInit.argtypes = [u8p, ctypes.POINTER(ctypes.c_int8)] + \
+        lib.Zdt_BusInit.argtypes = [u8p] + \
             [ctypes.c_uint8] * 3 + [ctypes.c_uint32] * 9
         lib.Zdt_BusSetRpm.argtypes = [f32p]
         lib.Zdt_BusMoveRel.argtypes = [i32p, ctypes.c_uint32]
@@ -74,14 +74,14 @@ def _f32(values):
 class ZdtDriver:
     """The real ZdtBus, configured field by field."""
 
-    def __init__(self, now_ms=0, address=(1, 2, 3, 4), sign=(1, -1, 1, -1),
+    def __init__(self, now_ms=0, address=(1, 2, 3, 4),
                  accel=0, ack=0, sync=1, period_ms=10, reply_timeout_ms=3,
                  feedback_timeout_ms=100, counts_per_rev=65536,
                  steps_per_rev=3200, move_rpm=60, move_settle_ms=50,
                  move_tol_counts=200):
         self.lib = library()
         self.begun = bool(self.lib.Zdt_BusInit(
-            _u8(address), _i8(sign), accel, ack, sync, period_ms,
+            _u8(address), accel, ack, sync, period_ms,
             reply_timeout_ms, feedback_timeout_ms, counts_per_rev,
             steps_per_rev, move_rpm, move_settle_ms, move_tol_counts, now_ms))
         self._tx = ctypes.create_string_buffer(64)

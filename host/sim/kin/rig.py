@@ -244,12 +244,12 @@ class Rig:
         # The plant always steps on the last rpm command; wheels_on/imu_on only gate
         # whether the samples reach the car (encoder/IMU drop-out vs. stalled wheels).
         # With the wheel bus on, the plant integrates the model's actual motor
-        # speed (wire sign convention -> command domain) and feedback reaches the
-        # car only through bytes the driver parsed, so set_wheels/wheel_move are
-        # bypassed here; dropouts are driven via zdt.silent_address.
+        # speed (already in the motor frame the driver and wheel_rpm use) and
+        # feedback reaches the car only through bytes the driver parsed, so
+        # set_wheels/wheel_move are bypassed here; dropouts are driven via
+        # zdt.silent_address.
         if self._wheel_bus:
-            wire = self.car.bus_rpm() or [0.0] * 4
-            rpm = [wire[i] * self.plant.signs[i] for i in range(4)]
+            rpm = self.car.bus_rpm() or [0.0] * 4
         else:
             rpm = self.rpm
             move = self.car.wheel_move()

@@ -36,11 +36,11 @@ class TestGoldenBytes(unittest.TestCase):
     """Speed frames must equal Zdt_EncodeSpeed output and the legacy layout."""
 
     def test_speed_frames_match_codec(self):
-        rig = BusRig(driver_kw={"sign": (1, -1, 1, -1), "sync": 0})
-        rig.driver.set_rpm([10.4, 10.6, -3000.9, 0.0])
+        rig = BusRig(driver_kw={"sync": 0})
+        rig.driver.set_rpm([10.4, -10.6, -3000.9, 0.0])
         frames = [f for _ms, f in rig.run(8) if f[1] == 0xF6]
         self.assertEqual(len(frames), 4)
-        target = [10.4 * 1, 10.6 * -1, -3000.9 * 1, 0.0 * -1]
+        target = [10.4, -10.6, -3000.9, 0.0]
         for i, (frame, rpm) in enumerate(zip(frames, target)):
             self.assertEqual(frame, encode_speed(i + 1, rpm, 0, False), frame.hex())
         # the legacy layout, byte for byte: dir 1 for product >= 0, magnitude rounded
@@ -56,8 +56,8 @@ class TestCycleOrder(unittest.TestCase):
         rig.driver.set_rpm([60.0] * 4)
         frames = rig.run(20)
         wire = [f for _ms, f in frames]
-        expect = [speed_frame(1, 1, 60), speed_frame(2, 0, 60),
-                  speed_frame(3, 1, 60), speed_frame(4, 0, 60), TRIGGER,
+        expect = [speed_frame(1, 1, 60), speed_frame(2, 1, 60),
+                  speed_frame(3, 1, 60), speed_frame(4, 1, 60), TRIGGER,
                   pos_request(1), pos_request(2), pos_request(3), pos_request(4)]
         self.assertEqual(wire[:9], expect)
         sent_ms = [ms for ms, _f in frames]
@@ -107,7 +107,7 @@ class TestFeedback(unittest.TestCase):
         second = rig.driver.read()
         self.assertIsNotNone(second)
         self.assertEqual(second["pulses"][0], 12345)
-        self.assertEqual(second["pulses"][1], -777 * -1)   # sign applied
+        self.assertEqual(second["pulses"][1], -777)        # motor frame, no sign table
         self.assertGreater(second["ms"], first["ms"])
         self.assertEqual(rig.driver.stats()["last_set_ms"], second["ms"])
 
@@ -280,6 +280,22 @@ class TestClockWrap(unittest.TestCase):
         rig.run(60)
         self.assertIsNotNone(rig.driver.read())
         self.assertGreater(rig.driver.stats()["cycles"], 3)
+
+    def test_sample_set_straddling_the_wrap(self):
+        rig = BusRig(now_ms=0xFFFFFFF0)
+        rig.driver.set_rpm([0.0] * 4)
+        rig.run(30)
+        rig.motors.set(0, 1, 111, 0.0)
+        rig.motors.set(1, 1, 222, 0.0)
+        rig.motors.set(2, 1, 333, 0.0)
+        rig.motors.set(3, 1, 444, 0.0)
+        rig.run(10)
+        s = rig.driver.read()
+        self.assertIsNotNone(s)
+        # the newest position was received just after the wrap: ms must be the
+        # small post-wrap value, not a pre-wrap 0xFFFF... remnant
+        self.assertLess(s["ms"], 0x1000)
+        self.assertEqual(s["pulses"], [111, 222, 333, 444])
 
 
 if __name__ == "__main__":

@@ -23,7 +23,6 @@
 
 typedef struct {
     uint8_t  address[ZDT_BUS_WHEELS];   /* front-left, front-right, rear-left, rear-right */
-    int8_t   sign[ZDT_BUS_WHEELS];      /* +1 or -1 */
     uint8_t  accel;                     /* speed-frame acceleration byte */
     uint8_t  ack;                       /* 1: write commands are answered and waited for */
     uint8_t  sync;                      /* 1: speed and position frames buffered + broadcast trigger */
@@ -60,6 +59,7 @@ typedef struct {
     uint32_t move_id;
     uint8_t  move_active, move_done, move_pending;
     uint32_t move_enter_ms;             /* when every wheel was last inside the tolerance */
+    uint8_t  move_entered;              /* move_enter_ms is valid */
 
     /* round scheduling */
     ZdtBusAction acts[9];

@@ -9,7 +9,7 @@ static ZdtBusConfig bus_cfg;
 static ZdtSim sim;
 static ZdtSimConfig sim_cfg;
 
-int Zdt_BusInit(const uint8_t address[4], const int8_t sign[4], uint8_t accel,
+int Zdt_BusInit(const uint8_t address[4], uint8_t accel,
                 uint8_t ack, uint8_t sync, uint32_t period_ms,
                 uint32_t reply_timeout_ms, uint32_t feedback_timeout_ms,
                 uint32_t counts_per_rev, uint32_t steps_per_rev,
@@ -18,7 +18,6 @@ int Zdt_BusInit(const uint8_t address[4], const int8_t sign[4], uint8_t accel,
 {
     ZdtBus_DefaultConfig(&bus_cfg);
     memcpy(bus_cfg.address, address, 4u);
-    memcpy(bus_cfg.sign, sign, 4u);
     bus_cfg.accel = accel;
     bus_cfg.ack = ack;
     bus_cfg.sync = sync;

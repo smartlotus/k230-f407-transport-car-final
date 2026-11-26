@@ -48,6 +48,7 @@ static ZdtSim zdt_motors;
 static uint32_t bus_ms;                 /* bus wall clock, == now_ms while stepping */
 static uint8_t zdt_ack, zdt_accel, zdt_sync = 1, zdt_silent;
 static uint16_t zdt_period_ms = 10;
+static Fifo wire_tx;                  /* length-prefixed driver->model frames */
 
 /* M1-7b: port-set mask applied at Host_Init (H-frame "ports" on replay), the
  * board-profile reset, and a test knob that makes read ports write garbage
@@ -83,7 +84,13 @@ static bool port_wheels_move_rel(const int32_t pulses[4], uint32_t move_id)
     if (replay_mode) {
         if (!(replay_write_calls & 8u)) return false;
     } else if (wheel_bus) {
-        return ZdtBus_MoveRel(&zdt, pulses, move_id);
+        const bool ok = ZdtBus_MoveRel(&zdt, pulses, move_id);
+        if (ok) {   /* kept observable for Host_WheelMove */
+            memcpy(pending_pulses, pulses, sizeof(pending_pulses));
+            pending_move_id = move_id;
+            move_pending = true;
+        }
+        return ok;
     } else if (!position_mode) {
         return false;
     }
@@ -256,6 +263,7 @@ void Host_Reset(void)
     ports_mask = 0xFFFFu;
     dirty_reads = false;
     fifo_reset(&tlm_tx);
+    fifo_reset(&wire_tx);
     host_step_no = refuse_until = 0;
     replay_mode = false;
     replay_write_calls = 0;
@@ -610,7 +618,6 @@ void Host_Init(void)
         ZdtBus_DefaultConfig(&bus_cfg);
         static const uint8_t addr[4] = {1u, 2u, 3u, 4u};
         memcpy(bus_cfg.address, addr, sizeof(addr));
-        for (unsigned i = 0u; i < 4u; ++i) bus_cfg.sign[i] = config.wheels.sign[i];
         bus_cfg.accel = zdt_accel;
         bus_cfg.ack = zdt_ack;
         bus_cfg.sync = zdt_sync;
@@ -683,7 +690,13 @@ void Host_Step(void)
         while (bus_ms != now_ms) {
             const size_t rn = ZdtSim_Poll(&zdt_motors, bus_ms * 1000.0, rx, sizeof(rx));
             const size_t tn = ZdtBus_Step(&zdt, bus_ms, rx, rn, tx, sizeof(tx));
-            if (tn) ZdtSim_Feed(&zdt_motors, tx, tn, bus_ms * 1000.0);
+            if (tn) {
+                uint8_t rec[1 + ZDT_BUS_FRAME_MAX];
+                rec[0] = (uint8_t)tn;
+                memcpy(rec + 1, tx, tn);
+                fifo_push(&wire_tx, rec, tn + 1u);
+                ZdtSim_Feed(&zdt_motors, tx, tn, bus_ms * 1000.0);
+            }
             ZdtSim_Advance(&zdt_motors, (bus_ms + 1u) * 1000.0);
             ++bus_ms;
         }
@@ -705,6 +718,11 @@ void Host_BusStats(uint32_t out[6])
     const ZdtBusStats *s = ZdtBus_Stats(&zdt);
     out[0] = s->cycles; out[1] = s->overruns; out[2] = s->timeouts;
     out[3] = s->stray; out[4] = s->replies; out[5] = s->errors;
+}
+
+size_t Host_BusWire(uint8_t *out, size_t capacity)
+{
+    return fifo_take(&wire_tx, out, capacity);
 }
 
 int Host_WheelRpm(float rpm[4])

@@ -23,6 +23,7 @@ class MotorPort:
         self.clock = clock
         self.motors = ZdtMotors(now_us=0.0, **model_kw)
         self._rx = bytearray()
+        self.sent = []
 
     def _tick(self):
         self.motors.advance(self.clock.now * 1000.0)
@@ -40,6 +41,7 @@ class MotorPort:
         return out
 
     def write(self, data):
+        self.sent.append(bytes(data))
         self.motors.feed(bytes(data), self.clock.now * 1000.0)
 
     def sleep(self, ms):
@@ -155,6 +157,38 @@ class TestZdtWatchJogDrive(unittest.TestCase):
         self.assertEqual(stats["overruns"], 0)
         self.assertGreater(stats["replies"], 0)
         self.assertIn("cycles=", "\n".join(lines))
+
+    def test_jog_exception_still_stops(self):
+        clock = Clock()
+        port = MotorPort(clock)
+        def flaky_sleep(ms):
+            if ms >= 10:          # the motion loop sleeps 10 ms; exchange sleeps 1
+                raise RuntimeError("boom")
+            port.sleep(ms)
+        with self.assertRaises(RuntimeError):
+            zdt_probe.jog(port, 1, 60.0, 0.5, clock.ms, flaky_sleep)
+        self.assertIn(zdt_probe.speed_frame(1, 0), port.sent)
+        self.assertIn(zdt_probe.stop_frame(1), port.sent)
+
+    def test_drive_exception_sends_stop_to_every_address(self):
+        clock = Clock()
+        port = MotorPort(clock)
+        orig_read = port.read
+        calls = [0]
+
+        def flaky_read(n):
+            calls[0] += 1
+            if calls[0] == 30:
+                raise RuntimeError("boom")
+            return orig_read(n)
+        port.read = flaky_read
+        with self.assertRaises(RuntimeError):
+            zdt_probe.drive(port, 30.0, 0.3, clock.ms, port.sleep)
+        for a in (1, 2, 3, 4):
+            self.assertIn(zdt_probe.speed_frame(a, 0), port.sent)
+            self.assertIn(zdt_probe.stop_frame(a), port.sent)
+        self.assertFalse(any(len(f) >= 3 and f[1] == 0xF3 for f in port.sent),
+                         "probe must not send enable/disable frames")
 
 
 class TestImuProbe(unittest.TestCase):

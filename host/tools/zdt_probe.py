@@ -168,18 +168,18 @@ def watch(port, addresses, seconds, clock_ms=_ms, sleep_ms=_sleep,
 
 def jog(port, address, rpm, seconds, clock_ms=_ms, sleep_ms=_sleep,
         log=None, echo=print):
-    """One motor: positions, speed frame, wait, stop sequence, positions, sign."""
+    """One motor: positions, speed frame, wait, zero-speed + stop, positions."""
     before = exchange(port, frame(POSITION, address), clock_ms, sleep_ms, log=log)
-    _send(port, speed_frame(address, rpm), clock_ms(), log)
     t0 = clock_ms()
     try:
+        _send(port, speed_frame(address, rpm), clock_ms(), log)
         while clock_ms() - t0 < seconds * 1000.0:
             sleep_ms(10)
     except KeyboardInterrupt:
         pass
     finally:
-        _send(port, stop_frame(address), clock_ms(), log)
         _send(port, speed_frame(address, 0), clock_ms(), log)
+        _send(port, stop_frame(address), clock_ms(), log)
     after = exchange(port, frame(POSITION, address), clock_ms, sleep_ms, log=log)
     delta = None
     if len(before) == 8 and len(after) == 8:
@@ -193,11 +193,14 @@ def jog(port, address, rpm, seconds, clock_ms=_ms, sleep_ms=_sleep,
 
 def drive(port, rpm, seconds, clock_ms=_ms, sleep_ms=_sleep, addresses=(1, 2, 3, 4),
           signs=(1, -1, 1, -1), ack=0, log=None, echo=print):
-    """Run the car's C driver on a 1 ms loop; report bus stats and measured rpm."""
+    """Run the car's C driver on a 1 ms loop; report bus stats and measured rpm.
+
+    `signs` is the vehicle.wheels.sign table (wheel-forward -> motor-forward);
+    the driver works in the motor frame, so the probe applies it on the way in
+    and back on the way out."""
     from host.sim.kin.zdt_client import ZdtDriver
-    driver = ZdtDriver(now_ms=int(clock_ms()), address=tuple(addresses),
-                       sign=tuple(signs), ack=ack)
-    driver.set_rpm([float(rpm)] * 4)
+    driver = ZdtDriver(now_ms=int(clock_ms()), address=tuple(addresses), ack=ack)
+    driver.set_rpm([float(rpm) * float(signs[i]) for i in range(4)])
     t0 = clock_ms()
     next_ms = int(t0)
     try:
@@ -215,8 +218,13 @@ def drive(port, rpm, seconds, clock_ms=_ms, sleep_ms=_sleep, addresses=(1, 2, 3,
     except KeyboardInterrupt:
         pass
     finally:
+        # Direct, driver-independent stop: a zero-speed frame (sync 0, the
+        # LEGACY-confirmed layout) and a stop frame to every address.
+        for a in addresses:
+            _send(port, speed_frame(a, 0), clock_ms(), log)
+        for a in addresses:
+            _send(port, stop_frame(a), clock_ms(), log)
         driver.set_rpm([0.0] * 4)
-        driver.enable(False)
         stop_at = clock_ms() + 1500
         while clock_ms() < stop_at:
             now = int(clock_ms())
@@ -230,9 +238,9 @@ def drive(port, rpm, seconds, clock_ms=_ms, sleep_ms=_sleep, addresses=(1, 2, 3,
          % (stats["cycles"], stats["overruns"], stats["timeouts"],
             stats["stray"], stats["replies"], stats["errors"]))
     if sample:
-        echo("feedback period ~%d ms, pulses=%s"
-             % (stats["last_set_ms"] and stats["cycles"] and
-                stats["last_set_ms"] // max(1, stats["cycles"]), sample["pulses"]))
+        wheel = [sample["pulses"][i] * signs[i] for i in range(4)]
+        echo("feedback set at %d ms, wheel-frame pulses=%s"
+             % (sample["ms"], wheel))
     return {"stats": stats, "sample": sample}
 
 

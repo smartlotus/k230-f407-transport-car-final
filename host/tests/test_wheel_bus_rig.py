@@ -64,6 +64,57 @@ class TestBusRuns(unittest.TestCase):
         self.assertTrue(check["consistent"], check.get("first_divergence"))
 
 
+class TestWireDirection(unittest.TestCase):
+    """The wire carries the motor frame: each frame's direction bit is the sign
+    of what the core wrote via wheels_set_rpm / wheels_move_rel (no sign table
+    in the bus driver). Vehicle signs are (1,-1,1,-1); on a straight-ahead
+    command the wire directions are (1,0,1,0)."""
+
+    def test_speed_and_position_direction_bits(self):
+        rig = Rig(wheel_bus={})
+        started = [False]
+        speed_seen = [0]
+        pos_seen = [0]
+        negative_rpm = [0]
+        # The bus advances before Car_Step each tick: a frame on the wire
+        # encodes the rpm/move the core wrote in the PREVIOUS tick.
+        last = {"rpm": None, "move": None}
+
+        def hook(r, st):
+            if st["state"] == READY and not started[0]:
+                r.buttons["start"] = 1
+                started[0] = True
+            rpm, fresh = r.car.wheel_rpm()
+            move = r.car.wheel_move()
+            for f in r.car.bus_wire():
+                wheel = f[0] - 1
+                if len(f) == 8 and f[1] == 0xF6 and last["rpm"] is not None:
+                    want = 1 if last["rpm"][wheel] >= 0 else 0
+                    self.assertEqual(f[2], want,
+                                     (f.hex(), last["rpm"], "sign table in the driver?"))
+                    speed_seen[0] += 1
+                    if last["rpm"][wheel] < 0:
+                        negative_rpm[0] += 1
+                elif len(f) == 13 and f[1] == 0xFD and last["move"] is not None:
+                    want = 1 if last["move"][0][wheel] >= 0 else 0
+                    self.assertEqual(f[2], want, (f.hex(), last["move"]))
+                    pos_seen[0] += 1
+            if fresh:
+                last["rpm"] = rpm
+            if move is not None:
+                last["move"] = move
+
+        rig.on_tick = hook
+        rig.stop_when = lambda st: speed_seen[0] >= 40 and pos_seen[0] >= 4 \
+            and negative_rpm[0] > 0
+        st = rig.run(max_iterations=90000)
+        self.assertGreaterEqual(speed_seen[0], 40)
+        self.assertGreater(negative_rpm[0], 0,
+                           "no negative motor rpm observed: the check was vacuous")
+        self.assertGreaterEqual(pos_seen[0], 4,
+                                "no wheels_move_rel observed: the check was vacuous")
+
+
 class TestBusDropout(unittest.TestCase):
     def test_silent_address_keeps_boot_wheel(self):
         rig = Rig(wheel_bus={"silent_address": 1})

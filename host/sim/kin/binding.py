@@ -97,6 +97,7 @@ def library():
         lib.Host_BusRpm.restype = ctypes.c_int
         lib.Host_BusStats.argtypes = [ctypes.POINTER(ctypes.c_uint32)]
         lib.Host_BusStats.restype = None
+        lib.Host_BusWire.restype = ctypes.c_size_t
         lib.Host_TakeVision.argtypes = [ctypes.c_char_p, ctypes.c_size_t]
         lib.Host_TakeVision.restype = ctypes.c_size_t
         lib.Host_TakeRadar.argtypes = [ctypes.c_char_p, ctypes.c_size_t]
@@ -238,6 +239,17 @@ class CarHost:
         """Actual motor rpm the ZdtSim model runs at; None when the bus is off."""
         arr = (ctypes.c_float * 4)()
         return list(arr) if self.lib.Host_BusRpm(arr) else None
+
+    def bus_wire(self, capacity=8192):
+        """Driver->model frames emitted since the last call ([len][bytes]...)."""
+        buf = ctypes.create_string_buffer(capacity)
+        n = self.lib.Host_BusWire(buf, capacity)
+        raw = buf.raw[:n]
+        frames, i = [], 0
+        while i < len(raw):
+            frames.append(raw[i + 1:i + 1 + raw[i]])
+            i += 1 + raw[i]
+        return frames
 
     def bus_stats(self):
         out = (ctypes.c_uint32 * 6)()
