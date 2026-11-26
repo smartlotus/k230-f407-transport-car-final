@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "project_id": "b36741e5603d4467a810f92a3a434ad8",
+  "id": "h-followup",
+  "title": "h-followup: bench tools checked over pty serial ports, probe round-timing note, human checklist additions, robustness traces",
+  "paths": [
+    "host/tools",
+    "docs",
+    "evidence",
+    "AGENTS.md"
+  ],
+  "lane": "serial",
+  "resources": [],
+  "depends": [],
+  "acceptance": [
+    "bench tools run over real pyserial ports against the device models",
+    "documents state what the PC probe can and cannot judge"
+  ],
+  "branch": "ops/h-followup",
+  "state": "planned",
+  "claimed": false,
+  "agent": null,
+  "session": null,
+  "revision": 1,
+  "handoff": null,
+  "updated_at": "2026-11-26T11:39:54+00:00"
+}
