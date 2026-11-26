@@ -203,13 +203,14 @@ def _block_frames(data):
     return frames, errors
 
 
-def _record_setup(tlm_path, overrides):
-    """Parse a record and build a configured replay-mode CarHost.
+def prepare_record(tlm_path):
+    """Parse a record once for repeated replays (calib_odometry).
 
-    Returns (car, by_step, expected, meta). meta carries the report fields
-    replay() needs plus "partial_bytes"; on a setup error "error" is set and
-    car/by_step/expected are None. replay_status() shares this path so both
-    entry points configure the core identically.
+    Returns {"by_step", "expected", "meta", "sidecar", "hdict"}; on a bad
+    record meta["error"] is set and the frames are empty. replay() and
+    replay_status() share this through _record_setup so the checks stay
+    identical; callers that replay the same record under many candidate
+    configurations pay the parse cost once.
     """
     path = Path(tlm_path)
     data = path.read_bytes()
@@ -240,20 +241,23 @@ def _record_setup(tlm_path, overrides):
               if f.type == "H"), None)
     if h is None:
         meta["error"] = "no H frame in record"
-        return None, None, None, meta
+        return {"by_step": {}, "expected": [], "meta": meta,
+                "sidecar": sidecar, "hdict": {}}
     hdict = tlm.frame_dict(h)
     level = hdict.get("level", 0)
     meta["level"] = level
     meta["config_id"] = hdict.get("config_id")
     if level < 2:
         meta["error"] = "record level %d has no I frames; not replayable" % level
-        return None, None, None, meta
+        return {"by_step": {}, "expected": [], "meta": meta,
+                "sidecar": sidecar, "hdict": hdict}
 
     last_i_step = max((s for s, fs in by_step.items()
                        if s and any(f.type == "I" for f in fs)), default=0)
     if last_i_step == 0:
         meta["error"] = "no I frames in record"
-        return None, None, None, meta
+        return {"by_step": {}, "expected": [], "meta": meta,
+                "sidecar": sidecar, "hdict": hdict}
     expected = list(range(1, last_i_step + 1))
     missing = next((s for s in expected
                     if not any(f.type == "I" for f in by_step.get(s, []))),
@@ -261,10 +265,16 @@ def _record_setup(tlm_path, overrides):
     if missing is not None:
         meta["error"] = "第 %d 步缺失" % missing
         meta["missing_step"] = missing
-        return None, None, None, meta
+        return {"by_step": {}, "expected": [], "meta": meta,
+                "sidecar": sidecar, "hdict": hdict}
     meta["steps"] = len(expected)
+    return {"by_step": by_step, "expected": expected, "meta": meta,
+            "sidecar": sidecar, "hdict": hdict}
 
-    # --- fresh host core -----------------------------------------------------
+
+def _build_car(prep, overrides):
+    """Build a configured replay-mode CarHost for a prepared record."""
+    sidecar, hdict = prep["sidecar"], prep["hdict"]
     car = binding.CarHost()
     car.reset()
     # A board record replays against board configuration: profile.board first
@@ -281,17 +291,65 @@ def _record_setup(tlm_path, overrides):
     # the port boundary, so the bus must stay off even when the record ran it.
     merged.pop("wheel_bus", None)
     merged = {k: v for k, v in merged.items() if not k.startswith("zdt.")}
+    warnings = []
     for key, value in merged.items():
         if not car.configure(key, value):
-            meta.setdefault("configure_warnings", []).append(
-                "unknown configure key " + str(key))
-    car.configure("telemetry_level", level)
+            warnings.append("unknown configure key " + str(key))
+    car.configure("telemetry_level", prep["meta"]["level"])
     car.configure("drill", hdict.get("drill", 0))
     car.replay(True)
     car.init()
-    meta["sidecar"] = sidecar
-    meta["hdict"] = hdict
-    return car, by_step, expected, meta
+    return car, warnings
+
+
+def _record_setup(tlm_path, overrides):
+    """Parse a record and build a configured replay-mode CarHost.
+
+    Returns (car, by_step, expected, meta). meta carries the report fields
+    replay() needs plus "partial_bytes"; on a setup error "error" is set and
+    car/by_step/expected are None. replay_status() shares this path so both
+    entry points configure the core identically.
+    """
+    prep = prepare_record(tlm_path)
+    meta = prep["meta"]
+    if meta.get("error"):
+        return None, None, None, meta
+    car, warnings = _build_car(prep, overrides)
+    if warnings:
+        meta.setdefault("configure_warnings", []).extend(warnings)
+    meta["sidecar"] = prep["sidecar"]
+    meta["hdict"] = prep["hdict"]
+    return car, prep["by_step"], prep["expected"], meta
+
+
+def replay_prepared(prep, overrides=None):
+    """replay_status() on a record already parsed by prepare_record()."""
+    meta = prep["meta"]
+    if meta.get("error"):
+        return {"meta": meta, "s_frames": [], "inject_failed_step": None}
+    car, warnings = _build_car(prep, overrides)
+    if warnings:
+        meta.setdefault("configure_warnings", []).extend(warnings)
+    return _replay_core(car, prep, meta)
+
+
+def _replay_core(car, prep, meta):
+    last_a = [None]
+    s_frames = []
+    failed = None
+    for step in prep["expected"]:
+        rec_frames = prep["by_step"].get(step, [])
+        if not _inject_step(car, rec_frames, last_a):
+            failed = step
+            break
+        car.step()
+        rep_data = car.take_telemetry()
+        rep_frames, _ = _block_frames(rep_data)
+        for fr in rep_frames:
+            if fr.type == "S":
+                s_frames.append(tlm.frame_dict(fr))
+    return {"meta": meta, "s_frames": s_frames,
+            "inject_failed_step": failed}
 
 
 def replay_status(tlm_path, overrides=None):
@@ -306,22 +364,7 @@ def replay_status(tlm_path, overrides=None):
     car, by_step, expected, meta = _record_setup(tlm_path, overrides)
     if car is None:
         return {"meta": meta, "s_frames": [], "inject_failed_step": None}
-    last_a = [None]
-    s_frames = []
-    failed = None
-    for step in expected:
-        rec_frames = by_step.get(step, [])
-        if not _inject_step(car, rec_frames, last_a):
-            failed = step
-            break
-        car.step()
-        rep_data = car.take_telemetry()
-        rep_frames, _ = _block_frames(rep_data)
-        for fr in rep_frames:
-            if fr.type == "S":
-                s_frames.append(tlm.frame_dict(fr))
-    return {"meta": meta, "s_frames": s_frames,
-            "inject_failed_step": failed}
+    return _replay_core(car, {"by_step": by_step, "expected": expected}, meta)
 
 
 def replay(tlm_path, tolerance=False, overrides=None, json_path=None):
