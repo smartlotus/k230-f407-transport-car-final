@@ -99,4 +99,5 @@ void Zdt_SimSet(int wheel, int enabled, int32_t position, double rpm)
     sim.m[wheel].enabled = (uint8_t)enabled;
     sim.m[wheel].pos = position;
     sim.m[wheel].rpm = rpm;
+    sim.m[wheel].rpm_target = rpm;
 }
