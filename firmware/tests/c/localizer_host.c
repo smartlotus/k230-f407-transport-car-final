@@ -4,15 +4,17 @@
  * W ms p0 p1 p2 p3                   accumulated wheel pulses
  * S now normal clearance             validity state
  * P                                  pose, covariance diagonal, bias, flags
- * A ms                               pose at a past time */
+ * A ms                               pose at a past time
+ * Y gyro_scale                       re-init with this gyro scale */
 #include "localizer.h"
 #include "odometry.h"
 #include <stdio.h>
 
-static const MecanumConfig wheels = {34.0f, 221.0f, 3200.0f, {1, -1, 1, -1}};
+static const MecanumConfig wheels = {34.0f, 221.0f, 3200.0f, {1, -1, 1, -1}, 1.0f};
 static const LocConfig config = {.k_along = .02f, .k_cross = .03f, .k_strafe = .10f, .k_gyro = .01f, .k_time_rad_s = .0005f,
     .q0_mm = .2f, .slip_rad = .02f, .slip_scale = 4.0f, .still_rate_rad_s = .01f, .still_ms = 200u,
-    .bias_gain = .02f, .sensor_timeout_ms = 100u, .ok_fraction = .5f, .degraded_fraction = .85f};
+    .bias_gain = .02f, .sensor_timeout_ms = 100u, .ok_fraction = .5f, .degraded_fraction = .85f,
+    .gyro_scale = 1.0f};
 
 int main(void)
 {
@@ -25,7 +27,10 @@ int main(void)
         float a, b, c, d, e;
         unsigned ms;
         long p[4];
-        if (sscanf(line, "R %f %f %f %f %f %u", &a, &b, &c, &d, &e, &ms) == 6) {
+        if (sscanf(line, "Y %f", &a) == 1) {
+            loc.cfg.gyro_scale = a;
+            puts("ok");
+        } else if (sscanf(line, "R %f %f %f %f %f %u", &a, &b, &c, &d, &e, &ms) == 6) {
             Loc_Reset(&loc, (Pose2){a, b, c}, d, e, ms);
             Odom_Reset(&odom);
             puts("ok");

@@ -94,6 +94,9 @@ def kin(argv):
     parser.add_argument("--zone", type=int, default=1, choices=(1, 2))
     parser.add_argument("--grids", default="3")
     parser.add_argument("--task", default=None)
+    parser.add_argument("--drill", type=int, default=None, choices=range(1, 8),
+                        metavar="N", help="run RB-3 chassis drill path N "
+                        "(equivalent to --set configure.drill=N)")
     parser.add_argument("--seed", type=int, default=0)
     parser.add_argument("--fault", default="")
     parser.add_argument("--set", dest="sets", action="append", default=[])
@@ -112,6 +115,8 @@ def kin(argv):
         spec["grids"] = []
     if args.task is not None:
         spec["task"] = args.task
+    if args.drill is not None:
+        spec.setdefault("configure", {})["drill"] = args.drill
     spec = _apply_sets(spec, args.sets)
     result = run_scenario(spec, record=args.record)
     _print_kin(result)

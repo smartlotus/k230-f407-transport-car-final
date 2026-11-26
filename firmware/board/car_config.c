@@ -83,7 +83,8 @@ void CarConfig_Default(CarConfig *out)
         .half_span_mm = ((float)CFG_VEHICLE_WHEELS_TRACK_MM +
                          (float)CFG_VEHICLE_WHEELS_WHEELBASE_MM) * 0.5f,
         .pulses_per_rev = pulses_per_rev,
-        .sign = {signs[0], signs[1], signs[2], signs[3]}};
+        .sign = {signs[0], signs[1], signs[2], signs[3]},
+        .lateral_scale = CFG_VEHICLE_WHEELS_LATERAL_SCALE};
     out->wheel_jump_pulses = CFG_MISSION_LOCALIZER_WHEEL_JUMP_PULSES;
     out->localizer = (LocConfig){
         .k_along = CFG_MISSION_LOCALIZER_K_ALONG,
@@ -100,7 +101,8 @@ void CarConfig_Default(CarConfig *out)
         .sensor_timeout_ms = CFG_MISSION_LOCALIZER_SENSOR_TIMEOUT_MS,
         .ok_fraction = CFG_MISSION_LOCALIZER_OK_FRACTION,
         .degraded_fraction = CFG_MISSION_LOCALIZER_DEGRADED_FRACTION,
-        .bias_ready_ms = CFG_MISSION_LOCALIZER_BIAS_READY_MS};
+        .bias_ready_ms = CFG_MISSION_LOCALIZER_BIAS_READY_MS,
+        .gyro_scale = CFG_VEHICLE_IMU_GYRO_SCALE};
     out->start_sigma_mm = CFG_MISSION_LOCALIZER_START_SIGMA_MM;
     out->start_sigma_rad = (float)CFG_MISSION_LOCALIZER_START_SIGMA_DEG * DEG;
     out->lane_clearance_mm = lane_clearance;

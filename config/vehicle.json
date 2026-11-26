@@ -44,6 +44,12 @@
    "source": "UNKNOWN",
    "note": "Gimbal.c used 3200, bsp_can.h used 51200; measure in RB-3"
   },
+  "lateral_scale": {
+   "value": 1.0,
+   "unit": "",
+   "source": "ASSUMED",
+   "note": "RB-3 step 3"
+  },
   "order": {
    "value": [
     "front_left",
@@ -65,6 +71,14 @@
    "unit": "",
    "source": "ASSUMED",
    "note": "legacy Chassis.c motor direction signs"
+  }
+ },
+ "imu": {
+  "gyro_scale": {
+   "value": 1.0,
+   "unit": "",
+   "source": "ASSUMED",
+   "note": "RB-3 step 4"
   }
  },
  "arm": {

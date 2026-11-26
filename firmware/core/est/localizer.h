@@ -23,6 +23,7 @@ typedef struct {
     float still_rate_rad_s;   /* bias-corrected rate below which the chassis may be at rest */
     uint32_t still_ms;        /* time at rest before the pose freezes and the bias adapts */
     float bias_gain;          /* low-pass gain of the gyro bias per sample at rest */
+    float gyro_scale;         /* multiplier on the bias-corrected rate when integrating yaw (RB-3 step 4); 1.0 ideal */
     uint32_t sensor_timeout_ms;
     float ok_fraction, degraded_fraction; /* of the lane clearance, compared with 3 sigma */
     uint32_t bias_ready_ms;      /* accumulated bias-learning time required before READY (M1-9) */

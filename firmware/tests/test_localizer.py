@@ -72,6 +72,33 @@ class LocalizerTests(unittest.TestCase):
         self.rig.reset(**pose)
         self.rig.step()  # First wheel and gyro samples only set the references.
 
+    def test_gyro_scale_integrates_bias_corrected_rate(self):
+        """RB-3 gyro_scale: integrated yaw = scale * (rate - bias); the scale
+        multiplies the de-biased rate, not the raw sample."""
+        for scale in (0.95, 1.05):
+            with self.subTest(scale=scale):
+                self.rig.ask("Y %r" % scale)
+                self.rig.reset()
+                self.rig.total = [0.0] * 4
+                bias = 0.3
+                # Stationary: wheels still + gyro steady past still_ms (200)
+                # so the bias learner converges on the raw rate 0.3 rad/s.
+                for _ in range(250):
+                    self.rig.step(gyro=bias, dt=100)
+                learned = self.rig.pose()
+                est = learned["bias"]
+                self.assertAlmostEqual(est, bias, delta=0.01)
+                # Moving at raw rate R for 2 s; the believed yaw advances by
+                # scale*(R - est)*t on top of the learning-phase transient.
+                rate = 1.0
+                for _ in range(200):
+                    self.rig.step(gyro=rate, dy=0.5, dt=10)
+                expected = scale * (rate - est) * 2.0
+                gained = self.rig.pose()["yaw"] - learned["yaw"]
+                self.assertAlmostEqual(gained, expected, delta=0.02,
+                                       msg="scale %s: gained %r vs expected %r"
+                                       % (scale, gained, expected))
+
     def test_not_initialised_until_reset(self):
         self.assertEqual(self.rig.state(), INIT)
         self.rig.step(dy=5)

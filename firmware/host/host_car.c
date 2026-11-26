@@ -277,6 +277,7 @@ int Host_Configure(const char *key, double value)
 {
     if (!strcmp(key, "wheels.radius_mm")) config.wheels.radius_mm = (float)value;
     else if (!strcmp(key, "wheels.half_span_mm")) config.wheels.half_span_mm = (float)value;
+    else if (!strcmp(key, "wheels.lateral_scale")) config.wheels.lateral_scale = (float)value;
     else if (!strcmp(key, "wheels.pulses_per_rev")) {
         if (wheel_bus && value != 65536.0) return 0;   /* bus counts are 65536/rev */
         config.wheels.pulses_per_rev = (float)value;
@@ -313,6 +314,7 @@ int Host_Configure(const char *key, double value)
     else if (!strcmp(key, "localizer.k_cross")) config.localizer.k_cross = (float)value;
     else if (!strcmp(key, "localizer.k_strafe")) config.localizer.k_strafe = (float)value;
     else if (!strcmp(key, "localizer.bias_ready_ms")) config.localizer.bias_ready_ms = (uint32_t)value;
+    else if (!strcmp(key, "localizer.gyro_scale")) config.localizer.gyro_scale = (float)value;
     else if (!strcmp(key, "drill")) config.drill = (uint8_t)value;
     else if (!strcmp(key, "telemetry_level")) config.telemetry_level = (uint8_t)value;
     else if (!strcmp(key, "time_limit_ms") || !strcmp(key, "time_budget.transfer_ms") ||

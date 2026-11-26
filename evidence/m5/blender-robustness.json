@@ -541,8 +541,7 @@
   "A real radar scan of about 1.4 s at the start button adds up to 1.4 s to every round (docs/plan/07-revisions.md section 17.1); with it, more zone-1 rounds would exceed 180 s."
  ],
  "not_verified": [
-  "The three fault-control rounds (drive blackout, short dwell, missing support) were not rerun.",
-  "No round was run with a non-zero radar scan time in Blender.",
+  "The missing-support control was not evaluated (the run stops earlier on the carrier bay offset).",
   "The Windows result was not reproduced on Windows; only its recorded evidence was read."
  ],
  "reproduction_after_productionising": {
@@ -551,5 +550,56 @@
   "passed": true,
   "telemetry": "66629 lines, 37 differ from the lead's record: 36 H frames (config_id ee0b8356 at recording time, 879e857f after hw-ports added board entries) and one O frame whose vision CRC covers the HELLO that carries the config_id. Every other byte is identical.",
   "checked_by_lead": "line-by-line comparison of both reruns against /tmp/tc-main/build/m52/M-z2-t2-s0/round.tlm"
+ },
+ "after_merge_runs": {
+  "commit": "420377f",
+  "what": "process_batch --render-drive --render-buffer --render-qr, run by the lead after m5-2b was merged",
+  "fault_controls": [
+   {
+    "case": "drive-blackout (zone 1, task 521+231+125+312)",
+    "passed": true,
+    "outcome": "FAULT POSE at 6900 ms, no pick",
+    "exact_replay": true
+   },
+   {
+    "case": "raw-short-dwell (zone 2, task 152+312+215+123)",
+    "passed": true,
+    "outcome": "FAULT TOOL at 18530 ms, no pick",
+    "exact_replay": true
+   },
+   {
+    "case": "missing-support (zone 2, task 152+312+215+123)",
+    "passed": false,
+    "outcome": "did not reach the control point: carrier load 38 missed bay 1 by 4.34 mm at 126790 ms, the same failure as the nominal seed-0 run of this combination",
+    "exact_replay": true
+   }
+  ],
+  "radar_scan_1400_ms": [
+   {
+    "zone": 1,
+    "task": "152+312+215+123",
+    "seed": 2,
+    "passed": true,
+    "elapsed_ms": 176820,
+    "without_scan_ms": 175620
+   },
+   {
+    "zone": 1,
+    "task": "521+231+125+312",
+    "seed": 2,
+    "passed": false,
+    "elapsed_ms": 180500,
+    "without_scan_ms": 179300,
+    "outcome": "all 12 picks and places done, time up"
+   },
+   {
+    "zone": 2,
+    "task": "521+231+125+312",
+    "seed": 0,
+    "passed": true,
+    "elapsed_ms": 174710,
+    "without_scan_ms": 173610
+   }
+  ]
  }
 }

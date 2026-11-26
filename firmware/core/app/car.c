@@ -256,6 +256,7 @@ static bool carrier_target(ManipEvidence *out)
 static bool config_ok(void)
 {
     if (!Mecanum_ConfigValid(&config.wheels) || config.drill > 7u ||
+        !(config.localizer.gyro_scale >= 0.9f && config.localizer.gyro_scale <= 1.1f) ||
         !valid_placement_config(&config.process_place, false) || !valid_docks(&config.process_docks) ||
         !valid_placement_config(&config.buffer_place, true) || !valid_docks(&config.buffer_docks) ||
         !valid_carrier_config()) return false;

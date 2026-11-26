@@ -6,6 +6,8 @@
 >
 > 仿真使用冻结的 R37、TopFace、K230 任务码追踪器和 F407 `Car_Step`。二维码侧视使用仿真假设，雷达回执和执行器回读使用主机夹具。以下各节保留 M4-3 交接快照，第 10 节为当前接续步骤。[仓库关系及资料索引](REPOSITORIES.md)
 >
+> 2026-11-26 m1-8-prep 合入：固件里增加横移比例和陀螺比例两个标定量，`calib_odometry` 从演练记录和卷尺读数拟合里程计参数，在运动学仿真里验证过。[RB-3](../runbooks/RB-3-chassis-calibration.md) · [验收记录](../../evidence/m1/m1-8-prep.json)
+>
 > 2026-11-26 m5-2b 合入：Blender 渲染改为无状态并带种子，加工区取回增加高度梯，整轮验收改用带种子的矩阵。M5-2 的四轮通过在这台 Mac 上不能复现；不调门限的 12 轮矩阵里 7 轮通过，余量薄在夹持偏心、用时和黑色物料识别三处，都要实车才能定。[稳健性记录](../../evidence/m5/blender-robustness.json) · [修订第 19 节](../plan/07-revisions.md)
 >
 > 2026-11-26 hw-ports 合入：轮电机总线驱动、按配置绑定的 STM32 端口层、轮电机和 IMU 台架工具。固件默认仍然不向轮电机发任何指令（`board.wheel_output` 为 0）。需要人到场的步骤按顺序列在 [人工事项清单](HUMAN-TODO.md)。[总线契约](../contracts/zdt-bus.md) · [验收记录](../../evidence/m1/hw-ports.json) · [修订第 18 节](../plan/07-revisions.md)
@@ -193,5 +195,5 @@ python3.11 -B tools/run.py build arm
 - 先核对现有尺寸图、实车照片、车体与场地模型，回填实际串口、执行器回读、车轮与机构尺寸和单相机扫码姿态。镜头至夹持中心的竖直距离已确认 100 mm。[硬件事实表](../hardware/FACTS.md) · [RB-1](../runbooks/RB-1-hardware-facts.md)
 - 按顺序做双板握手和底盘标定，取得实车两路抓包、轮速回读和无明显打滑的运行速度，再配置板端。仿真的最小停车余量约 2.24 mm，最长一轮仅剩 1.75 秒，这两项需在实车复测。[RB-2](../runbooks/RB-2-board-handshake.md) · [RB-3](../runbooks/RB-3-chassis-calibration.md)
 - 雷达：先做 RB-H8 的 A 步（不依赖 F407）。拿到扫描时长后决定 `launch.radar_rescan` 保留还是关掉；拿到串口后绑定 STM32 的雷达端口并做 B、C 步。[RB-H8](../runbooks/RB-H8-radar.md)
-- Blender 整轮已在当前代码上重跑：12 轮带种子的矩阵里 7 轮通过，没有调门限。三个故障对照轮和带雷达扫描时长的整轮没有重跑。[矩阵的复现步骤](../runbooks/RB-Blender-workcell.md#带种子的整轮矩阵)
+- Blender 整轮已在当前代码上重跑：12 轮带种子的矩阵里 7 轮通过，没有调门限。三个故障对照轮里两个符合预期，一个没走到对照点；带 1.4 s 雷达扫描的三轮各多用 1.1–1.2 s，其中一轮超时。[矩阵的复现步骤](../runbooks/RB-Blender-workcell.md#带种子的整轮矩阵)
 - 取得硬件基线后，按 M5-3 先空跑，再单批、双批，最后连续跑十轮并保存录像、遥测和计分记录。[工作计划](../plan/04-work-plan.md#m5-整轮)
