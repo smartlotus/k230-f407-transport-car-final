@@ -27,10 +27,10 @@
   ],
   "branch": "ops/hw-ports",
   "state": "ready",
-  "claimed": true,
+  "claimed": false,
   "agent": "devin",
   "session": "hw-ports-20261126-a",
-  "revision": 3,
+  "revision": 4,
   "handoff": ".ops/handoffs/hw-ports/20261126T090128-4f962913.json",
-  "updated_at": "2026-11-26T09:01:43+00:00"
+  "updated_at": "2026-11-26T09:01:51+00:00"
 }
