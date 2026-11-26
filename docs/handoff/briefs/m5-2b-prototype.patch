@@ -1,0 +1,158 @@
+diff --git a/firmware/core/app/car.c b/firmware/core/app/car.c
+index a934941..6823da8 100644
+--- a/firmware/core/app/car.c
++++ b/firmware/core/app/car.c
+@@ -33,6 +33,9 @@ static uint32_t station_command_id, station_still_ms;
+ static bool station_still;
+ static uint32_t target_survey_transfer;
+ static ArmCommand target_survey;
++static uint8_t target_survey_rung;      /* next pick_ladder_mm entry */
++static bool target_survey_settled;
++static uint32_t target_survey_at_ms;    /* arrival at the current survey height */
+ static struct {
+     uint32_t transfer_id, frame_id;
+     unsigned matches;
+@@ -158,6 +161,11 @@ static bool valid_placement_config(const VisualPlacementConfig *cfg, bool stacke
+                 !(cfg->pick_lift_mm > 0.0f && lift >= config.tool.lift_min_mm &&
+                   lift > fmaxf(clear_height, cfg->pick_lift_mm + config.tool.proof_mm) &&
+                   lift < config.tool.travel_mm - 2.0f)) return false;
++            const float rung = cfg->pick_ladder_mm[i];
++            if (rung != 0.0f &&
++                !(survey && rung >= config.tool.lift_min_mm &&
++                  rung > fmaxf(clear_height, cfg->pick_lift_mm + config.tool.proof_mm) &&
++                  rung < config.tool.travel_mm - 2.0f)) return false;
+         }
+     }
+     for (unsigned i = 0u; i < 3u; ++i) {
+@@ -470,6 +478,8 @@ static bool target_survey_tick(const VisualPlacementConfig *cfg, const ArmFeedba
+     if (target_survey_transfer != mission.transfer.id) {
+         target_survey_transfer = mission.transfer.id;
+         target_survey.id = 0u;
++        target_survey_rung = 0u;
++        target_survey_settled = false;
+     }
+     const bool safe_gap = loaded ? arm->actual.gap_mm > 2.0f &&
+                                    arm->actual.gap_mm < config.tool.open_mm - 2.0f :
+@@ -483,8 +493,24 @@ static bool target_survey_tick(const VisualPlacementConfig *cfg, const ArmFeedba
+             Mission_Stop(&mission, MISSION_TOOL);
+             return false;
+         }
+-        return usable && !arm->moving && arm->applied_id == target_survey.id &&
+-               fabsf(arm->actual.lift_mm - height) <= 2.0f;
++        if (arm->moving || arm->applied_id != target_survey.id ||
++            fabsf(arm->actual.lift_mm - target_survey.target.lift_mm) > 2.0f) {
++            target_survey_settled = false;
++            return false;
++        }
++        if (!target_survey_settled) {
++            target_survey_settled = true;
++            target_survey_at_ms = now;
++        }
++        if (usable) return true;
++        /* Nothing usable from this height either: step to the next ladder height. */
++        if (!loaded && target_survey_rung < 3u && cfg->pick_ladder_mm[target_survey_rung] != 0.0f &&
++            now - target_survey_at_ms >= cfg->view_retry_ms) {
++            target_survey = (ArmCommand){.id = ++mission.gripper.next_id, .axes = GRIP_LIFT,
++                                         .target = {.lift_mm = cfg->pick_ladder_mm[target_survey_rung++]}};
++            target_survey_settled = false;
++        }
++        return false;
+     }
+     if (!usable && safe_arm && fb->enabled && fb->base_valid && fb->base_stopped &&
+         fb->tool_clear_for_drive && fb->gripper.vision_alive &&
+@@ -1178,6 +1204,8 @@ void Car_Init(const CarConfig *cfg, const CarPorts *p)
+     station_still = false;
+     target_survey_transfer = 0u;
+     target_survey.id = 0u;
++    target_survey_rung = 0u;
++    target_survey_settled = false;
+     ring_votes.transfer_id = 0u;
+     ring_votes.frame_id = 0u;
+     ring_votes.matches = 0u;
+diff --git a/firmware/core/app/car.h b/firmware/core/app/car.h
+index b3a8c38..3f321b6 100644
+--- a/firmware/core/app/car.h
++++ b/firmware/core/app/car.h
+@@ -67,6 +67,7 @@ typedef struct {
+     float pick_aim_mm, pick_reaim_mm;   /* high-plane tolerance and optional close-view retry */
+     float inspect_alt_mm, support_survey_mm;  /* loaded view for upper-layer support */
+     float pick_survey_mm[3];          /* fallback acquisition height by ring, zero disables */
++    float pick_ladder_mm[3];          /* further acquisition heights tried in order after the ring's fallback, zero ends */
+     float pick_aim_view_mm[3];        /* alignment height after aiming at travel, zero disables */
+     uint32_t view_retry_ms;            /* one alternate lift-only view, within the existing timeouts */
+     uint32_t settle_ms;             /* camera pipeline drain after the inspection lift */
+diff --git a/firmware/host/host_car.c b/firmware/host/host_car.c
+index 7496eb0..577b464 100644
+--- a/firmware/host/host_car.c
++++ b/firmware/host/host_car.c
+@@ -394,6 +394,8 @@ int Host_Configure(const char *key, double value)
+         else if (!strcmp(k, "support_survey_mm")) p->support_survey_mm = (float)value;
+         else if (!strncmp(k, "slot", 4) && k[4] >= '1' && k[4] <= '3' &&
+                  !strcmp(k + 5, "_survey_mm")) p->pick_survey_mm[k[4] - '1'] = (float)value;
++        else if (!strncmp(k, "ladder", 6) && k[6] >= '1' && k[6] <= '3' &&
++                 !strcmp(k + 7, "_mm")) p->pick_ladder_mm[k[6] - '1'] = (float)value;
+         else if (!strncmp(k, "slot", 4) && k[4] >= '1' && k[4] <= '3' &&
+                  !strcmp(k + 5, "_aim_view_mm")) p->pick_aim_view_mm[k[4] - '1'] = (float)value;
+         else if (!strcmp(k, "pick_aim_prefer_travel")) {
+diff --git a/host/sim/blender/process_batch.py b/host/sim/blender/process_batch.py
+index b6fe1ef..756b594 100644
+--- a/host/sim/blender/process_batch.py
++++ b/host/sim/blender/process_batch.py
+@@ -2,6 +2,7 @@
+ 
+ import argparse
+ import json
++import os
+ import math
+ from pathlib import Path
+ from types import SimpleNamespace
+@@ -235,6 +236,9 @@ def main(argv=None):
+                    "process_place.pick_aim_prefer_travel": 0b010,
+                    "process_dock.slot1_dx_mm": -20., "process_dock.slot1_dy_mm": 20.,
+                    "process_dock.slot1_sweep_mm": 34.})
++    ladder = os.environ.get("K230_PICK_LADDER", "350,185,235")
++    if ladder:
++        config.update({f"process_place.ladder{i + 1}_mm": float(v) for i, v in enumerate(ladder.split(","))})
+     render_buffer = args.render_buffer or args.case == "missing-support"
+     track_carrier = args.physical_carrier or render_buffer
+     render_raw = args.render_raw or track_carrier or args.case == "raw-short-dwell"
+@@ -254,11 +258,16 @@ def main(argv=None):
+                            "process_place.pick_keep_close_target": 1,
+                            "process_dock.speed_mm_s": 130.,
+                            "buffer_dock.speed_mm_s": 130.})
++    for item in filter(None, os.environ.get("K230_CONFIG", "").split(",")):
++        key, value = item.split("=")
++        config[key] = float(value)
+     out = args.out.resolve()
+     out.mkdir(parents=True)
+     record = out / "round.tlm"
+     record.with_suffix(".tlm.json").write_text(json.dumps({"configure": config}), encoding="utf-8")
+-    rig = Rig(zone=args.zone, task=args.task, configure=config)
++    scan_ms = int(os.environ.get("K230_RADAR_SCAN_MS", "0"))
++    rig = Rig(zone=args.zone, task=args.task, configure=config,
++              radar={"scan_ms": scan_ms} if scan_ms else None)
+     rig.features = LandmarkFeatures(rig, {"edges": True})
+     rig.k230_config["LOOP_YIELD_MS"] = 100
+     drive = None
+diff --git a/host/sim/blender/render_drive.py b/host/sim/blender/render_drive.py
+index 44d3d37..6be3586 100644
+--- a/host/sim/blender/render_drive.py
++++ b/host/sim/blender/render_drive.py
+@@ -1,5 +1,6 @@
+ """Persistent Blender subprocess for the live simulated arm camera."""
+ import json
++import os
+ import math
+ import sys
+ 
+@@ -58,7 +59,9 @@ def setup(samples, exposure):
+     scene.cycles.device = "CPU"
+     scene.cycles.samples = samples
+     scene.cycles.use_denoising = False
+-    scene.render.use_persistent_data = True
++    scene.cycles.seed = int(os.environ.get("K230_RENDER_SEED", scene.cycles.seed))
++    scene.cycles.use_animated_seed = False
++    scene.render.use_persistent_data = os.environ.get("K230_RENDER_PERSISTENT", "1") != "0"
+     scene.render.resolution_x, scene.render.resolution_y = 640, 360
+     scene.render.resolution_percentage = 100
+     scene.render.threads_mode, scene.render.threads = "FIXED", 4
