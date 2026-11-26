@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "project_id": "b36741e5603d4467a810f92a3a434ad8",
+  "id": "hw-ports",
+  "title": "hw-ports: ZDT wheel bus driver in the loop, config-driven STM32 ports, motor and IMU bench probes",
+  "paths": [
+    "firmware/core/drivers",
+    "firmware/host",
+    "firmware/port/stm32",
+    "firmware/board",
+    "firmware/tests",
+    "host",
+    "config",
+    "k230/app/config_gen.py",
+    "evidence/m1",
+    "AGENTS.md",
+    "tools"
+  ],
+  "lane": "serial",
+  "resources": [],
+  "depends": [],
+  "acceptance": [
+    "ZdtBus driver passes its wire-level tests against the motor model on clang and GCC; default kin rig behaviour bit-identical",
+    "sim audit --wheel-bus reports the six nominal runs with the driver in the loop",
+    "STM32 port binds radar, IMU, telemetry, buttons and wheels from config; nothing reaches the wheel UART while board.wheel_output is 0; ARM builds for the default and the all-bound override",
+    "zdt_probe and imu_probe run every subcommand against fake ports; motion commands refuse without --i-am-present"
+  ],
+  "branch": "ops/hw-ports",
+  "state": "planned",
+  "claimed": false,
+  "agent": null,
+  "session": null,
+  "revision": 1,
+  "handoff": null,
+  "updated_at": "2026-11-26T06:21:04+00:00"
+}
