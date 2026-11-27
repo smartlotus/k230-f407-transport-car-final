@@ -18,10 +18,10 @@
   ],
   "branch": "ops/mission-vision-board",
   "state": "ready",
-  "claimed": true,
+  "claimed": false,
   "agent": "codex",
   "session": "20261127-k230-mission",
-  "revision": 3,
+  "revision": 4,
   "handoff": ".ops/handoffs/mission-vision-board/20261127T121651-0e5a0efa.json",
-  "updated_at": "2026-11-27T12:16:52+00:00"
+  "updated_at": "2026-11-27T12:17:19+00:00"
 }
