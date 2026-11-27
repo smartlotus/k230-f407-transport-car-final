@@ -21,10 +21,10 @@
   ],
   "branch": "ops/mission-vision-board",
   "state": "paused",
-  "claimed": true,
+  "claimed": false,
   "agent": "codex",
   "session": "20261128-packed-ai2d",
-  "revision": 3,
+  "revision": 4,
   "handoff": ".ops/handoffs/mission-perception-packed/20261127T174200-92482692.json",
-  "updated_at": "2026-11-27T17:42:01+00:00"
+  "updated_at": "2026-11-27T17:42:21+00:00"
 }
