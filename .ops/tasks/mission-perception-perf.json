@@ -22,10 +22,10 @@
   ],
   "branch": "ops/mission-vision-board",
   "state": "paused",
-  "claimed": true,
+  "claimed": false,
   "agent": "codex",
   "session": "20261128-perception-perf",
-  "revision": 3,
+  "revision": 4,
   "handoff": ".ops/handoffs/mission-perception-perf/20261127T173405-f3c5e8d1.json",
-  "updated_at": "2026-11-27T17:34:06+00:00"
+  "updated_at": "2026-11-27T17:34:36+00:00"
 }
