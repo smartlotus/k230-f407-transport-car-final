@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "project_id": "b36741e5603d4467a810f92a3a434ad8",
+  "id": "mission-perception-perf",
+  "title": "Profile and accelerate K230 mission perception",
+  "paths": [
+    "k230/app/cameras/uvc_field.py",
+    "k230/app/perception/field_features.py",
+    "k230/app/runtime.py",
+    "k230/bench/mission_board_check.py",
+    "k230/tests/test_field_features.py",
+    "k230/tests/test_mission_board_perf.py",
+    "k230/app/perception/road_boundary.py"
+  ],
+  "lane": "serial",
+  "resources": [
+    "k230-com3"
+  ],
+  "depends": [],
+  "acceptance": [
+    "Compare three UVC paths and preview cost; preserve R37 point parity; exercise classical and frozen RoadNet boundary candidates in DRIVE and measure fresh observation rate on board."
+  ],
+  "branch": "ops/mission-vision-board",
+  "state": "paused",
+  "claimed": true,
+  "agent": "codex",
+  "session": "20261128-perception-perf",
+  "revision": 3,
+  "handoff": ".ops/handoffs/mission-perception-perf/20261127T173405-f3c5e8d1.json",
+  "updated_at": "2026-11-27T17:34:06+00:00"
+}

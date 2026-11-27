@@ -108,6 +108,17 @@ def _tensor(rng, style):
 
 
 class DecodeTests(unittest.TestCase):
+    def test_row_reduction_preserves_full_decoder_results(self):
+        def row_max(plane, axis):
+            self.assertEqual(axis, 1)
+            return [max(plane[row, col] for col in range(40)) for row in range(24)]
+
+        for style in ("sparse", "dense", "ties", "mixed"):
+            for seed in range(8):
+                with self.subTest(style=style, seed=seed):
+                    logits = _Logits(_tensor(random.Random(seed), style))
+                    self.assertEqual(decode(logits, row_max=row_max), decode(logits))
+
     def test_decode_matches_frozen_legacy_on_random_tensors(self):
         legacy = _legacy_decode()
         rng = random.Random(20261204)
@@ -299,9 +310,20 @@ class DriveCycleTests(unittest.TestCase):
                   enumerate(("DRIVE", "QR", "COLOR", "RING", "TOP", "DRIVE"), 1)]
         wire = _Wire(script)
         uart = UartAdapter(dict(UART), transport=wire, clock_ms=clock)
+        preview_ids = []
+
+        def annotate(frame, found):
+            # A slow overlay must run after this exact frame's K packet is sent.
+            output = StreamParser().feed(bytes(wire.output), clock())
+            self.assertEqual(output[-1]["type"], "K")
+            self.assertEqual(output[-1]["frame_id"], frame["frame_id"])
+            self.assertTrue(found[0])
+            preview_ids.append(frame["frame_id"])
+
         run_loop(_Camera(clock), _Vision(), uart,
                  {"DEFAULT_MODE": "IDLE"}, clock_ms=clock, sleep_ms=sleep,
-                 emit=lambda event: None, max_iterations=14, features=features)
+                 emit=lambda event: None, max_iterations=14, features=features,
+                 preview_features=annotate)
         frames = StreamParser().feed(bytes(wire.output), now[0])
         kframes = [f for f in frames if f["type"] == "K"]
         self.assertEqual(features.starts, 1)
@@ -310,6 +332,7 @@ class DriveCycleTests(unittest.TestCase):
         self.assertGreaterEqual(len(kframes), 2)  # first DRIVE plus the second DRIVE stint
         ids = [f["frame_id"] for f in kframes]
         self.assertEqual(ids, sorted(set(ids)))
+        self.assertEqual(preview_ids, ids)
         for f in kframes:
             self.assertEqual([tuple(p) for p in f["points"]], [(0, 1615, 1815, 90)])
             self.assertEqual(f["edges"], [])

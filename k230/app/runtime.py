@@ -30,12 +30,14 @@ def _setting(config, key, default=None):
 
 def run_loop(camera, vision, uart, config, clock_ms=None, exitpoint=None,
              sleep_ms=None, emit=None, max_iterations=None, features=None, display=None,
-             annotate_preview=None):
+             annotate_preview=None, preview_features=None, profile=None):
     """Inject adapters for host tests; only main() constructs physical hardware.
 
     features: object with camera_id and observe(frame) -> (points, edges) or None; enables DRIVE.
     display: callable receiving the newest mission snapshot (decoded M frame).
     annotate_preview: draw the task observation onto its source frame before preview.
+    preview_features: render the current DRIVE observation after the send decision.
+    profile: optional callback receiving stage, elapsed milliseconds.
     A supplied vision service with close() is released on exit.
     """
     clock_ms=clock_ms or _clock_ms
@@ -133,8 +135,12 @@ def run_loop(camera, vision, uart, config, clock_ms=None, exitpoint=None,
             if mode=='DRIVE':
                 try:
                     frame=camera.get_frame(features.camera_id)
+                    if profile is not None:
+                        detect_started = clock_ms()
                     found=features.observe(frame)
                     now=clock_ms()
+                    if profile is not None:
+                        profile("detector", _elapsed(now, detect_started))
                     if found is not None:
                         points,edges=found
                         age=_elapsed(now,frame['timestamp_ms'])
@@ -143,8 +149,16 @@ def run_loop(camera, vision, uart, config, clock_ms=None, exitpoint=None,
                                 and uart.send_features(frame['frame_id'],age,points,edges)):
                             feature_frames+=1
                             last_feature_tx=now
+                        if profile is not None:
+                            profile("observation_age", age)
                 except (ValueError,RuntimeError,AttributeError,ImportError,OSError) as error:
                     emit({'event':'FEATURES_UNAVAILABLE','reason':str(error)})
+                else:
+                    if found is not None and preview_features is not None:
+                        try:
+                            preview_features(frame, found)
+                        except Exception as error:
+                            emit({'event':'PREVIEW_ERROR','reason':str(error)})
                 sleep_ms(_setting(config,'LOOP_YIELD_MS',2))
                 continue
             before=clock_ms()
@@ -152,7 +166,14 @@ def run_loop(camera, vision, uart, config, clock_ms=None, exitpoint=None,
             try:
                 frame = (get_task_frame(mode) if get_task_frame is not None else
                          camera.get_frame(camera.camera_for_mode(mode)))
+                if profile is not None:
+                    detect_started = clock_ms()
                 result=vision.detect(mode,frame,target_id=target_id,station=station)
+                if profile is not None:
+                    detected_at = clock_ms()
+                    profile("detector", _elapsed(detected_at, detect_started))
+                    if frame is not None:
+                        profile("observation_age", _elapsed(detected_at, frame["timestamp_ms"]))
                 result.setdefault('target_pose_valid',False)
                 if (result["status"] == "OK" and getattr(vision, "wire_pixels", False) and
                         not 0 <= _elapsed(clock_ms(), frame["timestamp_ms"]) <= MAX_TASK_AGE_MS):

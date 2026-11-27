@@ -1,11 +1,12 @@
 """USB field-camera lifecycle coordinated by CameraManager."""
 
 class UvcFieldCamera:
-    def __init__(self, device, pose_id):
+    def __init__(self, device, pose_id, hardware_decode=False):
         if not device or not pose_id:
             raise ValueError("Specify the verified UVC identity and calibration pose ID")
         self.device = device
         self.pose_id = pose_id
+        self.hardware_decode = hardware_decode
         self.uvc = None
         self.started = False
 
@@ -21,7 +22,7 @@ class UvcFieldCamera:
 
     def start(self):
         self.started = True
-        if self.uvc.start(cvt=False) is False:
+        if self.uvc.start(cvt=self.hardware_decode) is False:
             raise RuntimeError("USB field camera failed to start")
 
     def snapshot(self):

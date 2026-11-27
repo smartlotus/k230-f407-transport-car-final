@@ -21,7 +21,7 @@ KMODEL_SHA256 = "2a3825cc6059cc7ce676497923f6253b30a8f7b94c5fb6abc6a866c02d27d26
 U_MAX, V_MAX = 6399, 3599
 
 
-def decode(logits, threshold=THRESHOLD):
+def decode(logits, threshold=THRESHOLD, row_max=None):
     """Heatmap logits -> [(kind, x_model, y_model, score01)] in 160x96 model coords.
 
     ``logits`` is indexed ``logits[0][plane][row, col]`` (ulab and numpy both
@@ -32,8 +32,13 @@ def decode(logits, threshold=THRESHOLD):
     planes = logits[0]
     for kind in range(4):
         scores = planes[kind]
+        # Native reduction skips threshold-negative rows. Neighborhood checks
+        # still read the original logits, including nonfinite neighbors.
+        maxima = row_max(scores, axis=1) if row_max is not None else None
         dx, dy = planes[kind * 2 + 4], planes[kind * 2 + 5]
         for row in range(ROWS):
+            if maxima is not None and float(maxima[row]) < threshold:
+                continue
             for col in range(COLS):
                 value = float(scores[row, col])
                 if not math.isfinite(value) or value < threshold:
@@ -90,6 +95,8 @@ class FieldFeatures:
         from app.perception.common import setting
         self.config = config
         self.detector = detector
+        self.use_row_max = setting(config, "R37_ROW_MAX", True)
+        self.row_max = None
         self.model_path = model_path or setting(config, "FIELD_MODEL_PATH")
         self.kpu = self.ai2d = self.builder = self.buffer = self.tensor = None
 
@@ -102,6 +109,7 @@ class FieldFeatures:
             raise ValueError("Wrong R37 field heatmap kmodel")
         import nncase_runtime as nn
         from ulab import numpy as np
+        self.row_max = np.max if self.use_row_max else None
         self.kpu = nn.kpu()
         self.kpu.load_kmodel(self.model_path)
         if self.kpu.inputs_size() != 1 or self.kpu.outputs_size() != 1:
@@ -135,7 +143,7 @@ class FieldFeatures:
         output = self.kpu.get_output_tensor(0).to_numpy()
         if tuple(output.shape) != OUTPUT:
             raise ValueError("Unexpected keypoint output tensor")
-        return decode(output)
+        return decode(output, row_max=self.row_max)
 
     def observe(self, frame):
         """Arm-camera frame -> ((kind, u10, v10, score100) ... , ()) or None."""

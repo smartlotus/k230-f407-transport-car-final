@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "project_id": "b36741e5603d4467a810f92a3a434ad8",
+  "task": "mission-perception-perf",
+  "created_at": "2026-11-27T17:34:05+00:00",
+  "agent": "codex",
+  "session": "20261128-perception-perf",
+  "branch": "ops/mission-vision-board",
+  "head": "a6b7d885e9dd7441f41d7ccd0c9d43b3c2f4e171",
+  "state": "paused",
+  "files": {
+    "k230/app/cameras/uvc_field.py": "a36f2a89f3341e92b5d720d9817421ff47d1a6972d57e19a20fb1bc32b476e89",
+    "k230/app/perception/field_features.py": "4039390ba57add49b71478555b451f9dea56acf18e2e5e11c582a1ea50a8f05d",
+    "k230/app/perception/road_boundary.py": "f527cad7707c24cbd059b278cea4ffada3a4b9d72352e7e5fcb9c65ef9f3e2ae",
+    "k230/app/runtime.py": "15cb5a3412582704c6bc37dc2397ab015ccf855605d77f3142b57038ff5124e3",
+    "k230/bench/mission_board_check.py": "72d733897d32ab6bd6a4113c0780924375ce1449db5d8c18c2b67eb8ab68d56b",
+    "k230/tests/test_field_features.py": "7167607830f7d024bda36d7d66e356b32c76fcf27d7dc8841c5d191ac822d6f0",
+    "k230/tests/test_mission_board_perf.py": "ca27519fd73706053677782c45d2d7b446451622a0267ce1916ee56bc01328e7"
+  },
+  "git_blob_oids": {
+    "k230/app/cameras/uvc_field.py": "6ab567c9afe660b9d70afb9f85a093e2ea005a30",
+    "k230/app/perception/field_features.py": "965c30b06f51195362f2a8c3be86d660c68a5ce1",
+    "k230/app/perception/road_boundary.py": "eb83954242eda4ba2426a254e2ecbf3940fa1575",
+    "k230/app/runtime.py": "2f601cc04b88cac3753814594a9a4c6a60d0f8e9",
+    "k230/bench/mission_board_check.py": "015821ba4feb274a3b9184bc17f30a0f688d5557",
+    "k230/tests/test_field_features.py": "4c6395ab1a568b5b02834410432b61369d36fb34",
+    "k230/tests/test_mission_board_perf.py": "0918e09d92ce02689d1c392ad8f003ee25842ac2"
+  },
+  "scope_git_blob_oids": {
+    "k230/app/cameras/uvc_field.py": "6ab567c9afe660b9d70afb9f85a093e2ea005a30",
+    "k230/app/perception/field_features.py": "965c30b06f51195362f2a8c3be86d660c68a5ce1",
+    "k230/app/perception/road_boundary.py": "eb83954242eda4ba2426a254e2ecbf3940fa1575",
+    "k230/app/runtime.py": "2f601cc04b88cac3753814594a9a4c6a60d0f8e9",
+    "k230/bench/mission_board_check.py": "015821ba4feb274a3b9184bc17f30a0f688d5557",
+    "k230/tests/test_field_features.py": "4c6395ab1a568b5b02834410432b61369d36fb34",
+    "k230/tests/test_mission_board_perf.py": "0918e09d92ce02689d1c392ad8f003ee25842ac2"
+  },
+  "scope_fingerprints": {
+    "k230/app/cameras/uvc_field.py": "a36f2a89f3341e92b5d720d9817421ff47d1a6972d57e19a20fb1bc32b476e89",
+    "k230/app/perception/field_features.py": "4039390ba57add49b71478555b451f9dea56acf18e2e5e11c582a1ea50a8f05d",
+    "k230/app/perception/road_boundary.py": "f527cad7707c24cbd059b278cea4ffada3a4b9d72352e7e5fcb9c65ef9f3e2ae",
+    "k230/app/runtime.py": "15cb5a3412582704c6bc37dc2397ab015ccf855605d77f3142b57038ff5124e3",
+    "k230/bench/mission_board_check.py": "72d733897d32ab6bd6a4113c0780924375ce1449db5d8c18c2b67eb8ab68d56b",
+    "k230/tests/test_field_features.py": "7167607830f7d024bda36d7d66e356b32c76fcf27d7dc8841c5d191ac822d6f0",
+    "k230/tests/test_mission_board_perf.py": "ca27519fd73706053677782c45d2d7b446451622a0267ce1916ee56bc01328e7"
+  },
+  "report": {
+    "completed": [
+      "Implemented software JPEG, direct RGB565 and hardware MJPEG/CSC capture trials, with same-frame overlays and independent display throttling.",
+      "Added per-stage capture/display/valid/stable rates, drops, road candidate/model counts, latency bins, and K230 Python heap reporting.",
+      "Reduced R37 decode work by skipping rows whose native maximum is below the unchanged threshold.",
+      "Compared classical RGB and frozen RoadNet checks of common line proposals in a DRIVE-only shadow hook after sending the current localization packet.",
+      "Built and checked the local deliverables/K230-perception-perf-board.zip with launcher, source and all three pinned KModels."
+    ],
+    "remaining": [
+      "Connect the K230 and run the same-camera DRIVE and TOP capture A/B tests to measure fresh observation FPS, preview submission FPS and p95 age.",
+      "Compare correct physical edge placement across motion and lighting. Confirm the best capture path in the complete mission sequence."
+    ],
+    "decisions": [
+      "Keep the current direct capture path as the launcher's default until the board confirms a winner. Classify gray/yellow and gray/blue boundaries in shadow mode and keep K packet contents independent of this experiment.",
+      "Report age from UVC snapshot return and count board display submissions separately from valid observations."
+    ],
+    "risks": [
+      "CanMV detection lists zero boards, so hardware MJPEG support and latency on the actual firmware, overlay refresh, and physical detection remain unverified.",
+      "Host road evidence used OpenCV proposals instead of CanMV find_lines. RoadNet returned no edge on the synthetic positive control; no physical acceptance is implied.",
+      "Windows GCC fails to compile the unchanged shared Python/C wire fixture. That fixture was excluded from the 118 passing host unit tests."
+    ],
+    "next_steps": [
+      "Upload mvision_perf under /data and run K230-perception-perf.py one case at a time from the local board ZIP.",
+      "Start with drive-software, drive-direct, drive-hardware, then test preview cost and road modes using a known boundary and landmarks. Reuse the selected path for TOP and full sequence."
+    ],
+    "verification": [
+      {
+        "command": "Python unittest selected K230 host regression suites (exclude Python/C GCC fixture)",
+        "exit_code": 0,
+        "summary": "118 tests passed, including original decoder parity, same-frame send/overlay order and hardware CSC ownership.",
+        "evidence": [
+          "k230/tests/test_field_features.py",
+          "k230/tests/test_mission_board_perf.py"
+        ]
+      },
+      {
+        "command": "python -B .ops/local/mission-perception-replay.py",
+        "exit_code": 0,
+        "summary": "Frozen ONNX logits for both screenshots, six sim frames and a synthetic image had exact R37 decoder parity. Two screenshots had zero accepted R37 points. Local replay output at deliverables/K230-perception-perf-host-replay.json.",
+        "evidence": []
+      },
+      {
+        "command": "python -B .ops/local/mission-perception-package.py",
+        "exit_code": 0,
+        "summary": "Verified all 46 ZIP entries byte-for-byte, compiled every Python module and matched all three model SHA-256 identities. Local archive SHA-256 672929fd7b1950aa4c1e73bcc4c7d1115f55c8179cba2c499843a39002f8c636.",
+        "evidence": []
+      }
+    ]
+  }
+}

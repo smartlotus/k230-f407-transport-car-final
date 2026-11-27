@@ -1,4 +1,5 @@
 """Exercise the CanMV mission perception service with a local protocol-v2 controller."""
+import gc
 import json
 import os
 import time
@@ -77,6 +78,37 @@ def report(event, **fields):
     print("MISSION_CHECK", json.dumps(dict(fields, event=event)))
 
 
+class StageProfile:
+    """Fixed 5 ms bins keep profiling memory bounded on MicroPython."""
+
+    def __init__(self):
+        self.reset()
+
+    def reset(self):
+        self.stages = {}
+
+    def add(self, stage, elapsed_ms):
+        if elapsed_ms < 0:
+            return
+        samples, total, bins = self.stages.get(stage, (0, 0, None))
+        if bins is None:
+            bins = [0] * 202
+        bins[min(201, (elapsed_ms + 4) // 5)] += 1
+        self.stages[stage] = samples + 1, total + elapsed_ms, bins
+
+    def summary(self):
+        result = {}
+        for stage, (samples, total, bins) in self.stages.items():
+            remaining = (95 * samples + 99) // 100
+            for index, count in enumerate(bins):
+                remaining -= count
+                if remaining <= 0:
+                    break
+            result[stage] = {"samples": samples, "mean_ms": round(total / samples, 2),
+                             "p95_ms_upper": index * 5 if index < 201 else None}
+        return result
+
+
 class Schedule:
     """CanMV-side serial transport for the bench. No machine.UART is opened."""
 
@@ -92,7 +124,6 @@ class Schedule:
         self.counts = {}
         self.last = None
         self.stop_sent = False
-        self.first_preview = 0
 
     def any(self):
         if self.rx or self.stop_sent:
@@ -106,9 +137,21 @@ class Schedule:
             perf = {}
             if self.camera is not None:
                 elapsed = time.ticks_diff(now, self.started)
-                frames = self.camera.displayed_frames - self.first_preview
-                perf = {"preview_frames": frames, "preview_fps": round(frames * 1000 / elapsed, 2),
-                        "direct_rgb565": self.camera.direct_rgb565}
+                frames = self.camera.displayed_frames
+                valid = self.counts.get("K_WITH_FEATURES", self.counts.get("OK", 0))
+                perf = {"elapsed_ms": elapsed, "display_submissions": frames,
+                        "display_submit_fps": round(frames * 1000 / elapsed, 2),
+                        "capture_fps": round(self.camera.captured_frames * 1000 / elapsed, 2),
+                        "capture_drops": self.camera.capture_drops,
+                        "valid_hz": round(valid * 1000 / elapsed, 2),
+                        "stable_hz": round(self.counts.get("STABLE_OK", 0) * 1000 / elapsed, 2),
+                        "capture_path": self.camera.capture_path,
+                        "road_hits": self.camera.road_hits,
+                        "road_errors": self.camera.road_errors,
+                        "roadnet_runs": self.camera.roadnet_runs,
+                        "profile": self.camera.profile.summary()}
+                if hasattr(gc, "mem_free"):
+                    perf["python_heap_free_bytes"] = gc.mem_free()
             report("STAGE_END", name=self.stages[self.index][0], counts=self.counts,
                    mode_ack=self.acks.get(seq), last=self.last, **perf)
         self.index += 1
@@ -122,7 +165,7 @@ class Schedule:
             self.counts = {}
             self.last = None
             if self.camera is not None:
-                self.first_preview = self.camera.displayed_frames
+                self.camera.reset_stage_profile()
             report("STAGE", name=name, mode=mode, target=target, station=station)
             self.rx = encode_control(seq, "MODE", mode, target, station)
         return len(self.rx)
@@ -143,7 +186,12 @@ class Schedule:
                 self.count("K")
                 if packet["points"]:
                     self.count("K_WITH_POINTS")
-                self.last = {"point_count": len(packet["points"]), "age_ms": packet["age_ms"]}
+                if packet["edges"]:
+                    self.count("K_WITH_EDGES")
+                if packet["points"] or packet["edges"]:
+                    self.count("K_WITH_FEATURES")
+                self.last = {"point_count": len(packet["points"]), "edge_count": len(packet["edges"]),
+                             "age_ms": packet["age_ms"]}
             elif kind == "V":
                 self.count(packet["status"])
                 if packet["status"] == "OK" and packet["stable"]:
@@ -156,35 +204,117 @@ class Schedule:
         self.counts[key] = self.counts.get(key, 0) + 1
 
 
-class PreviewFeatures(FieldFeatures):
-    def __init__(self, cfg, camera, model_path):
+class BenchFeatures(FieldFeatures):
+    def __init__(self, cfg, camera, model_path, road_boundary=None, road_interval=3):
         super().__init__(cfg, model_path=model_path)
         self.camera = camera
+        self.road_boundary = road_boundary
+        self.road_interval = road_interval
+        self.road_countdown = 0
 
-    def observe(self, frame):
-        found = super().observe(frame)
-        if found is not None:
-            colors = ((255, 225, 0), (0, 255, 0), (50, 130, 255), (255, 50, 255))
-            try:
-                for kind, u10, v10, _score in found[0]:
-                    frame["image"].draw_circle(u10 // 10, v10 // 10, 5, color=colors[kind])
-                preview_text(frame["image"], 4, 4, "DRIVE | %d LANDMARKS" % len(found[0]))
-                preview_text(frame["image"], 4, 21, "MAP POSE: WAITING FOR F407", AMBER)
-                self.camera.show_frame(frame)
-            except Exception as error:
-                report("PREVIEW_ERROR", reason=str(error))
-        return found
+    def start(self):
+        super().start()
+        if self.road_boundary is not None:
+            self.road_boundary.start()
+
+    def measure_road(self, frame):
+        if self.road_countdown:
+            self.road_countdown -= 1
+            return
+        self.road_countdown = self.road_interval - 1
+        start = time.ticks_ms()
+        before = self.road_boundary.inferences
+        try:
+            frame["road_edges"] = self.road_boundary.detect(frame["image"])
+            if frame["road_edges"]:
+                self.camera.road_hits += 1
+        except (ValueError, RuntimeError, AttributeError, TypeError, OSError) as error:
+            self.camera.road_errors += 1
+            if self.camera.road_errors == 1:
+                report("ROAD_ERROR", reason=str(error))
+        finally:
+            self.camera.roadnet_runs += self.road_boundary.inferences - before
+            self.camera.profile.add("road_boundary", time.ticks_diff(time.ticks_ms(), start))
+
+    def preview(self, frame, found):
+        # This hook runs after the localization packet has been sent.
+        if self.road_boundary is not None:
+            self.measure_road(frame)
+        if not self.camera.preview_due(frame):
+            return
+        started = time.ticks_ms()
+        picture = frame["image"]
+        colors = ((255, 225, 0), (0, 255, 0), (50, 130, 255), (255, 50, 255))
+        for kind, u10, v10, _score in found[0]:
+            picture.draw_circle(u10 // 10, v10 // 10, 5, color=colors[kind])
+        for _kind, u1, v1, u2, v2, _score in frame.get("road_edges", ()):
+            picture.draw_line(u1 // 10, v1 // 10, u2 // 10, v2 // 10, color=CYAN, thickness=2)
+        preview_text(picture, 4, 4, "DRIVE | %d LANDMARKS" % len(found[0]))
+        preview_text(picture, 4, 21, "MAP POSE: WAITING FOR F407", AMBER)
+        if self.road_boundary is not None:
+            edges = frame.get("road_edges")
+            status = "SKIPPED" if edges is None else "%d EDGES" % len(edges)
+            preview_text(picture, 4, 38, "%s | %s" % (self.road_boundary.mode.upper(), status), CYAN)
+        self.camera.profile.add("overlay", time.ticks_diff(time.ticks_ms(), started))
+        self.camera.show_frame(frame)
+
+    def close(self):
+        try:
+            if self.road_boundary is not None:
+                self.road_boundary.close()
+        finally:
+            super().close()
 
 
 class BenchCamera(CameraManager):
-    def __init__(self, config, field_usb, direct_rgb565=True):
+    def __init__(self, config, field_usb, direct_rgb565=True, capture_path=None,
+                 preview_fps_limit=0):
         super().__init__(config, field_usb=field_usb)
-        self.direct_rgb565 = direct_rgb565
+        self.capture_path = capture_path or ("direct" if direct_rgb565 else "software")
+        self.preview = config.get("PREVIEW", False)
+        self.preview_interval_ms = (1000 + preview_fps_limit - 1) // preview_fps_limit if preview_fps_limit else 0
+        self.profile = StageProfile()
+        self.csc = None
+        self.reset_stage_profile()
+
+    def reset_stage_profile(self):
+        self.profile.reset()
+        self.last_display = None
         self.displayed_frames = 0
+        self.captured_frames = 0
+        self.capture_drops = 0
+        self.road_hits = 0
+        self.road_errors = 0
+        self.roadnet_runs = 0
+
+    def start(self):
+        if self.capture_path == "hardware" and self.csc is None:
+            from nonai2d import CSC
+            self.csc = CSC(CSC.PIXEL_FORMAT_RGB_565)
+        super().start()
+
+    def preview_due(self, frame):
+        if not self.preview or not self.display_started:
+            return False
+        if "preview_due" not in frame:
+            frame["preview_due"] = (self.last_display is None or
+                                    time.ticks_diff(time.ticks_ms(), self.last_display) >= self.preview_interval_ms)
+        return frame["preview_due"]
 
     def show_frame(self, frame):
+        if not self.preview_due(frame):
+            return
+        started = time.ticks_ms()
         super().show_frame(frame)
+        self.last_display = started
+        self.profile.add("display", time.ticks_diff(time.ticks_ms(), started))
         self.displayed_frames += 1
+
+    def annotate(self, frame, result, target):
+        if self.preview_due(frame):
+            started = time.ticks_ms()
+            annotate_task(frame, result, target)
+            self.profile.add("overlay", time.ticks_diff(time.ticks_ms(), started))
 
     def get_frame(self, camera_id, mode=None):
         if camera_id == "ARM":
@@ -194,14 +324,32 @@ class BenchCamera(CameraManager):
     def get_task_frame(self, mode):
         try:
             role = self.camera_for_mode(mode)
+            started = time.ticks_ms()
             frame = super().get_frame("UVC")
+            self.profile.add("snapshot", time.ticks_diff(time.ticks_ms(), started))
             if frame is None:
+                self.capture_drops += 1
                 return None
             raw = frame["image"]
-            if raw.width() * 360 != raw.height() * 640:
-                raise ValueError("ARM UVC source must have a 16:9 active image")
+            started = time.ticks_ms()
             converted = conversion_error = None
-            if self.direct_rgb565:
+            if self.csc is not None:
+                rgb565 = self.csc.convert(raw, timeout_ms=100)
+                if rgb565 is None:
+                    self.capture_drops += 1
+                    return None
+                try:
+                    if rgb565.width() * 360 != rgb565.height() * 640:
+                        raise ValueError("Hardware UVC source must have a 16:9 active image")
+                    converted = rgb565.to_rgb565(x_size=640, y_size=360)
+                finally:
+                    # The CSC can only reuse its media buffers after release.
+                    release = getattr(rgb565, "__del__", None)
+                    if release is not None:
+                        release()
+            elif raw.width() * 360 != raw.height() * 640:
+                raise ValueError("ARM UVC source must have a 16:9 active image")
+            elif self.capture_path == "direct":
                 try:
                     converted = raw.to_rgb565(x_size=640, y_size=360)
                     if (converted.width(), converted.height()) != (640, 360):
@@ -212,8 +360,12 @@ class BenchCamera(CameraManager):
             if converted is None:
                 converted = raw.to_rgb888(x_size=640, y_size=360).to_rgb565()
                 if conversion_error is not None:
-                    self.direct_rgb565 = False
+                    self.capture_path = "software"
                     report("CAPTURE_FALLBACK", reason=conversion_error)
+            if (converted.width(), converted.height()) != (640, 360):
+                raise ValueError("UVC resize did not produce 640x360")
+            self.profile.add("convert", time.ticks_diff(time.ticks_ms(), started))
+            self.captured_frames += 1
             frame.update(image=converted, camera_id=role, width=640, height=360,
                          image_profile={"width": 640, "height": 360, "crop": False,
                                         "hmirror": False, "vflip": False, "rotation": 0,
@@ -222,7 +374,26 @@ class BenchCamera(CameraManager):
         except (OSError, RuntimeError) as error:
             if "JPEG decoder failed" not in str(error):
                 raise
+            self.capture_drops += 1
             return None
+
+    def close(self):
+        csc, self.csc = self.csc, None
+        if csc is None:
+            super().close()
+            return
+        capture_errors = []
+        try:
+            self.field_usb.close()
+        except Exception as error:
+            capture_errors.append(str(error))
+        try:
+            csc.destroy()
+        except Exception as error:
+            capture_errors.append(str(error))
+        finally:
+            super().close()
+            self.close_errors.extend(capture_errors)
 
 
 def observe_log(value):
@@ -239,7 +410,9 @@ def observe_log(value):
 
 
 def run(camera_name, r37_path, topface_root, stage="ALL", hold_seconds=8,
-        color_id=1, ring_id=1, direct_rgb565=True):
+        color_id=1, ring_id=1, direct_rgb565=True, capture_path=None, preview=True,
+        r37_row_max=True, road_mode="off", roadnet_path=None, road_interval=3,
+        preview_fps_limit=0):
     stages = sequence(color_id, ring_id)
     if stage != "ALL":
         stages = tuple(item for item in stages if item[0] == stage)
@@ -247,16 +420,29 @@ def run(camera_name, r37_path, topface_root, stage="ALL", hold_seconds=8,
         raise ValueError("Unknown stage or color/ring ID")
     if hold_seconds < 0 or (stage == "ALL" and not hold_seconds):
         raise ValueError("Whole-sequence preview needs a positive duration per stage")
+    if capture_path is None:
+        capture_path = "direct" if direct_rgb565 else "software"
+    if capture_path not in ("software", "direct", "hardware"):
+        raise ValueError("Unknown USB capture path")
+    if road_mode not in ("off", "classical", "roadnet") or road_interval < 1:
+        raise ValueError("Invalid road boundary options")
+    if type(preview_fps_limit) is not int or not 0 <= preview_fps_limit <= 30:
+        raise ValueError("Preview FPS limit must be an integer in 0..30")
+    road_boundary = None
+    if road_mode != "off" and any(item[1] == "DRIVE" for item in stages):
+        from app.perception.road_boundary import RoadBoundary
+        road_boundary = RoadBoundary(road_mode, roadnet_path)
     cfg = configuration()
     cfg.update(CAMERA_ARM_DEVICE=camera_name, CAMERA_QR_DEVICE=camera_name,
-               CAMERA_IDS=(), PREVIEW=True, REPORT_INTERVAL_MS=750)
+               CAMERA_IDS=(), PREVIEW=preview, REPORT_INTERVAL_MS=750, R37_ROW_MAX=r37_row_max)
     cfg["MODE_CAMERA"]["DRIVE"] = "ARM"
     # Search the frame for ring candidates. Ring IDs need measured station profiles.
     cfg["RING_CONFIG"] = {"PROCESS": {"roi": (0, 0, 640, 360)},
                           "BUFFER": {"roi": (0, 0, 640, 360)}}
-    camera = BenchCamera(cfg, field_usb=UvcFieldCamera(camera_name, "mission-board-check"),
-                         direct_rgb565=direct_rgb565)
-    features = PreviewFeatures(cfg, camera, r37_path)
+    camera = BenchCamera(cfg, field_usb=UvcFieldCamera(camera_name, "mission-board-check",
+                         hardware_decode=capture_path == "hardware"), capture_path=capture_path,
+                         preview_fps_limit=preview_fps_limit)
+    features = BenchFeatures(cfg, camera, r37_path, road_boundary, road_interval)
     schedule = Schedule(stages, hold_seconds * 1000, camera)
     transport_config = {"enabled": True, "pins_verified": True, "uart_id": 0,
                         "tx_pin": 0, "rx_pin": 1}
@@ -266,7 +452,10 @@ def run(camera_name, r37_path, topface_root, stage="ALL", hold_seconds=8,
     if vision.topface_backend is None:
         vision.close()
         raise RuntimeError("Cannot run the mission check without TopFace")
-    report("MODELS", r37=r37_path, topface=MODEL_SHA, hardware_uart=False)
+    report("MODELS", r37=r37_path, topface=MODEL_SHA, hardware_uart=False,
+           capture_path=capture_path, preview=preview, road_mode=road_mode,
+           road_interval=road_interval, r37_row_max=r37_row_max, preview_fps_limit=preview_fps_limit)
     return run_loop(camera, vision, uart, cfg, features=features,
                     exitpoint=os.exitpoint, sleep_ms=time.sleep_ms, emit=observe_log,
-                    annotate_preview=annotate_task)
+                    annotate_preview=camera.annotate, preview_features=features.preview,
+                    profile=camera.profile.add)
