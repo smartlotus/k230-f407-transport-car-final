@@ -29,11 +29,13 @@ def _setting(config, key, default=None):
 
 
 def run_loop(camera, vision, uart, config, clock_ms=None, exitpoint=None,
-             sleep_ms=None, emit=None, max_iterations=None, features=None, display=None):
+             sleep_ms=None, emit=None, max_iterations=None, features=None, display=None,
+             annotate_preview=None):
     """Inject adapters for host tests; only main() constructs physical hardware.
 
     features: object with camera_id and observe(frame) -> (points, edges) or None; enables DRIVE.
     display: callable receiving the newest mission snapshot (decoded M frame).
+    annotate_preview: draw the task observation onto its source frame before preview.
     A supplied vision service with close() is released on exit.
     """
     clock_ms=clock_ms or _clock_ms
@@ -146,6 +148,7 @@ def run_loop(camera, vision, uart, config, clock_ms=None, exitpoint=None,
                 sleep_ms(_setting(config,'LOOP_YIELD_MS',2))
                 continue
             before=clock_ms()
+            frame=None
             try:
                 frame = (get_task_frame(mode) if get_task_frame is not None else
                          camera.get_frame(camera.camera_for_mode(mode)))
@@ -156,8 +159,6 @@ def run_loop(camera, vision, uart, config, clock_ms=None, exitpoint=None,
                     vision.tracker.reset()
                     vision.qr.reset_scan()
                     result = observation(mode, frame, target_id, station, "UNAVAILABLE", "STALE_TASK_FRAME")
-                if frame is not None and hasattr(camera,'show_frame'):
-                    camera.show_frame(frame)
                 consecutive_errors=0
             except Exception as error:
                 result=observation(mode,None,target_id,station)
@@ -174,6 +175,16 @@ def run_loop(camera, vision, uart, config, clock_ms=None, exitpoint=None,
             except (ValueError,TypeError) as error:
                 # A malformed observation cannot terminate stop/heartbeat handling.
                 emit({'event':'SERIAL_ENCODE_ERROR','reason':str(error),'motors_enabled':False})
+            if frame is not None and hasattr(camera, 'show_frame'):
+                if annotate_preview is not None:
+                    try:
+                        annotate_preview(frame, result, target_id)
+                    except Exception as error:
+                        emit({'event':'PREVIEW_ERROR','reason':str(error)})
+                try:
+                    camera.show_frame(frame)
+                except Exception as error:
+                    emit({'event':'PREVIEW_ERROR','reason':str(error)})
             now=clock_ms()
             if last_emit is None or _elapsed(now,last_emit)>=_setting(config,'REPORT_INTERVAL_MS',1000):
                 emit({'event':'OBSERVATION','observation':result,'motors_enabled':False})

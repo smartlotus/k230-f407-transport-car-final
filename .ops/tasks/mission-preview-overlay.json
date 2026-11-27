@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "project_id": "b36741e5603d4467a810f92a3a434ad8",
+  "id": "mission-preview-overlay",
+  "title": "Live K230 perception overlays",
+  "paths": [
+    "k230/bench/mission_board_check.py",
+    "k230/app/runtime.py"
+  ],
+  "lane": "serial",
+  "resources": [
+    "k230-com3"
+  ],
+  "depends": [],
+  "acceptance": [
+    "Display same-frame perception overlays on the running CanMV bench; show map pose availability without fabricating coordinates."
+  ],
+  "branch": "ops/mission-vision-board",
+  "state": "paused",
+  "claimed": true,
+  "agent": "codex",
+  "session": "20261127-preview-overlay",
+  "revision": 3,
+  "handoff": ".ops/handoffs/mission-preview-overlay/20261127T145730-5d0b763b.json",
+  "updated_at": "2026-11-27T14:57:30+00:00"
+}
