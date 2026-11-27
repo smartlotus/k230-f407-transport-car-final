@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "project_id": "b36741e5603d4467a810f92a3a434ad8",
+  "id": "mission-vision-board",
+  "title": "K230 whole-mission perception board check",
+  "paths": [
+    "k230/bench/mission_board_check.py",
+    "k230/app/perception/field_features.py",
+    "evidence/m5/mission-vision-board.json"
+  ],
+  "lane": "serial",
+  "resources": [
+    "k230-com3"
+  ],
+  "depends": [],
+  "acceptance": [
+    "Run the production perception modes with R37 and TopFace on CanMV and disclose field and F407 verification limits."
+  ],
+  "branch": "ops/mission-vision-board",
+  "state": "ready",
+  "claimed": true,
+  "agent": "codex",
+  "session": "20261127-k230-mission",
+  "revision": 3,
+  "handoff": ".ops/handoffs/mission-vision-board/20261127T121651-0e5a0efa.json",
+  "updated_at": "2026-11-27T12:16:52+00:00"
+}

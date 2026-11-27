@@ -69,6 +69,7 @@ def to_source(x_model, y_model):
 
 
 def _sha256(path):
+    import binascii
     import hashlib
     h = hashlib.sha256()
     with open(path, "rb") as stream:
@@ -77,7 +78,7 @@ def _sha256(path):
             if not block:
                 break
             h.update(block)
-    return h.hexdigest()
+    return binascii.hexlify(h.digest()).decode()
 
 
 class FieldFeatures:

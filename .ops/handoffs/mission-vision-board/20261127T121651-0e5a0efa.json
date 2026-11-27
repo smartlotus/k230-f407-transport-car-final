@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "project_id": "b36741e5603d4467a810f92a3a434ad8",
+  "task": "mission-vision-board",
+  "created_at": "2026-11-27T12:16:51+00:00",
+  "agent": "codex",
+  "session": "20261127-k230-mission",
+  "branch": "ops/mission-vision-board",
+  "head": "0e72253c1e3bcd445c9932e2f5906edc145e5a74",
+  "state": "ready",
+  "files": {
+    "evidence/m5/mission-vision-board.json": "b3e1565767fd8fb0115e91f9a71ad32b75b23bda05d21a2aa78293ae14331425",
+    "k230/app/perception/field_features.py": "a48fb4e1e84ed04fa9bda6466d2f9bca53672d58026f74dd66179dc1de024ba6",
+    "k230/bench/mission_board_check.py": "8f1ce5c9ea992144d958ab8024f3c2a9faffc53cbc8372dd8e07974fdc97b50b"
+  },
+  "git_blob_oids": {
+    "evidence/m5/mission-vision-board.json": "0e668fc94bb20ede23edf5fdd38fad56a508fa33",
+    "k230/app/perception/field_features.py": "71782d769fd043fa2e444051e629c16cf819020e",
+    "k230/bench/mission_board_check.py": "bf4d329013712bc2c9fc89f43caa2dd098c688f7"
+  },
+  "scope_git_blob_oids": {
+    "evidence/m5/mission-vision-board.json": "0e668fc94bb20ede23edf5fdd38fad56a508fa33",
+    "k230/app/perception/field_features.py": "71782d769fd043fa2e444051e629c16cf819020e",
+    "k230/bench/mission_board_check.py": "bf4d329013712bc2c9fc89f43caa2dd098c688f7"
+  },
+  "scope_fingerprints": {
+    "evidence/m5/mission-vision-board.json": "b3e1565767fd8fb0115e91f9a71ad32b75b23bda05d21a2aa78293ae14331425",
+    "k230/app/perception/field_features.py": "a48fb4e1e84ed04fa9bda6466d2f9bca53672d58026f74dd66179dc1de024ba6",
+    "k230/bench/mission_board_check.py": "8f1ce5c9ea992144d958ab8024f3c2a9faffc53cbc8372dd8e07974fdc97b50b"
+  },
+  "report": {
+    "completed": [
+      "Deployed the canonical K230 perception modules and a bench controller; verified both frozen models, all 11 scheduled stages and real red material COLOR/TOP on CanMV."
+    ],
+    "remaining": [
+      "Physical QR reading pose and on-site map landmarks",
+      "Measured PROCESS and BUFFER ring profile and ring IDs",
+      "Physical v2 F407 link, LCD mission snapshots and chassis and manipulator validation",
+      "Full on-vehicle round through return, with telemetry"
+    ],
+    "decisions": [
+      "Use the production v2 runtime, wire codec and UVC camera with an in-memory controller. The board has no physical F407 attached.",
+      "Use the verified installed KModel paths and a separate /data/mvision app deployment."
+    ],
+    "risks": [
+      "Live ring identity has no measured station profile.",
+      "The stock MinGW compiler on this Windows host fails to launch cc1 (STATUS_DLL_NOT_FOUND), blocking the host C pair test."
+    ],
+    "next_steps": [
+      "Collect real map, QR and numbered ring views. Follow the current HUMAN-TODO/RB-2 flow for a physical F407 handshake with motors unpowered and then commission the controller and actuators."
+    ],
+    "verification": [
+      {
+        "command": "python -B -m unittest test_field_features test_mission_workcell_wire test_camera_manager test_topface_integration",
+        "exit_code": 0,
+        "summary": "36 tests passed.",
+        "evidence": []
+      },
+      {
+        "command": "CanMV COM3: mission_board_check.run with ALL, BATCH2_BUFFER_STACK and BATCH1_RAW",
+        "exit_code": 0,
+        "summary": "11 mode transitions and normal STOP, 157 task observations and 12 K frames in the full sequence. Real red material yielded 161 TOP OK and 62 COLOR OK.",
+        "evidence": [
+          "evidence/m5/mission-vision-board.json"
+        ]
+      }
+    ]
+  }
+}

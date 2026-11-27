@@ -1,0 +1,495 @@
+{
+  "schema_version": 1,
+  "date": "2026-11-27",
+  "status": "K230_PERCEPTION_BENCH_COMPLETE",
+  "board": {
+    "name": "LCKFB-LSPI-K230-1G-CanMV",
+    "firmware": "v1.8-36",
+    "camera": "openaicam#openaicam",
+    "camera_input": "1280x720 MJPEG",
+    "processing_geometry": [
+      640,
+      360
+    ],
+    "physical_f407_connected": false,
+    "hardware_uart": false,
+    "motors_enabled": false
+  },
+  "source": {
+    "base_commit": "0e72253c1e3bcd445c9932e2f5906edc145e5a74",
+    "config_id": "2f6f2043",
+    "deployment_root": "/data/mvision",
+    "program": "k230/bench/mission_board_check.py",
+    "r37": {
+      "path": "/data/fieldtest/field_heatmap.kmodel",
+      "sha256": "2a3825cc6059cc7ce676497923f6253b30a8f7b94c5fb6abc6a866c02d27d26e"
+    },
+    "topface": {
+      "path": "/sdcard/tfp1116/model/topface.kmodel",
+      "sha256": "f9bb4021ec0ca812e2dca333953ba72ca775b1c8a18fccf0f9ac0ec87f241f88"
+    }
+  },
+  "live_camera_sequence": {
+    "stage_duration_seconds": 3,
+    "controller": "in-memory protocol v2",
+    "acks": [
+      {
+        "event": "ACK",
+        "reason": "HELLO_OK",
+        "seq": 1,
+        "status": "ACK"
+      },
+      {
+        "event": "ACK",
+        "reason": "MODE_SET",
+        "seq": 2,
+        "status": "ACK"
+      },
+      {
+        "event": "ACK",
+        "reason": "MODE_SET",
+        "seq": 3,
+        "status": "ACK"
+      },
+      {
+        "event": "ACK",
+        "reason": "MODE_SET",
+        "seq": 4,
+        "status": "ACK"
+      },
+      {
+        "event": "ACK",
+        "reason": "MODE_SET",
+        "seq": 5,
+        "status": "ACK"
+      },
+      {
+        "event": "ACK",
+        "reason": "MODE_SET",
+        "seq": 6,
+        "status": "ACK"
+      },
+      {
+        "event": "ACK",
+        "reason": "MODE_SET",
+        "seq": 7,
+        "status": "ACK"
+      },
+      {
+        "event": "ACK",
+        "reason": "MODE_SET",
+        "seq": 8,
+        "status": "ACK"
+      },
+      {
+        "event": "ACK",
+        "reason": "MODE_SET",
+        "seq": 9,
+        "status": "ACK"
+      },
+      {
+        "event": "ACK",
+        "reason": "MODE_SET",
+        "seq": 10,
+        "status": "ACK"
+      },
+      {
+        "event": "ACK",
+        "reason": "MODE_SET",
+        "seq": 11,
+        "status": "ACK"
+      },
+      {
+        "event": "ACK",
+        "reason": "MODE_SET",
+        "seq": 12,
+        "status": "ACK"
+      },
+      {
+        "event": "ACK",
+        "reason": "OBSERVATION_SERVICE_STOPPED",
+        "seq": 13,
+        "status": "STOPPED"
+      }
+    ],
+    "stages": [
+      {
+        "mode_ack": "MODE_SET",
+        "name": "OUTBOUND",
+        "last": {
+          "age_ms": 210,
+          "point_count": 0
+        },
+        "counts": {
+          "K": 6
+        }
+      },
+      {
+        "mode_ack": "MODE_SET",
+        "name": "TASK_CODE",
+        "last": {
+          "raw_payload": null,
+          "reason": "QR_INVALID_OR_ABSENT",
+          "v_px": null,
+          "u_px": null,
+          "stable": false,
+          "status": "NOT_FOUND"
+        },
+        "counts": {
+          "NOT_FOUND": 33
+        }
+      },
+      {
+        "mode_ack": "MODE_SET",
+        "name": "BATCH1_RAW",
+        "last": {
+          "raw_payload": null,
+          "reason": "COLOR_PARAMETERS_REQUIRED",
+          "v_px": null,
+          "u_px": null,
+          "stable": false,
+          "status": "UNCALIBRATED"
+        },
+        "counts": {
+          "NOT_FOUND": 1,
+          "UNCALIBRATED": 21
+        }
+      },
+      {
+        "mode_ack": "MODE_SET",
+        "name": "BATCH1_PROCESS_DROP",
+        "last": {
+          "raw_payload": null,
+          "reason": "NO_RING",
+          "v_px": null,
+          "u_px": null,
+          "stable": false,
+          "status": "NOT_FOUND"
+        },
+        "counts": {
+          "NOT_FOUND": 5
+        }
+      },
+      {
+        "mode_ack": "MODE_SET",
+        "name": "BATCH1_PROCESS_PICK",
+        "last": {
+          "raw_payload": null,
+          "reason": "COLOR_PARAMETERS_REQUIRED",
+          "v_px": null,
+          "u_px": null,
+          "stable": false,
+          "status": "UNCALIBRATED"
+        },
+        "counts": {
+          "NOT_FOUND": 1,
+          "UNCALIBRATED": 21
+        }
+      },
+      {
+        "mode_ack": "MODE_SET",
+        "name": "BATCH1_BUFFER_BASE",
+        "last": {
+          "raw_payload": null,
+          "reason": "NO_RING",
+          "v_px": null,
+          "u_px": null,
+          "stable": false,
+          "status": "NOT_FOUND"
+        },
+        "counts": {
+          "NOT_FOUND": 5
+        }
+      },
+      {
+        "mode_ack": "MODE_SET",
+        "name": "BATCH2_RAW",
+        "last": {
+          "raw_payload": null,
+          "reason": "COLOR_PARAMETERS_REQUIRED",
+          "v_px": null,
+          "u_px": null,
+          "stable": false,
+          "status": "UNCALIBRATED"
+        },
+        "counts": {
+          "UNCALIBRATED": 22
+        }
+      },
+      {
+        "mode_ack": "MODE_SET",
+        "name": "BATCH2_PROCESS_DROP",
+        "last": {
+          "raw_payload": null,
+          "reason": "NO_RING",
+          "v_px": null,
+          "u_px": null,
+          "stable": false,
+          "status": "NOT_FOUND"
+        },
+        "counts": {
+          "NOT_FOUND": 5
+        }
+      },
+      {
+        "mode_ack": "MODE_SET",
+        "name": "BATCH2_PROCESS_PICK",
+        "last": {
+          "raw_payload": null,
+          "reason": "COLOR_PARAMETERS_REQUIRED",
+          "v_px": null,
+          "u_px": null,
+          "stable": false,
+          "status": "UNCALIBRATED"
+        },
+        "counts": {
+          "UNCALIBRATED": 22
+        }
+      },
+      {
+        "mode_ack": "MODE_SET",
+        "name": "BATCH2_BUFFER_STACK",
+        "last": {
+          "raw_payload": null,
+          "reason": "NO_VISIBLE_COMPLETE_TOPFACE",
+          "v_px": null,
+          "u_px": null,
+          "stable": false,
+          "status": "NOT_FOUND"
+        },
+        "counts": {
+          "NOT_FOUND": 21
+        }
+      },
+      {
+        "mode_ack": "MODE_SET",
+        "name": "RETURN",
+        "last": {
+          "age_ms": 100,
+          "point_count": 0
+        },
+        "counts": {
+          "K": 6
+        }
+      }
+    ],
+    "runtime": {
+      "heap_free_bytes": 3924576,
+      "reason": "CONTROL_STOP",
+      "iterations": 206,
+      "frames": 157,
+      "elapsed_ms": 34544,
+      "uart_queued_observations": 157,
+      "uart_unsent_bytes_on_close": 0,
+      "mean_processing_ms": 143.0064,
+      "feature_frames": 12,
+      "event": "STOP",
+      "motors_enabled": false,
+      "camera_cleanup_errors": []
+    },
+    "verified_scope": "Mode switching and serialized K/V observations; scheduled transitions do not require target acquisition."
+  },
+  "live_red_material": {
+    "top": {
+      "stage": {
+        "mode_ack": "MODE_SET",
+        "name": "BATCH2_BUFFER_STACK",
+        "last": {
+          "raw_payload": null,
+          "reason": null,
+          "v_px": 133.0771,
+          "u_px": 399.5608,
+          "stable": false,
+          "status": "OK"
+        },
+        "counts": {
+          "STABLE_OK": 61,
+          "NOT_FOUND": 6,
+          "OK": 161,
+          "UNAVAILABLE": 3
+        }
+      },
+      "runtime": {
+        "heap_free_bytes": 3922720,
+        "reason": "CONTROL_STOP",
+        "iterations": 172,
+        "frames": 170,
+        "elapsed_ms": 24739,
+        "uart_queued_observations": 170,
+        "uart_unsent_bytes_on_close": 0,
+        "mean_processing_ms": 104.8059,
+        "feature_frames": 0,
+        "event": "STOP",
+        "motors_enabled": false,
+        "camera_cleanup_errors": []
+      }
+    },
+    "color": {
+      "stage": {
+        "mode_ack": "MODE_SET",
+        "name": "BATCH1_RAW",
+        "last": {
+          "raw_payload": null,
+          "reason": null,
+          "v_px": 187.8984,
+          "u_px": 246.5977,
+          "stable": false,
+          "status": "OK"
+        },
+        "counts": {
+          "STABLE_OK": 18,
+          "OK": 62,
+          "UNAVAILABLE": 9
+        }
+      },
+      "runtime": {
+        "heap_free_bytes": 3921184,
+        "reason": "CONTROL_STOP",
+        "iterations": 73,
+        "frames": 71,
+        "elapsed_ms": 10791,
+        "uart_queued_observations": 71,
+        "uart_unsent_bytes_on_close": 0,
+        "mean_processing_ms": 106.1268,
+        "feature_frames": 0,
+        "event": "STOP",
+        "motors_enabled": false,
+        "camera_cleanup_errors": []
+      }
+    }
+  },
+  "archived_render_on_k230": {
+    "archive": "evidence/m5/blender-round-traces/z1-task1.zip",
+    "sources": {
+      "qr": "qr-confirmed.png",
+      "raw": "raw-01-aim_view.png",
+      "ring": "08-ring-done.png",
+      "top": "44-top-done.png",
+      "qr-near": "qr-texture.png resized by nearest neighbor and centered on a white background"
+    },
+    "format": "640x360 RGB565 after decoding JPEG",
+    "results": [
+      {
+        "stable": false,
+        "summary": {
+          "NOT_FOUND": 4
+        },
+        "mode": "QR",
+        "ring_count": 0,
+        "reason": "QR_INVALID_OR_ABSENT",
+        "pixel": [
+          null,
+          null
+        ],
+        "task_code": null,
+        "name": "qr",
+        "timing": null,
+        "synthetic": true,
+        "top_colors": []
+      },
+      {
+        "stable": true,
+        "summary": {
+          "OK": 4
+        },
+        "mode": "COLOR",
+        "ring_count": 0,
+        "reason": null,
+        "pixel": [
+          314.5703,
+          90.125
+        ],
+        "task_code": null,
+        "name": "raw",
+        "timing": {
+          "decode_ms": 4.262,
+          "kpu_ms": 19.125,
+          "ai2d_ms": 23.086
+        },
+        "synthetic": true,
+        "top_colors": [
+          1
+        ]
+      },
+      {
+        "stable": false,
+        "summary": {
+          "UNCALIBRATED": 4
+        },
+        "mode": "RING",
+        "ring_count": 2,
+        "reason": "ID_UNKNOWN",
+        "pixel": [
+          null,
+          null
+        ],
+        "task_code": null,
+        "name": "ring",
+        "timing": null,
+        "synthetic": true,
+        "top_colors": []
+      },
+      {
+        "stable": true,
+        "summary": {
+          "OK": 4
+        },
+        "mode": "TOP",
+        "ring_count": 0,
+        "reason": null,
+        "pixel": [
+          440.0938,
+          143.5078
+        ],
+        "task_code": null,
+        "name": "top",
+        "timing": {
+          "decode_ms": 4.758,
+          "kpu_ms": 18.992,
+          "ai2d_ms": 23.217
+        },
+        "synthetic": true,
+        "top_colors": [
+          2,
+          1,
+          5
+        ]
+      },
+      {
+        "stable": true,
+        "summary": {
+          "OK": 2,
+          "NOT_FOUND": 2
+        },
+        "mode": "QR",
+        "ring_count": 0,
+        "reason": null,
+        "pixel": [
+          null,
+          null
+        ],
+        "task_code": "152+312+215+123",
+        "name": "qr-near",
+        "timing": null,
+        "synthetic": true,
+        "top_colors": []
+      }
+    ]
+  },
+  "remaining": [
+    "Physical QR reading pose and on-site map landmarks",
+    "Measured PROCESS and BUFFER ring profile and ring IDs",
+    "Physical v2 F407 link, LCD mission snapshots and chassis and manipulator validation",
+    "Full on-vehicle round through return, with telemetry"
+  ],
+  "recovery": "Stopping an indefinite IDE script made COM3 not ready. Physical reset recovered the session. The bounded schedules in this record shut down through the normal protocol STOP and reported no camera cleanup errors.",
+  "host_verification": {
+    "perception_tests_passed": 36,
+    "separate_c_pair_fixture": {
+      "command": "python -B -m unittest host.tests.test_board_pair_v2",
+      "exit_code": 1,
+      "summary": "MinGW cc1 failed to launch on this Windows host; no C pair result.",
+      "evidence": []
+    }
+  }
+}
