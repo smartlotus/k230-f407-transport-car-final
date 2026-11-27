@@ -17,10 +17,10 @@
   ],
   "branch": "ops/mission-vision-board",
   "state": "paused",
-  "claimed": true,
+  "claimed": false,
   "agent": "codex",
   "session": "20261127-preview-overlay",
-  "revision": 3,
+  "revision": 4,
   "handoff": ".ops/handoffs/mission-preview-overlay/20261127T145730-5d0b763b.json",
-  "updated_at": "2026-11-27T14:57:30+00:00"
+  "updated_at": "2026-11-27T14:57:47+00:00"
 }
