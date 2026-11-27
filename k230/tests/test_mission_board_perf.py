@@ -1,9 +1,68 @@
+import sys
 import types
 import unittest
 from unittest.mock import patch
 
 from app.perception.road_boundary import boundary_rows, rgb_label, roadnet_label
 from bench import mission_board_check as bench
+
+
+class PackedAi2dTests(unittest.TestCase):
+    def test_live_parity_guard_accepts_matching_layouts_and_rejects_swapped_channels(self):
+        try:
+            import numpy as np
+        except ImportError:
+            self.skipTest("needs NumPy to emulate AI2D tensors")
+
+        pixels = np.zeros((360, 640, 3), dtype=np.uint8)
+        pixels[:, :, 0] = np.arange(640, dtype=np.uint16) % 97
+        pixels[:, :, 1] = 99
+        pixels[:, :, 2] = 191
+        image = types.SimpleNamespace(to_numpy_ref=lambda: pixels)
+        picture = types.SimpleNamespace(to_rgb888=lambda: image)
+
+        class Builder:
+            def set_dtype(self, source, target, *_):
+                self.packed = source == "packed"
+
+            def set_pad_param(self, *_):
+                pass
+
+            def set_resize_param(self, *_):
+                pass
+
+            def build(self, source, target):
+                self.source, self.target = tuple(source), tuple(target)
+                return self
+
+            def run(self, source, target):
+                array = source.to_numpy()
+                if array.shape != self.source or target.to_numpy().shape != self.target:
+                    raise AssertionError("Incorrect tensor dimensions")
+                if self.packed:
+                    array = array.transpose(0, 3, 1, 2)
+                    if reorder_channels:
+                        array = array[:, ::-1, :, :]
+                _, _, height, width = self.target
+                target.to_numpy()[:] = array[:, :, :height, :width]
+
+        nn = types.SimpleNamespace(
+            ai2d=Builder, ai2d_format=types.SimpleNamespace(RGB_packed="packed", NCHW_FMT="planar"),
+            interp_method=types.SimpleNamespace(tf_bilinear=0),
+            interp_mode=types.SimpleNamespace(half_pixel=0),
+            from_numpy=lambda array: types.SimpleNamespace(to_numpy=lambda: array),
+        )
+        with patch.dict(sys.modules, {"nncase_runtime": nn, "ulab": types.SimpleNamespace(numpy=np)}):
+            with patch.object(bench, "report") as report:
+                reorder_channels = False
+                bench.verify_packed_ai2d(picture)
+                self.assertEqual([call.kwargs for call in report.call_args_list],
+                                 [{"model_input": [1, 3, 96, 160], "exact": True},
+                                  {"model_input": [1, 3, 192, 320], "exact": True}])
+                reorder_channels = True
+                with self.assertRaisesRegex(ValueError, "changes frozen KModel input bytes"):
+                    bench.verify_packed_ai2d(picture)
+                self.assertFalse(report.call_args.kwargs["exact"])
 
 
 class RoadBoundaryTests(unittest.TestCase):

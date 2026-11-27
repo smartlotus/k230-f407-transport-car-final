@@ -7,6 +7,8 @@ inference on CanMV; host tests inject ``detector`` instead.
 """
 import math
 
+from app.perception.rgb_ai2d import ai2d_rgb_array, build_rgb_resize
+
 ROWS, COLS = 24, 40
 INPUT = (1, 3, 96, 160)
 OUTPUT = (1, 12, ROWS, COLS)
@@ -96,6 +98,7 @@ class FieldFeatures:
         self.config = config
         self.detector = detector
         self.use_row_max = setting(config, "R37_ROW_MAX", True)
+        self.packed_ai2d = setting(config, "R37_PACKED_AI2D", False)
         self.row_max = None
         self.model_path = model_path or setting(config, "FIELD_MODEL_PATH")
         self.kpu = self.ai2d = self.builder = self.buffer = self.tensor = None
@@ -117,15 +120,8 @@ class FieldFeatures:
         self.buffer = np.zeros(INPUT, dtype=np.uint8)
         self.tensor = nn.from_numpy(self.buffer)
         self.kpu.set_input_tensor(0, self.tensor)
-        self.ai2d = nn.ai2d()
-        self.ai2d.set_dtype(nn.ai2d_format.NCHW_FMT, nn.ai2d_format.NCHW_FMT,
-                            np.uint8, np.uint8)
-        self.ai2d.set_pad_param(True, [0, 0, 0, 0, PAD_ROWS, PAD_ROWS, 0, 0], 0,
-                                [114, 114, 114])
-        self.ai2d.set_resize_param(True, nn.interp_method.tf_bilinear,
-                                   nn.interp_mode.half_pixel)
-        self.builder = self.ai2d.build([1, 3, SOURCE_H, SOURCE_W],
-                                       [1, 3, MODEL_H, MODEL_W])
+        self.ai2d, self.builder = build_rgb_resize(
+            nn, np, (SOURCE_W, SOURCE_H), (MODEL_W, MODEL_H), PAD_ROWS, self.packed_ai2d)
 
     def detect(self, raw):
         """Raw frame image -> decode() rows in 160x96 model coordinates."""
@@ -133,12 +129,8 @@ class FieldFeatures:
             return self.detector(raw)
         import nncase_runtime as nn
         rgb = raw.to_rgb888(x_size=SOURCE_W, y_size=SOURCE_H)
-        pixels = rgb.to_numpy_ref()
-        if tuple(pixels.shape) != (SOURCE_H, SOURCE_W, 3):
-            raise ValueError("Unexpected arm RGB buffer")
-        planar = pixels.reshape((SOURCE_H * SOURCE_W, 3)).transpose().copy().reshape(
-            (1, 3, SOURCE_H, SOURCE_W))
-        self.builder.run(nn.from_numpy(planar), self.tensor)
+        array = ai2d_rgb_array(rgb.to_numpy_ref(), SOURCE_W, SOURCE_H, self.packed_ai2d)
+        self.builder.run(nn.from_numpy(array), self.tensor)
         self.kpu.run()
         output = self.kpu.get_output_tensor(0).to_numpy()
         if tuple(output.shape) != OUTPUT:

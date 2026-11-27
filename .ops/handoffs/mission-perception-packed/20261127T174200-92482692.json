@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "project_id": "b36741e5603d4467a810f92a3a434ad8",
+  "task": "mission-perception-packed",
+  "created_at": "2026-11-27T17:42:00+00:00",
+  "agent": "codex",
+  "session": "20261128-packed-ai2d",
+  "branch": "ops/mission-vision-board",
+  "head": "805e64ab9437479e9a3a25f39aff92957b494d86",
+  "state": "paused",
+  "files": {
+    "k230/app/perception/field_features.py": "571d614efe63b42388f5ee17d7afe0e5dfd105c3137b51e7b1893eb041af431d",
+    "k230/app/perception/rgb_ai2d.py": "27c0a592c953398e84c9ae18f27fc95b07852577a7bf91510ed013a48c9e84e3",
+    "k230/app/perception/road_boundary.py": "ddb552e7b065877db190791d3924b126e3170edcd083a9dc4b22c03da5a49f89",
+    "k230/app/perception/topface.py": "1d31b02f5a3d10c9b02f277c91c8208d625bbec970bbc3dec5325b4b384d161f",
+    "k230/bench/mission_board_check.py": "9d845f1defa75bbfdbbbdae46c7a558dcfb748e2bed643b34ff7dfa4ef955470",
+    "k230/tests/test_mission_board_perf.py": "a59024577c547575a9ce95f49b33e15a1a7f433210d9e4b5968589667f3d3c61"
+  },
+  "git_blob_oids": {
+    "k230/app/perception/field_features.py": "45fe5eb4c7a88302578c64b0bab12555ef2f948c",
+    "k230/app/perception/rgb_ai2d.py": "dc7a359d1dd746f9936202593cc47574269a8aad",
+    "k230/app/perception/road_boundary.py": "5612e2d4144136a0c1374d76704171f37ad349fe",
+    "k230/app/perception/topface.py": "b456bc41fa0002c8c57f0da93a26d9f08ea65c00",
+    "k230/bench/mission_board_check.py": "f4442442a010b1b80144038baf1c76c373e1f3a7",
+    "k230/tests/test_mission_board_perf.py": "df1bcb232855ffac509525180e994a7529def8aa"
+  },
+  "scope_git_blob_oids": {
+    "k230/app/perception/field_features.py": "45fe5eb4c7a88302578c64b0bab12555ef2f948c",
+    "k230/app/perception/rgb_ai2d.py": "dc7a359d1dd746f9936202593cc47574269a8aad",
+    "k230/app/perception/road_boundary.py": "5612e2d4144136a0c1374d76704171f37ad349fe",
+    "k230/app/perception/topface.py": "b456bc41fa0002c8c57f0da93a26d9f08ea65c00",
+    "k230/bench/mission_board_check.py": "f4442442a010b1b80144038baf1c76c373e1f3a7",
+    "k230/tests/test_mission_board_perf.py": "df1bcb232855ffac509525180e994a7529def8aa"
+  },
+  "scope_fingerprints": {
+    "k230/app/perception/field_features.py": "571d614efe63b42388f5ee17d7afe0e5dfd105c3137b51e7b1893eb041af431d",
+    "k230/app/perception/rgb_ai2d.py": "27c0a592c953398e84c9ae18f27fc95b07852577a7bf91510ed013a48c9e84e3",
+    "k230/app/perception/road_boundary.py": "ddb552e7b065877db190791d3924b126e3170edcd083a9dc4b22c03da5a49f89",
+    "k230/app/perception/topface.py": "1d31b02f5a3d10c9b02f277c91c8208d625bbec970bbc3dec5325b4b384d161f",
+    "k230/bench/mission_board_check.py": "9d845f1defa75bbfdbbbdae46c7a558dcfb748e2bed643b34ff7dfa4ef955470",
+    "k230/tests/test_mission_board_perf.py": "a59024577c547575a9ce95f49b33e15a1a7f433210d9e4b5968589667f3d3c61"
+  },
+  "report": {
+    "completed": [
+      "Added a selectable AI2D RGB_packed to NCHW path for R37, TopFace and the experimental RoadNet backend. Removes the per-frame CPU channel transpose in that path.",
+      "Kept the existing default planar path. In the bench, packed mode validates identical preprocessing bytes from a single camera frame for both frozen KModel input sizes before starting stage measurements.",
+      "Built local deliverables/K230-perception-perf-board-v2.zip with updated launcher, model identity bytes and both options."
+    ],
+    "remaining": [
+      "Run the packed AI2D parity gate on CanMV firmware with the real camera before using it.",
+      "Finish real same-scene UVC path selection and compare packed versus planar detector and valid observation rates for DRIVE and TOP. Confirm full mission visual sequence and separately verify the road overlay on actual marked boundaries."
+    ],
+    "decisions": [
+      "Use the supported NHWC RGB_packed input with the frozen NCHW output geometry and unchanged bilinear/padding settings. Reject a bench run if either calibrated input size differs.",
+      "Measure only matched UVC path and scene pairs when isolating the packed conversion cost."
+    ],
+    "risks": [
+      "CanMV detects zero boards. The negotiated USB stream, exact firmware AI2D outputs and board FPS cannot be verified until the board is connected.",
+      "Tested the parity gate with a NumPy/AI2D mock. Hardware equality and performance are independent acceptance items."
+    ],
+    "next_steps": [
+      "Deploy mvision_perf from the v2 ZIP. After the software/direct/hardware camera A/B, compare the selected path in DRIVE and TOP with PACKED_AI2D False and True, keeping the camera fixed within each pair.",
+      "Keep the path with full AI2D_PARITY and stable valid observations, then run full with the selected capture path."
+    ],
+    "verification": [
+      {
+        "command": "python -B .ops/local/mission-perception-host-msvc.py under Visual Studio Developer Shell",
+        "exit_code": 0,
+        "summary": "All 142 K230 host tests passed. The same STM32 wire vectors compile and pass using the installed MSVC compiler for the unchanged C fixture. The new test accepts exact matching layouts and rejects swapped color channels.",
+        "evidence": [
+          "k230/tests/test_mission_board_perf.py",
+          "k230/tests/test_mission_workcell_wire.py"
+        ]
+      },
+      {
+        "command": "python -B .ops/local/mission-perception-package-v2.py",
+        "exit_code": 0,
+        "summary": "All 47 files matched source bytes, compiled Python passed, and all three KModel hashes matched. Extracted launcher test invoked both packed and planar options. Local ZIP SHA-256 9d431709851d4b6253eede898a135ec69e555ef0395e58bb2279ce9073031e81.",
+        "evidence": []
+      }
+    ]
+  }
+}

@@ -10,7 +10,8 @@ from app.cameras.uvc_field import UvcFieldCamera
 from app.link.protocol import PROTOCOL_VERSION, StreamParser, encode_control
 from app.link.uart_adapter import UartAdapter
 from app.perception.field_features import FieldFeatures
-from app.perception.topface import MODEL_SHA
+from app.perception.rgb_ai2d import ai2d_rgb_array, build_rgb_resize
+from app.perception.topface import MODEL_SHA, TopFaceBackend
 from app.runtime import run_loop
 from bench.mission_service import build_vision, configuration
 
@@ -76,6 +77,28 @@ def sequence(color_id, ring_id):
 
 def report(event, **fields):
     print("MISSION_CHECK", json.dumps(dict(fields, event=event)))
+
+
+def verify_packed_ai2d(picture):
+    """Require identical frozen-model input bytes from one captured frame."""
+    import nncase_runtime as nn
+    from ulab import numpy as np
+
+    rgb = picture.to_rgb888()
+    pixels = rgb.to_numpy_ref()
+    for width, height, pad_rows in ((160, 96, 3), (320, 192, 6)):
+        output = np.zeros((1, 3, height, width), dtype=np.uint8)
+        destination = nn.from_numpy(output)
+        results = []
+        for packed in (False, True):
+            ai2d, builder = build_rgb_resize(nn, np, (640, 360), (width, height), pad_rows, packed)
+            source = ai2d_rgb_array(pixels, 640, 360, packed)
+            builder.run(nn.from_numpy(source), destination)
+            results.append(destination.to_numpy().tobytes())
+        matches = results[0] == results[1]
+        report("AI2D_PARITY", model_input=[1, 3, height, width], exact=matches)
+        if not matches:
+            raise ValueError("Packed AI2D changes frozen KModel input bytes")
 
 
 class StageProfile:
@@ -146,6 +169,7 @@ class Schedule:
                         "valid_hz": round(valid * 1000 / elapsed, 2),
                         "stable_hz": round(self.counts.get("STABLE_OK", 0) * 1000 / elapsed, 2),
                         "capture_path": self.camera.capture_path,
+                        "packed_ai2d": self.camera.packed_ai2d,
                         "road_hits": self.camera.road_hits,
                         "road_errors": self.camera.road_errors,
                         "roadnet_runs": self.camera.roadnet_runs,
@@ -268,10 +292,11 @@ class BenchFeatures(FieldFeatures):
 
 class BenchCamera(CameraManager):
     def __init__(self, config, field_usb, direct_rgb565=True, capture_path=None,
-                 preview_fps_limit=0):
+                 preview_fps_limit=0, packed_ai2d=False):
         super().__init__(config, field_usb=field_usb)
         self.capture_path = capture_path or ("direct" if direct_rgb565 else "software")
         self.preview = config.get("PREVIEW", False)
+        self.packed_ai2d = packed_ai2d
         self.preview_interval_ms = (1000 + preview_fps_limit - 1) // preview_fps_limit if preview_fps_limit else 0
         self.profile = StageProfile()
         self.csc = None
@@ -292,6 +317,15 @@ class BenchCamera(CameraManager):
             from nonai2d import CSC
             self.csc = CSC(CSC.PIXEL_FORMAT_RGB_565)
         super().start()
+        if self.packed_ai2d:
+            for _ in range(8):
+                frame = self.get_task_frame("DRIVE")
+                if frame is not None:
+                    verify_packed_ai2d(frame["image"])
+                    gc.collect()
+                    return
+                time.sleep_ms(5)
+            raise RuntimeError("No usable USB frame for packed AI2D parity")
 
     def preview_due(self, frame):
         if not self.preview or not self.display_started:
@@ -412,7 +446,7 @@ def observe_log(value):
 def run(camera_name, r37_path, topface_root, stage="ALL", hold_seconds=8,
         color_id=1, ring_id=1, direct_rgb565=True, capture_path=None, preview=True,
         r37_row_max=True, road_mode="off", roadnet_path=None, road_interval=3,
-        preview_fps_limit=0):
+        preview_fps_limit=0, packed_ai2d=False):
     stages = sequence(color_id, ring_id)
     if stage != "ALL":
         stages = tuple(item for item in stages if item[0] == stage)
@@ -431,30 +465,33 @@ def run(camera_name, r37_path, topface_root, stage="ALL", hold_seconds=8,
     road_boundary = None
     if road_mode != "off" and any(item[1] == "DRIVE" for item in stages):
         from app.perception.road_boundary import RoadBoundary
-        road_boundary = RoadBoundary(road_mode, roadnet_path)
+        road_boundary = RoadBoundary(road_mode, roadnet_path, packed_ai2d=packed_ai2d)
     cfg = configuration()
     cfg.update(CAMERA_ARM_DEVICE=camera_name, CAMERA_QR_DEVICE=camera_name,
-               CAMERA_IDS=(), PREVIEW=preview, REPORT_INTERVAL_MS=750, R37_ROW_MAX=r37_row_max)
+               CAMERA_IDS=(), PREVIEW=preview, REPORT_INTERVAL_MS=750, R37_ROW_MAX=r37_row_max,
+               R37_PACKED_AI2D=packed_ai2d)
     cfg["MODE_CAMERA"]["DRIVE"] = "ARM"
     # Search the frame for ring candidates. Ring IDs need measured station profiles.
     cfg["RING_CONFIG"] = {"PROCESS": {"roi": (0, 0, 640, 360)},
                           "BUFFER": {"roi": (0, 0, 640, 360)}}
     camera = BenchCamera(cfg, field_usb=UvcFieldCamera(camera_name, "mission-board-check",
                          hardware_decode=capture_path == "hardware"), capture_path=capture_path,
-                         preview_fps_limit=preview_fps_limit)
+                         preview_fps_limit=preview_fps_limit, packed_ai2d=packed_ai2d)
     features = BenchFeatures(cfg, camera, r37_path, road_boundary, road_interval)
     schedule = Schedule(stages, hold_seconds * 1000, camera)
     transport_config = {"enabled": True, "pins_verified": True, "uart_id": 0,
                         "tx_pin": 0, "rx_pin": 1}
     uart = UartAdapter(transport_config, transport=schedule)
     os.exitpoint(os.EXITPOINT_ENABLE)
-    vision = build_vision(cfg, topface_root, emit=observe_log)
+    make_backend = (lambda path: TopFaceBackend(path, packed_ai2d=True)) if packed_ai2d else None
+    vision = build_vision(cfg, topface_root, make_backend=make_backend, emit=observe_log)
     if vision.topface_backend is None:
         vision.close()
         raise RuntimeError("Cannot run the mission check without TopFace")
     report("MODELS", r37=r37_path, topface=MODEL_SHA, hardware_uart=False,
            capture_path=capture_path, preview=preview, road_mode=road_mode,
-           road_interval=road_interval, r37_row_max=r37_row_max, preview_fps_limit=preview_fps_limit)
+           road_interval=road_interval, r37_row_max=r37_row_max, preview_fps_limit=preview_fps_limit,
+           packed_ai2d=packed_ai2d)
     return run_loop(camera, vision, uart, cfg, features=features,
                     exitpoint=os.exitpoint, sleep_ms=time.sleep_ms, emit=observe_log,
                     annotate_preview=camera.annotate, preview_features=features.preview,

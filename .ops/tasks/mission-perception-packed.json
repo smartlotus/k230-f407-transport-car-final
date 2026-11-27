@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "project_id": "b36741e5603d4467a810f92a3a434ad8",
+  "id": "mission-perception-packed",
+  "title": "Remove the CPU RGB transpose with AI2D and verify model input parity",
+  "paths": [
+    "k230/app/perception/rgb_ai2d.py",
+    "k230/app/perception/field_features.py",
+    "k230/app/perception/topface.py",
+    "k230/app/perception/road_boundary.py",
+    "k230/bench/mission_board_check.py",
+    "k230/tests/test_mission_board_perf.py"
+  ],
+  "lane": "serial",
+  "resources": [
+    "k230-com3"
+  ],
+  "depends": [],
+  "acceptance": [
+    "Compare packed RGB and planar AI2D on the same live frame for both model input sizes before running, then measure real DRIVE and TOP fresh observation rates."
+  ],
+  "branch": "ops/mission-vision-board",
+  "state": "paused",
+  "claimed": true,
+  "agent": "codex",
+  "session": "20261128-packed-ai2d",
+  "revision": 3,
+  "handoff": ".ops/handoffs/mission-perception-packed/20261127T174200-92482692.json",
+  "updated_at": "2026-11-27T17:42:01+00:00"
+}

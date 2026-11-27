@@ -3,6 +3,7 @@ import json
 import gc
 import time
 import math
+from app.perception.rgb_ai2d import ai2d_rgb_array, build_rgb_resize
 from app.perception.topface_decode import decode_tensor
 
 MODEL_SHA='f9bb4021ec0ca812e2dca333953ba72ca775b1c8a18fccf0f9ac0ec87f241f88'
@@ -20,7 +21,9 @@ def digest(path):
 
 
 class TopFaceBackend:
-    def __init__(self,root):
+    packed_ai2d = False
+
+    def __init__(self,root,packed_ai2d=False):
         import nncase_runtime as nn
         from ulab import numpy as np
         with open(root+'/identity.json') as stream:self.identity=json.load(stream)
@@ -35,6 +38,7 @@ class TopFaceBackend:
             raise ValueError('Frozen TopFace identity/contract mismatch')
         if digest(root+'/topface.kmodel')!=MODEL_SHA:raise ValueError('TopFace model byte SHA mismatch')
         self.nn=nn;self.np=np;self.closed=False
+        self.packed_ai2d = packed_ai2d
         self.kpu=self.ai2d=self.builder=self.destination=self.backing=None
         self.last=None;self.timing={}
         try:
@@ -42,11 +46,8 @@ class TopFaceBackend:
             self.backing=np.zeros((1,3,192,320),dtype=np.uint8)
             self.destination=nn.from_numpy(self.backing)
             self.kpu.set_input_tensor(0,self.destination)
-            self.ai2d=nn.ai2d()
-            self.ai2d.set_dtype(nn.ai2d_format.NCHW_FMT,nn.ai2d_format.NCHW_FMT,np.uint8,np.uint8)
-            self.ai2d.set_pad_param(True,[0,0,0,0,6,6,0,0],0,[114]*3)
-            self.ai2d.set_resize_param(True,nn.interp_method.tf_bilinear,nn.interp_mode.half_pixel)
-            self.builder=self.ai2d.build([1,3,360,640],[1,3,192,320])
+            self.ai2d, self.builder = build_rgb_resize(
+                nn, np, (640, 360), (320, 192), 6, self.packed_ai2d)
         except BaseException:
             self.close();raise
 
@@ -54,19 +55,21 @@ class TopFaceBackend:
         if self.closed:raise RuntimeError('TopFace backend closed')
         if (image.width(),image.height())!=(640,360):raise ValueError('TopFace requires 640x360')
         before=time.ticks_us()
-        try:
-            array = image.to_numpy_ref()
-        except (TypeError, ValueError, RuntimeError):
-            array = None
+        rgb = array = None
+        if not self.packed_ai2d:
+            try:
+                array = image.to_numpy_ref()
+            except (TypeError, ValueError, RuntimeError):
+                pass
         if array is None or tuple(array.shape) != (3, 360, 640):
             rgb = image.to_rgb888()
-            packed = rgb.to_numpy_ref()
-            if tuple(packed.shape) != (360, 640, 3):
-                raise ValueError("Unexpected packed TopFace RGB buffer")
-            array = packed.reshape((360 * 640, 3)).transpose().copy().reshape((3, 360, 640))
-            packed = rgb = None
+            array = ai2d_rgb_array(rgb.to_numpy_ref(), 640, 360, self.packed_ai2d)
+            if not self.packed_ai2d:
+                array = array.reshape((3, 360, 640))
+                rgb = None
         source=self.nn.from_numpy(array)
         self.builder.run(source,self.destination);prepared=time.ticks_us()
+        rgb = None
         self.kpu.run();inferred=time.ticks_us()
         output=self.kpu.get_output_tensor(0);raw=output.to_numpy()
         self.last=decode_tensor(raw)

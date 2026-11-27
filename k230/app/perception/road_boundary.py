@@ -2,6 +2,7 @@
 import math
 
 from app.perception.field_features import _sha256
+from app.perception.rgb_ai2d import ai2d_rgb_array, build_rgb_resize
 
 SOURCE_W, SOURCE_H = 640, 360
 SCALE = 4
@@ -85,10 +86,11 @@ def boundary_rows(segments, classify):
 
 
 class RoadBoundary:
-    def __init__(self, mode, model_path=None):
+    def __init__(self, mode, model_path=None, packed_ai2d=False):
         if mode not in ("classical", "roadnet") or (mode == "roadnet" and not model_path):
             raise ValueError("RoadNet comparison requires the frozen roadnet.kmodel path")
         self.mode, self.model_path = mode, model_path
+        self.packed_ai2d = packed_ai2d
         self.inferences = 0
         self.nn = self.kpu = self.ai2d = self.builder = self.destination = self.backing = None
 
@@ -109,12 +111,8 @@ class RoadBoundary:
             self.backing = np.zeros(INPUT, dtype=np.uint8)
             self.destination = nn.from_numpy(self.backing)
             self.kpu.set_input_tensor(0, self.destination)
-            self.ai2d = nn.ai2d()
-            self.ai2d.set_dtype(nn.ai2d_format.NCHW_FMT, nn.ai2d_format.NCHW_FMT,
-                                 np.uint8, np.uint8)
-            self.ai2d.set_pad_param(True, [0, 0, 0, 0, 6, 6, 0, 0], 0, [114] * 3)
-            self.ai2d.set_resize_param(True, nn.interp_method.tf_bilinear, nn.interp_mode.half_pixel)
-            self.builder = self.ai2d.build([1, 3, SOURCE_H, SOURCE_W], list(INPUT))
+            self.ai2d, self.builder = build_rgb_resize(
+                nn, np, (SOURCE_W, SOURCE_H), (INPUT[3], INPUT[2]), 6, self.packed_ai2d)
         except BaseException:
             self.close()
             raise
@@ -133,11 +131,8 @@ class RoadBoundary:
         if self.mode == "classical":
             return boundary_rows(segments, lambda x, y: rgb_label(picture.get_pixel(x, y, rgbtuple=1)))
         rgb = picture.to_rgb888()
-        packed = rgb.to_numpy_ref()
-        if tuple(packed.shape) != (SOURCE_H, SOURCE_W, 3):
-            raise ValueError("Unexpected packed RoadNet RGB frame")
-        planar = packed.reshape((SOURCE_W * SOURCE_H, 3)).transpose().copy()
-        source = self.nn.from_numpy(planar.reshape((1, 3, SOURCE_H, SOURCE_W)))
+        array = ai2d_rgb_array(rgb.to_numpy_ref(), SOURCE_W, SOURCE_H, self.packed_ai2d)
+        source = self.nn.from_numpy(array)
         self.builder.run(source, self.destination)
         self.kpu.run()
         self.inferences += 1
